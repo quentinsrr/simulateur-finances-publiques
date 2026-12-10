@@ -43,7 +43,12 @@ def parse_jsonstat(doc: dict[str, Any]) -> tuple[list[Observation], dict[str, di
         for dim, size, codes in zip(reversed(ids), reversed(sizes), reversed(cats), strict=True):
             pos[dim] = codes[rest % size]
             rest //= size
-        annee = int(pos.pop("time"))
+        periode = pos.pop("time")
+        if "-Q" in periode:  # série trimestrielle : on garde le 4e trimestre (fin d'année)
+            if not periode.endswith("Q4"):
+                continue
+            periode = periode[:4]
+        annee = int(periode)
         out.append(Observation(dims=pos, annee=annee, valeur=float(valeur)))
     return out, labels
 

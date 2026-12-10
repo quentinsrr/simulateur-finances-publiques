@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budget de l'État : où vont les crédits ?</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Budget de l'État : où vont les crédits ?</h1>
+      <p class="sub">Crédits de paiement votés en loi de finances (PLF), par mission, programme et nature de dépense</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> projets de loi de finances, data.economie.gouv.fr</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Loi de finances <select id="annee"></select></label>
+      <label class="check"><input type="checkbox" id="rd"> inclure les remboursements et dégrèvements d'impôts</label>
+      <button type="button" id="retour" hidden>← Toutes les missions</button>
+    </div>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="titre-sankey"></h2>
+        <div class="legend" id="legende"></div>
+      </div>
+      <p class="hint" id="aide"></p>
+      <div class="chart-box" id="sankey"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-table">Missions</h2>
+        <div class="table-wrap"><table id="table"></table></div>
+      </section>
+      <section class="card">
+        <h2>Lecture et méthode</h2>
+        <ul class="hyp">
+          <li>Montants <b>votés</b> (crédits de paiement du projet de loi de finances), pas encore exécutés. L'exécution figure dans le <a href="index.html">simulateur</a> (périmètre État) et la comparaison prévu / exécuté dans les <a href="controles.html">contrôles croisés</a>.</li>
+          <li>Budget général uniquement (hors budgets annexes et comptes spéciaux).</li>
+          <li>Les <b>remboursements et dégrèvements</b> (restitutions de TVA, d'impôt…) sont des moindres recettes plus que des dépenses : ils sont exclus par défaut, comme dans le calcul des « dépenses nettes ».</li>
+          <li><b>Nature</b> (titre) : personnel, fonctionnement, intervention (transferts aux ménages, entreprises, collectivités), investissement, charge de la dette, opérations financières.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>Source : data.economie.gouv.fr, PLF 2024 et PLF 2025, « dépenses selon nomenclatures destination et nature ».</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/sankey.js"></script>
+  <script src="js/page-budget-etat.js"></script>
+</body>
+</html>

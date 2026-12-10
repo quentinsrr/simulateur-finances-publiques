@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retraites et prestations sociales : qui verse quoi ?</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Retraites et prestations sociales : qui verse quoi ?</h1>
+      <p class="sub">Toutes les prestations de protection sociale, régime par régime, publiques et privées</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> comptes de la protection sociale, DREES</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Année <select id="annee"></select></label>
+      <label>Unité
+        <select id="unite">
+          <option value="md">Milliards d'euros</option>
+          <option value="pib">% du PIB</option>
+          <option value="hab">Euros par habitant</option>
+        </select>
+      </label>
+      <fieldset class="seg" id="vues">
+        <legend>Risque</legend>
+      </fieldset>
+    </div>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="titre-sankey"></h2>
+        <div class="legend" id="legende"></div>
+      </div>
+      <p class="hint" id="aide"></p>
+      <div class="chart-box" id="sankey"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-histo">Depuis 1959</h2>
+      <p class="hint">Prestations versées par risque, en milliards d'euros courants (non corrigés de l'inflation). Un graphique par risque, chacun avec sa propre échelle.</p>
+      <div class="multiples" id="histo"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-table">Principaux régimes</h2>
+        <div class="table-wrap"><table id="table"></table></div>
+      </section>
+      <section class="card">
+        <h2>Lecture et méthode</h2>
+        <ul class="hyp">
+          <li>Les comptes de la protection sociale de la DREES recensent <b>toutes</b> les prestations sociales, y compris celles des organismes privés (mutuelles, institutions de prévoyance, fonds de pension, employeurs).</li>
+          <li><b>Vieillesse-survie</b> : pensions de droit direct (retraites), pensions de droit dérivé (réversion), minimum vieillesse, prestations liées à la dépendance.</li>
+          <li><b>Santé</b> inclut ici les soins remboursés (maladie), l'invalidité et les accidents du travail. C'est pourquoi le total dépasse la « protection sociale » de la page Où va l'argent, qui range les soins à part.</li>
+          <li>Le détail par régime est disponible à partir de 2020 ; les totaux par risque remontent à 1959.</li>
+          <li>Comparaison avec les autres sources : page <a href="controles.html">Contrôles croisés</a>.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>Source : DREES, « Les comptes de la protection sociale » (data.drees.solidarites-sante.gouv.fr, jeu 305), PIB et population : Eurostat.</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/sankey.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-protection-sociale.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dette et déficits publics</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Dette et déficits publics</h1>
+      <p class="sub">Dette au sens de Maastricht et solde de chaque administration publique</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> comptes nationaux, Eurostat</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Année <select id="annee"></select></label>
+      <label>Unité
+        <select id="unite">
+          <option value="md">Milliards d'euros</option>
+          <option value="pib">% du PIB</option>
+          <option value="hab">Euros par habitant</option>
+        </select>
+      </label>
+    </div>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="titre-dette">Dette publique</h2>
+        <div class="legend" id="leg-dette"></div>
+      </div>
+      <div class="chart-box" id="chart-dette"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="titre-solde">Solde de chaque administration</h2>
+        <div class="legend" id="leg-solde"></div>
+      </div>
+      <div class="chart-box" id="chart-solde"></div>
+    </section>
+
+    <section class="card">
+      <h2>Lecture et méthode</h2>
+      <ul class="hyp">
+        <li><b>Dette au sens de Maastricht</b> : dette brute consolidée, en valeur nominale. La dette de l'ensemble est inférieure à la somme des sous-secteurs, car les titres qu'une administration détient sur une autre sont retirés.</li>
+        <li>« État » désigne les administrations centrales : l'État et ses opérateurs (universités, agences…). C'est cette dette qui sert d'encours initial au <a href="index.html">simulateur</a> pour le périmètre État.</li>
+        <li><b>Solde</b> : capacité (+) ou besoin (−) de financement en comptabilité nationale ; il diffère du solde budgétaire de l'État (voir les <a href="controles.html">contrôles croisés</a>).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Source : Eurostat, gov_10q_ggdebt (dette Maastricht, 4e trimestre), gov_10a_main (solde par sous-secteur).</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-dette.js"></script>
+</body>
+</html>

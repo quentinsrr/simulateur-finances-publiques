@@ -53,6 +53,10 @@ def test_ingestion_et_export_apu(tmp_path, sources, mapping, http):
         {"unit": ["MIO_EUR", "PC_GDP"], "na_item": ["TE"], "time": ["2024"]}, {"0": 1670.0, "1": 57.0})))
     respx.get(f"{BASE}/tps00001").mock(return_value=httpx.Response(200, json=jsonstat(
         {"indic_de": ["JAN"], "time": ["2024"]}, {"0": 68_000_000})))
+    # dette trimestrielle : seul le 4e trimestre (fin d'année) est retenu
+    respx.get(f"{BASE}/gov_10q_ggdebt").mock(return_value=httpx.Response(200, json=jsonstat(
+        {"unit": ["MIO_EUR"], "sector": ["S1313"], "na_item": ["GD"], "time": ["2024-Q3", "2024-Q4"]},
+        {"0": 260.0, "1": 265.0})))
     ctx = Context(sources=sources, perimetres=PerimetresConfig(annees=[2024], perimetres=[{"type": "etat", "code": "FR"}]),
                   mapping=mapping, http=http, data_dir=tmp_path)
     assert ingerer_apu(ctx) is True
@@ -64,6 +68,7 @@ def test_ingestion_et_export_apu(tmp_path, sources, mapping, http):
     assert out["comptes"]["PC_GDP"]["TE"] == {"2024": 57.0}
     assert out["population"] == {"2024": 68_000_000}
     assert out["libelles"]["GF1002"] == "Vieillesse"
+    assert out["dette"]["S1313"]["MIO_EUR"] == {"2024": 265.0}
 
 
 @respx.mock
@@ -71,6 +76,7 @@ def test_un_jeu_eurostat_en_echec_est_signale(tmp_path, sources, mapping, http):
     respx.get(f"{BASE}/gov_10a_exp").mock(return_value=httpx.Response(400, json={"error": "x"}))
     respx.get(f"{BASE}/gov_10a_main").mock(return_value=httpx.Response(200, json=jsonstat({"time": ["2024"]}, {})))
     respx.get(f"{BASE}/tps00001").mock(return_value=httpx.Response(200, json=jsonstat({"time": ["2024"]}, {})))
+    respx.get(f"{BASE}/gov_10q_ggdebt").mock(return_value=httpx.Response(200, json=jsonstat({"time": ["2024"]}, {})))
     ctx = Context(sources=sources, perimetres=PerimetresConfig(annees=[2024], perimetres=[{"type": "etat", "code": "FR"}]),
                   mapping=mapping, http=http, data_dir=tmp_path)
     assert ingerer_apu(ctx) is False

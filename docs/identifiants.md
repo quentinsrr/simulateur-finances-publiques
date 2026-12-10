@@ -88,3 +88,23 @@ curl "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10
 Codes de secteurs : `S13` ensemble des administrations, `S1311` administrations centrales (État),
 `S1313` administrations locales, `S1314` administrations de Sécurité sociale. Les codes `GF..`
 suivent la nomenclature COFOG (fonctions des administrations publiques).
+
+La dette par sous-secteur vient de `gov_10q_ggdebt` (4e trimestre = fin d'année) : `gov_10dd_edpt1`
+et `gov_10dd_ggd` ne la ventilent par sous-secteur qu'à partir de 2020-2021.
+
+## DREES (`data.drees.solidarites-sante.gouv.fr`)
+
+Plateforme Opendatasoft (mêmes requêtes que l'OFGL). Jeux utilisés (bloc `drees` de `sources.yml`) :
+
+- `305_les-comptes-de-la-protection-sociale` : prestations par risque (`ps_code`, E11-x) et régime
+  (`si_code`), en M€. Détail par régime depuis 2020, totaux depuis 1959. `annee` est du texte :
+  ODSQL refuse `>=` entre textes, il faut énumérer les années.
+- `cns_sha` : comptes de la santé, fonction (`hc`) × financeur (`hf`) × prestataire (`hp`), en euros ;
+  filtrer `hp="HP_0"` (tous prestataires).
+
+## Budget de l'État (PLF)
+
+Un jeu par loi de finances sur data.economie.gouv.fr (bloc `economie.budget_etat`, une entrée par
+année avec le nom de ses champs, qui changent d'une année à l'autre). Chercher « PLF dépenses
+selon nomenclatures destination et nature » dans le catalogue. La mission `RD` (remboursements et
+dégrèvements) est exclue par défaut des totaux.

@@ -1,0 +1,7390 @@
+{
+ "source": "data.economie.gouv.fr, PLF : dépenses selon destination et nature",
+ "colonnes": [
+  "type",
+  "code_mission",
+  "mission",
+  "programme",
+  "libelle_programme",
+  "titre",
+  "credits"
+ ],
+ "unite": "€",
+ "lois": {
+  "2024": [
+   [
+    "BG",
+    "RD",
+    "Remboursements et dégrèvements",
+    "200",
+    "Remboursements et dégrèvements d'impôts d'État (crédits évaluatifs)",
+    "6",
+    132645762055.0
+   ],
+   [
+    "CCF",
+    "ZC",
+    "Avances aux collectivités territoriales",
+    "833",
+    "Avances sur le montant des impositions revenant aux régions, départements, communes, établissements et divers organismes",
+    "7",
+    132428502964.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "741",
+    "Pensions civiles et militaires de retraite et allocations temporaires d'invalidité",
+    "2",
+    64231092692.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "117",
+    "Charge de la dette et trésorerie de l'État (crédits évaluatifs)",
+    "4",
+    51375000000.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "141",
+    "Enseignement scolaire public du second degré",
+    "2",
+    37957464193.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "140",
+    "Enseignement scolaire public du premier degré",
+    "2",
+    26774187832.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "212",
+    "Soutien de la politique de la défense",
+    "2",
+    23205361658.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "157",
+    "Handicap et dépendance",
+    "6",
+    15380767698.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "150",
+    "Formations supérieures et recherche universitaire",
+    "3",
+    14299157582.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "304",
+    "Inclusion sociale et protection des personnes",
+    "6",
+    14020213618.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "109",
+    "Aide à l'accès au logement",
+    "6",
+    13901400000.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "146",
+    "Équipement des forces",
+    "5",
+    13462064528.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail et emploi",
+    "103",
+    "Accompagnement des mutations économiques et développement de l'emploi",
+    "6",
+    11696788426.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "178",
+    "Préparation et emploi des forces",
+    "3",
+    11461149595.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "176",
+    "Police nationale",
+    "2",
+    11205346827.0
+   ],
+   [
+    "CCF",
+    "ZB",
+    "Prêts et avances à divers services de l'État ou organismes gérant des services publics",
+    "821",
+    "Avances à l'Agence de services et de paiement, au titre du préfinancement des aides communautaires de la politique agricole commune",
+    "7",
+    10000000000.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "152",
+    "Gendarmerie nationale",
+    "2",
+    8906783640.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "139",
+    "Enseignement privé du premier et du second degrés",
+    "2",
+    8133539453.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "156",
+    "Gestion fiscale et financière de l'État et du secteur public local",
+    "2",
+    6903431646.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "369",
+    "Amortissement de la dette de l'État liée à la covid-19",
+    "7",
+    6474951599.0
+   ],
+   [
+    "CAS",
+    "YC",
+    "Participations financières de l'État",
+    "732",
+    "Désendettement de l'État et d'établissements publics de l'État",
+    "7",
+    6474951599.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "172",
+    "Recherches scientifiques et technologiques pluridisciplinaires",
+    "3",
+    6260204475.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail et emploi",
+    "102",
+    "Accès et retour à l'emploi",
+    "6",
+    6023089031.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "345",
+    "Service public de l'énergie",
+    "6",
+    5500000000.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "424",
+    "Financement des investissements stratégiques",
+    "6",
+    5481750000.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "174",
+    "Énergie, climat et après-mines",
+    "6",
+    4689403309.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "230",
+    "Vie de l'élève",
+    "2",
+    4655647980.0
+   ],
+   [
+    "BG",
+    "RB",
+    "Régimes sociaux et de retraite",
+    "198",
+    "Régimes sociaux et de retraite des transports terrestres",
+    "6",
+    4365695818.0
+   ],
+   [
+    "BG",
+    "RD",
+    "Remboursements et dégrèvements",
+    "201",
+    "Remboursements et dégrèvements d'impôts locaux (crédits évaluatifs)",
+    "6",
+    4291000000.0
+   ],
+   [
+    "BG",
+    "RC",
+    "Relations avec les collectivités territoriales",
+    "119",
+    "Concours financiers aux collectivités territoriales et à leurs groupements",
+    "6",
+    4060044644.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "203",
+    "Infrastructures et services de transports",
+    "6",
+    3754300826.0
+   ],
+   [
+    "CAS",
+    "YC",
+    "Participations financières de l'État",
+    "731",
+    "Opérations en capital intéressant les participations financières de l'État",
+    "7",
+    3387000000.0
+   ],
+   [
+    "BG",
+    "RD",
+    "Remboursements et dégrèvements",
+    "200",
+    "Remboursements et dégrèvements d'impôts d'État (crédits évaluatifs)",
+    "3",
+    3313799369.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "209",
+    "Solidarité à l'égard des pays en développement",
+    "6",
+    3258780642.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "230",
+    "Vie de l'élève",
+    "6",
+    3230576724.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "107",
+    "Administration pénitentiaire",
+    "2",
+    3225380273.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "146",
+    "Équipement des forces",
+    "3",
+    3116972491.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "166",
+    "Justice judiciaire",
+    "2",
+    2986657137.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "177",
+    "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "6",
+    2922910370.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "217",
+    "Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables",
+    "2",
+    2835517595.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "231",
+    "Vie étudiante",
+    "6",
+    2634536742.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail et emploi",
+    "103",
+    "Accompagnement des mutations économiques et développement de l'emploi",
+    "3",
+    2622943938.0
+   ],
+   [
+    "CCF",
+    "ZD",
+    "Avances à l'audiovisuel public",
+    "841",
+    "France Télévisions",
+    "7",
+    2523106868.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "742",
+    "Ouvriers des établissements industriels de l'État",
+    "2",
+    2045324902.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "149",
+    "Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt",
+    "6",
+    2036008622.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "354",
+    "Administration territoriale de l'État",
+    "2",
+    2033491883.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "214",
+    "Soutien de la politique de l'éducation nationale",
+    "2",
+    2030419956.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "134",
+    "Développement des entreprises et régulations",
+    "6",
+    1944203770.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "114",
+    "Appels en garantie de l'État (crédits évaluatifs)",
+    "6",
+    1902436463.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "172",
+    "Recherches scientifiques et technologiques pluridisciplinaires",
+    "6",
+    1821441278.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "190",
+    "Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",
+    "3",
+    1802359816.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "178",
+    "Préparation et emploi des forces",
+    "5",
+    1781510959.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "169",
+    "Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation",
+    "6",
+    1694690830.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "138",
+    "Emploi outre-mer",
+    "6",
+    1578789913.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "144",
+    "Environnement et prospective de la politique de défense",
+    "3",
+    1556320129.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "110",
+    "Aide économique et financière au développement",
+    "6",
+    1512950708.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "135",
+    "Urbanisme, territoires et amélioration de l'habitat",
+    "6",
+    1430815469.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail et emploi",
+    "102",
+    "Accès et retour à l'emploi",
+    "3",
+    1383005786.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "613",
+    "Soutien aux prestations de l'aviation civile",
+    "2",
+    1341130265.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "302",
+    "Facilitation et sécurisation des échanges",
+    "2",
+    1329379114.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "303",
+    "Immigration et asile",
+    "6",
+    1322439510.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "152",
+    "Gendarmerie nationale",
+    "3",
+    1297342171.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "743",
+    "Pensions militaires d'invalidité et des victimes de guerre et autres pensions",
+    "6",
+    1280730623.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "107",
+    "Administration pénitentiaire",
+    "3",
+    1243851312.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "176",
+    "Police nationale",
+    "3",
+    1238805823.0
+   ],
+   [
+    "BG",
+    "SA",
+    "Santé",
+    "183",
+    "Protection maladie",
+    "6",
+    1216300000.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "166",
+    "Justice judiciaire",
+    "3",
+    1191742449.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "193",
+    "Recherche spatiale",
+    "6",
+    1130419993.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "380",
+    "Fonds d'accélération de la transition écologique dans les territoires",
+    "6",
+    1122500000.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "143",
+    "Enseignement technique agricole",
+    "2",
+    1114764225.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "156",
+    "Gestion fiscale et financière de l'État et du secteur public local",
+    "3",
+    1098603498.0
+   ],
+   [
+    "BG",
+    "RB",
+    "Régimes sociaux et de retraite",
+    "195",
+    "Régimes de retraite des mines, de la SEITA et divers",
+    "6",
+    1070743693.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "181",
+    "Prévention des risques",
+    "3",
+    1050118844.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "105",
+    "Action de la France en Europe et dans le monde",
+    "6",
+    968365394.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "425",
+    "Financement structurel des écosystèmes d'innovation",
+    "6",
+    947500000.0
+   ],
+   [
+    "BG",
+    "SA",
+    "Santé",
+    "379",
+    "Compensation à la Sécurité sociale du coût des dons de vaccins à des pays tiers et reversement des recettes de la Facilité pour la Relance et la Résilience (FRR) européenne au titre du volet « Ségur investissement » du plan national de relance et de résilience (PNRR)",
+    "3",
+    906900000.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "139",
+    "Enseignement privé du premier et du second degrés",
+    "6",
+    896625741.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "216",
+    "Conduite et pilotage des politiques de l'intérieur",
+    "2",
+    861202618.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "110",
+    "Aide économique et financière au développement",
+    "7",
+    816029527.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "124",
+    "Conduite et soutien des politiques sanitaires et sociales",
+    "3",
+    814619828.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "355",
+    "Charge de la dette de SNCF Réseau reprise par l'État (crédits évaluatifs)",
+    "4",
+    807000000.0
+   ],
+   [
+    "BG",
+    "PR",
+    "Plan de relance",
+    "362",
+    "Écologie",
+    "6",
+    795218356.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "105",
+    "Action de la France en Europe et dans le monde",
+    "2",
+    789227766.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "123",
+    "Conditions de vie outre-mer",
+    "6",
+    787037387.0
+   ],
+   [
+    "BG",
+    "RB",
+    "Régimes sociaux et de retraite",
+    "197",
+    "Régimes de retraite et de sécurité sociale des marins",
+    "6",
+    774342095.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "212",
+    "Soutien de la politique de la défense",
+    "3",
+    767902922.0
+   ],
+   [
+    "CCF",
+    "ZE",
+    "Prêts à des États étrangers",
+    "851",
+    "Prêts du Trésor à des États étrangers en vue de faciliter la vente de biens et de services concourant au développement du commerce extérieur de la France",
+    "7",
+    762002804.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "224",
+    "Soutien aux politiques du ministère de la culture",
+    "2",
+    733781426.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "101",
+    "Accès au droit et à la justice",
+    "6",
+    721831712.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "425",
+    "Financement structurel des écosystèmes d'innovation",
+    "3",
+    705000000.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "193",
+    "Recherche spatiale",
+    "3",
+    692933593.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "214",
+    "Soutien de la politique de l'éducation nationale",
+    "3",
+    686150643.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "182",
+    "Protection judiciaire de la jeunesse",
+    "2",
+    670006160.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "754",
+    "Contribution à l'équipement des collectivités territoriales pour l'amélioration des transports en commun, de la sécurité et de la circulation routières",
+    "6",
+    666844266.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "212",
+    "Soutien de la politique de la défense",
+    "5",
+    662327250.0
+   ],
+   [
+    "CCF",
+    "ZD",
+    "Avances à l'audiovisuel public",
+    "843",
+    "Radio France",
+    "7",
+    652954400.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "163",
+    "Jeunesse et vie associative",
+    "3",
+    643901617.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "131",
+    "Création",
+    "6",
+    630419036.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "149",
+    "Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt",
+    "3",
+    630078820.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "755",
+    "Désendettement de l'État",
+    "3",
+    627390199.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "511",
+    "Assemblée nationale",
+    "1",
+    607647569.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "215",
+    "Conduite et pilotage des politiques de l'agriculture",
+    "2",
+    606155944.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail et emploi",
+    "155",
+    "Conception, gestion et évaluation des politiques de l'emploi et du travail",
+    "2",
+    597633990.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "175",
+    "Patrimoines",
+    "3",
+    594036969.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "231",
+    "Vie étudiante",
+    "3",
+    584949668.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "147",
+    "Politique de la ville",
+    "6",
+    579741576.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "203",
+    "Infrastructures et services de transports",
+    "3",
+    570938428.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "143",
+    "Enseignement technique agricole",
+    "6",
+    564842904.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "219",
+    "Sport",
+    "6",
+    545866930.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "216",
+    "Conduite et pilotage des politiques de l'intérieur",
+    "3",
+    538720509.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "185",
+    "Diplomatie culturelle et d'influence",
+    "3",
+    536447532.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "218",
+    "Conduite et pilotage des politiques économiques et financières",
+    "2",
+    529654750.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "305",
+    "Stratégies économiques",
+    "3",
+    519123000.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "107",
+    "Administration pénitentiaire",
+    "5",
+    518696599.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "348",
+    "Performance et résilience des bâtiments de l'Etat et de ses opérateurs",
+    "5",
+    515867705.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "159",
+    "Expertise, information géographique et météorologie",
+    "3",
+    510362947.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "361",
+    "Transmission des savoirs et démocratisation de la culture",
+    "6",
+    509051993.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "354",
+    "Administration territoriale de l'État",
+    "3",
+    480763133.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "343",
+    "Plan France Très haut débit",
+    "6",
+    464470090.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "176",
+    "Police nationale",
+    "5",
+    454802307.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "124",
+    "Conduite et soutien des politiques sanitaires et sociales",
+    "2",
+    448036197.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "165",
+    "Conseil d'État et autres juridictions administratives",
+    "2",
+    436743672.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "150",
+    "Formations supérieures et recherche universitaire",
+    "2",
+    431823270.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "218",
+    "Conduite et pilotage des politiques économiques et financières",
+    "3",
+    430737551.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "381",
+    "Allègements du coût du travail en agriculture (TODE-AG)",
+    "6",
+    423000000.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "612",
+    "Navigation aérienne",
+    "3",
+    419752815.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "310",
+    "Conduite et pilotage de la politique de la justice",
+    "3",
+    415878045.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "129",
+    "Coordination du travail gouvernemental",
+    "3",
+    415127637.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "134",
+    "Développement des entreprises et régulations",
+    "2",
+    413728612.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "220",
+    "Statistiques et études économiques",
+    "2",
+    395926581.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "141",
+    "Enseignement scolaire public du second degré",
+    "6",
+    393800162.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "105",
+    "Action de la France en Europe et dans le monde",
+    "3",
+    392467204.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "206",
+    "Sécurité et qualité sanitaires de l'alimentation",
+    "2",
+    390422289.0
+   ],
+   [
+    "CCF",
+    "ZF",
+    "Prêts et avances à des particuliers ou à des organismes privés",
+    "869",
+    "Prêts à la société concessionnaire de la liaison express entre Paris et l'aéroport Paris-Charles de Gaulle",
+    "7",
+    367200000.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "166",
+    "Justice judiciaire",
+    "5",
+    361888359.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "192",
+    "Recherche et enseignement supérieur en matière économique et industrielle",
+    "3",
+    357256000.0
+   ],
+   [
+    "CAS",
+    "YK",
+    "Financement des aides aux collectivités pour l'électrification rurale",
+    "793",
+    "Électrification rurale",
+    "6",
+    356200000.0
+   ],
+   [
+    "BG",
+    "MA",
+    "Médias, livre et industries culturelles",
+    "180",
+    "Presse et médias",
+    "6",
+    353800136.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "521",
+    "Sénat",
+    "1",
+    353470900.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "178",
+    "Préparation et emploi des forces",
+    "6",
+    334889343.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "113",
+    "Paysages, eau et biodiversité",
+    "6",
+    333030246.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "216",
+    "Conduite et pilotage des politiques de l'intérieur",
+    "5",
+    327165469.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "192",
+    "Recherche et enseignement supérieur en matière économique et industrielle",
+    "6",
+    324903633.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "131",
+    "Création",
+    "3",
+    324243199.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "182",
+    "Protection judiciaire de la jeunesse",
+    "6",
+    322357199.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "104",
+    "Intégration et accès à la nationalité française",
+    "3",
+    320758734.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "175",
+    "Patrimoines",
+    "6",
+    312232893.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "144",
+    "Environnement et prospective de la politique de défense",
+    "5",
+    306209678.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "206",
+    "Sécurité et qualité sanitaires de l'alimentation",
+    "6",
+    305979557.0
+   ],
+   [
+    "CCF",
+    "ZD",
+    "Avances à l'audiovisuel public",
+    "844",
+    "France Médias Monde",
+    "7",
+    299202200.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "134",
+    "Développement des entreprises et régulations",
+    "3",
+    294823279.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "129",
+    "Coordination du travail gouvernemental",
+    "2",
+    293679960.0
+   ],
+   [
+    "CCF",
+    "ZD",
+    "Avances à l'audiovisuel public",
+    "842",
+    "ARTE France",
+    "7",
+    293602353.0
+   ],
+   [
+    "CCF",
+    "ZE",
+    "Prêts à des États étrangers",
+    "852",
+    "Prêts à des États étrangers pour consolidation de dettes envers la France",
+    "7",
+    287122390.0
+   ],
+   [
+    "BG",
+    "MA",
+    "Médias, livre et industries culturelles",
+    "334",
+    "Livre et industries culturelles",
+    "3",
+    286596251.0
+   ],
+   [
+    "BG",
+    "PC",
+    "Crédits non répartis",
+    "551",
+    "Provision relative aux rémunérations publiques",
+    "2",
+    285526298.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "175",
+    "Patrimoines",
+    "5",
+    284341137.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "151",
+    "Français à l'étranger et affaires consulaires",
+    "2",
+    271654955.0
+   ],
+   [
+    "BG",
+    "PR",
+    "Plan de relance",
+    "362",
+    "Écologie",
+    "5",
+    271040395.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "142",
+    "Enseignement supérieur et recherche agricoles",
+    "2",
+    266389570.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "361",
+    "Transmission des savoirs et démocratisation de la culture",
+    "3",
+    266115987.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "751",
+    "Structures et dispositifs de sécurité routière",
+    "3",
+    264890000.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "303",
+    "Immigration et asile",
+    "3",
+    262426460.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "421",
+    "Soutien des progrès de l'enseignement et de la recherche",
+    "6",
+    255000000.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "310",
+    "Conduite et pilotage de la politique de la justice",
+    "2",
+    245737534.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "112",
+    "Impulsion et coordination de la politique d'aménagement du territoire",
+    "6",
+    242459087.0
+   ],
+   [
+    "CCF",
+    "ZB",
+    "Prêts et avances à divers services de l'État ou organismes gérant des services publics",
+    "824",
+    "Prêts et avances à des services de l'État",
+    "7",
+    238217124.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "612",
+    "Navigation aérienne",
+    "5",
+    233105000.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "302",
+    "Facilitation et sécurisation des échanges",
+    "3",
+    229603522.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "164",
+    "Cour des comptes et autres juridictions financières",
+    "2",
+    227855284.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "150",
+    "Formations supérieures et recherche universitaire",
+    "5",
+    225117680.0
+   ],
+   [
+    "BG",
+    "PC",
+    "Crédits non répartis",
+    "552",
+    "Dépenses accidentelles et imprévisibles",
+    "3",
+    225000000.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "161",
+    "Sécurité civile",
+    "3",
+    221014145.0
+   ],
+   [
+    "CAS",
+    "YB",
+    "Gestion du patrimoine immobilier de l'État",
+    "723",
+    "Opérations immobilières et entretien des bâtiments de l'État",
+    "5",
+    218000000.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "163",
+    "Jeunesse et vie associative",
+    "6",
+    216216243.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "161",
+    "Sécurité civile",
+    "2",
+    215760792.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "138",
+    "Emploi outre-mer",
+    "2",
+    210822902.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "424",
+    "Financement des investissements stratégiques",
+    "3",
+    210000000.0
+   ],
+   [
+    "CCF",
+    "ZB",
+    "Prêts et avances à divers services de l'État ou organismes gérant des services publics",
+    "823",
+    "Avances à des organismes distincts de l'État et gérant des services publics",
+    "7",
+    210000000.0
+   ],
+   [
+    "BG",
+    "RC",
+    "Relations avec les collectivités territoriales",
+    "122",
+    "Concours spécifiques et administration",
+    "6",
+    206783733.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "181",
+    "Prévention des risques",
+    "6",
+    205142507.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "217",
+    "Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables",
+    "3",
+    204551149.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "148",
+    "Fonction publique",
+    "3",
+    201224111.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "174",
+    "Énergie, climat et après-mines",
+    "3",
+    198751616.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "206",
+    "Sécurité et qualité sanitaires de l'alimentation",
+    "3",
+    193971865.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "344",
+    "Fonds de soutien relatif aux prêts et contrats financiers structurés à risque",
+    "6",
+    187579310.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "185",
+    "Diplomatie culturelle et d'influence",
+    "6",
+    184730247.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "152",
+    "Gendarmerie nationale",
+    "5",
+    180570784.0
+   ],
+   [
+    "BG",
+    "PR",
+    "Plan de relance",
+    "364",
+    "Cohésion",
+    "6",
+    178900000.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "113",
+    "Paysages, eau et biodiversité",
+    "3",
+    170994040.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "209",
+    "Solidarité à l'égard des pays en développement",
+    "2",
+    169447597.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "205",
+    "Affaires maritimes, pêche et aquaculture",
+    "6",
+    167694593.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "214",
+    "Soutien de la politique de l'éducation nationale",
+    "5",
+    167053361.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "150",
+    "Formations supérieures et recherche universitaire",
+    "6",
+    161879042.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "161",
+    "Sécurité civile",
+    "6",
+    156712120.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "232",
+    "Vie politique",
+    "3",
+    156410296.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "613",
+    "Soutien aux prestations de l'aviation civile",
+    "3",
+    152437242.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "305",
+    "Stratégies économiques",
+    "2",
+    150273373.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "365",
+    "Renforcement des fonds propres de l'Agence française de développement",
+    "7",
+    150000000.0
+   ],
+   [
+    "CCF",
+    "ZE",
+    "Prêts à des États étrangers",
+    "853",
+    "Prêts à l'Agence française de développement en vue de favoriser le développement économique et social dans des États étrangers",
+    "7",
+    150000000.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "129",
+    "Coordination du travail gouvernemental",
+    "5",
+    149862462.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "151",
+    "Français à l'étranger et affaires consulaires",
+    "6",
+    142520000.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "303",
+    "Immigration et asile",
+    "5",
+    139977780.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "161",
+    "Sécurité civile",
+    "5",
+    138823327.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "191",
+    "Recherche duale (civile et militaire)",
+    "3",
+    137249053.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "156",
+    "Gestion fiscale et financière de l'État et du secteur public local",
+    "5",
+    135628796.0
+   ],
+   [
+    "BG",
+    "SA",
+    "Santé",
+    "204",
+    "Prévention, sécurité sanitaire et offre de soins",
+    "3",
+    133412995.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "169",
+    "Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation",
+    "3",
+    131245794.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "219",
+    "Sport",
+    "2",
+    129488048.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "501",
+    "Présidence de la République",
+    "1",
+    122563852.0
+   ],
+   [
+    "CAS",
+    "YB",
+    "Gestion du patrimoine immobilier de l'État",
+    "723",
+    "Opérations immobilières et entretien des bâtiments de l'État",
+    "3",
+    122000000.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "350",
+    "Jeux olympiques et paralympiques 2024",
+    "6",
+    115150000.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "105",
+    "Action de la France en Europe et dans le monde",
+    "5",
+    113715244.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "190",
+    "Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",
+    "6",
+    110415000.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "231",
+    "Vie étudiante",
+    "5",
+    107152667.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "144",
+    "Environnement et prospective de la politique de défense",
+    "6",
+    105089391.0
+   ],
+   [
+    "CCF",
+    "ZD",
+    "Avances à l'audiovisuel public",
+    "845",
+    "Institut national de l'audiovisuel",
+    "7",
+    103913354.0
+   ],
+   [
+    "BG",
+    "PR",
+    "Plan de relance",
+    "362",
+    "Écologie",
+    "7",
+    102816691.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "104",
+    "Intégration et accès à la nationalité française",
+    "6",
+    100400188.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "182",
+    "Protection judiciaire de la jeunesse",
+    "3",
+    100323227.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail et emploi",
+    "155",
+    "Conception, gestion et évaluation des politiques de l'emploi et du travail",
+    "3",
+    99602399.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "218",
+    "Conduite et pilotage des politiques économiques et financières",
+    "5",
+    93636333.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "216",
+    "Conduite et pilotage des politiques de l'intérieur",
+    "6",
+    89239627.0
+   ],
+   [
+    "BG",
+    "SA",
+    "Santé",
+    "204",
+    "Prévention, sécurité sanitaire et offre de soins",
+    "6",
+    88668273.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "135",
+    "Urbanisme, territoires et amélioration de l'habitat",
+    "3",
+    87446000.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "224",
+    "Soutien aux politiques du ministère de la culture",
+    "3",
+    86749767.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "112",
+    "Impulsion et coordination de la politique d'aménagement du territoire",
+    "3",
+    86261442.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "165",
+    "Conseil d'État et autres juridictions administratives",
+    "3",
+    86257961.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "158",
+    "Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale",
+    "6",
+    86199726.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "185",
+    "Diplomatie culturelle et d'influence",
+    "2",
+    84794416.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "310",
+    "Conduite et pilotage de la politique de la justice",
+    "5",
+    83466668.0
+   ],
+   [
+    "CCF",
+    "ZD",
+    "Avances à l'audiovisuel public",
+    "847",
+    "TV5 Monde",
+    "7",
+    83449220.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "349",
+    "Transformation publique",
+    "3",
+    83447993.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "131",
+    "Création",
+    "5",
+    82310781.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "302",
+    "Facilitation et sécurisation des échanges",
+    "5",
+    81266815.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "172",
+    "Recherches scientifiques et technologiques pluridisciplinaires",
+    "5",
+    79755881.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "142",
+    "Enseignement supérieur et recherche agricoles",
+    "3",
+    79481491.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "142",
+    "Enseignement supérieur et recherche agricoles",
+    "6",
+    78765116.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "205",
+    "Affaires maritimes, pêche et aquaculture",
+    "3",
+    78764424.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "207",
+    "Sécurité et éducation routières",
+    "3",
+    78066302.0
+   ],
+   [
+    "CAS",
+    "YF",
+    "Développement agricole et rural",
+    "776",
+    "Recherche appliquée et innovation en agriculture",
+    "6",
+    77570000.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "232",
+    "Vie politique",
+    "6",
+    77055672.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "193",
+    "Recherche spatiale",
+    "5",
+    76825955.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "219",
+    "Sport",
+    "3",
+    75904657.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "137",
+    "Égalité entre les femmes et les hommes",
+    "6",
+    75124325.0
+   ],
+   [
+    "CCF",
+    "ZF",
+    "Prêts et avances à des particuliers ou à des organismes privés",
+    "862",
+    "Prêts pour le développement économique et social",
+    "7",
+    75000000.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "751",
+    "Structures et dispositifs de sécurité routière",
+    "5",
+    74750000.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "141",
+    "Enseignement scolaire public du second degré",
+    "3",
+    73347414.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "352",
+    "Innovation et transformation numériques",
+    "3",
+    71100000.0
+   ],
+   [
+    "CCF",
+    "ZB",
+    "Prêts et avances à divers services de l'État ou organismes gérant des services publics",
+    "830",
+    "Prêts à FranceAgriMer au titre des préfinancements de fonds européens",
+    "7",
+    70000000.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "145",
+    "Épargne",
+    "6",
+    69866322.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "354",
+    "Administration territoriale de l'État",
+    "5",
+    69486484.0
+   ],
+   [
+    "CCF",
+    "ZD",
+    "Avances à l'audiovisuel public",
+    "848",
+    "Programme de transformation",
+    "7",
+    69000000.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "302",
+    "Facilitation et sécurisation des échanges",
+    "6",
+    66705125.0
+   ],
+   [
+    "BA",
+    "XJ",
+    "Publications officielles et information administrative",
+    "624",
+    "Pilotage et ressources humaines",
+    "2",
+    66271937.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "308",
+    "Protection des droits et libertés",
+    "2",
+    63380913.0
+   ],
+   [
+    "CAS",
+    "YF",
+    "Développement agricole et rural",
+    "775",
+    "Développement et transfert en agriculture",
+    "6",
+    62855600.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "150",
+    "Formations supérieures et recherche universitaire",
+    "7",
+    62806146.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail et emploi",
+    "111",
+    "Amélioration de la qualité de l'emploi et des relations du travail",
+    "6",
+    61754192.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "203",
+    "Infrastructures et services de transports",
+    "5",
+    61233174.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "149",
+    "Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt",
+    "5",
+    60499861.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "165",
+    "Conseil d'État et autres juridictions administratives",
+    "5",
+    60401081.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "140",
+    "Enseignement scolaire public du premier degré",
+    "3",
+    60313474.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "215",
+    "Conduite et pilotage des politiques de l'agriculture",
+    "3",
+    58327787.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "181",
+    "Prévention des risques",
+    "2",
+    57036316.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "220",
+    "Statistiques et études économiques",
+    "3",
+    55681658.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "129",
+    "Coordination du travail gouvernemental",
+    "6",
+    55612743.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "230",
+    "Vie de l'élève",
+    "3",
+    54797218.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "361",
+    "Transmission des savoirs et démocratisation de la culture",
+    "5",
+    52912534.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "138",
+    "Emploi outre-mer",
+    "3",
+    52895902.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "217",
+    "Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables",
+    "5",
+    52500671.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "308",
+    "Protection des droits et libertés",
+    "6",
+    51024100.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "422",
+    "Valorisation de la recherche",
+    "3",
+    50000000.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "368",
+    "Conduite et pilotage de la transformation et de la fonction publiques",
+    "2",
+    48365748.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail et emploi",
+    "111",
+    "Amélioration de la qualité de l'emploi et des relations du travail",
+    "3",
+    48282101.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "148",
+    "Fonction publique",
+    "6",
+    45595561.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "349",
+    "Transformation publique",
+    "6",
+    45342929.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "124",
+    "Conduite et soutien des politiques sanitaires et sociales",
+    "6",
+    45025000.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "124",
+    "Conduite et soutien des politiques sanitaires et sociales",
+    "5",
+    44133909.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "613",
+    "Soutien aux prestations de l'aviation civile",
+    "5",
+    42089486.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "163",
+    "Jeunesse et vie associative",
+    "2",
+    40952981.0
+   ],
+   [
+    "BG",
+    "MA",
+    "Médias, livre et industries culturelles",
+    "334",
+    "Livre et industries culturelles",
+    "5",
+    40481702.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "422",
+    "Valorisation de la recherche",
+    "6",
+    38200000.0
+   ],
+   [
+    "BA",
+    "XJ",
+    "Publications officielles et information administrative",
+    "624",
+    "Pilotage et ressources humaines",
+    "3",
+    37706509.0
+   ],
+   [
+    "BG",
+    "PR",
+    "Plan de relance",
+    "363",
+    "Compétitivité",
+    "6",
+    37062133.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "147",
+    "Politique de la ville",
+    "3",
+    35915928.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "126",
+    "Conseil économique, social et environnemental",
+    "2",
+    35829665.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "190",
+    "Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",
+    "7",
+    35708403.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "148",
+    "Fonction publique",
+    "5",
+    35454323.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "541",
+    "La Chaîne parlementaire",
+    "1",
+    35245822.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "176",
+    "Police nationale",
+    "6",
+    33770168.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "182",
+    "Protection judiciaire de la jeunesse",
+    "5",
+    33260754.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "614",
+    "Transports aériens, surveillance et certification",
+    "3",
+    32534870.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "349",
+    "Transformation publique",
+    "5",
+    32533311.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "215",
+    "Conduite et pilotage des politiques de l'agriculture",
+    "5",
+    32479169.0
+   ],
+   [
+    "BG",
+    "MA",
+    "Médias, livre et industries culturelles",
+    "334",
+    "Livre et industries culturelles",
+    "6",
+    32204690.0
+   ],
+   [
+    "BA",
+    "XJ",
+    "Publications officielles et information administrative",
+    "623",
+    "Édition et diffusion",
+    "3",
+    32197044.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "305",
+    "Stratégies économiques",
+    "6",
+    29180000.0
+   ],
+   [
+    "BG",
+    "PR",
+    "Plan de relance",
+    "363",
+    "Compétitivité",
+    "5",
+    28691485.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "205",
+    "Affaires maritimes, pêche et aquaculture",
+    "5",
+    28076086.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "164",
+    "Cour des comptes et autres juridictions financières",
+    "3",
+    26969939.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "162",
+    "Interventions territoriales de l'État",
+    "6",
+    26921718.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail et emploi",
+    "102",
+    "Accès et retour à l'emploi",
+    "5",
+    26080500.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "138",
+    "Emploi outre-mer",
+    "5",
+    25681302.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "753",
+    "Contrôle et modernisation de la politique de la circulation et du stationnement routiers",
+    "3",
+    25200000.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "613",
+    "Soutien aux prestations de l'aviation civile",
+    "4",
+    23975163.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "232",
+    "Vie politique",
+    "2",
+    23844604.0
+   ],
+   [
+    "BG",
+    "MA",
+    "Médias, livre et industries culturelles",
+    "180",
+    "Presse et médias",
+    "3",
+    22865143.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "151",
+    "Français à l'étranger et affaires consulaires",
+    "3",
+    22706747.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "220",
+    "Statistiques et études économiques",
+    "6",
+    21863684.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "135",
+    "Urbanisme, territoires et amélioration de l'habitat",
+    "5",
+    20400000.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "308",
+    "Protection des droits et libertés",
+    "3",
+    20051372.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "172",
+    "Recherches scientifiques et technologiques pluridisciplinaires",
+    "7",
+    20000000.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "147",
+    "Politique de la ville",
+    "2",
+    18871649.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "350",
+    "Jeux olympiques et paralympiques 2024",
+    "3",
+    18500000.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "207",
+    "Sécurité et éducation routières",
+    "5",
+    18395676.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "142",
+    "Enseignement supérieur et recherche agricoles",
+    "5",
+    18371827.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "531",
+    "Conseil constitutionnel",
+    "1",
+    17930000.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "743",
+    "Pensions militaires d'invalidité et des victimes de guerre et autres pensions",
+    "2",
+    16000000.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "181",
+    "Prévention des risques",
+    "5",
+    15936034.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "143",
+    "Enseignement technique agricole",
+    "3",
+    15339797.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "107",
+    "Administration pénitentiaire",
+    "6",
+    15022630.0
+   ],
+   [
+    "CCF",
+    "ZB",
+    "Prêts et avances à divers services de l'État ou organismes gérant des services publics",
+    "825",
+    "Avances à l'Office national d'indemnisation des accidents médicaux, des affections iatrogènes et des infections nosocomiales (ONIAM) au titre de l'indemnisation des victimes du Benfluorex",
+    "7",
+    15000000.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "423",
+    "Accélération de la modernisation des entreprises",
+    "6",
+    14260000.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "224",
+    "Soutien aux politiques du ministère de la culture",
+    "5",
+    13749277.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "614",
+    "Transports aériens, surveillance et certification",
+    "5",
+    13499081.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "206",
+    "Sécurité et qualité sanitaires de l'alimentation",
+    "5",
+    13200000.0
+   ],
+   [
+    "BG",
+    "RB",
+    "Régimes sociaux et de retraite",
+    "197",
+    "Régimes de retraite et de sécurité sociale des marins",
+    "3",
+    12995065.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "191",
+    "Recherche duale (civile et militaire)",
+    "5",
+    12770114.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "207",
+    "Sécurité et éducation routières",
+    "6",
+    12417743.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "101",
+    "Accès au droit et à la justice",
+    "3",
+    12402585.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "146",
+    "Équipement des forces",
+    "6",
+    12315479.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "304",
+    "Inclusion sociale et protection des personnes",
+    "3",
+    12165605.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "348",
+    "Performance et résilience des bâtiments de l'Etat et de ses opérateurs",
+    "3",
+    12000000.0
+   ],
+   [
+    "BA",
+    "XJ",
+    "Publications officielles et information administrative",
+    "623",
+    "Édition et diffusion",
+    "5",
+    11974000.0
+   ],
+   [
+    "CCF",
+    "ZF",
+    "Prêts et avances à des particuliers ou à des organismes privés",
+    "876",
+    "Prêts octroyés dans le cadre des programmes des investissements d'avenir",
+    "7",
+    11000000.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "214",
+    "Soutien de la politique de l'éducation nationale",
+    "6",
+    10660833.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "104",
+    "Intégration et accès à la nationalité française",
+    "5",
+    10000000.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "224",
+    "Soutien aux politiques du ministère de la culture",
+    "6",
+    9974895.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "169",
+    "Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation",
+    "5",
+    9380000.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "126",
+    "Conseil économique, social et environnemental",
+    "3",
+    9077507.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "110",
+    "Aide économique et financière au développement",
+    "3",
+    8930000.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "140",
+    "Enseignement scolaire public du premier degré",
+    "6",
+    8456943.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "152",
+    "Gendarmerie nationale",
+    "6",
+    8281350.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "219",
+    "Sport",
+    "5",
+    8160904.0
+   ],
+   [
+    "BG",
+    "RC",
+    "Relations avec les collectivités territoriales",
+    "122",
+    "Concours spécifiques et administration",
+    "5",
+    8110162.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "113",
+    "Paysages, eau et biodiversité",
+    "5",
+    7948329.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "217",
+    "Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables",
+    "6",
+    7498536.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "742",
+    "Ouvriers des établissements industriels de l'État",
+    "3",
+    6858040.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "209",
+    "Solidarité à l'égard des pays en développement",
+    "3",
+    6682735.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "192",
+    "Recherche et enseignement supérieur en matière économique et industrielle",
+    "5",
+    6476908.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "212",
+    "Soutien de la politique de la défense",
+    "6",
+    6247007.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "370",
+    "Restitution des \"biens mal acquis\"",
+    "6",
+    6100806.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "159",
+    "Expertise, information géographique et météorologie",
+    "6",
+    6066646.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "112",
+    "Impulsion et coordination de la politique d'aménagement du territoire",
+    "2",
+    6000000.0
+   ],
+   [
+    "CCF",
+    "ZC",
+    "Avances aux collectivités territoriales",
+    "832",
+    "Avances aux collectivités et établissements publics, et à la Nouvelle-Calédonie",
+    "7",
+    6000000.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "139",
+    "Enseignement privé du premier et du second degrés",
+    "3",
+    5139875.0
+   ],
+   [
+    "BG",
+    "RB",
+    "Régimes sociaux et de retraite",
+    "195",
+    "Régimes de retraite des mines, de la SEITA et divers",
+    "3",
+    4911774.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "614",
+    "Transports aériens, surveillance et certification",
+    "6",
+    4250000.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "162",
+    "Interventions territoriales de l'État",
+    "3",
+    4090599.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "134",
+    "Développement des entreprises et régulations",
+    "5",
+    3950000.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "112",
+    "Impulsion et coordination de la politique d'aménagement du territoire",
+    "5",
+    3800000.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "166",
+    "Justice judiciaire",
+    "6",
+    3720300.0
+   ],
+   [
+    "BA",
+    "XJ",
+    "Publications officielles et information administrative",
+    "624",
+    "Pilotage et ressources humaines",
+    "5",
+    3480000.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "304",
+    "Inclusion sociale et protection des personnes",
+    "2",
+    3400000.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "335",
+    "Conseil supérieur de la magistrature",
+    "2",
+    3275506.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "352",
+    "Innovation et transformation numériques",
+    "2",
+    3000000.0
+   ],
+   [
+    "CAS",
+    "YK",
+    "Financement des aides aux collectivités pour l'électrification rurale",
+    "794",
+    "Opérations de maîtrise de la demande d'électricité, de production d'électricité par des énergies renouvelables ou de production de proximité dans les zones non interconnectées",
+    "6",
+    3000000.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "741",
+    "Pensions civiles et militaires de retraite et allocations temporaires d'invalidité",
+    "6",
+    2900000.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "177",
+    "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "3",
+    2759000.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "380",
+    "Fonds d'accélération de la transition écologique dans les territoires",
+    "3",
+    2500000.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "335",
+    "Conseil supérieur de la magistrature",
+    "3",
+    2445316.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "123",
+    "Conditions de vie outre-mer",
+    "3",
+    2386585.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "161",
+    "Sécurité civile",
+    "7",
+    2325763.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "162",
+    "Interventions territoriales de l'État",
+    "5",
+    2139239.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "310",
+    "Conduite et pilotage de la politique de la justice",
+    "6",
+    2003000.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail et emploi",
+    "155",
+    "Conception, gestion et évaluation des politiques de l'emploi et du travail",
+    "5",
+    1610907.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "349",
+    "Transformation publique",
+    "2",
+    1500000.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "158",
+    "Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale",
+    "2",
+    1467031.0
+   ],
+   [
+    "BG",
+    "SA",
+    "Santé",
+    "204",
+    "Prévention, sécurité sanitaire et offre de soins",
+    "2",
+    1300000.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "145",
+    "Épargne",
+    "3",
+    1200000.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "206",
+    "Sécurité et qualité sanitaires de l'alimentation",
+    "7",
+    1130000.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "753",
+    "Contrôle et modernisation de la politique de la circulation et du stationnement routiers",
+    "5",
+    1000000.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "157",
+    "Handicap et dépendance",
+    "3",
+    999329.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "533",
+    "Cour de justice de la République",
+    "1",
+    984000.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "137",
+    "Égalité entre les femmes et les hommes",
+    "3",
+    884357.0
+   ],
+   [
+    "CAS",
+    "YK",
+    "Financement des aides aux collectivités pour l'électrification rurale",
+    "793",
+    "Électrification rurale",
+    "3",
+    800000.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "143",
+    "Enseignement technique agricole",
+    "7",
+    721500.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "219",
+    "Sport",
+    "7",
+    652800.0
+   ],
+   [
+    "BG",
+    "RC",
+    "Relations avec les collectivités territoriales",
+    "122",
+    "Concours spécifiques et administration",
+    "3",
+    599751.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "382",
+    "Soutien aux associations de protection animale et aux refuges",
+    "3",
+    500000.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "382",
+    "Soutien aux associations de protection animale et aux refuges",
+    "6",
+    500000.0
+   ],
+   [
+    "CAS",
+    "YF",
+    "Développement agricole et rural",
+    "776",
+    "Recherche appliquée et innovation en agriculture",
+    "3",
+    500000.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "743",
+    "Pensions militaires d'invalidité et des victimes de guerre et autres pensions",
+    "3",
+    482000.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "158",
+    "Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale",
+    "3",
+    474078.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "156",
+    "Gestion fiscale et financière de l'État et du secteur public local",
+    "6",
+    460000.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "215",
+    "Conduite et pilotage des politiques de l'agriculture",
+    "6",
+    450000.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "218",
+    "Conduite et pilotage des politiques économiques et financières",
+    "7",
+    441227.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "164",
+    "Cour des comptes et autres juridictions financières",
+    "5",
+    375000.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "741",
+    "Pensions civiles et militaires de retraite et allocations temporaires d'invalidité",
+    "3",
+    350000.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "308",
+    "Protection des droits et libertés",
+    "5",
+    340000.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "232",
+    "Vie politique",
+    "5",
+    311177.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "218",
+    "Conduite et pilotage des politiques économiques et financières",
+    "6",
+    291306.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "148",
+    "Fonction publique",
+    "2",
+    290000.0
+   ],
+   [
+    "BG",
+    "PR",
+    "Plan de relance",
+    "363",
+    "Compétitivité",
+    "3",
+    231982.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail et emploi",
+    "155",
+    "Conception, gestion et évaluation des politiques de l'emploi et du travail",
+    "6",
+    193280.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "613",
+    "Soutien aux prestations de l'aviation civile",
+    "6",
+    145000.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "344",
+    "Fonds de soutien relatif aux prêts et contrats financiers structurés à risque",
+    "3",
+    90000.0
+   ],
+   [
+    "CAS",
+    "YF",
+    "Développement agricole et rural",
+    "775",
+    "Développement et transfert en agriculture",
+    "3",
+    74400.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "612",
+    "Navigation aérienne",
+    "6",
+    66000.0
+   ],
+   [
+    "CCF",
+    "ZF",
+    "Prêts et avances à des particuliers ou à des organismes privés",
+    "861",
+    "Prêts et avances pour le logement des agents de l'État",
+    "7",
+    50000.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "164",
+    "Cour des comptes et autres juridictions financières",
+    "6",
+    47000.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "134",
+    "Développement des entreprises et régulations",
+    "7",
+    24000.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "354",
+    "Administration territoriale de l'État",
+    "6",
+    0.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "231",
+    "Vie étudiante",
+    "7",
+    0.0
+   ]
+  ],
+  "2025": [
+   [
+    "BG",
+    "RD",
+    "Remboursements et dégrèvements",
+    "200",
+    "Remboursements et dégrèvements d'impôts d'État (crédits évaluatifs)",
+    "6",
+    139083971120.0
+   ],
+   [
+    "CCF",
+    "ZC",
+    "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution",
+    "833",
+    "Avances sur le montant des impositions revenant aux régions, départements, communes, établissements et divers organismes",
+    "7",
+    134087586081.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "741",
+    "Pensions civiles et militaires de retraite et allocations temporaires d'invalidité",
+    "2",
+    65140406244.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "117",
+    "Charge de la dette et trésorerie de l'État (crédits évaluatifs)",
+    "4",
+    54207000000.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "141",
+    "Enseignement scolaire public du second degré",
+    "2",
+    39045257381.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "140",
+    "Enseignement scolaire public du premier degré",
+    "2",
+    27428576946.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "212",
+    "Soutien de la politique de la défense",
+    "2",
+    23226544707.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "109",
+    "Aide à l'accès au logement",
+    "6",
+    17015584000.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "157",
+    "Handicap et dépendance",
+    "6",
+    16023871412.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "150",
+    "Formations supérieures et recherche universitaire",
+    "3",
+    14391182905.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "146",
+    "Équipement des forces",
+    "5",
+    14379662202.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "304",
+    "Inclusion sociale et protection des personnes",
+    "6",
+    14246555337.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "176",
+    "Police nationale",
+    "2",
+    11608296295.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "178",
+    "Préparation et emploi des forces",
+    "3",
+    11387477742.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail, emploi et administration des ministères sociaux",
+    "103",
+    "Accompagnement des mutations économiques et développement de l'emploi",
+    "6",
+    10164681943.0
+   ],
+   [
+    "CCF",
+    "ZB",
+    "Prêts et avances à divers services de l'État ou organismes gérant des services publics",
+    "821",
+    "Avances à l'Agence de services et de paiement, au titre du préfinancement des aides communautaires de la politique agricole commune",
+    "7",
+    10000000000.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "152",
+    "Gendarmerie nationale",
+    "2",
+    9006701998.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "139",
+    "Enseignement privé du premier et du second degrés",
+    "2",
+    8015747441.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "156",
+    "Gestion fiscale et financière de l'État et du secteur public local",
+    "2",
+    6971364631.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "345",
+    "Service public de l'énergie",
+    "6",
+    6663500000.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "172",
+    "Recherches scientifiques et technologiques pluridisciplinaires",
+    "3",
+    6277012319.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail, emploi et administration des ministères sociaux",
+    "102",
+    "Accès et retour à l'emploi",
+    "6",
+    5670599456.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "230",
+    "Vie de l'élève",
+    "2",
+    5482672727.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "369",
+    "Amortissement de la dette de l'État liée à la covid-19",
+    "7",
+    5153480084.0
+   ],
+   [
+    "CAS",
+    "YC",
+    "Participations financières de l'État",
+    "732",
+    "Désendettement de l'État et d'établissements publics de l'État",
+    "7",
+    5153480084.0
+   ],
+   [
+    "CAS",
+    "YC",
+    "Participations financières de l'État",
+    "731",
+    "Opérations en capital intéressant les participations financières de l'État",
+    "7",
+    4415500000.0
+   ],
+   [
+    "BG",
+    "RD",
+    "Remboursements et dégrèvements",
+    "201",
+    "Remboursements et dégrèvements d'impôts locaux (crédits évaluatifs)",
+    "6",
+    4398824991.0
+   ],
+   [
+    "BG",
+    "RB",
+    "Régimes sociaux et de retraite",
+    "198",
+    "Régimes sociaux et de retraite des transports terrestres",
+    "6",
+    4182014643.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "146",
+    "Équipement des forces",
+    "3",
+    3957746237.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "203",
+    "Infrastructures et services de transports",
+    "6",
+    3857918844.0
+   ],
+   [
+    "BG",
+    "RC",
+    "Relations avec les collectivités territoriales",
+    "119",
+    "Concours financiers aux collectivités territoriales et à leurs groupements",
+    "6",
+    3746208204.0
+   ],
+   [
+    "BG",
+    "RD",
+    "Remboursements et dégrèvements",
+    "200",
+    "Remboursements et dégrèvements d'impôts d'État (crédits évaluatifs)",
+    "3",
+    3657999724.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "424",
+    "Financement des investissements stratégiques",
+    "6",
+    3563400000.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "107",
+    "Administration pénitentiaire",
+    "2",
+    3347629537.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "166",
+    "Justice judiciaire",
+    "2",
+    3033479792.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "217",
+    "Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables",
+    "2",
+    2939683384.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "177",
+    "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "6",
+    2928040369.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "135",
+    "Urbanisme, territoires et amélioration de l'habitat",
+    "6",
+    2882311013.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "230",
+    "Vie de l'élève",
+    "6",
+    2618593362.0
+   ],
+   [
+    "BG",
+    "AQ",
+    "Audiovisuel public",
+    "372",
+    "France Télévisions",
+    "6",
+    2548827000.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "231",
+    "Vie étudiante",
+    "6",
+    2538939543.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "178",
+    "Préparation et emploi des forces",
+    "5",
+    2510347541.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "209",
+    "Solidarité à l'égard des pays en développement",
+    "6",
+    2400163376.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail, emploi et administration des ministères sociaux",
+    "103",
+    "Accompagnement des mutations économiques et développement de l'emploi",
+    "3",
+    2153990051.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "214",
+    "Soutien de la politique de l'éducation nationale",
+    "2",
+    2147483298.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "354",
+    "Administration territoriale de l'État",
+    "2",
+    2084720131.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "742",
+    "Ouvriers des établissements industriels de l'État",
+    "2",
+    2082609533.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "174",
+    "Énergie, climat et après-mines",
+    "6",
+    1872270221.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "172",
+    "Recherches scientifiques et technologiques pluridisciplinaires",
+    "6",
+    1858654604.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "134",
+    "Développement des entreprises et régulations",
+    "6",
+    1766754563.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "149",
+    "Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt",
+    "6",
+    1751929601.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "169",
+    "Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation",
+    "6",
+    1668626615.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "138",
+    "Emploi outre-mer",
+    "6",
+    1668564647.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "144",
+    "Environnement et prospective de la politique de défense",
+    "3",
+    1645627477.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "152",
+    "Gendarmerie nationale",
+    "3",
+    1592983843.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "190",
+    "Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",
+    "3",
+    1557381996.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail, emploi et administration des ministères sociaux",
+    "102",
+    "Accès et retour à l'emploi",
+    "3",
+    1497648120.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "613",
+    "Soutien aux prestations de l'aviation civile",
+    "2",
+    1397995251.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "302",
+    "Facilitation et sécurisation des échanges",
+    "2",
+    1375492598.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "105",
+    "Action de la France en Europe et dans le monde",
+    "2",
+    1343764707.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "303",
+    "Immigration et asile",
+    "6",
+    1332069358.0
+   ],
+   [
+    "BG",
+    "SA",
+    "Santé",
+    "183",
+    "Protection maladie",
+    "6",
+    1327592126.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "176",
+    "Police nationale",
+    "3",
+    1264995356.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "166",
+    "Justice judiciaire",
+    "3",
+    1260677266.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "107",
+    "Administration pénitentiaire",
+    "3",
+    1257321939.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "743",
+    "Pensions militaires d'invalidité et des victimes de guerre et autres pensions",
+    "6",
+    1232468131.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "143",
+    "Enseignement technique agricole",
+    "2",
+    1176320275.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "380",
+    "Fonds d'accélération de la transition écologique dans les territoires",
+    "6",
+    1137916832.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "193",
+    "Recherche spatiale",
+    "6",
+    1118667951.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "156",
+    "Gestion fiscale et financière de l'État et du secteur public local",
+    "3",
+    1088146479.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "181",
+    "Prévention des risques",
+    "3",
+    1077786805.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail, emploi et administration des ministères sociaux",
+    "155",
+    "Soutien des ministères sociaux",
+    "2",
+    1072069934.0
+   ],
+   [
+    "BG",
+    "RB",
+    "Régimes sociaux et de retraite",
+    "195",
+    "Régimes de retraite des mines, de la SEITA, et divers",
+    "6",
+    1029205825.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "114",
+    "Appels en garantie de l'État (crédits évaluatifs)",
+    "6",
+    985272597.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "110",
+    "Aide économique et financière au développement",
+    "6",
+    938516323.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "139",
+    "Enseignement privé du premier et du second degrés",
+    "6",
+    917296523.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "216",
+    "Conduite et pilotage des politiques de l'intérieur",
+    "2",
+    880967454.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail, emploi et administration des ministères sociaux",
+    "155",
+    "Soutien des ministères sociaux",
+    "3",
+    880686317.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "105",
+    "Action de la France en Europe et dans le monde",
+    "6",
+    854674550.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "212",
+    "Soutien de la politique de la défense",
+    "5",
+    842077645.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "212",
+    "Soutien de la politique de la défense",
+    "3",
+    832811802.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "424",
+    "Financement des investissements stratégiques",
+    "3",
+    810005899.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "101",
+    "Accès au droit et à la justice",
+    "6",
+    785065538.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "754",
+    "Contribution à l'équipement des collectivités territoriales pour l'amélioration des transports en commun, de la sécurité et de la circulation routières",
+    "6",
+    776777533.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "110",
+    "Aide économique et financière au développement",
+    "7",
+    773228494.0
+   ],
+   [
+    "BG",
+    "RB",
+    "Régimes sociaux et de retraite",
+    "197",
+    "Régimes de retraite et de sécurité sociale des marins",
+    "6",
+    765867916.0
+   ],
+   [
+    "CCF",
+    "ZE",
+    "Prêts à des États étrangers",
+    "851",
+    "Prêts du Trésor à des États étrangers en vue de faciliter la vente de biens et de services concourant au développement du commerce extérieur de la France",
+    "7",
+    758302551.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "224",
+    "Soutien aux politiques du ministère de la culture",
+    "2",
+    756540635.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "384",
+    "Fonds de solidarité pour le développement",
+    "6",
+    738000000.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "755",
+    "Désendettement de l'État",
+    "3",
+    724878191.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "193",
+    "Recherche spatiale",
+    "3",
+    713325373.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "163",
+    "Jeunesse et vie associative",
+    "3",
+    706601369.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "216",
+    "Conduite et pilotage des politiques de l'intérieur",
+    "5",
+    694848823.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "355",
+    "Charge de la dette de SNCF Réseau reprise par l'État (crédits évaluatifs)",
+    "4",
+    692000000.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "182",
+    "Protection judiciaire de la jeunesse",
+    "2",
+    686414310.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "214",
+    "Soutien de la politique de l'éducation nationale",
+    "3",
+    665360440.0
+   ],
+   [
+    "BG",
+    "AQ",
+    "Audiovisuel public",
+    "374",
+    "Radio France",
+    "6",
+    660133908.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "149",
+    "Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt",
+    "3",
+    639217806.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "131",
+    "Création",
+    "6",
+    628099035.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "107",
+    "Administration pénitentiaire",
+    "5",
+    622439585.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "511",
+    "Assemblée nationale",
+    "1",
+    617977578.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "231",
+    "Vie étudiante",
+    "3",
+    603549668.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "123",
+    "Conditions de vie outre-mer",
+    "6",
+    601777647.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "175",
+    "Patrimoines",
+    "3",
+    594618797.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "425",
+    "Financement structurel des écosystèmes d'innovation",
+    "6",
+    583634101.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "215",
+    "Conduite et pilotage des politiques de l'agriculture",
+    "2",
+    575250295.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "203",
+    "Infrastructures et services de transports",
+    "3",
+    567901065.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "143",
+    "Enseignement technique agricole",
+    "6",
+    543040942.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "218",
+    "Conduite et pilotage des politiques économiques et financières",
+    "2",
+    528087085.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "216",
+    "Conduite et pilotage des politiques de l'intérieur",
+    "3",
+    523083482.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "185",
+    "Diplomatie culturelle et d'influence",
+    "3",
+    520325488.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "159",
+    "Expertise, information géographique et météorologie",
+    "3",
+    513025051.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "354",
+    "Administration territoriale de l'État",
+    "3",
+    493914924.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "147",
+    "Politique de la ville",
+    "6",
+    492481330.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "361",
+    "Transmission des savoirs et démocratisation de la culture",
+    "6",
+    490402458.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "176",
+    "Police nationale",
+    "5",
+    462031232.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "612",
+    "Navigation aérienne",
+    "3",
+    460548418.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "165",
+    "Conseil d'État et autres juridictions administratives",
+    "2",
+    458302398.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "381",
+    "Allègements du coût du travail en agriculture (TODE-AG)",
+    "6",
+    448500000.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "150",
+    "Formations supérieures et recherche universitaire",
+    "2",
+    438692629.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "129",
+    "Coordination du travail gouvernemental",
+    "3",
+    431403038.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "178",
+    "Préparation et emploi des forces",
+    "6",
+    420244770.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "310",
+    "Conduite et pilotage de la politique de la justice",
+    "3",
+    416397059.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "134",
+    "Développement des entreprises et régulations",
+    "2",
+    414056802.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "141",
+    "Enseignement scolaire public du second degré",
+    "6",
+    411902103.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "218",
+    "Conduite et pilotage des politiques économiques et financières",
+    "3",
+    407691587.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "220",
+    "Statistiques et études économiques",
+    "2",
+    401700930.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "105",
+    "Action de la France en Europe et dans le monde",
+    "3",
+    397777792.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "219",
+    "Sport",
+    "6",
+    375966423.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "521",
+    "Sénat",
+    "1",
+    359479900.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "206",
+    "Sécurité et qualité sanitaires de l'alimentation",
+    "2",
+    358779499.0
+   ],
+   [
+    "CAS",
+    "YK",
+    "Financement des aides aux collectivités pour l'électrification rurale",
+    "793",
+    "Électrification rurale",
+    "6",
+    356300000.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "146",
+    "Équipement des forces",
+    "6",
+    352111280.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "192",
+    "Recherche et enseignement supérieur en matière économique et industrielle",
+    "3",
+    351727000.0
+   ],
+   [
+    "BG",
+    "MA",
+    "Médias, livre et industries culturelles",
+    "180",
+    "Presse et médias",
+    "6",
+    342572111.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "348",
+    "Performance et résilience des bâtiments de l'État et de ses opérateurs",
+    "5",
+    338800105.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "131",
+    "Création",
+    "3",
+    331243200.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "152",
+    "Gendarmerie nationale",
+    "5",
+    319153277.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "182",
+    "Protection judiciaire de la jeunesse",
+    "6",
+    312227843.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "175",
+    "Patrimoines",
+    "6",
+    306740644.0
+   ],
+   [
+    "BG",
+    "RC",
+    "Relations avec les collectivités territoriales",
+    "122",
+    "Concours spécifiques et administration",
+    "6",
+    303275674.0
+   ],
+   [
+    "BG",
+    "AQ",
+    "Audiovisuel public",
+    "375",
+    "France Médias Monde",
+    "6",
+    302883551.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "129",
+    "Coordination du travail gouvernemental",
+    "2",
+    300025769.0
+   ],
+   [
+    "BG",
+    "AQ",
+    "Audiovisuel public",
+    "373",
+    "ARTE France",
+    "6",
+    298114886.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "144",
+    "Environnement et prospective de la politique de défense",
+    "5",
+    297998840.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "175",
+    "Patrimoines",
+    "5",
+    296953696.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "104",
+    "Intégration et accès à la nationalité française",
+    "3",
+    296710618.0
+   ],
+   [
+    "BG",
+    "MA",
+    "Médias, livre et industries culturelles",
+    "334",
+    "Livre et industries culturelles",
+    "3",
+    290501013.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "305",
+    "Stratégies économiques",
+    "6",
+    287538158.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "134",
+    "Développement des entreprises et régulations",
+    "3",
+    276708049.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "113",
+    "Paysages, eau et biodiversité",
+    "6",
+    272888167.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "303",
+    "Immigration et asile",
+    "3",
+    271271243.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "305",
+    "Stratégies économiques",
+    "3",
+    269118842.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "361",
+    "Transmission des savoirs et démocratisation de la culture",
+    "3",
+    268669037.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "166",
+    "Justice judiciaire",
+    "5",
+    268600516.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "751",
+    "Structures et dispositifs de sécurité routière",
+    "3",
+    261590107.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "142",
+    "Enseignement supérieur et recherche agricoles",
+    "2",
+    261080027.0
+   ],
+   [
+    "CCF",
+    "ZB",
+    "Prêts et avances à divers services de l'État ou organismes gérant des services publics",
+    "823",
+    "Avances à des organismes distincts de l'État et gérant des services publics",
+    "7",
+    260000000.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "206",
+    "Sécurité et qualité sanitaires de l'alimentation",
+    "3",
+    259127741.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "150",
+    "Formations supérieures et recherche universitaire",
+    "5",
+    248721995.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "302",
+    "Facilitation et sécurisation des échanges",
+    "3",
+    248264689.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "343",
+    "Plan France Très haut débit",
+    "6",
+    247829602.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "310",
+    "Conduite et pilotage de la politique de la justice",
+    "2",
+    247631536.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "161",
+    "Sécurité civile",
+    "2",
+    241518727.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "161",
+    "Sécurité civile",
+    "3",
+    240949421.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "174",
+    "Énergie, climat et après-mines",
+    "3",
+    235744270.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "206",
+    "Sécurité et qualité sanitaires de l'alimentation",
+    "6",
+    235714287.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "164",
+    "Cour des comptes et autres juridictions financières",
+    "2",
+    234744739.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "217",
+    "Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables",
+    "3",
+    233413239.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "235",
+    "Sûreté nucléaire et radioprotection",
+    "2",
+    226472116.0
+   ],
+   [
+    "CCF",
+    "ZF",
+    "Prêts et avances à des particuliers ou à des organismes privés",
+    "869",
+    "Prêts à la société concessionnaire de la liaison express entre Paris et l'aéroport Paris-Charles de Gaulle",
+    "7",
+    225500000.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "421",
+    "Soutien des progrès de l'enseignement et de la recherche",
+    "6",
+    219000000.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "148",
+    "Fonction publique",
+    "3",
+    217450279.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "612",
+    "Navigation aérienne",
+    "5",
+    214999750.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "181",
+    "Prévention des risques",
+    "6",
+    213592507.0
+   ],
+   [
+    "CAS",
+    "YB",
+    "Gestion du patrimoine immobilier de l'État",
+    "723",
+    "Opérations immobilières et entretien des bâtiments de l'État",
+    "5",
+    213000000.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "138",
+    "Emploi outre-mer",
+    "2",
+    212678303.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "161",
+    "Sécurité civile",
+    "6",
+    207520271.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "163",
+    "Jeunesse et vie associative",
+    "6",
+    203376618.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "422",
+    "Valorisation de la recherche",
+    "3",
+    200000000.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "425",
+    "Financement structurel des écosystèmes d'innovation",
+    "3",
+    195000000.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "344",
+    "Fonds de soutien relatif aux prêts et contrats financiers structurés à risque",
+    "6",
+    180946599.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "113",
+    "Paysages, eau et biodiversité",
+    "3",
+    169700308.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "613",
+    "Soutien aux prestations de l'aviation civile",
+    "3",
+    167214555.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "150",
+    "Formations supérieures et recherche universitaire",
+    "6",
+    161879042.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "214",
+    "Soutien de la politique de l'éducation nationale",
+    "5",
+    156551655.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "185",
+    "Diplomatie culturelle et d'influence",
+    "6",
+    155610006.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "156",
+    "Gestion fiscale et financière de l'État et du secteur public local",
+    "5",
+    149495657.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "305",
+    "Stratégies économiques",
+    "2",
+    149262543.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "365",
+    "Renforcement des fonds propres de l'Agence française de développement",
+    "7",
+    145000000.0
+   ],
+   [
+    "CCF",
+    "ZE",
+    "Prêts à des États étrangers",
+    "853",
+    "Prêts à l'Agence française de développement en vue de favoriser le développement économique et social dans des États étrangers",
+    "7",
+    145000000.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "370",
+    "Restitution des « biens mal acquis »",
+    "6",
+    140327750.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "205",
+    "Affaires maritimes, pêche et aquaculture",
+    "6",
+    140163230.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "169",
+    "Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation",
+    "3",
+    139871428.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "161",
+    "Sécurité civile",
+    "5",
+    138696488.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "191",
+    "Recherche duale (civile et militaire)",
+    "3",
+    137249053.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "129",
+    "Coordination du travail gouvernemental",
+    "5",
+    136794104.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "151",
+    "Français à l'étranger et affaires consulaires",
+    "6",
+    133978200.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "144",
+    "Environnement et prospective de la politique de défense",
+    "6",
+    132596931.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "219",
+    "Sport",
+    "2",
+    132382134.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "112",
+    "Impulsion et coordination de la politique d'aménagement du territoire",
+    "6",
+    132176631.0
+   ],
+   [
+    "CAS",
+    "YB",
+    "Gestion du patrimoine immobilier de l'État",
+    "723",
+    "Opérations immobilières et entretien des bâtiments de l'État",
+    "3",
+    127000000.0
+   ],
+   [
+    "BG",
+    "SA",
+    "Santé",
+    "204",
+    "Prévention, sécurité sanitaire et offre de soins",
+    "3",
+    126868947.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "501",
+    "Présidence de la République",
+    "1",
+    125662386.0
+   ],
+   [
+    "BG",
+    "PC",
+    "Crédits non répartis",
+    "552",
+    "Dépenses accidentelles et imprévisibles",
+    "3",
+    125000000.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "172",
+    "Recherches scientifiques et technologiques pluridisciplinaires",
+    "5",
+    124140518.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "235",
+    "Sûreté nucléaire et radioprotection",
+    "3",
+    119827108.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "145",
+    "Épargne",
+    "6",
+    118055049.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "135",
+    "Urbanisme, territoires et amélioration de l'habitat",
+    "3",
+    110314000.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "231",
+    "Vie étudiante",
+    "5",
+    107152667.0
+   ],
+   [
+    "BG",
+    "AQ",
+    "Audiovisuel public",
+    "376",
+    "Institut national de l'audiovisuel",
+    "6",
+    104961144.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "182",
+    "Protection judiciaire de la jeunesse",
+    "3",
+    104146872.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "105",
+    "Action de la France en Europe et dans le monde",
+    "5",
+    103427070.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "423",
+    "Accélération de la modernisation des entreprises",
+    "3",
+    100000000.0
+   ],
+   [
+    "BG",
+    "PR",
+    "Plan de relance",
+    "362",
+    "Écologie",
+    "6",
+    100000000.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "216",
+    "Conduite et pilotage des politiques de l'intérieur",
+    "6",
+    96128717.0
+   ],
+   [
+    "BG",
+    "SA",
+    "Santé",
+    "204",
+    "Prévention, sécurité sanitaire et offre de soins",
+    "6",
+    94160697.0
+   ],
+   [
+    "BG",
+    "SA",
+    "Santé",
+    "379",
+    "Reversement à la sécurité sociale des recettes de la Facilité pour la Relance et la Résilience (FRR) européenne au titre du volet « Ségur investissement » du plan national de relance et de résilience (PNRR)",
+    "3",
+    94000000.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "302",
+    "Facilitation et sécurisation des échanges",
+    "5",
+    89605283.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "224",
+    "Soutien aux politiques du ministère de la culture",
+    "3",
+    87575665.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "354",
+    "Administration territoriale de l'État",
+    "5",
+    87017551.0
+   ],
+   [
+    "BG",
+    "AQ",
+    "Audiovisuel public",
+    "377",
+    "TV5 Monde",
+    "6",
+    84242456.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "193",
+    "Recherche spatiale",
+    "5",
+    83686217.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "137",
+    "Égalité entre les femmes et les hommes",
+    "6",
+    83632410.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "158",
+    "Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale",
+    "6",
+    83299919.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "131",
+    "Création",
+    "5",
+    81839562.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "165",
+    "Conseil d'État et autres juridictions administratives",
+    "3",
+    80254977.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "303",
+    "Immigration et asile",
+    "5",
+    77990478.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "205",
+    "Affaires maritimes, pêche et aquaculture",
+    "3",
+    77940076.0
+   ],
+   [
+    "CAS",
+    "YF",
+    "Développement agricole et rural",
+    "776",
+    "Recherche appliquée et innovation en agriculture",
+    "6",
+    77570000.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "142",
+    "Enseignement supérieur et recherche agricoles",
+    "3",
+    77310787.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "219",
+    "Sport",
+    "3",
+    77131743.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "142",
+    "Enseignement supérieur et recherche agricoles",
+    "6",
+    74765116.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "751",
+    "Structures et dispositifs de sécurité routière",
+    "5",
+    74750000.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "162",
+    "Interventions territoriales de l'État",
+    "6",
+    74428769.0
+   ],
+   [
+    "CCF",
+    "ZB",
+    "Prêts et avances à divers services de l'État ou organismes gérant des services publics",
+    "824",
+    "Prêts et avances à des services de l'État",
+    "7",
+    73164171.0
+   ],
+   [
+    "BG",
+    "PC",
+    "Crédits non répartis",
+    "551",
+    "Provision relative aux rémunérations publiques",
+    "2",
+    70000000.0
+   ],
+   [
+    "CCF",
+    "ZB",
+    "Prêts et avances à divers services de l'État ou organismes gérant des services publics",
+    "830",
+    "Prêts à FranceAgriMer au titre des préfinancements de fonds européens",
+    "7",
+    70000000.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "232",
+    "Vie politique",
+    "6",
+    69120672.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "112",
+    "Impulsion et coordination de la politique d'aménagement du territoire",
+    "3",
+    68461442.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "308",
+    "Protection des droits et libertés",
+    "2",
+    68055039.0
+   ],
+   [
+    "CAS",
+    "YF",
+    "Développement agricole et rural",
+    "775",
+    "Développement et transfert en agriculture",
+    "6",
+    67855600.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "149",
+    "Compétitivité et durabilité de l'agriculture, de l'agroalimentaire et de la forêt",
+    "5",
+    67325258.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "215",
+    "Conduite et pilotage des politiques de l'agriculture",
+    "3",
+    66924323.0
+   ],
+   [
+    "BA",
+    "XJ",
+    "Publications officielles et information administrative",
+    "624",
+    "Pilotage et ressources humaines",
+    "2",
+    66778694.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail, emploi et administration des ministères sociaux",
+    "155",
+    "Soutien des ministères sociaux",
+    "5",
+    66023015.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "141",
+    "Enseignement scolaire public du second degré",
+    "3",
+    65947414.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "165",
+    "Conseil d'État et autres juridictions administratives",
+    "5",
+    65423437.0
+   ],
+   [
+    "CCF",
+    "ZE",
+    "Prêts à des États étrangers",
+    "852",
+    "Prêts à des États étrangers pour consolidation de dettes envers la France",
+    "7",
+    64884785.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "302",
+    "Facilitation et sécurisation des échanges",
+    "6",
+    64825313.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "207",
+    "Sécurité et éducation routières",
+    "3",
+    64596128.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "104",
+    "Intégration et accès à la nationalité française",
+    "6",
+    60262213.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail, emploi et administration des ministères sociaux",
+    "111",
+    "Amélioration de la qualité de l'emploi et des relations du travail",
+    "6",
+    56356705.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "349",
+    "Transformation publique",
+    "3",
+    56246860.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "129",
+    "Coordination du travail gouvernemental",
+    "6",
+    56106617.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "368",
+    "Conduite et pilotage de la transformation et de la fonction publiques",
+    "2",
+    53928654.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "138",
+    "Emploi outre-mer",
+    "3",
+    53631902.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "140",
+    "Enseignement scolaire public du premier degré",
+    "3",
+    53444448.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "230",
+    "Vie de l'élève",
+    "3",
+    51797218.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "220",
+    "Statistiques et études économiques",
+    "3",
+    51530417.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "308",
+    "Protection des droits et libertés",
+    "6",
+    51320879.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "423",
+    "Accélération de la modernisation des entreprises",
+    "6",
+    50010000.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "203",
+    "Infrastructures et services de transports",
+    "5",
+    49417460.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "613",
+    "Soutien aux prestations de l'aviation civile",
+    "5",
+    49413729.0
+   ],
+   [
+    "BG",
+    "PR",
+    "Plan de relance",
+    "363",
+    "Compétitivité",
+    "5",
+    48422488.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "361",
+    "Transmission des savoirs et démocratisation de la culture",
+    "5",
+    48412534.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "148",
+    "Fonction publique",
+    "6",
+    47305561.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "218",
+    "Conduite et pilotage des politiques économiques et financières",
+    "5",
+    47263708.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "205",
+    "Affaires maritimes, pêche et aquaculture",
+    "5",
+    42568471.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail, emploi et administration des ministères sociaux",
+    "102",
+    "Accès et retour à l'emploi",
+    "5",
+    40457967.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "150",
+    "Formations supérieures et recherche universitaire",
+    "7",
+    39201831.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "310",
+    "Conduite et pilotage de la politique de la justice",
+    "5",
+    39012000.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "422",
+    "Valorisation de la recherche",
+    "6",
+    38200000.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "182",
+    "Protection judiciaire de la jeunesse",
+    "5",
+    38165260.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "147",
+    "Politique de la ville",
+    "3",
+    37954993.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "614",
+    "Transports aériens, surveillance et certification",
+    "3",
+    37248741.0
+   ],
+   [
+    "BA",
+    "XJ",
+    "Publications officielles et information administrative",
+    "624",
+    "Pilotage et ressources humaines",
+    "3",
+    36424537.0
+   ],
+   [
+    "BG",
+    "MA",
+    "Médias, livre et industries culturelles",
+    "334",
+    "Livre et industries culturelles",
+    "5",
+    36229035.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "350",
+    "Jeux olympiques et paralympiques 2024",
+    "6",
+    35952300.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "423",
+    "Accélération de la modernisation des entreprises",
+    "7",
+    35750000.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "541",
+    "La Chaîne parlementaire",
+    "1",
+    35552822.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "190",
+    "Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",
+    "6",
+    35426227.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "190",
+    "Recherche dans les domaines de l'énergie, du développement et de la mobilité durables",
+    "7",
+    35386914.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "217",
+    "Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables",
+    "5",
+    35242619.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "176",
+    "Police nationale",
+    "6",
+    34778601.0
+   ],
+   [
+    "BA",
+    "XJ",
+    "Publications officielles et information administrative",
+    "623",
+    "Édition et diffusion",
+    "3",
+    32153666.0
+   ],
+   [
+    "BG",
+    "MA",
+    "Médias, livre et industries culturelles",
+    "334",
+    "Livre et industries culturelles",
+    "6",
+    31264690.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "349",
+    "Transformation publique",
+    "6",
+    30650000.0
+   ],
+   [
+    "BG",
+    "AQ",
+    "Audiovisuel public",
+    "383",
+    "Programme de transformation",
+    "6",
+    30000000.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "126",
+    "Conseil économique, social et environnemental",
+    "2",
+    27777882.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "163",
+    "Jeunesse et vie associative",
+    "2",
+    27324000.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail, emploi et administration des ministères sociaux",
+    "111",
+    "Amélioration de la qualité de l'emploi et des relations du travail",
+    "3",
+    27223891.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "232",
+    "Vie politique",
+    "3",
+    25778576.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "164",
+    "Cour des comptes et autres juridictions financières",
+    "3",
+    25696133.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "215",
+    "Conduite et pilotage des politiques de l'agriculture",
+    "5",
+    25514979.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "753",
+    "Contrôle et modernisation de la politique de la circulation et du stationnement routiers",
+    "3",
+    25200000.0
+   ],
+   [
+    "CCF",
+    "ZF",
+    "Prêts et avances à des particuliers ou à des organismes privés",
+    "862",
+    "Prêts pour le développement économique et social",
+    "7",
+    25000000.0
+   ],
+   [
+    "BG",
+    "MA",
+    "Médias, livre et industries culturelles",
+    "180",
+    "Presse et médias",
+    "3",
+    23092525.0
+   ],
+   [
+    "BG",
+    "AA",
+    "Action extérieure de l'État",
+    "151",
+    "Français à l'étranger et affaires consulaires",
+    "3",
+    22952600.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "308",
+    "Protection des droits et libertés",
+    "3",
+    22059112.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "348",
+    "Performance et résilience des bâtiments de l'État et de ses opérateurs",
+    "3",
+    21500000.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "349",
+    "Transformation publique",
+    "5",
+    21173216.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "613",
+    "Soutien aux prestations de l'aviation civile",
+    "4",
+    21140247.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "220",
+    "Statistiques et études économiques",
+    "6",
+    20100000.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "147",
+    "Politique de la ville",
+    "2",
+    19143320.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "142",
+    "Enseignement supérieur et recherche agricoles",
+    "5",
+    18371827.0
+   ],
+   [
+    "BG",
+    "DA",
+    "Défense",
+    "212",
+    "Soutien de la politique de la défense",
+    "6",
+    18296274.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "235",
+    "Sûreté nucléaire et radioprotection",
+    "5",
+    17300000.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "181",
+    "Prévention des risques",
+    "5",
+    17286034.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "743",
+    "Pensions militaires d'invalidité et des victimes de guerre et autres pensions",
+    "2",
+    17000000.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "531",
+    "Conseil constitutionnel",
+    "1",
+    16850000.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "107",
+    "Administration pénitentiaire",
+    "6",
+    15022630.0
+   ],
+   [
+    "CCF",
+    "ZB",
+    "Prêts et avances à divers services de l'État ou organismes gérant des services publics",
+    "825",
+    "Avances à l'Office national d'indemnisation des accidents médicaux, des affections iatrogènes et des infections nosocomiales (ONIAM) au titre de l'indemnisation des victimes du Benfluorex",
+    "7",
+    15000000.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "138",
+    "Emploi outre-mer",
+    "5",
+    14421598.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "224",
+    "Soutien aux politiques du ministère de la culture",
+    "5",
+    13749277.0
+   ],
+   [
+    "BG",
+    "PR",
+    "Plan de relance",
+    "363",
+    "Compétitivité",
+    "6",
+    13537336.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "101",
+    "Accès au droit et à la justice",
+    "3",
+    13065021.0
+   ],
+   [
+    "BG",
+    "RB",
+    "Régimes sociaux et de retraite",
+    "197",
+    "Régimes de retraite et de sécurité sociale des marins",
+    "3",
+    12995065.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "304",
+    "Inclusion sociale et protection des personnes",
+    "3",
+    12957828.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "192",
+    "Recherche et enseignement supérieur en matière économique et industrielle",
+    "6",
+    12954691.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "191",
+    "Recherche duale (civile et militaire)",
+    "5",
+    12770114.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "169",
+    "Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation",
+    "5",
+    12120000.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "152",
+    "Gendarmerie nationale",
+    "6",
+    12000000.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "207",
+    "Sécurité et éducation routières",
+    "6",
+    11817743.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "148",
+    "Fonction publique",
+    "5",
+    11734323.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "224",
+    "Soutien aux politiques du ministère de la culture",
+    "6",
+    11474895.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "214",
+    "Soutien de la politique de l'éducation nationale",
+    "6",
+    11423735.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "614",
+    "Transports aériens, surveillance et certification",
+    "5",
+    11126551.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "143",
+    "Enseignement technique agricole",
+    "3",
+    10970417.0
+   ],
+   [
+    "BA",
+    "XJ",
+    "Publications officielles et information administrative",
+    "623",
+    "Édition et diffusion",
+    "5",
+    10599591.0
+   ],
+   [
+    "BG",
+    "RC",
+    "Relations avec les collectivités territoriales",
+    "122",
+    "Concours spécifiques et administration",
+    "5",
+    10544673.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "209",
+    "Solidarité à l'égard des pays en développement",
+    "3",
+    9800000.0
+   ],
+   [
+    "BG",
+    "IA",
+    "Immigration, asile et intégration",
+    "104",
+    "Intégration et accès à la nationalité française",
+    "5",
+    9450000.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "350",
+    "Jeux olympiques et paralympiques 2024",
+    "5",
+    9000000.0
+   ],
+   [
+    "BG",
+    "AD",
+    "Aide publique au développement",
+    "110",
+    "Aide économique et financière au développement",
+    "3",
+    8930000.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "140",
+    "Enseignement scolaire public du premier degré",
+    "6",
+    8885970.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "112",
+    "Impulsion et coordination de la politique d'aménagement du territoire",
+    "2",
+    8107239.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "219",
+    "Sport",
+    "5",
+    7669332.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "742",
+    "Ouvriers des établissements industriels de l'État",
+    "3",
+    7401371.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "126",
+    "Conseil économique, social et environnemental",
+    "3",
+    7077507.0
+   ],
+   [
+    "BG",
+    "PR",
+    "Plan de relance",
+    "363",
+    "Compétitivité",
+    "3",
+    7040176.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "217",
+    "Conduite et pilotage des politiques de l'écologie, du développement et de la mobilité durables",
+    "6",
+    6970636.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "206",
+    "Sécurité et qualité sanitaires de l'alimentation",
+    "5",
+    6860000.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "207",
+    "Sécurité et éducation routières",
+    "5",
+    6701281.0
+   ],
+   [
+    "BG",
+    "RA",
+    "Recherche et enseignement supérieur",
+    "192",
+    "Recherche et enseignement supérieur en matière économique et industrielle",
+    "5",
+    6476908.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "159",
+    "Expertise, information géographique et météorologie",
+    "6",
+    6319422.0
+   ],
+   [
+    "CCF",
+    "ZC",
+    "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution",
+    "832",
+    "Avances aux collectivités et établissements publics, à la Nouvelle-Calédonie et aux collectivités régies par l’article 74 de la Constitution",
+    "7",
+    6000000.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "232",
+    "Vie politique",
+    "2",
+    5363296.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "139",
+    "Enseignement privé du premier et du second degrés",
+    "3",
+    5139875.0
+   ],
+   [
+    "BG",
+    "AV",
+    "Investir pour la France de 2030",
+    "422",
+    "Valorisation de la recherche",
+    "7",
+    5000000.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "380",
+    "Fonds d'accélération de la transition écologique dans les territoires",
+    "3",
+    5000000.0
+   ],
+   [
+    "BG",
+    "RB",
+    "Régimes sociaux et de retraite",
+    "195",
+    "Régimes de retraite des mines, de la SEITA, et divers",
+    "3",
+    4933796.0
+   ],
+   [
+    "BA",
+    "XJ",
+    "Publications officielles et information administrative",
+    "624",
+    "Pilotage et ressources humaines",
+    "5",
+    4625620.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "166",
+    "Justice judiciaire",
+    "6",
+    4354293.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "614",
+    "Transports aériens, surveillance et certification",
+    "6",
+    4250000.0
+   ],
+   [
+    "BG",
+    "OA",
+    "Outre-mer",
+    "123",
+    "Conditions de vie outre-mer",
+    "3",
+    3982101.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "335",
+    "Conseil supérieur de la magistrature",
+    "2",
+    3469933.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "304",
+    "Inclusion sociale et protection des personnes",
+    "2",
+    3400000.0
+   ],
+   [
+    "BG",
+    "SF",
+    "Sport, jeunesse et vie associative",
+    "350",
+    "Jeux olympiques et paralympiques 2024",
+    "3",
+    3253000.0
+   ],
+   [
+    "BG",
+    "TB",
+    "Travail, emploi et administration des ministères sociaux",
+    "155",
+    "Soutien des ministères sociaux",
+    "6",
+    3250000.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "135",
+    "Urbanisme, territoires et amélioration de l'habitat",
+    "5",
+    3198000.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "162",
+    "Interventions territoriales de l'État",
+    "3",
+    3168903.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "113",
+    "Paysages, eau et biodiversité",
+    "5",
+    3001234.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "112",
+    "Impulsion et coordination de la politique d'aménagement du territoire",
+    "5",
+    3000000.0
+   ],
+   [
+    "CAS",
+    "YK",
+    "Financement des aides aux collectivités pour l'électrification rurale",
+    "794",
+    "Opérations de maîtrise de la demande d'électricité, de production d'électricité par des énergies renouvelables ou de production de proximité dans les zones non interconnectées",
+    "6",
+    3000000.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "741",
+    "Pensions civiles et militaires de retraite et allocations temporaires d'invalidité",
+    "6",
+    2900000.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "177",
+    "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+    "3",
+    2859000.0
+   ],
+   [
+    "BG",
+    "CB",
+    "Culture",
+    "175",
+    "Patrimoines",
+    "7",
+    2754929.0
+   ],
+   [
+    "BG",
+    "SB",
+    "Sécurités",
+    "161",
+    "Sécurité civile",
+    "7",
+    2668545.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "335",
+    "Conseil supérieur de la magistrature",
+    "3",
+    2445316.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "157",
+    "Handicap et dépendance",
+    "3",
+    1700000.0
+   ],
+   [
+    "BG",
+    "TA",
+    "Écologie, développement et mobilité durables",
+    "235",
+    "Sûreté nucléaire et radioprotection",
+    "6",
+    1595000.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "158",
+    "Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale",
+    "2",
+    1589256.0
+   ],
+   [
+    "BG",
+    "JA",
+    "Justice",
+    "310",
+    "Conduite et pilotage de la politique de la justice",
+    "6",
+    1526343.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "349",
+    "Transformation publique",
+    "2",
+    1500000.0
+   ],
+   [
+    "BG",
+    "SE",
+    "Solidarité, insertion et égalité des chances",
+    "137",
+    "Égalité entre les femmes et les hommes",
+    "3",
+    1484357.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "145",
+    "Épargne",
+    "3",
+    1320000.0
+   ],
+   [
+    "CAS",
+    "YE",
+    "Contrôle de la circulation et du stationnement routiers",
+    "753",
+    "Contrôle et modernisation de la politique de la circulation et du stationnement routiers",
+    "5",
+    1000000.0
+   ],
+   [
+    "BG",
+    "PB",
+    "Pouvoirs publics",
+    "533",
+    "Cour de justice de la République",
+    "1",
+    984000.0
+   ],
+   [
+    "BG",
+    "EC",
+    "Enseignement scolaire",
+    "143",
+    "Enseignement technique agricole",
+    "7",
+    721500.0
+   ],
+   [
+    "BG",
+    "SA",
+    "Santé",
+    "204",
+    "Prévention, sécurité sanitaire et offre de soins",
+    "2",
+    700000.0
+   ],
+   [
+    "CAS",
+    "YK",
+    "Financement des aides aux collectivités pour l'électrification rurale",
+    "793",
+    "Électrification rurale",
+    "3",
+    700000.0
+   ],
+   [
+    "BG",
+    "RC",
+    "Relations avec les collectivités territoriales",
+    "122",
+    "Concours spécifiques et administration",
+    "3",
+    599751.0
+   ],
+   [
+    "BG",
+    "AC",
+    "Agriculture, alimentation, forêt et affaires rurales",
+    "215",
+    "Conduite et pilotage des politiques de l'agriculture",
+    "6",
+    500000.0
+   ],
+   [
+    "CAS",
+    "YF",
+    "Développement agricole et rural",
+    "776",
+    "Recherche appliquée et innovation en agriculture",
+    "3",
+    500000.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "743",
+    "Pensions militaires d'invalidité et des victimes de guerre et autres pensions",
+    "3",
+    493560.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "156",
+    "Gestion fiscale et financière de l'État et du secteur public local",
+    "6",
+    477404.0
+   ],
+   [
+    "BG",
+    "MB",
+    "Anciens combattants, mémoire et liens avec la Nation",
+    "158",
+    "Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale",
+    "3",
+    464884.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "218",
+    "Conduite et pilotage des politiques économiques et financières",
+    "7",
+    448287.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "164",
+    "Cour des comptes et autres juridictions financières",
+    "5",
+    375000.0
+   ],
+   [
+    "BG",
+    "GA",
+    "Gestion des finances publiques",
+    "218",
+    "Conduite et pilotage des politiques économiques et financières",
+    "6",
+    350000.0
+   ],
+   [
+    "CAS",
+    "YD",
+    "Pensions",
+    "741",
+    "Pensions civiles et militaires de retraite et allocations temporaires d'invalidité",
+    "3",
+    350000.0
+   ],
+   [
+    "BG",
+    "TR",
+    "Transformation et fonction publiques",
+    "148",
+    "Fonction publique",
+    "2",
+    290000.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "134",
+    "Développement des entreprises et régulations",
+    "5",
+    200000.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "613",
+    "Soutien aux prestations de l'aviation civile",
+    "6",
+    145000.0
+   ],
+   [
+    "BG",
+    "EB",
+    "Engagements financiers de l'État",
+    "344",
+    "Fonds de soutien relatif aux prêts et contrats financiers structurés à risque",
+    "3",
+    90000.0
+   ],
+   [
+    "CAS",
+    "YF",
+    "Développement agricole et rural",
+    "775",
+    "Développement et transfert en agriculture",
+    "3",
+    74400.0
+   ],
+   [
+    "BG",
+    "CA",
+    "Conseil et contrôle de l'État",
+    "164",
+    "Cour des comptes et autres juridictions financières",
+    "6",
+    73900.0
+   ],
+   [
+    "CCF",
+    "ZF",
+    "Prêts et avances à des particuliers ou à des organismes privés",
+    "861",
+    "Prêts et avances pour le logement des agents de l'État",
+    "7",
+    50000.0
+   ],
+   [
+    "BA",
+    "XC",
+    "Contrôle et exploitation aériens",
+    "612",
+    "Navigation aérienne",
+    "6",
+    36000.0
+   ],
+   [
+    "BG",
+    "DC",
+    "Direction de l'action du Gouvernement",
+    "308",
+    "Protection des droits et libertés",
+    "5",
+    20000.0
+   ],
+   [
+    "BG",
+    "DB",
+    "Économie",
+    "134",
+    "Développement des entreprises et régulations",
+    "7",
+    19000.0
+   ],
+   [
+    "BG",
+    "AB",
+    "Administration générale et territoriale de l'État",
+    "354",
+    "Administration territoriale de l'État",
+    "6",
+    0.0
+   ],
+   [
+    "BG",
+    "VA",
+    "Cohésion des territoires",
+    "162",
+    "Interventions territoriales de l'État",
+    "5",
+    0.0
+   ]
+  ]
+ }
+}

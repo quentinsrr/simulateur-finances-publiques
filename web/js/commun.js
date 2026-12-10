@@ -5,25 +5,22 @@
   const PAGES = [
     { href: "argent.html", lib: "Où va l'argent ?" },
     { href: "qui-depense.html", lib: "Qui dépense ?" },
-    { href: "fonction.html?f=GF10", lib: "Retraites et protection sociale" },
-    { href: "fonction.html?f=GF07", lib: "Santé" },
-    { href: "fonction.html?f=GF09", lib: "Enseignement" },
-    { href: "index.html", lib: "Simulateur collectivités / État" },
+    { href: "protection-sociale.html", lib: "Retraites et prestations sociales" },
+    { href: "sante.html", lib: "Santé : qui paie ?" },
+    { href: "budget-etat.html", lib: "Budget de l'État" },
+    { href: "dette.html", lib: "Dette et déficits" },
+    { href: "controles.html", lib: "Contrôles croisés" },
+    { href: "index.html", lib: "Simulateur" },
   ];
 
   function navigation() {
     const ici = location.pathname.split("/").pop() || "index.html";
     const f = new URLSearchParams(location.search).get("f");
-    const actif = (p) => {
-      const [page, q] = p.href.split("?");
-      return page === ici && (!q || q === `f=${f}`);
-    };
-    const autres = DIVISIONS.filter((d) => !["GF10", "GF07", "GF09"].includes(d));
     const nav = document.createElement("nav");
     nav.className = "site-nav";
     nav.setAttribute("aria-label", "Pages");
-    nav.innerHTML = PAGES.map((p) => `<a href="${p.href}"${actif(p) ? ' aria-current="page"' : ""}>${p.lib}</a>`).join("") +
-      `<select aria-label="Autres fonctions"><option value="">Autres fonctions…</option>${autres
+    nav.innerHTML = PAGES.map((p) => `<a href="${p.href}"${p.href === ici ? ' aria-current="page"' : ""}>${p.lib}</a>`).join("") +
+      `<select aria-label="Politiques publiques"${ici === "fonction.html" ? ' class="actif"' : ""}><option value="">Politiques publiques…</option>${DIVISIONS
         .map((d) => `<option value="${d}"${f === d ? " selected" : ""}>${COFOG[d]}</option>`).join("")}</select>`;
     nav.querySelector("select").addEventListener("change", (e) => {
       if (e.target.value) location.href = `fonction.html?f=${e.target.value}`;

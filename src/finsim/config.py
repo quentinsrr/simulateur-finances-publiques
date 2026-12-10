@@ -41,9 +41,31 @@ class OfglSource(_Strict):
     datasets: dict[Literal["commune", "epci", "departement", "region"], str]
 
 
+class ChampsBudget(_Strict):
+    type: str
+    mission: str
+    code_mission: str
+    programme: str
+    libelle_programme: str
+    titre: str
+    credits: str
+
+
+class BudgetEtatJeu(_Strict):
+    annee: int
+    dataset_id: str
+    champs: ChampsBudget
+
+
 class EconomieSource(_Strict):
     base_url: str
     datasets: dict[str, str]
+    budget_etat: list[BudgetEtatJeu] = []
+
+
+class DreesSource(_Strict):
+    base_url: str
+    datasets: dict[Literal["protection_sociale", "sante"], str]
 
 
 class TabularResource(_Strict):
@@ -82,6 +104,7 @@ class EurostatSource(_Strict):
     geo: str = "FR"
     depuis: int = Field(2010, ge=1995)
     secteurs: list[str]
+    postes_secteurs: list[str] = ["TR", "TE", "B9"]
     postes_comptes: list[str]
 
 
@@ -91,6 +114,7 @@ class Sources(_Strict):
     tabular: TabularSource
     geo: GeoSource
     eurostat: EurostatSource
+    drees: DreesSource
 
 
 class SourcesConfig(_Strict):

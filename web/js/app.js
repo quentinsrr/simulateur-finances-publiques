@@ -244,6 +244,7 @@
       `<li>« Référence » = mêmes données, hypothèses par défaut, aucun levier. « Scénario » = vos réglages.</li>`,
     ];
     if (etat.doc.perimetre.type === "bloc_communal") items.push("<li>Bloc communal : EPCI et communes membres additionnés ; les flux croisés (attributions de compensation, etc.) ne sont pas neutralisés.</li>");
+    if (base.encours_source) items.push(`<li><span class="badge reel">réel</span> Encours de dette initial : ${formatEuros(base.encours_dette)} (${esc(base.encours_source)}, État et opérateurs).</li>`);
     if (!sc.dette_connue) items.push("<li>Encours initial inconnu pour ce périmètre : la dette affichée est la dette <em>additionnelle</em>. Renseignez l'encours dans le panneau pour un stock complet.</li>");
     const chocs = Object.entries(h.chocs);
     if (chocs.length) items.push(`<li>Leviers actifs : ${chocs.map(([c, v]) => `${esc(base.lignes.find((l) => l.code === c)?.libelle ?? c)} ${v > 0 ? "+" : ""}${pct(v, 0)}`).join(" ; ")}.</li>`);

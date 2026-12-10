@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santé : qui paie quoi ?</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Santé : qui paie quoi ?</h1>
+      <p class="sub">Dépense courante de santé selon le financeur (Assurance maladie, État, complémentaires, ménages) et le type de soins</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> comptes de la santé, DREES</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Année <select id="annee"></select></label>
+      <label>Unité
+        <select id="unite">
+          <option value="md">Milliards d'euros</option>
+          <option value="pib">% du PIB</option>
+          <option value="hab">Euros par habitant</option>
+        </select>
+      </label>
+    </div>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="titre-sankey"></h2>
+        <div class="legend" id="legende"></div>
+      </div>
+      <p class="hint" id="aide"></p>
+      <div class="chart-box" id="sankey"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-histo">Qui finance la santé, dans le temps</h2>
+      <p class="hint">Part de chaque financeur dans la dépense courante de santé. Un graphique par financeur, chacun avec sa propre échelle.</p>
+      <div class="multiples" id="histo"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-table">Détail</h2>
+        <div class="table-wrap"><table id="table"></table></div>
+      </section>
+      <section class="card">
+        <h2>Lecture et méthode</h2>
+        <ul class="hyp">
+          <li>Dépense courante de santé au sens international (SHA, OCDE/Eurostat/OMS) : soins, biens médicaux, prévention, soins de longue durée et gestion du système.</li>
+          <li><b>Reste à charge des ménages</b> : ce que les ménages paient directement, après remboursements de l'Assurance maladie et des complémentaires.</li>
+          <li>Les complémentaires santé (mutuelles, institutions de prévoyance, assureurs) sont financées par les cotisations des assurés et des employeurs. Depuis la généralisation de la complémentaire d'entreprise (2016), les contrats collectifs sont classés « assurance privée obligatoire » dans la nomenclature SHA ; ils sont réunis ici aux complémentaires pour garder une série continue.</li>
+          <li>Comparaison avec la dépense publique de santé d'Eurostat : page <a href="controles.html">Contrôles croisés</a>.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>Source : DREES, comptes de la santé au format SHA (jeu cns_sha), population : Eurostat.</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/sankey.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-sante.js"></script>
+</body>
+</html>

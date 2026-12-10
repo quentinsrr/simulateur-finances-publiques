@@ -30,21 +30,37 @@ UNITES = ["MIO_EUR", "PC_GDP"]  # millions d'euros, % du PIB
 def ingerer_apu(ctx: Context) -> bool:
     src = ctx.sources.sources.eurostat
     eu = EurostatConnector(ctx.http, src.base_url)
+    # clé = nom de partition ; valeur = (jeu Eurostat, filtres, dimension portant le poste)
     jeux = {
+        # gov_10q_ggdebt (4e trimestre = fin d'année) : seule série de dette Maastricht
+        # couvrant chaque sous-secteur depuis 2010 (edpt1/ggd ne les donnent que depuis 2020-21)
+        "gov_10q_ggdebt": (
+            "gov_10q_ggdebt",
+            {"geo": src.geo, "unit": UNITES, "sector": src.secteurs, "na_item": "GD"},
+            "na_item",
+        ),
+        "gov_10a_main_secteurs": (
+            "gov_10a_main",
+            {"geo": src.geo, "unit": "MIO_EUR", "sector": src.secteurs,
+             "na_item": src.postes_secteurs},
+            "na_item",
+        ),
         "gov_10a_exp": (
+            "gov_10a_exp",
             {"geo": src.geo, "unit": UNITES, "sector": src.secteurs, "na_item": "TE"},
             "cofog99",
         ),
         "gov_10a_main": (
+            "gov_10a_main",
             {"geo": src.geo, "unit": UNITES, "sector": "S13", "na_item": src.postes_comptes},
             "na_item",
         ),
-        "tps00001": ({"geo": src.geo, "indic_de": "JAN"}, "indic_de"),
+        "tps00001": ("tps00001", {"geo": src.geo, "indic_de": "JAN"}, "indic_de"),
     }
     ok = True
-    for jeu, (filtres, dim_poste) in jeux.items():
+    for jeu, (dataset, filtres, dim_poste) in jeux.items():
         try:
-            obs, labels = eu.fetch(jeu, filtres, src.depuis)
+            obs, labels = eu.fetch(dataset, filtres, src.depuis)
         except Exception as exc:  # un jeu en échec n'empêche pas les autres
             log_event(log, "apu.failed", logging.ERROR, jeu=jeu, error=str(exc))
             ok = False
@@ -74,6 +90,8 @@ def exporter_apu(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
     ).fetchall()
     depenses: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(dict)))
     comptes: dict = defaultdict(lambda: defaultdict(dict))
+    soldes: dict = defaultdict(lambda: defaultdict(dict))
+    dette: dict = defaultdict(lambda: defaultdict(dict))
     population: dict[str, float] = {}
     libelles: dict[str, str] = {}
     annees: set[int] = set()
@@ -84,6 +102,10 @@ def exporter_apu(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
             annees.add(annee)
         elif jeu == "gov_10a_main":
             comptes[unite][poste][str(annee)] = valeur
+        elif jeu == "gov_10a_main_secteurs":
+            soldes[secteur][poste][str(annee)] = valeur
+        elif jeu == "gov_10q_ggdebt":
+            dette[secteur][unite][str(annee)] = valeur
         else:
             population[str(annee)] = valeur
     # Années completes seulement : le total COFOG des APU doit être publié.
@@ -91,10 +113,12 @@ def exporter_apu(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
         a for a in annees if str(a) in depenses["S13"]["MIO_EUR"].get("TOTAL", {})
     )
     return {
-        "source": "Eurostat gov_10a_exp, gov_10a_main, tps00001",
+        "source": "Eurostat gov_10a_exp, gov_10a_main, gov_10q_ggdebt, tps00001",
         "annees": completes,
         "population": population,
         "libelles": libelles,
         "depenses": depenses,
         "comptes": comptes,
+        "soldes": soldes,  # TR, TE, B9 par sous-secteur, M€
+        "dette": dette,  # dette Maastricht par sous-secteur, M€ et % du PIB
     }

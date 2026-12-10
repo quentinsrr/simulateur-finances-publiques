@@ -29,6 +29,27 @@ sources:
       # Situation mensuelle budgétaire de l'État (format large : une colonne JJ_MM_AAAA par mois).
       # La colonne 31_12_AAAA donne l'exécution de l'année AAAA.
       etat: situations-mensuelles-budgetaires-series-longues
+    # Budget de l'État voté (PLF) par mission / programme / nature (titre). Le schéma change selon
+    # les années : les noms de champs sont déclarés pour chaque jeu.
+    budget_etat:
+      - annee: 2024
+        dataset_id: plf-2024-depenses-2024-selon-nomenclatures-destination-et-nature
+        champs: { type: type_mission, mission: mission, code_mission: code_mission, programme: programme,
+                  libelle_programme: libelle_programme, titre: code_titre, credits: cp_plf }
+      - annee: 2025
+        dataset_id: plf25-depenses-2025-du-bg-et-des-ba-selon-nomenclatures-destination-et-nature
+        champs: { type: type_mission, mission: mission, code_mission: code_mission, programme: programme,
+                  libelle_programme: libelle_programme, titre: code_titre, credits: cp_plf }
+
+  # DREES (ministère des Solidarités et de la Santé), Opendatasoft Explore v2.1
+  drees:
+    base_url: https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1
+    datasets:
+      # Comptes de la protection sociale : prestations par risque x régime (détail depuis 2020,
+      # totaux par risque depuis 1959). Montants en millions d'euros.
+      protection_sociale: 305_les-comptes-de-la-protection-sociale
+      # Comptes de la santé, format international SHA : fonction (HC) x financeur (HF), en euros.
+      sante: cns_sha
 
   # API tabulaire data.gouv.fr, avec repli sur le téléchargement du fichier
   tabular:
@@ -72,6 +93,8 @@ sources:
     geo: FR
     depuis: 2010
     secteurs: [S13, S1311, S1313, S1314]   # APU, État (adm. centrales), collectivités, Sécurité sociale
+    # Dette au sens de Maastricht (gov_10q_ggdebt) et soldes par sous-secteur (gov_10a_main)
+    postes_secteurs: [TR, TE, B9]
     postes_comptes: [TR, TE, B9, D2REC, D211REC, D5REC, D51A_C1REC, D51B_C2REC, D61REC,
                      P11_P12_P131, D1PAY, P2, D62PAY, D632PAY, D41PAY, D3PAY, P5, D7PAY, D9PAY]
 

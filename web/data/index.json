@@ -1,0 +1,128 @@
+{
+ "genere_le": "2026-12-10T22:02:16+00:00",
+ "perimetres": [
+  {
+   "id": "bloc_communal-200011773",
+   "type": "bloc_communal",
+   "code": "200011773",
+   "libelle": "Bloc communal – CA Annemasse-Les Voirons-Agglomération",
+   "famille": "collectivite",
+   "population": 97056,
+   "annees": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "commune-33063",
+   "type": "commune",
+   "code": "33063",
+   "libelle": "Bordeaux",
+   "famille": "collectivite",
+   "population": 267991,
+   "annees": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "commune-74012",
+   "type": "commune",
+   "code": "74012",
+   "libelle": "Annemasse",
+   "famille": "collectivite",
+   "population": 37628,
+   "annees": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "departement-33",
+   "type": "departement",
+   "code": "33",
+   "libelle": "Département – Gironde",
+   "famille": "collectivite",
+   "population": 1690493,
+   "annees": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "epci-200011773",
+   "type": "epci",
+   "code": "200011773",
+   "libelle": "CA Annemasse-Les Voirons-Agglomération",
+   "famille": "collectivite",
+   "population": 97056,
+   "annees": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "epci-243300316",
+   "type": "epci",
+   "code": "243300316",
+   "libelle": "Bordeaux Métropole",
+   "famille": "collectivite",
+   "population": 854334,
+   "annees": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "etat-FR",
+   "type": "etat",
+   "code": "FR",
+   "libelle": "État – budget général",
+   "famille": "etat",
+   "population": null,
+   "annees": [
+    2024
+   ]
+  },
+  {
+   "id": "region-75",
+   "type": "region",
+   "code": "75",
+   "libelle": "Région – Nouvelle-Aquitaine",
+   "famille": "collectivite",
+   "population": 6150451,
+   "annees": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  }
+ ]
+}

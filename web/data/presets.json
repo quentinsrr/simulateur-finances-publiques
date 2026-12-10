@@ -1,0 +1,58 @@
+{
+ "tendanciel": {
+  "libelle": "Tendanciel",
+  "description": "Prolongation des règles d'indexation, sans mesure nouvelle.",
+  "hypotheses": {}
+ },
+ "maitrise_fonctionnement": {
+  "libelle": "Maîtrise du fonctionnement",
+  "description": "Masse salariale −2 %, achats −5 %, puis croissance ralentie de 0,5 pt/an.",
+  "hypotheses": {
+   "chocs": {
+    "personnel": -0.02,
+    "achats": -0.05,
+    "fonctionnement": -0.05
+   },
+   "croissance_supplementaire": {
+    "personnel": -0.005,
+    "achats": -0.005,
+    "fonctionnement": -0.005
+   }
+  }
+ },
+ "relance_investissement": {
+  "libelle": "Relance de l'investissement",
+  "description": "Investissement +25 % financé par l'emprunt, taux marginal 3,5 %.",
+  "hypotheses": {
+   "chocs": {
+    "investissement": 0.25
+   },
+   "taux_marginal": 0.035
+  }
+ },
+ "hausse_fiscale": {
+  "libelle": "Hausse de la fiscalité",
+  "description": "Produit fiscal +5 % (base inchangée, sans effet de comportement).",
+  "hypotheses": {
+   "chocs": {
+    "fiscalite": 0.05
+   }
+  }
+ },
+ "gel_dotations": {
+  "libelle": "Gel puis baisse des concours de l'État",
+  "description": "Concours de l'État −1 %/an en valeur.",
+  "hypotheses": {
+   "indexation_dotations": -0.01
+  }
+ },
+ "choc_de_taux": {
+  "libelle": "Choc de taux et ralentissement",
+  "description": "Taux marginal 5 %, croissance en volume nulle, inflation 3 %.",
+  "hypotheses": {
+   "taux_marginal": 0.05,
+   "croissance_volume": 0.0,
+   "inflation": 0.03
+  }
+ }
+}

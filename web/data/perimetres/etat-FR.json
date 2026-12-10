@@ -1,0 +1,128 @@
+{
+ "perimetre": {
+  "id": "etat-FR",
+  "type": "etat",
+  "code": "FR",
+  "libelle": "État – budget général",
+  "famille": "etat",
+  "population": null,
+  "annees": [
+   2024
+  ],
+  "siren": [],
+  "membres_insee": []
+ },
+ "source": "data.economie:situations-mensuelles-budgetaires-series-longues",
+ "extrait_le": "2026-12-10T20:11:21+00:00",
+ "baselines": {
+  "2024": {
+   "lignes": [
+    {
+     "code": "fiscalite",
+     "libelle": "Recettes fiscales nettes",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "fiscal",
+     "montant": 325679295289.64
+    },
+    {
+     "code": "recettes_non_fiscales",
+     "libelle": "Recettes non fiscales",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 23211606094.11
+    },
+    {
+     "code": "fonds_concours",
+     "libelle": "Fonds de concours et attributions de produits",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "constant",
+     "montant": 8309192572.61
+    },
+    {
+     "code": "soldes_annexes",
+     "libelle": "Solde des comptes spéciaux et budgets annexes",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "constant",
+     "montant": -1983576321.99
+    },
+    {
+     "code": "personnel",
+     "libelle": "Dépenses de personnel",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "personnel",
+     "montant": 152818973789.54
+    },
+    {
+     "code": "fonctionnement",
+     "libelle": "Dépenses de fonctionnement",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 76803466119.0
+    },
+    {
+     "code": "interventions",
+     "libelle": "Dépenses d'intervention",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 141726812800.5
+    },
+    {
+     "code": "charges_financieres",
+     "libelle": "Charges de la dette",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "dette",
+     "montant": 50084696306.1
+    },
+    {
+     "code": "investissement",
+     "libelle": "Dépenses d'investissement",
+     "sens": "depense",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 19711586261.24
+    },
+    {
+     "code": "autres_depenses",
+     "libelle": "Pouvoirs publics et opérations financières",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 2267715931.6
+    },
+    {
+     "code": "psr_collectivites",
+     "libelle": "Prélèvements sur recettes – collectivités",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "dotations",
+     "montant": 45456844973.56
+    },
+    {
+     "code": "psr_ue",
+     "libelle": "Prélèvement sur recettes – Union européenne",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 22276393818.24
+    }
+   ],
+   "encours_dette": 2857681100000.0,
+   "controle": {
+    "solde_recalcule": -155929972365.41,
+    "solde_source": -155929972365.41,
+    "ecart": 0.0
+   },
+   "agregats_manquants": [],
+   "encours_source": "Eurostat gov_10q_ggdebt, dette Maastricht S1311"
+  }
+ },
+ "commande_publique": {}
+}

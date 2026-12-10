@@ -1,0 +1,1301 @@
+{
+ "perimetre": {
+  "id": "bloc_communal-200011773",
+  "type": "bloc_communal",
+  "code": "200011773",
+  "libelle": "Bloc communal – CA Annemasse-Les Voirons-Agglomération",
+  "famille": "collectivite",
+  "population": 97056,
+  "annees": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "siren": [
+   "200011773",
+   "217400084",
+   "217400126",
+   "217400407",
+   "217400944",
+   "217401181",
+   "217401330",
+   "217401454",
+   "217401538",
+   "217401587",
+   "217402296",
+   "217402981",
+   "217403054"
+  ],
+  "membres_insee": [
+   "74008",
+   "74012",
+   "74040",
+   "74094",
+   "74118",
+   "74133",
+   "74145",
+   "74153",
+   "74158",
+   "74229",
+   "74298",
+   "74305"
+  ]
+ },
+ "source": "ofgl:ofgl-base-gfp+ofgl-base-communes",
+ "extrait_le": "2026-12-10T20:11:21+00:00",
+ "baselines": {
+  "2019": {
+   "lignes": [
+    {
+     "code": "fiscalite",
+     "libelle": "Impôts et taxes",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "fiscal",
+     "montant": 80373099.74
+    },
+    {
+     "code": "dotations",
+     "libelle": "Concours de l'État (DGF…)",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "dotations",
+     "montant": 17576023.4
+    },
+    {
+     "code": "subventions_recues",
+     "libelle": "Subventions reçues et participations",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 37821432.68
+    },
+    {
+     "code": "autres_recettes_fonct",
+     "libelle": "Autres recettes de fonctionnement",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 18880220.3
+    },
+    {
+     "code": "recettes_invest",
+     "libelle": "Recettes d'investissement (hors emprunts)",
+     "sens": "recette",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 28941932.18
+    },
+    {
+     "code": "personnel",
+     "libelle": "Frais de personnel",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "personnel",
+     "montant": 68662878.48
+    },
+    {
+     "code": "achats",
+     "libelle": "Achats et charges externes",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 32769131.78
+    },
+    {
+     "code": "interventions",
+     "libelle": "Dépenses d'intervention (subventions versées, contingents)",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 18556330.6
+    },
+    {
+     "code": "charges_financieres",
+     "libelle": "Charges financières",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "dette",
+     "montant": 2722308.77
+    },
+    {
+     "code": "autres_depenses_fonct",
+     "libelle": "Autres dépenses de fonctionnement",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 2296123.36
+    },
+    {
+     "code": "investissement",
+     "libelle": "Dépenses d'investissement (hors remboursements)",
+     "sens": "depense",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 68392184.49
+    }
+   ],
+   "encours_dette": 91306496.56,
+   "controle": {
+    "solde_recalcule": -9806249.18,
+    "solde_source": -9806249.18,
+    "ecart": 0.0
+   },
+   "agregats_manquants": []
+  },
+  "2020": {
+   "lignes": [
+    {
+     "code": "fiscalite",
+     "libelle": "Impôts et taxes",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "fiscal",
+     "montant": 81126128.46
+    },
+    {
+     "code": "dotations",
+     "libelle": "Concours de l'État (DGF…)",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "dotations",
+     "montant": 17588220.06
+    },
+    {
+     "code": "subventions_recues",
+     "libelle": "Subventions reçues et participations",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 40626500.57
+    },
+    {
+     "code": "autres_recettes_fonct",
+     "libelle": "Autres recettes de fonctionnement",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 14967250.55
+    },
+    {
+     "code": "recettes_invest",
+     "libelle": "Recettes d'investissement (hors emprunts)",
+     "sens": "recette",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 39409958.89
+    },
+    {
+     "code": "personnel",
+     "libelle": "Frais de personnel",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "personnel",
+     "montant": 69822075.71
+    },
+    {
+     "code": "achats",
+     "libelle": "Achats et charges externes",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 29300122.92
+    },
+    {
+     "code": "interventions",
+     "libelle": "Dépenses d'intervention (subventions versées, contingents)",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 19740738.15
+    },
+    {
+     "code": "charges_financieres",
+     "libelle": "Charges financières",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "dette",
+     "montant": 2460305.3
+    },
+    {
+     "code": "autres_depenses_fonct",
+     "libelle": "Autres dépenses de fonctionnement",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 2571044.73
+    },
+    {
+     "code": "investissement",
+     "libelle": "Dépenses d'investissement (hors remboursements)",
+     "sens": "depense",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 67300762.53
+    }
+   ],
+   "encours_dette": 92048131.75,
+   "controle": {
+    "solde_recalcule": 2523009.19,
+    "solde_source": 2523009.19,
+    "ecart": -0.0
+   },
+   "agregats_manquants": []
+  },
+  "2021": {
+   "lignes": [
+    {
+     "code": "fiscalite",
+     "libelle": "Impôts et taxes",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "fiscal",
+     "montant": 81681739.56
+    },
+    {
+     "code": "dotations",
+     "libelle": "Concours de l'État (DGF…)",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "dotations",
+     "montant": 17972317.57
+    },
+    {
+     "code": "subventions_recues",
+     "libelle": "Subventions reçues et participations",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 40748840.47
+    },
+    {
+     "code": "autres_recettes_fonct",
+     "libelle": "Autres recettes de fonctionnement",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 15939999.97
+    },
+    {
+     "code": "recettes_invest",
+     "libelle": "Recettes d'investissement (hors emprunts)",
+     "sens": "recette",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 31072453.23
+    },
+    {
+     "code": "personnel",
+     "libelle": "Frais de personnel",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "personnel",
+     "montant": 72521192.45
+    },
+    {
+     "code": "achats",
+     "libelle": "Achats et charges externes",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 31576242.57
+    },
+    {
+     "code": "interventions",
+     "libelle": "Dépenses d'intervention (subventions versées, contingents)",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 21979352.59
+    },
+    {
+     "code": "charges_financieres",
+     "libelle": "Charges financières",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "dette",
+     "montant": 2194235.7
+    },
+    {
+     "code": "autres_depenses_fonct",
+     "libelle": "Autres dépenses de fonctionnement",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 3160556.56
+    },
+    {
+     "code": "investissement",
+     "libelle": "Dépenses d'investissement (hors remboursements)",
+     "sens": "depense",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 51442571.25
+    }
+   ],
+   "encours_dette": 90107250.38,
+   "controle": {
+    "solde_recalcule": 4541199.68,
+    "solde_source": 4541199.68,
+    "ecart": 0.0
+   },
+   "agregats_manquants": []
+  },
+  "2022": {
+   "lignes": [
+    {
+     "code": "fiscalite",
+     "libelle": "Impôts et taxes",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "fiscal",
+     "montant": 87481339.86
+    },
+    {
+     "code": "dotations",
+     "libelle": "Concours de l'État (DGF…)",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "dotations",
+     "montant": 18769933.35
+    },
+    {
+     "code": "subventions_recues",
+     "libelle": "Subventions reçues et participations",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 42845419.75
+    },
+    {
+     "code": "autres_recettes_fonct",
+     "libelle": "Autres recettes de fonctionnement",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 21059980.04
+    },
+    {
+     "code": "recettes_invest",
+     "libelle": "Recettes d'investissement (hors emprunts)",
+     "sens": "recette",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 35954663.77
+    },
+    {
+     "code": "personnel",
+     "libelle": "Frais de personnel",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "personnel",
+     "montant": 77891008.3
+    },
+    {
+     "code": "achats",
+     "libelle": "Achats et charges externes",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 34128912.07
+    },
+    {
+     "code": "interventions",
+     "libelle": "Dépenses d'intervention (subventions versées, contingents)",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 22327857.73
+    },
+    {
+     "code": "charges_financieres",
+     "libelle": "Charges financières",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "dette",
+     "montant": 2055659.86
+    },
+    {
+     "code": "autres_depenses_fonct",
+     "libelle": "Autres dépenses de fonctionnement",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 5410365.34
+    },
+    {
+     "code": "investissement",
+     "libelle": "Dépenses d'investissement (hors remboursements)",
+     "sens": "depense",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 70781066.32
+    }
+   ],
+   "encours_dette": 93965233.75,
+   "controle": {
+    "solde_recalcule": -6483532.85,
+    "solde_source": -6483532.85,
+    "ecart": 0.0
+   },
+   "agregats_manquants": []
+  },
+  "2023": {
+   "lignes": [
+    {
+     "code": "fiscalite",
+     "libelle": "Impôts et taxes",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "fiscal",
+     "montant": 97331346.63
+    },
+    {
+     "code": "dotations",
+     "libelle": "Concours de l'État (DGF…)",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "dotations",
+     "montant": 19254713.53
+    },
+    {
+     "code": "subventions_recues",
+     "libelle": "Subventions reçues et participations",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 46124828.14
+    },
+    {
+     "code": "autres_recettes_fonct",
+     "libelle": "Autres recettes de fonctionnement",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 21693106.65
+    },
+    {
+     "code": "recettes_invest",
+     "libelle": "Recettes d'investissement (hors emprunts)",
+     "sens": "recette",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 47644486.79
+    },
+    {
+     "code": "personnel",
+     "libelle": "Frais de personnel",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "personnel",
+     "montant": 82556849.7
+    },
+    {
+     "code": "achats",
+     "libelle": "Achats et charges externes",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 39989530.12
+    },
+    {
+     "code": "interventions",
+     "libelle": "Dépenses d'intervention (subventions versées, contingents)",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 23510414.34
+    },
+    {
+     "code": "charges_financieres",
+     "libelle": "Charges financières",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "dette",
+     "montant": 2033019.54
+    },
+    {
+     "code": "autres_depenses_fonct",
+     "libelle": "Autres dépenses de fonctionnement",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 3723339.12
+    },
+    {
+     "code": "investissement",
+     "libelle": "Dépenses d'investissement (hors remboursements)",
+     "sens": "depense",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 79915484.2
+    }
+   ],
+   "encours_dette": 86942892.19,
+   "controle": {
+    "solde_recalcule": 319844.72,
+    "solde_source": 319844.72,
+    "ecart": -0.0
+   },
+   "agregats_manquants": []
+  },
+  "2024": {
+   "lignes": [
+    {
+     "code": "fiscalite",
+     "libelle": "Impôts et taxes",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "fiscal",
+     "montant": 105555914.88
+    },
+    {
+     "code": "dotations",
+     "libelle": "Concours de l'État (DGF…)",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "dotations",
+     "montant": 19986092.7
+    },
+    {
+     "code": "subventions_recues",
+     "libelle": "Subventions reçues et participations",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 50138043.94
+    },
+    {
+     "code": "autres_recettes_fonct",
+     "libelle": "Autres recettes de fonctionnement",
+     "sens": "recette",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 25069832.64
+    },
+    {
+     "code": "recettes_invest",
+     "libelle": "Recettes d'investissement (hors emprunts)",
+     "sens": "recette",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 25125301.71
+    },
+    {
+     "code": "personnel",
+     "libelle": "Frais de personnel",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "personnel",
+     "montant": 87319206.98
+    },
+    {
+     "code": "achats",
+     "libelle": "Achats et charges externes",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 42187778.27
+    },
+    {
+     "code": "interventions",
+     "libelle": "Dépenses d'intervention (subventions versées, contingents)",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 26864667.03
+    },
+    {
+     "code": "charges_financieres",
+     "libelle": "Charges financières",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "dette",
+     "montant": 2368598.89
+    },
+    {
+     "code": "autres_depenses_fonct",
+     "libelle": "Autres dépenses de fonctionnement",
+     "sens": "depense",
+     "section": "fonctionnement",
+     "indexation": "inflation",
+     "montant": 3513372.51
+    },
+    {
+     "code": "investissement",
+     "libelle": "Dépenses d'investissement (hors remboursements)",
+     "sens": "depense",
+     "section": "investissement",
+     "indexation": "constant",
+     "montant": 71862367.52
+    }
+   ],
+   "encours_dette": 103460375.96,
+   "controle": {
+    "solde_recalcule": -8240805.33,
+    "solde_source": -8240805.33,
+    "ecart": 0.0
+   },
+   "agregats_manquants": []
+  }
+ },
+ "commande_publique": {
+  "2019": {
+   "montant_total": 25419882.62,
+   "nb_marches": 133,
+   "top_titulaires": [
+    {
+     "nom": "Entreprise C Montessuit et Fils",
+     "montant": 4071083.53,
+     "nb": 1
+    },
+    {
+     "nom": "IPF 69",
+     "montant": 1273645.57,
+     "nb": 3
+    },
+    {
+     "nom": "Aquatair",
+     "montant": 1173633.39,
+     "nb": 2
+    },
+    {
+     "nom": "ENI Plenitude France (ENI)",
+     "montant": 1083333.33,
+     "nb": 1
+    },
+    {
+     "nom": "SARL Bacchetti et Fils",
+     "montant": 1074161.33,
+     "nb": 2
+    },
+    {
+     "nom": "Eiffage Route Centre Est (Savoie Leman)",
+     "montant": 848751.13,
+     "nb": 2
+    },
+    {
+     "nom": "Tambe",
+     "montant": 751728.0,
+     "nb": 1
+    },
+    {
+     "nom": "Isolacier",
+     "montant": 727443.84,
+     "nb": 1
+    },
+    {
+     "nom": "Entreprise Bonglet",
+     "montant": 699150.7,
+     "nb": 2
+    },
+    {
+     "nom": "Toutenvert Alpes",
+     "montant": 680654.62,
+     "nb": 3
+    }
+   ],
+   "top_cpv": [
+    {
+     "nom": "45",
+     "montant": 19002084.32,
+     "nb": 71
+    },
+    {
+     "nom": "44",
+     "montant": 1735414.66,
+     "nb": 7
+    },
+    {
+     "nom": "09",
+     "montant": 1183333.33,
+     "nb": 2
+    },
+    {
+     "nom": "66",
+     "montant": 1172698.35,
+     "nb": 13
+    },
+    {
+     "nom": "71",
+     "montant": 767608.4,
+     "nb": 8
+    },
+    {
+     "nom": "30",
+     "montant": 668224.0,
+     "nb": 5
+    },
+    {
+     "nom": "31",
+     "montant": 340000.0,
+     "nb": 2
+    },
+    {
+     "nom": "32",
+     "montant": 299810.1,
+     "nb": 1
+    },
+    {
+     "nom": "79",
+     "montant": 181681.0,
+     "nb": 5
+    },
+    {
+     "nom": "77",
+     "montant": 146475.0,
+     "nb": 5
+    }
+   ],
+   "mode": "download"
+  },
+  "2020": {
+   "montant_total": 16429444.76,
+   "nb_marches": 107,
+   "top_titulaires": [
+    {
+     "nom": "Société Publique Locale d'Efficacite Energetique - SPL Oser",
+     "montant": 4764675.0,
+     "nb": 4
+    },
+    {
+     "nom": "Elior Restauration France",
+     "montant": 1007430.55,
+     "nb": 2
+    },
+    {
+     "nom": "SPIE Citynetworks",
+     "montant": 980241.6,
+     "nb": 3
+    },
+    {
+     "nom": "Octopus Energy France (Octopus Energy)",
+     "montant": 750000.0,
+     "nb": 1
+    },
+    {
+     "nom": "Benedetti-Guelpa",
+     "montant": 747803.7,
+     "nb": 2
+    },
+    {
+     "nom": "Mille et UN Repas (Ador)",
+     "montant": 679350.0,
+     "nb": 3
+    },
+    {
+     "nom": "La Maison Bleue",
+     "montant": 479600.0,
+     "nb": 2
+    },
+    {
+     "nom": "REZ'ON",
+     "montant": 451400.0,
+     "nb": 4
+    },
+    {
+     "nom": "Eiffage Route Centre Est (Savoie Leman)",
+     "montant": 440702.36,
+     "nb": 1
+    },
+    {
+     "nom": "Cathrin Trebeljahr Architecte",
+     "montant": 429660.0,
+     "nb": 1
+    }
+   ],
+   "top_cpv": [
+    {
+     "nom": "45",
+     "montant": 9465972.63,
+     "nb": 43
+    },
+    {
+     "nom": "71",
+     "montant": 4448482.0,
+     "nb": 36
+    },
+    {
+     "nom": "55",
+     "montant": 1799660.55,
+     "nb": 7
+    },
+    {
+     "nom": "09",
+     "montant": 900000.0,
+     "nb": 2
+    },
+    {
+     "nom": "85",
+     "montant": 479600.0,
+     "nb": 2
+    },
+    {
+     "nom": "34",
+     "montant": 457889.35,
+     "nb": 8
+    },
+    {
+     "nom": "90",
+     "montant": 334894.35,
+     "nb": 5
+    },
+    {
+     "nom": "66",
+     "montant": 298170.6,
+     "nb": 3
+    },
+    {
+     "nom": "79",
+     "montant": 250000.0,
+     "nb": 3
+    },
+    {
+     "nom": "03",
+     "montant": 145000.0,
+     "nb": 5
+    }
+   ],
+   "mode": "download"
+  },
+  "2021": {
+   "montant_total": 21730913.23,
+   "nb_marches": 142,
+   "top_titulaires": [
+    {
+     "nom": "Colas France (Établissement de Annemasse)",
+     "montant": 5177305.05,
+     "nb": 9
+    },
+    {
+     "nom": "Decremps BTP",
+     "montant": 2242230.05,
+     "nb": 8
+    },
+    {
+     "nom": "Sols Savoie",
+     "montant": 1765152.65,
+     "nb": 5
+    },
+    {
+     "nom": "Société d'Aménagement d'Espaces Verts",
+     "montant": 1533860.0,
+     "nb": 4
+    },
+    {
+     "nom": "Ecometris",
+     "montant": 930000.0,
+     "nb": 5
+    },
+    {
+     "nom": "SPIE Citynetworks",
+     "montant": 767764.2,
+     "nb": 4
+    },
+    {
+     "nom": "Terideal Tarvel (Tarvel)",
+     "montant": 638424.0,
+     "nb": 8
+    },
+    {
+     "nom": "Enalp",
+     "montant": 541666.67,
+     "nb": 2
+    },
+    {
+     "nom": "Leztroy",
+     "montant": 512000.0,
+     "nb": 1
+    },
+    {
+     "nom": "Mugnier'Élec (Mugnier' Élec)",
+     "montant": 394021.91,
+     "nb": 5
+    }
+   ],
+   "top_cpv": [
+    {
+     "nom": "45",
+     "montant": 15991748.43,
+     "nb": 88
+    },
+    {
+     "nom": "71",
+     "montant": 2414254.0,
+     "nb": 19
+    },
+    {
+     "nom": "34",
+     "montant": 1533860.0,
+     "nb": 4
+    },
+    {
+     "nom": "15",
+     "montant": 636478.0,
+     "nb": 5
+    },
+    {
+     "nom": "79",
+     "montant": 549450.0,
+     "nb": 10
+    },
+    {
+     "nom": "30",
+     "montant": 547565.16,
+     "nb": 7
+    },
+    {
+     "nom": "77",
+     "montant": 373088.0,
+     "nb": 7
+    },
+    {
+     "nom": "48",
+     "montant": 363118.8,
+     "nb": 3
+    },
+    {
+     "nom": "37",
+     "montant": 341674.04,
+     "nb": 2
+    },
+    {
+     "nom": "60",
+     "montant": 320000.0,
+     "nb": 2
+    }
+   ],
+   "mode": "download"
+  },
+  "2022": {
+   "montant_total": 69262693.91,
+   "nb_marches": 194,
+   "top_titulaires": [
+    {
+     "nom": "Tecta",
+     "montant": 15419055.4,
+     "nb": 7
+    },
+    {
+     "nom": "SARL E.D.S. (E.D.S.)",
+     "montant": 14313294.56,
+     "nb": 5
+    },
+    {
+     "nom": "Thermi Fluides",
+     "montant": 14313294.56,
+     "nb": 5
+    },
+    {
+     "nom": "Campenon Bernard Dauphine Savoie",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Annecy Structures",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Agence Vincent Rocques Architecte",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Venathec",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Dauphine Savoie Maintenance Services (Dsms)",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Coseec France",
+     "montant": 11065911.01,
+     "nb": 11
+    },
+    {
+     "nom": "Gaz de Bordeaux",
+     "montant": 8426401.0,
+     "nb": 6
+    }
+   ],
+   "top_cpv": [
+    {
+     "nom": "45",
+     "montant": 149279517.02,
+     "nb": 178
+    },
+    {
+     "nom": "71",
+     "montant": 66386466.7,
+     "nb": 104
+    },
+    {
+     "nom": "09",
+     "montant": 8426401.0,
+     "nb": 6
+    },
+    {
+     "nom": "34",
+     "montant": 3306828.0,
+     "nb": 8
+    },
+    {
+     "nom": "90",
+     "montant": 2420091.35,
+     "nb": 7
+    },
+    {
+     "nom": "55",
+     "montant": 1900520.72,
+     "nb": 5
+    },
+    {
+     "nom": "79",
+     "montant": 1866533.62,
+     "nb": 7
+    },
+    {
+     "nom": "50",
+     "montant": 972495.0,
+     "nb": 5
+    },
+    {
+     "nom": "15",
+     "montant": 500000.0,
+     "nb": 1
+    },
+    {
+     "nom": "35",
+     "montant": 400000.0,
+     "nb": 1
+    }
+   ],
+   "mode": "download"
+  },
+  "2023": {
+   "montant_total": 232260863.56,
+   "nb_marches": 343,
+   "top_titulaires": [
+    {
+     "nom": "Engie",
+     "montant": 39484998.0,
+     "nb": 10
+    },
+    {
+     "nom": "OCI Ouest (Iliane)",
+     "montant": 17600000.0,
+     "nb": 4
+    },
+    {
+     "nom": "Entreprise Barel et Pelletier",
+     "montant": 15960000.04,
+     "nb": 4
+    },
+    {
+     "nom": "Campenon Bernard Centre Est (Campenon Bernard Centre Est Lyon)",
+     "montant": 13998611.0,
+     "nb": 5
+    },
+    {
+     "nom": "Martoia Entreprise",
+     "montant": 13617368.55,
+     "nb": 3
+    },
+    {
+     "nom": "Parcs et Sports",
+     "montant": 13617368.55,
+     "nb": 3
+    },
+    {
+     "nom": "Non renseigné",
+     "montant": 11563094.25,
+     "nb": 9
+    },
+    {
+     "nom": "Thermi Fluides",
+     "montant": 7611818.59,
+     "nb": 3
+    },
+    {
+     "nom": "SARL E.D.S. (E.D.S.)",
+     "montant": 7611818.59,
+     "nb": 3
+    },
+    {
+     "nom": "Tecta",
+     "montant": 7417552.7,
+     "nb": 3
+    }
+   ],
+   "top_cpv": [
+    {
+     "nom": "45",
+     "montant": 225811499.36,
+     "nb": 246
+    },
+    {
+     "nom": "71",
+     "montant": 64664342.82,
+     "nb": 108
+    },
+    {
+     "nom": "09",
+     "montant": 37871190.57,
+     "nb": 11
+    },
+    {
+     "nom": "30",
+     "montant": 25633560.0,
+     "nb": 14
+    },
+    {
+     "nom": "79",
+     "montant": 23591350.72,
+     "nb": 31
+    },
+    {
+     "nom": "44",
+     "montant": 4100765.79,
+     "nb": 9
+    },
+    {
+     "nom": "31",
+     "montant": 3380855.03,
+     "nb": 4
+    },
+    {
+     "nom": "55",
+     "montant": 3029759.6,
+     "nb": 5
+    },
+    {
+     "nom": "39",
+     "montant": 2231662.0,
+     "nb": 7
+    },
+    {
+     "nom": "50",
+     "montant": 1318947.09,
+     "nb": 9
+    }
+   ],
+   "mode": "download"
+  },
+  "2024": {
+   "montant_total": 825654829.1,
+   "nb_marches": 337,
+   "top_titulaires": [
+    {
+     "nom": "Société Francaise du Radiotelephone - S.F.R (SFR)",
+     "montant": 230000000.0,
+     "nb": 4
+    },
+    {
+     "nom": "Bouygues Télécom",
+     "montant": 140000000.0,
+     "nb": 2
+    },
+    {
+     "nom": "Gaz de Bordeaux",
+     "montant": 104176647.0,
+     "nb": 5
+    },
+    {
+     "nom": "Orange",
+     "montant": 80000000.0,
+     "nb": 2
+    },
+    {
+     "nom": "Thermi Fluides",
+     "montant": 62831154.89,
+     "nb": 19
+    },
+    {
+     "nom": "SARL E.D.S. (E.D.S.)",
+     "montant": 62831154.89,
+     "nb": 19
+    },
+    {
+     "nom": "Tecta",
+     "montant": 62820032.82,
+     "nb": 20
+    },
+    {
+     "nom": "Venathec",
+     "montant": 62811851.5,
+     "nb": 20
+    },
+    {
+     "nom": "Campenon Bernard Dauphine Savoie",
+     "montant": 62185214.0,
+     "nb": 19
+    },
+    {
+     "nom": "Annecy Structures",
+     "montant": 62052609.0,
+     "nb": 18
+    }
+   ],
+   "top_cpv": [
+    {
+     "nom": "45",
+     "montant": 668000267.98,
+     "nb": 415
+    },
+    {
+     "nom": "64",
+     "montant": 550000000.0,
+     "nb": 13
+    },
+    {
+     "nom": "30",
+     "montant": 120956000.0,
+     "nb": 12
+    },
+    {
+     "nom": "09",
+     "montant": 104450035.68,
+     "nb": 7
+    },
+    {
+     "nom": "72",
+     "montant": 58120000.0,
+     "nb": 4
+    },
+    {
+     "nom": "32",
+     "montant": 40083733.52,
+     "nb": 3
+    },
+    {
+     "nom": "71",
+     "montant": 21423152.68,
+     "nb": 69
+    },
+    {
+     "nom": "75",
+     "montant": 18802750.0,
+     "nb": 8
+    },
+    {
+     "nom": "90",
+     "montant": 14198500.0,
+     "nb": 13
+    },
+    {
+     "nom": "66",
+     "montant": 9258929.18,
+     "nb": 15
+    }
+   ],
+   "mode": "download"
+  }
+ }
+}

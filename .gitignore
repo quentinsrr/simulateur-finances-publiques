@@ -1,5 +1,5 @@
 # Données locales (lac Parquet, base DuckDB, cache de téléchargements) : regénérables
-data/
+/data/
 # web/data est versionné : c'est ce que sert GitHub Pages
 __pycache__/
 *.egg-info/

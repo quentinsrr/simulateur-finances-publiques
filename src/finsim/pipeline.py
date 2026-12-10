@@ -16,6 +16,7 @@ from typing import Any
 import duckdb
 
 from finsim.apu import exporter_apu
+from finsim.complements import exporter_complements
 from finsim.config import (
     ROOT,
     MappingConfig,
@@ -223,6 +224,10 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
         raise RuntimeError("lac vide : lancer d'abord `finsim ingest`")
 
     (out_dir / "perimetres").mkdir(parents=True, exist_ok=True)
+    apu = exporter_apu(con)
+    # Dette de l'État : absente de la situation mensuelle budgétaire, on prend la dette au sens de
+    # Maastricht du sous-secteur « administrations centrales » (État + opérateurs), Eurostat.
+    dette_etat = (apu or {}).get("dette", {}).get("S1311", {}).get("MIO_EUR", {})
     cur = con.execute("SELECT * FROM perimetres ORDER BY perimetre")
     colonnes = [d[0] for d in cur.description]
     perims = [dict(zip(colonnes, row, strict=True)) for row in cur.fetchall()]
@@ -242,6 +247,9 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
             if b["agregats_manquants"]:
                 log_event(log, "export.agregats_manquants", logging.WARNING, perimetre=pid,
                           annee=annee, manquants=b["agregats_manquants"])
+            if p["famille"] == "etat" and b["encours_dette"] is None and str(annee) in dette_etat:
+                b["encours_dette"] = round(dette_etat[str(annee)] * 1e6, 2)
+                b["encours_source"] = "Eurostat gov_10q_ggdebt, dette Maastricht S1311"
             baselines[str(annee)] = b
 
         cp: dict[str, Any] = {}
@@ -284,9 +292,10 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
         {"genere_le": datetime.now(UTC).isoformat(timespec="seconds"), "perimetres": index},
     )
     _write_json(out_dir / "presets.json", presets)
-    apu = exporter_apu(con)
     if apu is not None:
         _write_json(out_dir / "apu.json", apu)
+    for nom, contenu in exporter_complements(con).items():
+        _write_json(out_dir / nom, contenu)
     _write_bundle(out_dir)
     log_event(log, "export.done", perimetres=len(index), out=str(out_dir))
     return len(index)

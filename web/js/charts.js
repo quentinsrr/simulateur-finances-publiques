@@ -82,18 +82,21 @@
       const seg = (from, to) => pts.slice(from, to).filter(Boolean).map((p) => p.join(",")).join(" ");
       if (nReel > 1) el("polyline", { points: seg(0, nReel), class: `line ${s.cls}` }, svg);
       el("polyline", { points: seg(nReel - 1, pts.length), class: `line proj ${s.cls}` }, svg);
-      pts.forEach((p, i) => p && el("circle", { cx: p[0], cy: p[1], r: i < nReel && nReel === 1 ? 4.5 : 3, class: `dot ${s.cls} ${i < nReel ? "reel" : ""}` }, svg));
+      // au-delà de 25 points, seuls le dernier point est marqué (sinon les marqueurs se chevauchent)
+      pts.forEach((p, i) => p && (pts.length <= 25 || i === pts.length - 1) && el("circle", { cx: p[0], cy: p[1], r: i < nReel && nReel === 1 ? 4.5 : 3, class: `dot ${s.cls} ${i < nReel ? "reel" : ""}` }, svg));
       // étiquette directe en bout de courbe
       const last = pts[pts.length - 1];
       if (last && series.length > 1) labelsY.push({ nom: s.nom, x: last[0], y: last[1] });
     }
     // Étiquettes directes placées dans l'ordre vertical des courbes, sans superposition.
     labelsY.sort((a, b) => a.y - b.y);
-    let prev = -Infinity;
+    // Chaque étiquette au-dessus de sa courbe, au moins 14 px entre deux ; si la pile déborde
+    // sous l'axe, on la remonte en bloc.
+    const pos = [];
+    labelsY.forEach((l, i) => pos.push(i === 0 ? l.y - 6 : Math.max(l.y - 6, pos[i - 1] + 14)));
+    const debord = pos.length ? pos[pos.length - 1] - (H - m.b - 4) : 0;
     labelsY.forEach((l, i) => {
-      let ly = i === 0 ? l.y - 8 : Math.max(l.y + 16, prev + 14);
-      if (labelsY.length > 1 && i === 0 && labelsY[1].y - l.y > 24) ly = l.y - 8;
-      prev = ly;
+      const ly = debord > 0 ? Math.max(m.t + 10, pos[i] - debord) : pos[i];
       el("text", { x: l.x - 4, y: ly, class: "direct-label", "text-anchor": "end" }, svg).textContent = l.nom;
     });
 

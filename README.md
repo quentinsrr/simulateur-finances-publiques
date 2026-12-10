@@ -13,11 +13,17 @@ Chaque valeur affichée est marquée **réelle** (année de base, source publiqu
 | `argent.html` | **D'où vient l'argent, où va-t-il** : rubans recettes (TVA, impôt sur le revenu et CSG, cotisations…) et déficit → administrations publiques → politiques publiques → sous-postes (clic pour déplier), ou → nature des dépenses (salaires, prestations, intérêts…) ; « sur 100 € de dépense » ; unités Md€, % du PIB, €/habitant. |
 | `qui-depense.html` | Rubans État / collectivités / Sécurité sociale → politiques publiques, et tableau de répartition. |
 | `fonction.html?f=GF10` | Une page par politique publique (`GF10` retraites et protection sociale, `GF07` santé, `GF09` enseignement, `GF02` défense…) : chiffres clés, rubans administrations → sous-postes, évolution depuis 2010 en % du PIB (un petit graphique par sous-poste), tableau. |
+| `protection-sociale.html` | Retraites et prestations sociales (DREES, comptes de la protection sociale) : rubans risques → régimes, publics et privés ; séries par risque depuis 1959. |
+| `sante.html` | Santé : qui paie quoi (DREES, comptes de la santé SHA) : financeurs → fonctions de soins → détail ; part de chaque financeur depuis 2010. |
+| `budget-etat.html` | Budget de l'État (PLF, data.economie.gouv.fr) : missions → nature des dépenses, clic pour les programmes. |
+| `dette.html` | Dette Maastricht et solde de chaque administration publique depuis 2010 (Eurostat). |
+| `controles.html` | Contrôles croisés : les mêmes grandeurs (retraites, santé, protection sociale, dette, déficit, budget de l'État) mesurées par deux sources indépendantes, écart et explication. |
 | `index.html` | Simulateur : projections pour l'État, une collectivité ou un EPCI. |
 
 Toutes les pages fonctionnent depuis GitHub Pages comme en ouvrant le fichier directement.
 
-- Pipeline Python : connecteurs Eurostat (comptes des administrations publiques), OFGL, data.economie.gouv.fr, API tabulaire data.gouv.fr
+- Pipeline Python : connecteurs Eurostat (comptes des administrations publiques, dette), DREES
+  (protection sociale, comptes de la santé), PLF (data.economie.gouv.fr), OFGL, data.economie.gouv.fr, API tabulaire data.gouv.fr
   (avec repli sur le téléchargement) et geo.api.gouv.fr ; stockage Parquet partitionné + DuckDB.
 - Moteur de simulation : fonctions pures en Python, portées à l'identique en JavaScript ;
   la parité est vérifiée en CI.
@@ -50,6 +56,7 @@ Toutes les pages fonctionnent depuis GitHub Pages comme en ouvrant le fichier di
 │   ├── storage/lake.py    # Parquet partitionné (remplacement par partition) + vues DuckDB
 │   ├── simulation/engine.py   # moteur pur et déterministe
 │   ├── apu.py             # vue d'ensemble des administrations publiques (Eurostat -> apu.json)
+│   ├── complements.py     # DREES et PLF -> protection_sociale.json, sante.json, budget_etat.json
 │   ├── pipeline.py        # jobs ingest / export
 │   └── cli.py             # commande `finsim`
 ├── tests/                 # pytest + respx (aucun appel réseau), fixtures, cas de référence
@@ -181,5 +188,6 @@ ingestion + export de bout en bout.
    - `pages.yml` : publie `web/` à chaque modification, et après chaque rafraîchissement réussi.
 
 Données : Licence Ouverte 2.0 (Etalab) et politique de réutilisation d'Eurostat. Sources : Eurostat
-(gov_10a_exp, gov_10a_main, tps00001), OFGL, DGFiP / data.economie.gouv.fr,
+(gov_10a_exp, gov_10a_main, gov_10q_ggdebt, tps00001), DREES (comptes de la protection sociale,
+comptes de la santé SHA), OFGL, DGFiP / data.economie.gouv.fr,
 data.gouv.fr (DECP consolidées), API Découpage administratif.

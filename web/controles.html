@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrôles croisés entre sources</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Contrôles croisés entre sources</h1>
+      <p class="sub">Les mêmes grandeurs mesurées par des producteurs indépendants : écarts et explications</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> Eurostat, DREES, PLF (data.economie)</div>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <h2>Recoupements, dernière année commune</h2>
+      <p class="hint">Un écart n'est pas une erreur : chaque source a son périmètre. La colonne « Explication » dit ce qui sépare les deux mesures. Un écart inhabituel signale un problème de chargement des données.</p>
+      <div class="table-wrap"><table id="table" class="controles"></table></div>
+    </section>
+    <section class="card">
+      <h2>Méthode</h2>
+      <ul class="hyp">
+        <li><b>Eurostat (COFOG, comptes nationaux)</b> : dépenses des administrations publiques au sens de Maastricht, consolidées entre administrations.</li>
+        <li><b>DREES, comptes de la protection sociale</b> : toutes les prestations, publiques et privées (mutuelles, prévoyance, employeurs).</li>
+        <li><b>DREES, comptes de la santé (SHA)</b> : dépense courante de santé, ventilée par financeur.</li>
+        <li><b>PLF (data.economie.gouv.fr)</b> : crédits de paiement votés du budget général de l'État, en comptabilité budgétaire et non en comptabilité nationale.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Sources : Eurostat (gov_10a_exp, gov_10a_main, gov_10q_ggdebt), DREES (jeux 305 et cns_sha), data.economie.gouv.fr (PLF).</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/page-controles.js"></script>
+</body>
+</html>

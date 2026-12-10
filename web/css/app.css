@@ -181,3 +181,14 @@ tr.lvl0 th a { color: var(--text-primary); font-weight: 600; }
 .multiple-head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.82rem; }
 .multiple-head b { font-variant-numeric: tabular-nums; }
 .multiple-head b { white-space: nowrap; }
+.site-nav select.actif { background: var(--reel-bg); font-weight: 650; }
+.sankey .ribbon.c4 { fill: color-mix(in srgb, var(--c4) 40%, transparent); }
+.sankey .ribbon.c5 { fill: color-mix(in srgb, var(--c5) 40%, transparent); }
+.sankey .ribbon.c6 { fill: color-mix(in srgb, var(--c6) 40%, transparent); }
+.sankey .node.c4 { fill: var(--c4); } .sankey .node.c5 { fill: var(--c5); } .sankey .node.c6 { fill: var(--c6); }
+.toolbar .check { display: inline-flex; gap: 0.4rem; align-items: center; }
+
+/* Contrôles croisés : textes longs à la ligne */
+#table.controles th, #table.controles td { white-space: normal; vertical-align: top; }
+#table.controles td:last-child { min-width: 260px; text-align: left; }
+#table.controles td:not(:last-child) { min-width: 9rem; }
