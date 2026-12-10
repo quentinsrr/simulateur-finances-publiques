@@ -46,9 +46,9 @@
    * @param {HTMLElement} container
    * @param {{annees:number[], nReel:number, series:{nom:string, cls:string, valeurs:(number|null)[]}[], zero?:boolean}} opts
    */
-  function lineChart(container, { annees, nReel, series, zero = true }) {
+  function lineChart(container, { annees, nReel, series, zero = true, fmt = formatEuros, height = 240 }) {
     container.querySelector("svg")?.remove();
-    const W = container.clientWidth || 520, H = 240;
+    const W = container.clientWidth || 520, H = height;
     const m = { t: 14, r: 16, b: 28, l: 72 };
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "chart" });
     container.prepend(svg);
@@ -62,9 +62,13 @@
 
     for (const t of ticks) {
       el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: t === 0 ? "axis-zero" : "grid" }, svg);
-      el("text", { x: m.l - 8, y: y(t) + 4, class: "tick", "text-anchor": "end" }, svg).textContent = formatEuros(t);
+      el("text", { x: m.l - 8, y: y(t) + 4, class: "tick", "text-anchor": "end" }, svg).textContent = fmt(t);
     }
+    // une année sur n quand la place manque (environ 44 px par étiquette)
+    const pasX = Math.max(1, Math.ceil((annees.length * 44) / (W - m.l - m.r)));
     annees.forEach((a, i) => {
+      const dernier = i === annees.length - 1;
+      if (!dernier && (i % pasX || annees.length - 1 - i < pasX)) return;
       el("text", { x: x(i), y: H - 8, class: "tick", "text-anchor": "middle" }, svg).textContent = a;
     });
     // zone « projection »
@@ -78,10 +82,10 @@
       const seg = (from, to) => pts.slice(from, to).filter(Boolean).map((p) => p.join(",")).join(" ");
       if (nReel > 1) el("polyline", { points: seg(0, nReel), class: `line ${s.cls}` }, svg);
       el("polyline", { points: seg(nReel - 1, pts.length), class: `line proj ${s.cls}` }, svg);
-      pts.forEach((p, i) => p && el("circle", { cx: p[0], cy: p[1], r: i < nReel ? 4.5 : 3, class: `dot ${s.cls} ${i < nReel ? "reel" : ""}` }, svg));
+      pts.forEach((p, i) => p && el("circle", { cx: p[0], cy: p[1], r: i < nReel && nReel === 1 ? 4.5 : 3, class: `dot ${s.cls} ${i < nReel ? "reel" : ""}` }, svg));
       // étiquette directe en bout de courbe
       const last = pts[pts.length - 1];
-      if (last) labelsY.push({ nom: s.nom, x: last[0], y: last[1] });
+      if (last && series.length > 1) labelsY.push({ nom: s.nom, x: last[0], y: last[1] });
     }
     // Étiquettes directes placées dans l'ordre vertical des courbes, sans superposition.
     labelsY.sort((a, b) => a.y - b.y);
@@ -103,7 +107,7 @@
       cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
       tip.hidden = false;
       tip.innerHTML = `<strong>${annees[i]}</strong> <span class="badge ${i < nReel ? "reel" : "proj"}">${i < nReel ? "réel" : "projection"}</span>` +
-        series.map((s) => `<div><i class="key ${s.cls}"></i>${s.nom} : <b>${formatEuros(s.valeurs[i])}</b></div>`).join("");
+        series.map((s) => `<div><i class="key ${s.cls}"></i>${s.nom} : <b>${fmt(s.valeurs[i])}</b></div>`).join("");
       const left = (x(i) / W) * r.width;
       tip.style.left = `${Math.min(left + 12, r.width - tip.offsetWidth - 4)}px`;
       tip.style.top = "8px";

@@ -64,6 +64,17 @@ sources:
         cpv_column: null
         montant_max: 1000000000
 
+  # Eurostat : comptes nationaux des administrations publiques (vue d'ensemble État + collectivités
+  # + Sécurité sociale). Jeux : gov_10a_exp (dépenses par fonction COFOG), gov_10a_main
+  # (recettes et dépenses par nature), tps00001 (population).
+  eurostat:
+    base_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data
+    geo: FR
+    depuis: 2010
+    secteurs: [S13, S1311, S1313, S1314]   # APU, État (adm. centrales), collectivités, Sécurité sociale
+    postes_comptes: [TR, TE, B9, D2REC, D211REC, D5REC, D51A_C1REC, D51B_C2REC, D61REC,
+                     P11_P12_P131, D1PAY, P2, D62PAY, D632PAY, D41PAY, D3PAY, P5, D7PAY, D9PAY]
+
   # Référentiel géographique (communes, EPCI, départements, régions)
   geo:
     base_url: https://geo.api.gouv.fr

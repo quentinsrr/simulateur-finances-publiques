@@ -1,0 +1,122 @@
+// Diagramme en rubans (Sankey) en SVG, sans dépendance.
+// Colonnes fixées par l'appelant ; l'épaisseur d'un ruban est proportionnelle au montant.
+// Survol : le ruban ou le nœud survolé et ses flux sont mis en avant, avec infobulle.
+// Clic sur un nœud : callback onNodeClick (ex. déplier les sous-fonctions, ouvrir une page).
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (name, attrs = {}, parent) => {
+    const n = document.createElementNS(NS, name);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  /**
+   * @param {HTMLElement} container
+   * @param {{nodes:{id:string,label:string,col:number,cls?:string,title?:string,clickable?:boolean}[],
+   *          links:{source:string,target:string,value:number,cls?:string}[],
+   *          format:(v:number)=>string, height?:number, labelLeft?:number, labelRight?:number,
+   *          onNodeClick?:(id:string)=>void}} opts
+   */
+  function sankey(container, opts) {
+    const { nodes, links, format, onNodeClick } = opts;
+    container.querySelector("svg")?.remove();
+    const W = Math.max(container.clientWidth || 900, 640);
+    const H = opts.height ?? 560;
+    const narrow = W < 760;
+    const m = { t: 8, b: 8, l: opts.labelLeft ?? (narrow ? 120 : 270), r: opts.labelRight ?? (narrow ? 130 : 340) };
+    const nodeW = 12, pad = 10;
+
+    const byId = new Map(nodes.map((n) => [n.id, { ...n, in: 0, out: 0, srcLinks: [], tgtLinks: [] }]));
+    const L = links.filter((l) => l.value > 0 && byId.has(l.source) && byId.has(l.target)).map((l) => ({ ...l }));
+    for (const l of L) {
+      byId.get(l.source).out += l.value; byId.get(l.source).srcLinks.push(l);
+      byId.get(l.target).in += l.value; byId.get(l.target).tgtLinks.push(l);
+    }
+    const N = [...byId.values()].filter((n) => n.in > 0 || n.out > 0);
+    N.forEach((n) => { n.value = Math.max(n.in, n.out); });
+    const nCols = Math.max(...N.map((n) => n.col)) + 1;
+    const cols = Array.from({ length: nCols }, (_, c) => N.filter((n) => n.col === c));
+    const k = Math.min(...cols.map((c) => (H - m.t - m.b - pad * (c.length - 1)) / c.reduce((s, n) => s + n.value, 0)));
+    const xCol = (c) => m.l + (nCols === 1 ? 0 : (c * (W - m.l - m.r - nodeW)) / (nCols - 1));
+
+    cols.forEach((c) => {
+      const total = c.reduce((s, n) => s + n.value * k, 0) + pad * (c.length - 1);
+      let y = m.t + (H - m.t - m.b - total) / 2;
+      for (const n of c) {
+        n.x = xCol(n.col); n.y0 = y; n.y1 = y + n.value * k; y = n.y1 + pad;
+      }
+    });
+    // Ordre des rubans aux extrémités : suit la position de l'autre extrémité (moins de croisements).
+    for (const n of N) {
+      n.srcLinks.sort((a, b) => byId.get(a.target).y0 - byId.get(b.target).y0);
+      n.tgtLinks.sort((a, b) => byId.get(a.source).y0 - byId.get(b.source).y0);
+      let sy = n.y0; for (const l of n.srcLinks) { l.sy = sy; sy += l.value * k; }
+      let ty = n.y0; for (const l of n.tgtLinks) { l.ty = ty; ty += l.value * k; }
+    }
+
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart sankey", role: "img" });
+    container.prepend(svg);
+    let tip = container.querySelector(".tip");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; container.append(tip); }
+    const montrer = (ev, html) => {
+      const r = svg.getBoundingClientRect();
+      tip.hidden = false; tip.innerHTML = html;
+      tip.style.left = `${Math.min(ev.clientX - r.left + 14, r.width - tip.offsetWidth - 4)}px`;
+      tip.style.top = `${ev.clientY - r.top + 14}px`;
+    };
+    const cacher = () => { tip.hidden = true; svg.classList.remove("focus"); svg.querySelectorAll(".on").forEach((e) => e.classList.remove("on")); };
+
+    const gLinks = el("g", {}, svg);
+    for (const l of L) {
+      const s = byId.get(l.source), t = byId.get(l.target);
+      const x0 = s.x + nodeW, x1 = t.x, xm = (x0 + x1) / 2, h = l.value * k;
+      const d = `M${x0},${l.sy} C${xm},${l.sy} ${xm},${l.ty} ${x1},${l.ty} L${x1},${l.ty + h} C${xm},${l.ty + h} ${xm},${l.sy + h} ${x0},${l.sy + h} Z`;
+      l.el = el("path", { d, class: `ribbon ${l.cls ?? ""}` }, gLinks);
+      l.el.addEventListener("mousemove", (ev) => {
+        svg.classList.add("focus"); l.el.classList.add("on");
+        montrer(ev, `<strong>${s.label} → ${t.label}</strong><div><b>${format(l.value)}</b></div>` +
+          `<div class="muted">${pct(l.value, s.out)} de « ${s.label} » · ${pct(l.value, t.in)} de « ${t.label} »</div>`);
+      });
+      l.el.addEventListener("mouseleave", cacher);
+    }
+
+    const gNodes = el("g", {}, svg);
+    for (const n of N) {
+      const h = Math.max(n.y1 - n.y0, 1);
+      const r = el("rect", { x: n.x, y: n.y0, width: nodeW, height: h, rx: 2, class: `node ${n.cls ?? ""} ${n.clickable ? "clickable" : ""}` }, gNodes);
+      const last = n.col === nCols - 1, first = n.col === 0;
+      const tx = first ? n.x - 6 : n.x + nodeW + 6;
+      const anchor = first ? "end" : "start";
+      if (h >= 9 || last) {
+        const t = el("text", { x: tx, y: (n.y0 + n.y1) / 2 + 4, "text-anchor": anchor, class: `node-label ${h < 9 ? "small" : ""} ${last || first ? "" : "inner"}` }, gNodes);
+        const name = el("tspan", {}, t); name.textContent = n.label;
+        if (h >= 9) { const v = el("tspan", { class: "node-value", dx: 6 }, t); v.textContent = format(n.value); }
+        if (h < 9) t.classList.add("tiny");
+      }
+      const survol = (ev) => {
+        svg.classList.add("focus");
+        [...n.srcLinks, ...n.tgtLinks].forEach((l) => l.el.classList.add("on"));
+        montrer(ev, `<strong>${n.title ?? n.label}</strong><div><b>${format(n.value)}</b></div>` +
+          (n.clickable ? '<div class="muted">Cliquer pour détailler</div>' : ""));
+      };
+      r.addEventListener("mousemove", survol);
+      r.addEventListener("mouseleave", cacher);
+      if (n.clickable && onNodeClick) {
+        // zone cliquable élargie au libellé (la barre ne fait que 12 px de large)
+        const hit = el("rect", { x: n.x - 4, y: n.y0 - 2, width: (last ? m.r : 240) + 8, height: h + 4, class: "node-hit" }, gNodes);
+        for (const cible of [r, hit]) {
+          cible.addEventListener("click", () => onNodeClick(n.id));
+          cible.addEventListener("mousemove", survol);
+          cible.addEventListener("mouseleave", cacher);
+        }
+      }
+    }
+  }
+
+  function pct(a, b) {
+    return b ? `${((a / b) * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %` : "–";
+  }
+
+  globalThis.FinsimSankey = { sankey };
+})();

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qui dépense l'argent public ?</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Qui dépense l'argent public ?</h1>
+      <p class="sub">État, collectivités locales, Sécurité sociale : qui finance quelle politique publique</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> comptes nationaux, Eurostat</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Année <select id="annee"></select></label>
+      <label>Unité
+        <select id="unite">
+          <option value="md">Milliards d'euros</option>
+          <option value="pib">% du PIB</option>
+          <option value="hab">Euros par habitant</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="titre-sankey">Administrations → politiques publiques</h2>
+        <div class="legend"><span><i class="key c1"></i>État</span><span><i class="key c2"></i>Collectivités locales</span><span><i class="key c3"></i>Sécurité sociale</span></div>
+      </div>
+      <p class="hint">Survolez un ruban pour le détail ; cliquez sur une politique publique pour ouvrir sa page.</p>
+      <div class="chart-box" id="sankey"></div>
+    </section>
+
+    <section class="card">
+      <h2>Répartition par administration</h2>
+      <p class="hint">Part de chaque administration dans la dépense de chaque politique publique (hors transferts entre administrations).</p>
+      <div class="table-wrap"><table id="table"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Lecture</h2>
+      <ul class="hyp">
+        <li>Montants <b>non consolidés</b> par administration, hors « transferts entre administrations » : une dotation de l'État à une commune n'apparaît ici que dans la dépense finale de la commune.</li>
+        <li>La Sécurité sociale (régimes de base, retraites complémentaires Agirc-Arrco, assurance chômage, hôpitaux publics…) porte l'essentiel des retraites et de la santé.</li>
+        <li>Les pensions des fonctionnaires de l'État figurent dans la colonne « État ».</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Source : Eurostat (gov_10a_exp), sous-secteurs S1311, S1313, S1314. Nomenclature COFOG.</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/sankey.js"></script>
+  <script src="js/page-qui.js"></script>
+</body>
+</html>

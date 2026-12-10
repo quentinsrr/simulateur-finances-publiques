@@ -6,7 +6,18 @@ départements, EPCI, communes) et projette recettes, dépenses, solde et dette s
 Chaque valeur affichée est marquée **réelle** (année de base, source publique) ou
 **projection** (calcul du moteur).
 
-- Pipeline Python : connecteurs OFGL, data.economie.gouv.fr, API tabulaire data.gouv.fr
+## Pages
+
+| Page | Contenu |
+|---|---|
+| `argent.html` | **D'où vient l'argent, où va-t-il** : rubans recettes (TVA, impôt sur le revenu et CSG, cotisations…) et déficit → administrations publiques → politiques publiques → sous-postes (clic pour déplier), ou → nature des dépenses (salaires, prestations, intérêts…) ; « sur 100 € de dépense » ; unités Md€, % du PIB, €/habitant. |
+| `qui-depense.html` | Rubans État / collectivités / Sécurité sociale → politiques publiques, et tableau de répartition. |
+| `fonction.html?f=GF10` | Une page par politique publique (`GF10` retraites et protection sociale, `GF07` santé, `GF09` enseignement, `GF02` défense…) : chiffres clés, rubans administrations → sous-postes, évolution depuis 2010 en % du PIB (un petit graphique par sous-poste), tableau. |
+| `index.html` | Simulateur : projections pour l'État, une collectivité ou un EPCI. |
+
+Toutes les pages fonctionnent depuis GitHub Pages comme en ouvrant le fichier directement.
+
+- Pipeline Python : connecteurs Eurostat (comptes des administrations publiques), OFGL, data.economie.gouv.fr, API tabulaire data.gouv.fr
   (avec repli sur le téléchargement) et geo.api.gouv.fr ; stockage Parquet partitionné + DuckDB.
 - Moteur de simulation : fonctions pures en Python, portées à l'identique en JavaScript ;
   la parité est vérifiée en CI.
@@ -32,16 +43,19 @@ Chaque valeur affichée est marquée **réelle** (année de base, source publiqu
 │   │   ├── ofgl.py        # comptes consolidés des collectivités (agrégation côté serveur)
 │   │   ├── economie.py    # exécution budgétaire de l'État (format large -> long)
 │   │   ├── tabular.py     # API tabulaire data.gouv.fr + repli téléchargement -> DuckDB
+│   │   ├── eurostat.py    # Eurostat JSON-stat : dépenses par fonction (COFOG), recettes, population
 │   │   └── geo.py         # référentiel communes / EPCI / départements / régions
 │   ├── referentiel.py     # périmètre configuré -> entité résolue (SIREN, membres, population)
 │   ├── transform/baseline.py  # agrégats réels -> situation de départ + contrôle de cohérence
 │   ├── storage/lake.py    # Parquet partitionné (remplacement par partition) + vues DuckDB
 │   ├── simulation/engine.py   # moteur pur et déterministe
+│   ├── apu.py             # vue d'ensemble des administrations publiques (Eurostat -> apu.json)
 │   ├── pipeline.py        # jobs ingest / export
 │   └── cli.py             # commande `finsim`
 ├── tests/                 # pytest + respx (aucun appel réseau), fixtures, cas de référence
 ├── web/                   # site statique (GitHub Pages)
-│   ├── index.html, css/, js/{app,engine,charts}.js
+│   ├── index.html, argent.html, qui-depense.html, fonction.html
+│   ├── js/                # engine, charts, sankey (rubans), commun, labels, page-*.js
 │   ├── data/              # JSON générés par `finsim export` (versionnés)
 │   └── tests/engine.test.mjs  # parité JS / Python
 ├── docs/identifiants.md   # trouver un dataset_id / resource_id
@@ -166,5 +180,6 @@ ingestion + export de bout en bout.
      puis commit de `web/data` si les données ont changé ;
    - `pages.yml` : publie `web/` à chaque modification, et après chaque rafraîchissement réussi.
 
-Données : Licence Ouverte 2.0 (Etalab). Sources : OFGL, DGFiP / data.economie.gouv.fr,
+Données : Licence Ouverte 2.0 (Etalab) et politique de réutilisation d'Eurostat. Sources : Eurostat
+(gov_10a_exp, gov_10a_main, tps00001), OFGL, DGFiP / data.economie.gouv.fr,
 data.gouv.fr (DECP consolidées), API Découpage administratif.

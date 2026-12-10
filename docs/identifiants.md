@@ -76,3 +76,15 @@ Pas d'identifiant à configurer. Codes acceptés dans `perimetres.yml` :
 curl "https://geo.api.gouv.fr/communes?nom=Annemasse&fields=code,siren,codeEpci"
 curl "https://geo.api.gouv.fr/epcis?nom=Bordeaux&fields=code,nom"
 ```
+
+## Eurostat
+
+Les jeux et postes sont listés dans `sources.yml` (bloc `eurostat`). Pour explorer un jeu :
+
+```bash
+curl "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?geo=FR&unit=MIO_EUR&sector=S13&time=2024&lang=FR"
+```
+
+Codes de secteurs : `S13` ensemble des administrations, `S1311` administrations centrales (État),
+`S1313` administrations locales, `S1314` administrations de Sécurité sociale. Les codes `GF..`
+suivent la nomenclature COFOG (fonctions des administrations publiques).

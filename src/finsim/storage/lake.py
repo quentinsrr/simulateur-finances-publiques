@@ -17,7 +17,7 @@ from finsim.log import get_logger, log_event
 
 log = get_logger(__name__)
 
-TABLES = ("perimetres", "faits", "commande_publique")
+TABLES = ("perimetres", "faits", "commande_publique", "apu")
 
 
 def write_partition(

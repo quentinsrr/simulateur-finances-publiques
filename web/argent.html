@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Où va l'argent public ?</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>D'où vient l'argent public, et où va-t-il ?</h1>
+      <p class="sub">État, collectivités locales et Sécurité sociale réunis (comptes consolidés des administrations publiques)</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> comptes nationaux, Eurostat</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Année <select id="annee"></select></label>
+      <label>Unité
+        <select id="unite">
+          <option value="md">Milliards d'euros</option>
+          <option value="pib">% du PIB</option>
+          <option value="hab">Euros par habitant</option>
+        </select>
+      </label>
+      <fieldset class="seg" id="mode">
+        <legend>Dépenses ventilées par</legend>
+        <label><input type="radio" name="mode" value="fonction" checked> politique publique</label>
+        <label><input type="radio" name="mode" value="nature"> nature économique</label>
+      </fieldset>
+    </div>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="titre-sankey">Recettes → administrations publiques → dépenses</h2>
+        <div class="legend">
+          <span><i class="key rec"></i>Recettes</span><span><i class="key def"></i>Déficit financé par l'emprunt</span><span><i class="key dep"></i>Dépenses</span>
+        </div>
+      </div>
+      <p class="hint" id="aide-sankey">Survolez un ruban pour le détail. Cliquez sur une politique publique pour déplier ou replier ses sous-postes.</p>
+      <div class="chart-box" id="sankey"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-100">Sur 100 € de dépense publique</h2>
+        <div id="cent"></div>
+      </section>
+      <section class="card">
+        <h2>Lecture</h2>
+        <ul class="hyp" id="lecture"></ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Tableau détaillé</h2>
+      <div class="table-wrap"><table id="table"></table></div>
+    </section>
+  </main>
+
+  <footer>Source : Eurostat (gov_10a_exp, gov_10a_main, tps00001), comptes nationaux SEC 2010 transmis par l'Insee. Dépenses par fonction selon la nomenclature COFOG.</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/sankey.js"></script>
+  <script src="js/page-argent.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dépense publique par politique</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 id="titre">Politique publique</h1>
+      <p class="sub" id="sous-titre"></p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> comptes nationaux, Eurostat</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Année <select id="annee"></select></label>
+      <label>Unité
+        <select id="unite">
+          <option value="md">Milliards d'euros</option>
+          <option value="pib">% du PIB</option>
+          <option value="hab">Euros par habitant</option>
+        </select>
+      </label>
+    </div>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="titre-sankey">Qui finance, pour quoi</h2>
+        <div class="legend"><span><i class="key c1"></i>État</span><span><i class="key c2"></i>Collectivités locales</span><span><i class="key c3"></i>Sécurité sociale</span></div>
+      </div>
+      <p class="hint">Rubans : de l'administration qui dépense vers chaque sous-poste. Survolez pour le détail.</p>
+      <div class="chart-box" id="sankey"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-evol">Évolution en % du PIB</h2>
+      <p class="hint">Un graphique par sous-poste, chacun avec sa propre échelle verticale (partant de zéro).</p>
+      <div class="multiples" id="evol"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Détail des sous-postes</h2>
+        <div class="table-wrap"><table id="table"></table></div>
+      </section>
+      <section class="card">
+        <h2>Ce que recouvre ce poste</h2>
+        <ul class="hyp" id="lecture"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>Source : Eurostat (gov_10a_exp), nomenclature COFOG. Rubans : montants par administration, non consolidés ; total et évolution : ensemble des administrations, consolidé.</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/sankey.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-fonction.js"></script>
+</body>
+</html>

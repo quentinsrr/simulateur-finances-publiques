@@ -77,11 +77,20 @@ class GeoSource(_Strict):
     base_url: str
 
 
+class EurostatSource(_Strict):
+    base_url: str
+    geo: str = "FR"
+    depuis: int = Field(2010, ge=1995)
+    secteurs: list[str]
+    postes_comptes: list[str]
+
+
 class Sources(_Strict):
     ofgl: OfglSource
     economie: EconomieSource
     tabular: TabularSource
     geo: GeoSource
+    eurostat: EurostatSource
 
 
 class SourcesConfig(_Strict):

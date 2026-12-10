@@ -15,6 +15,7 @@ from typing import Any
 
 import duckdb
 
+from finsim.apu import exporter_apu
 from finsim.config import (
     ROOT,
     MappingConfig,
@@ -283,6 +284,9 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
         {"genere_le": datetime.now(UTC).isoformat(timespec="seconds"), "perimetres": index},
     )
     _write_json(out_dir / "presets.json", presets)
+    apu = exporter_apu(con)
+    if apu is not None:
+        _write_json(out_dir / "apu.json", apu)
     _write_bundle(out_dir)
     log_event(log, "export.done", perimetres=len(index), out=str(out_dir))
     return len(index)

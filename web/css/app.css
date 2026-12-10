@@ -112,3 +112,72 @@ tr.total th, tr.total td { font-weight: 650; }
 .hyp li { margin-bottom: 0.35rem; }
 .error { color: var(--bad); }
 footer { padding: 1rem 1.5rem 2rem; font-size: 0.78rem; }
+
+/* --- Pages « où va l'argent » ------------------------------------------------------- */
+:root {
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17;
+  --rib-rec: rgba(244, 114, 48, 0.38); --rib-def: rgba(120, 120, 120, 0.35); --rib-dep: rgba(37, 125, 224, 0.32);
+  --rib-dep2: rgba(37, 125, 224, 0.22); --node: #3c3c3c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23;
+    --rib-rec: rgba(231, 102, 36, 0.42); --rib-def: rgba(160, 160, 160, 0.35); --rib-dep: rgba(51, 140, 237, 0.38);
+    --rib-dep2: rgba(51, 140, 237, 0.26); --node: #d8d8d8;
+  }
+}
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; padding: 0.4rem 1.5rem; background: var(--surface-1); border-bottom: 1px solid var(--border); }
+.site-nav a { padding: 0.35rem 0.7rem; border-radius: 6px; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; }
+.site-nav a:hover { background: var(--surface-0); }
+.site-nav a[aria-current="page"] { background: var(--reel-bg); font-weight: 650; }
+.site-nav select { width: auto; margin: 0 0 0 0.3rem; font-size: 0.85rem; }
+.page { padding: 1rem 1.5rem; display: grid; gap: 1rem; max-width: 1500px; margin: 0 auto; }
+@media (max-width: 900px) { .page { padding: 0.75rem; } }
+.toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.toolbar label { margin: 0; }
+.toolbar select { width: auto; min-width: 9rem; }
+.seg { border: 1px solid var(--border); border-radius: 8px; padding: 0.25rem 0.6rem; display: flex; gap: 0.8rem; margin: 0; }
+.seg legend { font-size: 0.75rem; color: var(--text-secondary); padding: 0 0.2rem; }
+.seg label { display: inline-flex; gap: 0.3rem; align-items: center; margin: 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+.key.rec { background: var(--c2); } .key.def { background: #8a8a8a; } .key.dep { background: var(--c1); }
+
+.sankey .ribbon { stroke: none; transition: opacity .12s; }
+.sankey .ribbon.rec { fill: var(--rib-rec); }
+.sankey .ribbon.def { fill: var(--rib-def); }
+.sankey .ribbon.dep { fill: var(--rib-dep); }
+.sankey .ribbon.dep2 { fill: var(--rib-dep2); }
+.sankey .ribbon.c1 { fill: color-mix(in srgb, var(--c1) 40%, transparent); }
+.sankey .ribbon.c2 { fill: color-mix(in srgb, var(--c2) 40%, transparent); }
+.sankey .ribbon.c3 { fill: color-mix(in srgb, var(--c3) 40%, transparent); }
+.sankey.focus .ribbon { opacity: 0.25; }
+.sankey.focus .ribbon.on { opacity: 1; }
+.sankey .node { fill: var(--node); }
+.sankey .node.rec { fill: var(--c2); } .sankey .node.def { fill: #8a8a8a; } .sankey .node.dep, .sankey .node.dep2 { fill: var(--c1); }
+.sankey .node.c1 { fill: var(--c1); } .sankey .node.c2 { fill: var(--c2); } .sankey .node.c3 { fill: var(--c3); }
+.sankey .node.clickable { cursor: pointer; }
+.sankey .node-label { fill: var(--text-primary); font-size: 12px; paint-order: stroke; stroke: var(--surface-1); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.sankey .node-label.tiny { display: none; }
+.sankey .node-value { fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.tip .muted { color: var(--text-secondary); font-size: 0.75rem; white-space: normal; max-width: 20rem; }
+
+.cent-row { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr 4.5rem; gap: 0.6rem; align-items: center; padding: 0.22rem 0; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; }
+.cent-row:hover .cent-lib { text-decoration: underline; }
+.cent-bar { height: 10px; background: var(--surface-0); border-radius: 3px; overflow: hidden; }
+.cent-bar i { display: block; height: 100%; background: var(--c1); border-radius: 3px; }
+.cent-row b { text-align: right; font-variant-numeric: tabular-nums; }
+tr.lvl1 th { padding-left: 1.6rem; color: var(--text-secondary); }
+tr.lvl0 th a { color: var(--text-primary); font-weight: 600; }
+.line.c1, .dot.c1 { stroke: var(--c1); } .line.c2, .dot.c2 { stroke: var(--c2); } .line.c3, .dot.c3 { stroke: var(--c3); }
+.line.c4, .dot.c4 { stroke: var(--c4); } .line.c5, .dot.c5 { stroke: var(--c5); } .line.c6, .dot.c6 { stroke: var(--c6); }
+.dot.reel.c1 { fill: var(--c1); } .dot.reel.c2 { fill: var(--c2); } .dot.reel.c3 { fill: var(--c3); }
+.dot.reel.c4 { fill: var(--c4); } .dot.reel.c5 { fill: var(--c5); } .dot.reel.c6 { fill: var(--c6); }
+.key.c1 { background: var(--c1); } .key.c2 { background: var(--c2); } .key.c3 { background: var(--c3); }
+.key.c4 { background: var(--c4); } .key.c5 { background: var(--c5); } .key.c6 { background: var(--c6); }
+.sankey .node-hit { fill: transparent; cursor: pointer; }
+.sankey .node-hit:hover + text, .sankey .node-hit:hover { fill: rgba(127, 127, 127, 0.08); }
+.multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.75rem 1.25rem; }
+.multiple-head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.82rem; }
+.multiple-head b { font-variant-numeric: tabular-nums; }
+.multiple-head b { white-space: nowrap; }
