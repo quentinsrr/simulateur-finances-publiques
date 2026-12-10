@@ -2,7 +2,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { projeter, comparer, hypotheses } from "../js/engine.js";
+import "../js/engine.js"; // script classique : expose globalThis.FinsimEngine
+
+const { projeter, comparer, hypotheses } = globalThis.FinsimEngine;
 
 const golden = JSON.parse(
   readFileSync(new URL("../../tests/fixtures/golden.json", import.meta.url), "utf8"),

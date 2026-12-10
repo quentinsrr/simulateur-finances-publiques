@@ -84,6 +84,7 @@ finsim simuler epci-243300316 --preset relance_investissement --horizon 6
 
 # servir le frontend en local
 python -m http.server 8000 --directory web    # puis http://127.0.0.1:8000
+# ou ouvrir directement web/index.html (les données viennent alors de web/data/bundle.js)
 ```
 
 Les logs sont en JSON sur stderr (`finsim all 2>&1 | jq .`). La base analytique est dans

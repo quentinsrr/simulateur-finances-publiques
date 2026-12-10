@@ -283,6 +283,7 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
         {"genere_le": datetime.now(UTC).isoformat(timespec="seconds"), "perimetres": index},
     )
     _write_json(out_dir / "presets.json", presets)
+    _write_bundle(out_dir)
     log_event(log, "export.done", perimetres=len(index), out=str(out_dir))
     return len(index)
 
@@ -291,3 +292,18 @@ def _write_json(path: Path, data: Any) -> None:
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=False) + "\n")
     tmp.replace(path)
+
+
+def _write_bundle(out_dir: Path) -> None:
+    """Copie de tous les JSON dans data/bundle.js (window.FINSIM_DATA), pour que index.html
+    fonctionne aussi ouvert depuis le disque, où le navigateur interdit fetch()."""
+    bundle = {
+        f"data/{p.relative_to(out_dir).as_posix()}": json.loads(p.read_text())
+        for p in sorted(out_dir.rglob("*.json"))
+    }
+    tmp = out_dir / "bundle.js.tmp"
+    tmp.write_text(
+        "// Généré par `finsim export` : ne pas modifier à la main.\n"
+        f"window.FINSIM_DATA = {json.dumps(bundle, ensure_ascii=False, separators=(',', ':'))};\n"
+    )
+    tmp.replace(out_dir / "bundle.js")

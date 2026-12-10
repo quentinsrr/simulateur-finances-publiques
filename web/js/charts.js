@@ -1,151 +1,155 @@
-// Graphiques SVG minimalistes sans dépendance : courbes (réel plein, projection pointillée)
-// avec ligne de repère et infobulle au survol, et barres horizontales groupées.
+(() => {
+  // Graphiques SVG minimalistes sans dépendance : courbes (réel plein, projection pointillée)
+  // avec ligne de repère et infobulle au survol, et barres horizontales groupées.
 
-const NS = "http://www.w3.org/2000/svg";
-const el = (name, attrs = {}, parent) => {
-  const n = document.createElementNS(NS, name);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  if (parent) parent.appendChild(n);
-  return n;
-};
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (name, attrs = {}, parent) => {
+    const n = document.createElementNS(NS, name);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
 
-export function formatEuros(v) {
-  if (v === null || v === undefined || Number.isNaN(v)) return "–";
-  const a = Math.abs(v);
-  const f = (x, d) => x.toLocaleString("fr-FR", { maximumFractionDigits: d, minimumFractionDigits: d });
-  if (a >= 1e9) return `${f(v / 1e9, 1)} Md€`;
-  if (a >= 1e6) return `${f(v / 1e6, 1)} M€`;
-  if (a >= 1e3) return `${f(v / 1e3, 0)} k€`;
-  return `${f(v, 0)} €`;
-}
-
-function niceTicks(min, max, n = 5) {
-  if (min === max) { min -= 1; max += 1; }
-  const step0 = (max - min) / n;
-  const mag = 10 ** Math.floor(Math.log10(step0));
-  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= step0);
-  const ticks = [];
-  for (let t = Math.floor(min / step) * step; t <= max + step * 1e-9; t += step) ticks.push(t);
-  if (ticks[ticks.length - 1] < max) ticks.push(ticks[ticks.length - 1] + step);
-  return ticks;
-}
-
-function tooltip(container) {
-  let tip = container.querySelector(".tip");
-  if (!tip) {
-    tip = document.createElement("div");
-    tip.className = "tip";
-    tip.hidden = true;
-    container.appendChild(tip);
-  }
-  return tip;
-}
-
-/**
- * @param {HTMLElement} container
- * @param {{annees:number[], nReel:number, series:{nom:string, cls:string, valeurs:(number|null)[]}[], zero?:boolean}} opts
- */
-export function lineChart(container, { annees, nReel, series, zero = true }) {
-  container.querySelector("svg")?.remove();
-  const W = container.clientWidth || 520, H = 240;
-  const m = { t: 14, r: 16, b: 28, l: 72 };
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "chart" });
-  container.prepend(svg);
-
-  const vals = series.flatMap((s) => s.valeurs).filter((v) => v !== null);
-  if (zero) vals.push(0);
-  const ticks = niceTicks(Math.min(...vals), Math.max(...vals));
-  const y0 = ticks[0], y1 = ticks[ticks.length - 1];
-  const x = (i) => m.l + (annees.length === 1 ? 0 : (i * (W - m.l - m.r)) / (annees.length - 1));
-  const y = (v) => m.t + ((y1 - v) * (H - m.t - m.b)) / (y1 - y0);
-
-  for (const t of ticks) {
-    el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: t === 0 ? "axis-zero" : "grid" }, svg);
-    el("text", { x: m.l - 8, y: y(t) + 4, class: "tick", "text-anchor": "end" }, svg).textContent = formatEuros(t);
-  }
-  annees.forEach((a, i) => {
-    el("text", { x: x(i), y: H - 8, class: "tick", "text-anchor": "middle" }, svg).textContent = a;
-  });
-  // zone « projection »
-  if (nReel < annees.length) {
-    el("rect", { x: x(nReel - 1), y: m.t, width: x(annees.length - 1) - x(nReel - 1), height: H - m.t - m.b, class: "proj-zone" }, svg);
+  function formatEuros(v) {
+    if (v === null || v === undefined || Number.isNaN(v)) return "–";
+    const a = Math.abs(v);
+    const f = (x, d) => x.toLocaleString("fr-FR", { maximumFractionDigits: d, minimumFractionDigits: d });
+    if (a >= 1e9) return `${f(v / 1e9, 1)} Md€`;
+    if (a >= 1e6) return `${f(v / 1e6, 1)} M€`;
+    if (a >= 1e3) return `${f(v / 1e3, 0)} k€`;
+    return `${f(v, 0)} €`;
   }
 
-  const labelsY = [];
-  for (const s of series) {
-    const pts = s.valeurs.map((v, i) => (v === null ? null : [x(i), y(v)]));
-    const seg = (from, to) => pts.slice(from, to).filter(Boolean).map((p) => p.join(",")).join(" ");
-    if (nReel > 1) el("polyline", { points: seg(0, nReel), class: `line ${s.cls}` }, svg);
-    el("polyline", { points: seg(nReel - 1, pts.length), class: `line proj ${s.cls}` }, svg);
-    pts.forEach((p, i) => p && el("circle", { cx: p[0], cy: p[1], r: i < nReel ? 4.5 : 3, class: `dot ${s.cls} ${i < nReel ? "reel" : ""}` }, svg));
-    // étiquette directe en bout de courbe
-    const last = pts[pts.length - 1];
-    if (last) labelsY.push({ nom: s.nom, x: last[0], y: last[1] });
+  function niceTicks(min, max, n = 5) {
+    if (min === max) { min -= 1; max += 1; }
+    const step0 = (max - min) / n;
+    const mag = 10 ** Math.floor(Math.log10(step0));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= step0);
+    const ticks = [];
+    for (let t = Math.floor(min / step) * step; t <= max + step * 1e-9; t += step) ticks.push(t);
+    if (ticks[ticks.length - 1] < max) ticks.push(ticks[ticks.length - 1] + step);
+    return ticks;
   }
-  // Étiquettes directes placées dans l'ordre vertical des courbes, sans superposition.
-  labelsY.sort((a, b) => a.y - b.y);
-  let prev = -Infinity;
-  labelsY.forEach((l, i) => {
-    let ly = i === 0 ? l.y - 8 : Math.max(l.y + 16, prev + 14);
-    if (labelsY.length > 1 && i === 0 && labelsY[1].y - l.y > 24) ly = l.y - 8;
-    prev = ly;
-    el("text", { x: l.x - 4, y: ly, class: "direct-label", "text-anchor": "end" }, svg).textContent = l.nom;
-  });
 
-  const cross = el("line", { y1: m.t, y2: H - m.b, class: "crosshair", visibility: "hidden" }, svg);
-  const hit = el("rect", { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent" }, svg);
-  const tip = tooltip(container);
-  hit.addEventListener("mousemove", (ev) => {
-    const r = svg.getBoundingClientRect();
-    const px = ((ev.clientX - r.left) * W) / r.width;
-    const i = Math.max(0, Math.min(annees.length - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (annees.length - 1))));
-    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
-    tip.hidden = false;
-    tip.innerHTML = `<strong>${annees[i]}</strong> <span class="badge ${i < nReel ? "reel" : "proj"}">${i < nReel ? "réel" : "projection"}</span>` +
-      series.map((s) => `<div><i class="key ${s.cls}"></i>${s.nom} : <b>${formatEuros(s.valeurs[i])}</b></div>`).join("");
-    const left = (x(i) / W) * r.width;
-    tip.style.left = `${Math.min(left + 12, r.width - tip.offsetWidth - 4)}px`;
-    tip.style.top = "8px";
-  });
-  hit.addEventListener("mouseleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
-}
+  function tooltip(container) {
+    let tip = container.querySelector(".tip");
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.className = "tip";
+      tip.hidden = true;
+      container.appendChild(tip);
+    }
+    return tip;
+  }
 
-/**
- * Barres horizontales groupées (une ligne par poste, une barre par série).
- * @param {{libelles:string[], series:{nom:string, cls:string, valeurs:number[]}[]}} opts
- */
-export function barChart(container, { libelles, series }) {
-  container.querySelector("svg")?.remove();
-  const W = container.clientWidth || 520;
-  const bar = 9, gap = 2, groupe = series.length * (bar + gap) + 14;
-  const m = { t: 6, r: 80, b: 6, l: 220 };
-  const H = m.t + m.b + libelles.length * groupe;
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "chart" });
-  container.prepend(svg);
-  const max = Math.max(...series.flatMap((s) => s.valeurs.map(Math.abs)), 1);
-  const w = (v) => (Math.abs(v) * (W - m.l - m.r)) / max;
-  const tip = tooltip(container);
+  /**
+   * @param {HTMLElement} container
+   * @param {{annees:number[], nReel:number, series:{nom:string, cls:string, valeurs:(number|null)[]}[], zero?:boolean}} opts
+   */
+  function lineChart(container, { annees, nReel, series, zero = true }) {
+    container.querySelector("svg")?.remove();
+    const W = container.clientWidth || 520, H = 240;
+    const m = { t: 14, r: 16, b: 28, l: 72 };
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "chart" });
+    container.prepend(svg);
 
-  libelles.forEach((lib, i) => {
-    const gy = m.t + i * groupe;
-    const t = el("text", { x: m.l - 8, y: gy + groupe / 2, class: "tick cat", "text-anchor": "end" }, svg);
-    t.textContent = lib.length > 34 ? `${lib.slice(0, 33)}…` : lib;
-    series.forEach((s, j) => {
-      const v = s.valeurs[i];
-      const by = gy + 4 + j * (bar + gap);
-      el("rect", { x: m.l, y: by, width: Math.max(w(v), 1), height: bar, rx: 2, class: `bar ${s.cls}` }, svg);
-      const hit = el("rect", { x: 0, y: by - 1, width: W, height: bar + 2, fill: "transparent" }, svg);
-      hit.addEventListener("mousemove", (ev) => {
-        const r = svg.getBoundingClientRect();
-        tip.hidden = false;
-        tip.innerHTML = `<strong>${lib}</strong><div><i class="key ${s.cls}"></i>${s.nom} : <b>${formatEuros(v)}</b></div>`;
-        tip.style.left = `${Math.min(ev.clientX - r.left + 12, r.width - tip.offsetWidth - 4)}px`;
-        tip.style.top = `${ev.clientY - r.top + 12}px`;
-      });
-      hit.addEventListener("mouseleave", () => { tip.hidden = true; });
+    const vals = series.flatMap((s) => s.valeurs).filter((v) => v !== null);
+    if (zero) vals.push(0);
+    const ticks = niceTicks(Math.min(...vals), Math.max(...vals));
+    const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+    const x = (i) => m.l + (annees.length === 1 ? 0 : (i * (W - m.l - m.r)) / (annees.length - 1));
+    const y = (v) => m.t + ((y1 - v) * (H - m.t - m.b)) / (y1 - y0);
+
+    for (const t of ticks) {
+      el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: t === 0 ? "axis-zero" : "grid" }, svg);
+      el("text", { x: m.l - 8, y: y(t) + 4, class: "tick", "text-anchor": "end" }, svg).textContent = formatEuros(t);
+    }
+    annees.forEach((a, i) => {
+      el("text", { x: x(i), y: H - 8, class: "tick", "text-anchor": "middle" }, svg).textContent = a;
     });
-    // valeur directe de la dernière série seulement (étiquetage sélectif)
-    const last = series[series.length - 1].valeurs[i];
-    el("text", { x: m.l + w(Math.max(...series.map((s) => Math.abs(s.valeurs[i])))) + 6, y: gy + groupe / 2, class: "tick" }, svg).textContent = formatEuros(last);
-  });
-}
+    // zone « projection »
+    if (nReel < annees.length) {
+      el("rect", { x: x(nReel - 1), y: m.t, width: x(annees.length - 1) - x(nReel - 1), height: H - m.t - m.b, class: "proj-zone" }, svg);
+    }
+
+    const labelsY = [];
+    for (const s of series) {
+      const pts = s.valeurs.map((v, i) => (v === null ? null : [x(i), y(v)]));
+      const seg = (from, to) => pts.slice(from, to).filter(Boolean).map((p) => p.join(",")).join(" ");
+      if (nReel > 1) el("polyline", { points: seg(0, nReel), class: `line ${s.cls}` }, svg);
+      el("polyline", { points: seg(nReel - 1, pts.length), class: `line proj ${s.cls}` }, svg);
+      pts.forEach((p, i) => p && el("circle", { cx: p[0], cy: p[1], r: i < nReel ? 4.5 : 3, class: `dot ${s.cls} ${i < nReel ? "reel" : ""}` }, svg));
+      // étiquette directe en bout de courbe
+      const last = pts[pts.length - 1];
+      if (last) labelsY.push({ nom: s.nom, x: last[0], y: last[1] });
+    }
+    // Étiquettes directes placées dans l'ordre vertical des courbes, sans superposition.
+    labelsY.sort((a, b) => a.y - b.y);
+    let prev = -Infinity;
+    labelsY.forEach((l, i) => {
+      let ly = i === 0 ? l.y - 8 : Math.max(l.y + 16, prev + 14);
+      if (labelsY.length > 1 && i === 0 && labelsY[1].y - l.y > 24) ly = l.y - 8;
+      prev = ly;
+      el("text", { x: l.x - 4, y: ly, class: "direct-label", "text-anchor": "end" }, svg).textContent = l.nom;
+    });
+
+    const cross = el("line", { y1: m.t, y2: H - m.b, class: "crosshair", visibility: "hidden" }, svg);
+    const hit = el("rect", { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent" }, svg);
+    const tip = tooltip(container);
+    hit.addEventListener("mousemove", (ev) => {
+      const r = svg.getBoundingClientRect();
+      const px = ((ev.clientX - r.left) * W) / r.width;
+      const i = Math.max(0, Math.min(annees.length - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (annees.length - 1))));
+      cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+      tip.hidden = false;
+      tip.innerHTML = `<strong>${annees[i]}</strong> <span class="badge ${i < nReel ? "reel" : "proj"}">${i < nReel ? "réel" : "projection"}</span>` +
+        series.map((s) => `<div><i class="key ${s.cls}"></i>${s.nom} : <b>${formatEuros(s.valeurs[i])}</b></div>`).join("");
+      const left = (x(i) / W) * r.width;
+      tip.style.left = `${Math.min(left + 12, r.width - tip.offsetWidth - 4)}px`;
+      tip.style.top = "8px";
+    });
+    hit.addEventListener("mouseleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+  }
+
+  /**
+   * Barres horizontales groupées (une ligne par poste, une barre par série).
+   * @param {{libelles:string[], series:{nom:string, cls:string, valeurs:number[]}[]}} opts
+   */
+  function barChart(container, { libelles, series }) {
+    container.querySelector("svg")?.remove();
+    const W = container.clientWidth || 520;
+    const bar = 9, gap = 2, groupe = series.length * (bar + gap) + 14;
+    const m = { t: 6, r: 80, b: 6, l: 220 };
+    const H = m.t + m.b + libelles.length * groupe;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "chart" });
+    container.prepend(svg);
+    const max = Math.max(...series.flatMap((s) => s.valeurs.map(Math.abs)), 1);
+    const w = (v) => (Math.abs(v) * (W - m.l - m.r)) / max;
+    const tip = tooltip(container);
+
+    libelles.forEach((lib, i) => {
+      const gy = m.t + i * groupe;
+      const t = el("text", { x: m.l - 8, y: gy + groupe / 2, class: "tick cat", "text-anchor": "end" }, svg);
+      t.textContent = lib.length > 34 ? `${lib.slice(0, 33)}…` : lib;
+      series.forEach((s, j) => {
+        const v = s.valeurs[i];
+        const by = gy + 4 + j * (bar + gap);
+        el("rect", { x: m.l, y: by, width: Math.max(w(v), 1), height: bar, rx: 2, class: `bar ${s.cls}` }, svg);
+        const hit = el("rect", { x: 0, y: by - 1, width: W, height: bar + 2, fill: "transparent" }, svg);
+        hit.addEventListener("mousemove", (ev) => {
+          const r = svg.getBoundingClientRect();
+          tip.hidden = false;
+          tip.innerHTML = `<strong>${lib}</strong><div><i class="key ${s.cls}"></i>${s.nom} : <b>${formatEuros(v)}</b></div>`;
+          tip.style.left = `${Math.min(ev.clientX - r.left + 12, r.width - tip.offsetWidth - 4)}px`;
+          tip.style.top = `${ev.clientY - r.top + 12}px`;
+        });
+        hit.addEventListener("mouseleave", () => { tip.hidden = true; });
+      });
+      // valeur directe de la dernière série seulement (étiquetage sélectif)
+      const last = series[series.length - 1].valeurs[i];
+      el("text", { x: m.l + w(Math.max(...series.map((s) => Math.abs(s.valeurs[i])))) + 6, y: gy + groupe / 2, class: "tick" }, svg).textContent = formatEuros(last);
+    });
+  }
+
+  globalThis.FinsimCharts = { formatEuros, lineChart, barChart };
+})();
