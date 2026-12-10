@@ -1,0 +1,69 @@
+# Déclaration des sources de données.
+# Ajouter ou mettre à jour un identifiant ici suffit : la logique d'ingestion ne change pas.
+# Pour trouver un dataset_id ou un resource_id, voir docs/identifiants.md.
+
+http:
+  timeout_s: 60
+  max_retries: 5          # tentatives supplémentaires après le premier échec
+  backoff_base_s: 1.0     # attente = base * 2^tentative (+ jitter), plafonnée
+  backoff_max_s: 30
+  min_interval_s: 0.25    # rate-limit côté client, par hôte
+  user_agent: "finsim/0.1 (simulateur open data finances publiques)"
+
+sources:
+  # Opendatasoft Explore v2.1 : comptes consolidés OFGL des collectivités
+  ofgl:
+    base_url: https://data.ofgl.fr/api/explore/v2.1
+    # null = tous les budgets (principal + annexes) ; sinon valeur du champ type_de_budget
+    budget_filter: "Budget principal"
+    datasets:
+      commune: ofgl-base-communes        # filtre : insee
+      epci: ofgl-base-gfp                # filtre : siren (groupements à fiscalité propre)
+      departement: ofgl-base-departements  # filtre : dep_code
+      region: ofgl-base-regions          # filtre : reg_code
+
+  # Opendatasoft Explore v2.1 : ministère de l'Économie / DGFiP
+  economie:
+    base_url: https://data.economie.gouv.fr/api/explore/v2.1
+    datasets:
+      # Situation mensuelle budgétaire de l'État (format large : une colonne JJ_MM_AAAA par mois).
+      # La colonne 31_12_AAAA donne l'exécution de l'année AAAA.
+      etat: situations-mensuelles-budgetaires-series-longues
+
+  # API tabulaire data.gouv.fr, avec repli sur le téléchargement du fichier
+  tabular:
+    base_url: https://tabular-api.data.gouv.fr/api
+    download_url: https://www.data.gouv.fr/fr/datasets/r/{resource_id}
+    page_size: 50
+    max_rows_api: 20000   # au-delà, on télécharge le fichier plutôt que de paginer
+    resources:
+      decp:
+        enabled: true
+        # « Données essentielles de la commande publique consolidées », fichier decp.parquet
+        # Jeu : https://www.data.gouv.fr/datasets/608c055b35eb4e6ee20eb325
+        resource_id: 11cea8e8-df3e-4ed1-932b-781e2635e432
+        format: parquet
+        id_column: uid                  # identifiant du marché (dédoublonnage des co-titulaires)
+        buyer_column: acheteur_id       # SIRET de l'acheteur (les 9 premiers chiffres = SIREN)
+        amount_column: montant
+        date_column: dateNotification
+        supplier_column: titulaire_nom
+        cpv_column: codeCPV
+        montant_max: 1000000000         # montants > 1 Md€ écartés (erreurs de saisie fréquentes)
+      subventions:
+        # Exemple désactivé : renseigner un resource_id de « données essentielles des
+        # conventions de subvention » (schéma SCDL) pour l'activer.
+        enabled: false
+        resource_id: null
+        format: csv
+        id_column: null
+        buyer_column: idAttribuant
+        amount_column: montant
+        date_column: dateConvention
+        supplier_column: nomBeneficiaire
+        cpv_column: null
+        montant_max: 1000000000
+
+  # Référentiel géographique (communes, EPCI, départements, régions)
+  geo:
+    base_url: https://geo.api.gouv.fr

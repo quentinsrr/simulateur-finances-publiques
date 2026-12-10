@@ -1,0 +1,45 @@
+# Passage des agrégats sources aux lignes du modèle de simulation.
+# - agregats : libellés sources additionnés (comparaison insensible à la casse et aux apostrophes)
+# - residuel : total source moins les lignes déjà listées (garantit que les lignes somment au total)
+# - indexation : règle d'évolution tendancielle utilisée par le moteur
+#     fiscal     -> PIB nominal x élasticité
+#     inflation  -> inflation
+#     personnel  -> inflation + GVT
+#     dotations  -> indexation des concours de l'État (hypothèse)
+#     constant   -> montant nominal constant
+#     dette      -> charges d'intérêts calculées à partir de la dette
+
+collectivite:
+  dette: ["Encours de dette"]
+  controle_solde: "Capacité ou besoin de financement"
+  lignes:
+    - { code: fiscalite, libelle: "Impôts et taxes", sens: recette, section: fonctionnement, indexation: fiscal, agregats: ["Impôts et taxes"] }
+    - { code: dotations, libelle: "Concours de l'État (DGF…)", sens: recette, section: fonctionnement, indexation: dotations, agregats: ["Concours de l'Etat"] }
+    - { code: subventions_recues, libelle: "Subventions reçues et participations", sens: recette, section: fonctionnement, indexation: inflation, agregats: ["Subventions reçues et participations"] }
+    - { code: autres_recettes_fonct, libelle: "Autres recettes de fonctionnement", sens: recette, section: fonctionnement, indexation: inflation,
+        residuel: { total: ["Recettes de fonctionnement"], moins: [fiscalite, dotations, subventions_recues] } }
+    - { code: recettes_invest, libelle: "Recettes d'investissement (hors emprunts)", sens: recette, section: investissement, indexation: constant, agregats: ["Recettes d'investissement hors emprunts"] }
+    - { code: personnel, libelle: "Frais de personnel", sens: depense, section: fonctionnement, indexation: personnel, agregats: ["Frais de personnel"] }
+    - { code: achats, libelle: "Achats et charges externes", sens: depense, section: fonctionnement, indexation: inflation, agregats: ["Achats et charges externes"] }
+    - { code: interventions, libelle: "Dépenses d'intervention (subventions versées, contingents)", sens: depense, section: fonctionnement, indexation: inflation, agregats: ["Dépenses d'intervention"] }
+    - { code: charges_financieres, libelle: "Charges financières", sens: depense, section: fonctionnement, indexation: dette, agregats: ["Charges financières"] }
+    - { code: autres_depenses_fonct, libelle: "Autres dépenses de fonctionnement", sens: depense, section: fonctionnement, indexation: inflation,
+        residuel: { total: ["Dépenses de fonctionnement"], moins: [personnel, achats, interventions, charges_financieres] } }
+    - { code: investissement, libelle: "Dépenses d'investissement (hors remboursements)", sens: depense, section: investissement, indexation: constant, agregats: ["Dépenses d'investissement hors remb"] }
+
+etat:
+  dette: []   # l'encours n'est pas dans la situation mensuelle : saisissable dans l'interface
+  controle_solde: "Solde budgétaire"
+  lignes:
+    - { code: fiscalite, libelle: "Recettes fiscales nettes", sens: recette, section: fonctionnement, indexation: fiscal, agregats: ["Total recettes fiscales"] }
+    - { code: recettes_non_fiscales, libelle: "Recettes non fiscales", sens: recette, section: fonctionnement, indexation: inflation, agregats: ["Total recettes non fiscales"] }
+    - { code: fonds_concours, libelle: "Fonds de concours et attributions de produits", sens: recette, section: fonctionnement, indexation: constant, agregats: ["Fonds de concours et attribution de produits"] }
+    - { code: soldes_annexes, libelle: "Solde des comptes spéciaux et budgets annexes", sens: recette, section: fonctionnement, indexation: constant, agregats: ["Solde des comptes spéciaux", "Solde des Budgets annexes"] }
+    - { code: personnel, libelle: "Dépenses de personnel", sens: depense, section: fonctionnement, indexation: personnel, agregats: ["Dépenses de personnel"] }
+    - { code: fonctionnement, libelle: "Dépenses de fonctionnement", sens: depense, section: fonctionnement, indexation: inflation, agregats: ["Dépenses de fonctionnement"] }
+    - { code: interventions, libelle: "Dépenses d'intervention", sens: depense, section: fonctionnement, indexation: inflation, agregats: ["Dépenses d'intervention"] }
+    - { code: charges_financieres, libelle: "Charges de la dette", sens: depense, section: fonctionnement, indexation: dette, agregats: ["Charges de la dette de l'Etat"] }
+    - { code: investissement, libelle: "Dépenses d'investissement", sens: depense, section: investissement, indexation: constant, agregats: ["Dépenses d'investissement"] }
+    - { code: autres_depenses, libelle: "Pouvoirs publics et opérations financières", sens: depense, section: fonctionnement, indexation: inflation, agregats: ["Dotation des pouvoirs publics", "Dépenses d'opérations financières"] }
+    - { code: psr_collectivites, libelle: "Prélèvements sur recettes – collectivités", sens: depense, section: fonctionnement, indexation: dotations, agregats: ["PSR au profit des collectivités territoriales"] }
+    - { code: psr_ue, libelle: "Prélèvement sur recettes – Union européenne", sens: depense, section: fonctionnement, indexation: inflation, agregats: ["PSR au profit de l'Union européenne"] }

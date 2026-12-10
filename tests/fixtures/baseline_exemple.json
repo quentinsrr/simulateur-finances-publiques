@@ -1,0 +1,93 @@
+{
+ "lignes": [
+  {
+   "code": "fiscalite",
+   "libelle": "Impôts et taxes",
+   "sens": "recette",
+   "section": "fonctionnement",
+   "indexation": "fiscal",
+   "montant": 32147074.99
+  },
+  {
+   "code": "dotations",
+   "libelle": "Concours de l'État (DGF…)",
+   "sens": "recette",
+   "section": "fonctionnement",
+   "indexation": "dotations",
+   "montant": 5627899.15
+  },
+  {
+   "code": "subventions_recues",
+   "libelle": "Subventions reçues et participations",
+   "sens": "recette",
+   "section": "fonctionnement",
+   "indexation": "inflation",
+   "montant": 15665692.78
+  },
+  {
+   "code": "autres_recettes_fonct",
+   "libelle": "Autres recettes de fonctionnement",
+   "sens": "recette",
+   "section": "fonctionnement",
+   "indexation": "inflation",
+   "montant": 9280095.11
+  },
+  {
+   "code": "recettes_invest",
+   "libelle": "Recettes d'investissement (hors emprunts)",
+   "sens": "recette",
+   "section": "investissement",
+   "indexation": "constant",
+   "montant": 10216591.42
+  },
+  {
+   "code": "personnel",
+   "libelle": "Frais de personnel",
+   "sens": "depense",
+   "section": "fonctionnement",
+   "indexation": "personnel",
+   "montant": 29660222.82
+  },
+  {
+   "code": "achats",
+   "libelle": "Achats et charges externes",
+   "sens": "depense",
+   "section": "fonctionnement",
+   "indexation": "inflation",
+   "montant": 12567718.05
+  },
+  {
+   "code": "interventions",
+   "libelle": "Dépenses d'intervention (subventions versées, contingents)",
+   "sens": "depense",
+   "section": "fonctionnement",
+   "indexation": "inflation",
+   "montant": 6829267.6
+  },
+  {
+   "code": "charges_financieres",
+   "libelle": "Charges financières",
+   "sens": "depense",
+   "section": "fonctionnement",
+   "indexation": "dette",
+   "montant": 614761.55
+  },
+  {
+   "code": "autres_depenses_fonct",
+   "libelle": "Autres dépenses de fonctionnement",
+   "sens": "depense",
+   "section": "fonctionnement",
+   "indexation": "inflation",
+   "montant": 1213386.86
+  },
+  {
+   "code": "investissement",
+   "libelle": "Dépenses d'investissement (hors remboursements)",
+   "sens": "depense",
+   "section": "investissement",
+   "indexation": "constant",
+   "montant": 20336352.86
+  }
+ ],
+ "encours_dette": 29978915.29
+}

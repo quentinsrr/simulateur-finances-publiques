@@ -1,0 +1,16 @@
+# Périmètres pré-calculés pour le frontend statique.
+# type : etat | commune (code INSEE) | epci (SIREN) | departement (code) | region (code)
+#        | bloc_communal (SIREN de l'EPCI : EPCI + ses communes membres, sommés)
+# Les libellés et populations sont résolus via geo.api.gouv.fr.
+
+annees: [2019, 2020, 2021, 2022, 2023, 2024]
+
+perimetres:
+  - { type: etat, code: FR }
+  - { type: epci, code: "200011773" }          # CA Annemasse-Les Voirons-Agglomération
+  - { type: bloc_communal, code: "200011773" }
+  - { type: commune, code: "74012" }           # Annemasse
+  - { type: epci, code: "243300316" }          # Bordeaux Métropole
+  - { type: commune, code: "33063" }           # Bordeaux
+  - { type: departement, code: "33" }          # Gironde
+  - { type: region, code: "75" }               # Nouvelle-Aquitaine

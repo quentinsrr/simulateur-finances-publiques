@@ -1,0 +1,166 @@
+"""Chargement et validation de la configuration déclarative (config/*.yml).
+
+Toute erreur de configuration (champ manquant, valeur hors domaine) est signalée au
+chargement, avant le premier appel réseau.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+ROOT = Path(__file__).resolve().parents[2]
+CONFIG_DIR = ROOT / "config"
+
+PerimetreType = Literal["etat", "commune", "epci", "departement", "region", "bloc_communal"]
+Indexation = Literal["fiscal", "inflation", "personnel", "dotations", "constant", "dette"]
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+# --- sources.yml -----------------------------------------------------------------------
+
+
+class HttpSettings(_Strict):
+    timeout_s: float = 60
+    max_retries: int = Field(5, ge=0, le=10)
+    backoff_base_s: float = Field(1.0, ge=0)
+    backoff_max_s: float = Field(30, ge=0)
+    min_interval_s: float = Field(0.25, ge=0)
+    user_agent: str = "finsim/0.1"
+
+
+class OfglSource(_Strict):
+    base_url: str
+    budget_filter: str | None = "Budget principal"
+    datasets: dict[Literal["commune", "epci", "departement", "region"], str]
+
+
+class EconomieSource(_Strict):
+    base_url: str
+    datasets: dict[str, str]
+
+
+class TabularResource(_Strict):
+    enabled: bool = True
+    resource_id: str | None
+    format: Literal["csv", "parquet", "csv.gz"] = "csv"
+    id_column: str | None = None
+    buyer_column: str
+    amount_column: str
+    date_column: str
+    supplier_column: str
+    cpv_column: str | None = None
+    montant_max: float = 1e9
+
+    @model_validator(mode="after")
+    def _id_si_actif(self) -> TabularResource:
+        if self.enabled and not self.resource_id:
+            raise ValueError("une ressource active (enabled: true) doit avoir un resource_id")
+        return self
+
+
+class TabularSource(_Strict):
+    base_url: str
+    download_url: str
+    page_size: int = Field(50, ge=1, le=200)
+    max_rows_api: int = Field(20000, ge=1)
+    resources: dict[str, TabularResource]
+
+
+class GeoSource(_Strict):
+    base_url: str
+
+
+class Sources(_Strict):
+    ofgl: OfglSource
+    economie: EconomieSource
+    tabular: TabularSource
+    geo: GeoSource
+
+
+class SourcesConfig(_Strict):
+    http: HttpSettings = HttpSettings()
+    sources: Sources
+
+
+# --- perimetres.yml --------------------------------------------------------------------
+
+
+class PerimetreConfig(_Strict):
+    type: PerimetreType
+    code: str = Field(pattern=r"^[0-9A-Z]{2,14}$")  # filtre aussi toute injection ODSQL
+
+    @property
+    def id(self) -> str:
+        return f"{self.type}-{self.code}"
+
+
+class PerimetresConfig(_Strict):
+    annees: list[int] = Field(min_length=1)
+    perimetres: list[PerimetreConfig] = Field(min_length=1)
+
+
+# --- mapping.yml -----------------------------------------------------------------------
+
+
+class Residuel(_Strict):
+    total: list[str]
+    moins: list[str]
+
+
+class LigneMapping(_Strict):
+    code: str
+    libelle: str
+    sens: Literal["recette", "depense"]
+    section: Literal["fonctionnement", "investissement"]
+    indexation: Indexation
+    agregats: list[str] = []
+    residuel: Residuel | None = None
+
+    @model_validator(mode="after")
+    def _une_regle(self) -> LigneMapping:
+        if bool(self.agregats) == bool(self.residuel):
+            raise ValueError(f"ligne {self.code} : indiquer soit agregats, soit residuel")
+        return self
+
+
+class FamilleMapping(_Strict):
+    dette: list[str] = []
+    controle_solde: str | None = None
+    lignes: list[LigneMapping]
+
+
+class MappingConfig(_Strict):
+    collectivite: FamilleMapping
+    etat: FamilleMapping
+
+
+# --- chargement ------------------------------------------------------------------------
+
+
+def _read_yaml(path: Path) -> Any:
+    with path.open(encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
+
+
+def load_sources(path: Path | None = None) -> SourcesConfig:
+    return SourcesConfig.model_validate(_read_yaml(path or CONFIG_DIR / "sources.yml"))
+
+
+def load_perimetres(path: Path | None = None) -> PerimetresConfig:
+    return PerimetresConfig.model_validate(_read_yaml(path or CONFIG_DIR / "perimetres.yml"))
+
+
+def load_mapping(path: Path | None = None) -> MappingConfig:
+    return MappingConfig.model_validate(_read_yaml(path or CONFIG_DIR / "mapping.yml"))
+
+
+def load_presets(path: Path | None = None) -> dict[str, dict[str, Any]]:
+    """Les presets sont validés par le moteur (Hypotheses) au moment de leur application."""
+    return _read_yaml(path or CONFIG_DIR / "presets.yml")["presets"]

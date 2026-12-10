@@ -1,0 +1,78 @@
+# Trouver un `dataset_id` ou un `resource_id`
+
+Tous les identifiants se déclarent dans [`config/sources.yml`](../config/sources.yml) ; les
+entités à pré-calculer dans [`config/perimetres.yml`](../config/perimetres.yml). Aucune
+modification de code n'est nécessaire.
+
+## Opendatasoft : OFGL et data.economie.gouv.fr (`dataset_id`)
+
+Les deux portails tournent sous Opendatasoft (Explore API v2.1).
+
+1. Ouvrir le jeu sur le portail, par exemple `https://data.ofgl.fr/explore/dataset/ofgl-base-gfp/`.
+2. Le `dataset_id` est le segment après `/dataset/` : `ofgl-base-gfp`.
+3. Ou via l'API de catalogue :
+
+```bash
+# Rechercher dans le catalogue
+curl "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets?where=search(%22situation%20mensuelle%22)&select=dataset_id&limit=10"
+# Voir les champs d'un jeu
+curl "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-gfp/records?limit=1"
+# Lister les agrégats disponibles (utile pour config/mapping.yml)
+curl "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-gfp/records?select=agregat&group_by=agregat&limit=100"
+```
+
+Jeux OFGL utilisés : `ofgl-base-communes` (filtre `insee`), `ofgl-base-gfp` (filtre `siren`),
+`ofgl-base-departements` (filtre `dep_code`), `ofgl-base-regions` (filtre `reg_code`).
+
+## data.gouv.fr (`resource_id`)
+
+Un **jeu** (dataset) contient plusieurs **ressources** (fichiers). L'API tabulaire et le
+téléchargement direct se font par ressource.
+
+1. Sur la page du jeu, onglet « Fichiers » : chaque fichier a un menu « Copier le lien » de la
+   forme `https://www.data.gouv.fr/fr/datasets/r/<resource_id>`.
+2. Ou via l'API :
+
+```bash
+curl "https://www.data.gouv.fr/api/1/datasets/608c055b35eb4e6ee20eb325/" \
+  | python3 -c "import json,sys;[print(r['id'],r['format'],r['title']) for r in json.load(sys.stdin)['resources']]"
+```
+
+3. Vérifier si la ressource est indexée par l'API tabulaire :
+
+```bash
+curl "https://tabular-api.data.gouv.fr/api/resources/<resource_id>/data/?page_size=1"
+# 404 ou erreur « Database error » => non indexée : le pipeline basculera seul sur le téléchargement
+curl "https://tabular-api.data.gouv.fr/api/resources/<resource_id>/profile/"   # colonnes et types
+```
+
+Pour une ressource, renseigner aussi les noms de colonnes (`buyer_column`, `amount_column`,
+`date_column`, `supplier_column`, `id_column`) tels qu'ils apparaissent dans le profil.
+
+### Activer les subventions
+
+L'entrée `subventions` de `sources.yml` est désactivée par défaut, car il n'existe pas de fichier
+national consolidé. Pour l'activer, chercher un jeu au schéma SCDL « Subventions » publié par la
+collectivité (recherche data.gouv.fr : `subventions schema scdl`), copier le `resource_id` du CSV,
+puis passer `enabled: true`. Colonnes SCDL : `idAttribuant` (SIRET), `montant`, `dateConvention`,
+`nomBeneficiaire`.
+
+> Le pipeline n'exploite aujourd'hui que la ressource `decp`. Brancher `subventions` demande
+> d'appeler `ingerer_commande_publique` avec cette ressource (même agrégation) et de l'afficher.
+
+## geo.api.gouv.fr
+
+Pas d'identifiant à configurer. Codes acceptés dans `perimetres.yml` :
+
+| type | code | exemple |
+|---|---|---|
+| `commune` | code INSEE (pas le code postal) | `74012` |
+| `epci`, `bloc_communal` | SIREN de l'EPCI | `200011773` |
+| `departement` | code département | `33`, `2A` |
+| `region` | code région | `75` |
+| `etat` | `FR` | `FR` |
+
+```bash
+curl "https://geo.api.gouv.fr/communes?nom=Annemasse&fields=code,siren,codeEpci"
+curl "https://geo.api.gouv.fr/epcis?nom=Bordeaux&fields=code,nom"
+```

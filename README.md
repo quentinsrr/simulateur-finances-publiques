@@ -1,0 +1,169 @@
+# Simulateur de finances publiques
+
+Application web qui part des **comptes exécutés** publiés en open data (État, régions,
+départements, EPCI, communes) et projette recettes, dépenses, solde et dette selon des
+**hypothèses explicites** : leviers par poste, hypothèses macroéconomiques et presets.
+Chaque valeur affichée est marquée **réelle** (année de base, source publique) ou
+**projection** (calcul du moteur).
+
+- Pipeline Python : connecteurs OFGL, data.economie.gouv.fr, API tabulaire data.gouv.fr
+  (avec repli sur le téléchargement) et geo.api.gouv.fr ; stockage Parquet partitionné + DuckDB.
+- Moteur de simulation : fonctions pures en Python, portées à l'identique en JavaScript ;
+  la parité est vérifiée en CI.
+- Frontend statique (HTML + JS natif, sans build ni dépendance) publié sur GitHub Pages ; il
+  consomme des JSON pré-agrégés que GitHub Actions rafraîchit chaque semaine.
+
+## Arborescence
+
+```
+.
+├── config/
+│   ├── sources.yml        # URLs, dataset_id / resource_id, réglages HTTP (retries, rate-limit)
+│   ├── perimetres.yml     # entités et années pré-calculées
+│   ├── mapping.yml        # agrégats sources -> lignes du modèle (+ règle d'indexation)
+│   └── presets.yml        # profils de simulation
+├── src/finsim/
+│   ├── config.py          # chargement + validation Pydantic de config/*.yml
+│   ├── http.py            # client HTTP : retries exponentiels, Retry-After, rate-limit, ETag
+│   ├── log.py             # logs JSON structurés
+│   ├── models.py          # schémas Pydantic des enregistrements entrants
+│   ├── connectors/
+│   │   ├── ods.py         # Opendatasoft Explore v2.1 générique (pagination, repli /exports)
+│   │   ├── ofgl.py        # comptes consolidés des collectivités (agrégation côté serveur)
+│   │   ├── economie.py    # exécution budgétaire de l'État (format large -> long)
+│   │   ├── tabular.py     # API tabulaire data.gouv.fr + repli téléchargement -> DuckDB
+│   │   └── geo.py         # référentiel communes / EPCI / départements / régions
+│   ├── referentiel.py     # périmètre configuré -> entité résolue (SIREN, membres, population)
+│   ├── transform/baseline.py  # agrégats réels -> situation de départ + contrôle de cohérence
+│   ├── storage/lake.py    # Parquet partitionné (remplacement par partition) + vues DuckDB
+│   ├── simulation/engine.py   # moteur pur et déterministe
+│   ├── pipeline.py        # jobs ingest / export
+│   └── cli.py             # commande `finsim`
+├── tests/                 # pytest + respx (aucun appel réseau), fixtures, cas de référence
+├── web/                   # site statique (GitHub Pages)
+│   ├── index.html, css/, js/{app,engine,charts}.js
+│   ├── data/              # JSON générés par `finsim export` (versionnés)
+│   └── tests/engine.test.mjs  # parité JS / Python
+├── docs/identifiants.md   # trouver un dataset_id / resource_id
+└── .github/workflows/     # ci.yml, refresh-data.yml, pages.yml
+```
+
+## Choix techniques
+
+| Sujet | Choix | Pourquoi |
+|---|---|---|
+| Ingestion | `httpx` synchrone + retries maison | Quelques dizaines de requêtes par run : l'asynchrone n'apporterait rien et le rate-limit est plus simple à respecter en séquentiel. |
+| Volume | Agrégation **côté serveur** sur OFGL (`group_by=year(exer),agregat`) | ~300 lignes par entité au lieu de dizaines de milliers. |
+| Gros fichiers | Repli téléchargement + filtrage DuckDB | `decp.parquet` (≈ 280 Mo) n'est pas indexé par l'API tabulaire ; DuckDB le filtre en une seconde. ETag : pas de re-téléchargement si le fichier n'a pas changé. |
+| Stockage | Parquet partitionné par périmètre + vues DuckDB | Idempotence par remplacement de partition, requêtes SQL sans serveur. |
+| Validation | Pydantic aux frontières (config, réponses API, hypothèses) | Une API qui change de schéma échoue tôt et explicitement. |
+| Simulation | Fonctions pures, Python **et** JS | Le JS permet un site 100 % statique et des curseurs instantanés ; le Python sert aux tests, à la CLI et aux cas de référence. Un test croisé garantit que les deux donnent les mêmes résultats. |
+| UI | HTML/JS natif, graphiques SVG maison | Pas de build, pas de CDN, compatible GitHub Pages. Streamlit écarté : il exige un serveur Python, incompatible avec Pages. Une migration vers React/Vite reste possible : `engine.js` est un module ES autonome. |
+
+## Installation
+
+Python ≥ 3.11 et Node ≥ 20 (Node ne sert qu'au test de parité).
+
+```bash
+# au choix : micromamba
+micromamba create -n finpub -c conda-forge python=3.12 pip
+micromamba activate finpub
+# ou : uv venv && source .venv/bin/activate
+
+pip install -e ".[dev]"
+```
+
+## Utilisation
+
+```bash
+finsim all                      # ingestion de tous les périmètres + export vers web/data
+finsim all --sans-decp          # idem, sans la commande publique (évite ~280 Mo)
+finsim ingest --perimetre epci-200011773 --sans-decp   # un seul périmètre
+finsim export                   # lac -> web/data, sans réseau
+finsim simuler epci-243300316 --preset relance_investissement --horizon 6
+
+# servir le frontend en local
+python -m http.server 8000 --directory web    # puis http://127.0.0.1:8000
+```
+
+Les logs sont en JSON sur stderr (`finsim all 2>&1 | jq .`). La base analytique est dans
+`data/finsim.duckdb` (vues `faits`, `perimetres`, `commande_publique`) :
+
+```bash
+duckdb data/finsim.duckdb "SELECT perimetre, annee, agregat, montant FROM faits WHERE agregat ILIKE 'encours%' ORDER BY 1, 2"
+```
+
+## Configuration
+
+- **Ajouter une entité** : une ligne dans `config/perimetres.yml`
+  (`{ type: commune, code: "69123" }`), puis `finsim all`.
+- **Changer ou ajouter une source** : modifier `config/sources.yml`. La méthode pour trouver les
+  identifiants est dans [docs/identifiants.md](docs/identifiants.md).
+- **Changer la ventilation des postes** : `config/mapping.yml`. Une ligne additionne des agrégats
+  sources (`agregats`) ou prend un reste (`residuel`), ce qui garantit que les lignes somment au
+  total publié. L'export recalcule le solde et le compare au solde publié par la source
+  (`controle.ecart`, visible dans l'interface).
+- **Ajouter un preset** : `config/presets.yml`, puis `finsim export` (et `finsim golden` pour
+  l'inclure dans les tests de parité).
+
+## Règles du moteur
+
+Pour l'année de base, ce sont les comptes réels. Pour chaque année projetée :
+
+- niveau tendanciel d'une ligne : `N_t = N_{t-1} × (1 + indexation + croissance supplémentaire)` ;
+  - `fiscal` : (1 + inflation) × (1 + croissance en volume × élasticité) − 1 ;
+  - `personnel` : inflation + GVT ;
+  - `inflation` : inflation ;
+  - `dotations` : indexation des concours de l'État ;
+  - `constant` : 0 ;
+- montant projeté : `N_t × (1 + choc)`, le choc étant une variation de niveau permanente ;
+- charges d'intérêts : montant réel × (1 + choc) + taux marginal × (dette − dette initiale) ;
+- solde = recettes − dépenses (hors emprunts et remboursements) ;
+- dette_t = dette_{t−1} − solde_t (fonds de roulement constant).
+
+La « référence » utilise les hypothèses par défaut ; le « scénario » utilise les réglages de
+l'utilisateur. Toutes les hypothèses sont rappelées sous les graphiques.
+
+**Limites connues** : pas d'effet de comportement ni de bouclage macroéconomique ; un bloc
+communal additionne l'EPCI et ses communes sans neutraliser les flux croisés ; l'encours de
+dette de l'État n'est pas dans la source utilisée (il est saisissable dans l'interface, sinon la
+dette affichée est la dette additionnelle) ; une année de base atypique (pic d'investissement)
+est prolongée telle quelle ; les montants DECP sont déclaratifs (plafonds d'accords-cadres) ;
+la commande publique n'est pas rattachée aux départements et aux régions (geo.api ne fournit
+pas leur SIREN).
+
+## Tests
+
+```bash
+pytest                                   # 35 tests, tous hors réseau (respx)
+ruff check src tests
+node --test web/tests/engine.test.mjs    # parité du moteur JS avec les cas Python
+finsim golden                            # régénère tests/fixtures/golden.json après un
+                                         # changement volontaire des règles du moteur
+```
+
+Les tests couvrent les retries (503, 429 + Retry-After, timeouts), l'absence de retry sur
+une erreur 4xx, le rate-limit, le téléchargement atomique avec revalidation ETag, la pagination
+Opendatasoft et le repli sur `/exports`, la validation des réponses, le repli de l'API tabulaire
+(ressource non indexée ou trop volumineuse), la résolution des périmètres, les résidus du
+mapping, l'idempotence des partitions, les identités comptables du moteur et un parcours
+ingestion + export de bout en bout.
+
+## Déploiement sur GitHub
+
+1. Créer le dépôt et pousser :
+   ```bash
+   git remote add origin git@github.com:<compte>/simulateur-finances-publiques.git
+   git push -u origin main
+   ```
+2. **Settings → Pages → Build and deployment → Source : GitHub Actions.**
+3. **Settings → Actions → General → Workflow permissions : Read and write** (nécessaire pour que
+   `refresh-data.yml` commite les JSON rafraîchis).
+4. Workflows :
+   - `ci.yml` : lint, tests Python et parité JS à chaque push ou PR ;
+   - `refresh-data.yml` : chaque lundi (ou à la main, onglet Actions) : tests, `finsim all`,
+     puis commit de `web/data` si les données ont changé ;
+   - `pages.yml` : publie `web/` à chaque modification, et après chaque rafraîchissement réussi.
+
+Données : Licence Ouverte 2.0 (Etalab). Sources : OFGL, DGFiP / data.economie.gouv.fr,
+data.gouv.fr (DECP consolidées), API Découpage administratif.
