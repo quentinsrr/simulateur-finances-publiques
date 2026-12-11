@@ -63,10 +63,26 @@
   const eur = (v) => `${nf(v, 0)} €`;
   const params = new URLSearchParams(location.search);
 
+  // Foyer fiscal : barème de l'impôt sur le revenu (quotient familial, décote…)
+  function foyer() {
+    const f = {
+      "impôt . méthode de calcul": "'barème standard'",
+      "impôt . foyer fiscal . situation de famille": `'${$("famille").value}'`,
+      "impôt . foyer fiscal . enfants à charge": String(Math.max(0, +$("enfants").value || 0)),
+    };
+    const autres = Math.max(0, +$("autres").value || 0);
+    if (autres) f["impôt . foyer fiscal . revenu imposable . autres revenus imposables"] = `${autres} €/an`;
+    return f;
+  }
+
   function situation(st, montant, saisie, effectif, charges) {
+    return { ...foyer(), ...situationStatut(st, montant, saisie, effectif, charges) };
+  }
+
+  function situationStatut(st, montant, saisie, effectif, charges) {
     if (st.type === "salarie" || st.type === "sas") {
       const base = st.type === "sas" ? { "entreprise . catégorie juridique": "'SAS'" }
-        : { "salarié . contrat . statut cadre": st.cadre, "entreprise . salariés . effectif": String(effectif) };
+        : { dirigeant: "non", "salarié . contrat . statut cadre": st.cadre, "entreprise . salariés . effectif": String(effectif) };
       const cle = { brut: "salarié . contrat . salaire brut", cout: "salarié . coût total employeur", net: "salarié . rémunération . net . à payer avant impôt" }[saisie];
       return { ...base, [cle]: `${montant} €/an` };
     }
@@ -81,28 +97,28 @@
   async function calculer(st, montant, saisie = "brut", effectif = 20, charges = 0) {
     const sit = situation(st, montant, saisie, effectif, charges);
     if (st.type === "salarie" || st.type === "sas") {
-      const regles = [...LIGNES_SAL.map((l) => l[0]), `${S}exonérations . employeur`, "salarié . coût total employeur", "salarié . contrat . salaire brut", "salarié . rémunération . net . à payer avant impôt"];
+      const regles = [...LIGNES_SAL.map((l) => l[0]), `${S}exonérations . employeur`, "salarié . coût total employeur", "salarié . contrat . salaire brut", "salarié . rémunération . net . à payer avant impôt", "impôt . montant", "impôt . taux d'imposition", "impôt . foyer fiscal . nombre de parts"];
       const v = await evaluer(sit, regles);
       return {
         cout: v["salarié . coût total employeur"], brut: v["salarié . contrat . salaire brut"], net: v["salarié . rémunération . net . à payer avant impôt"],
-        allegements: v[`${S}exonérations . employeur`],
+        allegements: v[`${S}exonérations . employeur`], ir: v["impôt . montant"], tauxIR: v["impôt . taux d'imposition"], parts: v["impôt . foyer fiscal . nombre de parts"], 
         lignes: LIGNES_SAL.map(([k, b, c]) => ({ lib: LIB_SAL[k], branche: b, cote: c, v: v[k] })).filter((l) => l.v > 0.5),
       };
     }
     if (st.type === "ei") {
-      const regles = [...LIGNES_EI.map((l) => l[0]), `${I.slice(0, -3)}`, "dirigeant . rémunération . net", "dirigeant . rémunération . totale"];
+      const regles = [...LIGNES_EI.map((l) => l[0]), `${I.slice(0, -3)}`, "dirigeant . rémunération . net", "dirigeant . rémunération . totale", "impôt . montant", "impôt . taux d'imposition", "impôt . foyer fiscal . nombre de parts"];
       const v = await evaluer(sit, regles);
       return {
-        cout: v["dirigeant . rémunération . totale"], brut: null, net: v["dirigeant . rémunération . net"], allegements: 0, ca: montant, charges,
+        ir: v["impôt . montant"], tauxIR: v["impôt . taux d'imposition"], parts: v["impôt . foyer fiscal . nombre de parts"], cout: v["dirigeant . rémunération . totale"], brut: null, net: v["dirigeant . rémunération . net"], allegements: 0, ca: montant, charges,
         lignes: LIGNES_EI.map(([k, b, lib]) => ({ lib, branche: b, cote: "ind", v: v[k] })).filter((l) => l.v > 0.5),
       };
     }
-    const regles = [...LIGNES_MICRO.map((l) => l[0]), AE, "dirigeant . rémunération . net"];
+    const regles = [...LIGNES_MICRO.map((l) => l[0]), AE, "dirigeant . rémunération . net", "impôt . montant", "impôt . taux d'imposition", "impôt . foyer fiscal . nombre de parts"];
     const v = await evaluer(sit, regles);
     const lignes = LIGNES_MICRO.map(([k, b, lib]) => ({ lib, branche: b, cote: "ind", v: v[k] }));
     const reste = v[AE] - lignes.reduce((t, l) => t + l.v, 0); // CFP, taxes pour frais de chambre
     if (reste > 0.5) lignes.push({ lib: "Formation (CFP) et frais de chambre consulaire", branche: "autres", cote: "ind", v: reste });
-    return { cout: montant, brut: null, net: montant - v[AE], allegements: 0, ca: montant, lignes: lignes.filter((l) => l.v > 0.5) };
+    return { ir: v["impôt . montant"], tauxIR: v["impôt . taux d'imposition"], parts: v["impôt . foyer fiscal . nombre de parts"], cout: montant, brut: null, net: montant - v[AE], allegements: 0, ca: montant, lignes: lignes.filter((l) => l.v > 0.5) };
   }
 
   function rendre(st, r) {
@@ -115,15 +131,19 @@
     }
     const salarie = st.type === "salarie" || st.type === "sas";
     const libCout = salarie ? "Superbrut (coût total employeur)" : st.type === "micro" ? "Chiffre d'affaires" : "Revenu avant cotisations (bénéfice)";
+    const apres = r.net - r.ir;
     $("kpis").innerHTML = [
       [libCout, eur(r.cout), `${eur(r.cout / 12)} par mois`],
       salarie ? ["Salaire brut", eur(r.brut), `${eur(r.brut / 12)} par mois`] : ["Cotisations et contributions", eur(total), `${eur(total / 12)} par mois`],
-      ["Revenu net avant impôt", eur(r.net), `${eur(r.net / 12)} par mois`],
-      ["Taux de prélèvement social", `${nf((total / r.cout) * 100, 1)} %`, `du ${salarie ? "superbrut" : st.type === "micro" ? "chiffre d'affaires" : "revenu avant cotisations"} · ${nf((r.net / r.cout) * 100, 1)} % vous reviennent`],
+      ["Net avant impôt", eur(r.net), `${eur(r.net / 12)} par mois`],
+      ["Impôt sur le revenu", eur(r.ir), `taux moyen ${nf(r.tauxIR, 1)} % · ${nf(r.parts, 1)} part${r.parts > 1 ? "s" : ""}`],
+      ["Net après impôt", eur(apres), `${eur(apres / 12)} par mois`],
+      ["Prélèvements totaux", `${nf(((r.cout - apres) / r.cout) * 100, 1)} %`, `cotisations ${nf((total / r.cout) * 100, 1)} % + impôt ${nf((r.ir / r.cout) * 100, 1)} % · ${nf((apres / r.cout) * 100, 1)} % vous reviennent`],
     ].map(([t, x, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${x}</div><div class="kpi-n">${n}</div></div>`).join("");
 
-    const nodes = [{ id: "cout", label: libCout, col: 0, cls: "c1" }, { id: "net", label: "Revenu net", col: 1, cls: "dep" }];
-    const links = [{ source: "cout", target: "net", value: r.net, cls: "dep2" }];
+    const nodes = [{ id: "cout", label: libCout, col: 0, cls: "c1" }, { id: "net", label: "Net après impôt", col: 1, cls: "dep" }];
+    const links = [{ source: "cout", target: "net", value: apres, cls: "dep2" }];
+    if (r.ir > 0.5) { nodes.push({ id: "ir", label: "Impôt sur le revenu", col: 1, cls: "c2" }); links.push({ source: "cout", target: "ir", value: r.ir, cls: "c2" }); }
     for (const [b, lib, cls] of BRANCHES) {
       if (parBranche[b] > 0.5) { nodes.push({ id: b, label: lib, col: 1, cls }); links.push({ source: "cout", target: b, value: parBranche[b], cls }); }
     }
@@ -160,7 +180,7 @@
     $("bloc-saisie").hidden = !salarie; $("bloc-effectif").hidden = st.type !== "salarie"; $("bloc-charges").hidden = st.type !== "ei";
     $("lib-montant").textContent = salarie ? "Montant annuel (€)" : "Chiffre d'affaires annuel (€)";
     $("etat").textContent = "Calcul en cours (moteur Urssaf)…";
-    const q = new URLSearchParams({ statut: $("statut").value, montant, saisie, effectif, charges });
+    const q = new URLSearchParams({ statut: $("statut").value, montant, saisie, effectif, charges, famille: $("famille").value, enfants: $("enfants").value, autres: $("autres").value });
     history.replaceState(null, "", `?${q}`);
     try {
       const montantAnnuel = salarie && $("periode").value === "mois" ? montant * 12 : montant;
@@ -177,10 +197,10 @@
     try {
       const res = await Promise.all(Object.entries(STATUTS).map(async ([k, st]) => {
         const r = await calculer(st, env, "cout", 20, 0);
-        return [st.lib, r.net, k];
+        return [st.lib, r.net - r.ir, k];
       }));
       res.sort((a, b) => b[1] - a[1]);
-      $("titre-comp").textContent = `Pour ${eur(env)} par an dépensés par l'entreprise (ou encaissés sans frais), revenu net avant impôt`;
+      $("titre-comp").textContent = `Pour ${eur(env)} par an dépensés par l'entreprise (ou encaissés sans frais), revenu net après impôt (même foyer fiscal)`;
       barChart($("comp"), {
         libelles: res.map((x) => x[0]), fmt: (v) => `${eur(v)} (${nf((v / env) * 100, 0)} %)`,
         series: [{ nom: "Revenu net", cls: "c1", valeurs: res.map((x) => x[1]) }],
@@ -194,11 +214,11 @@
   // Initialisation
   $("statut").replaceChildren(...Object.entries(STATUTS).map(([k, s]) => new Option(s.lib, k)));
   $("effectif").replaceChildren(...Object.entries(EFFECTIFS).map(([k, l]) => new Option(l, k)));
-  for (const k of ["statut", "montant", "saisie", "effectif", "charges"]) if (params.has(k)) $(k).value = params.get(k);
+  for (const k of ["statut", "montant", "saisie", "effectif", "charges", "famille", "enfants", "autres"]) if (params.has(k)) $(k).value = params.get(k);
   let minuteur;
   const differe = () => { clearTimeout(minuteur); minuteur = setTimeout(lancer, 400); };
-  for (const k of ["statut", "saisie", "effectif", "periode"]) $(k).addEventListener("change", lancer);
-  for (const k of ["montant", "charges"]) $(k).addEventListener("input", differe);
+  for (const k of ["statut", "saisie", "effectif", "periode", "famille"]) $(k).addEventListener("change", lancer);
+  for (const k of ["montant", "charges", "enfants", "autres"]) $(k).addEventListener("input", differe);
   $("go-comp").addEventListener("click", comparer);
   window.addEventListener("resize", () => clearTimeout(minuteur));
   lancer().catch(erreur);

@@ -10,7 +10,7 @@
   <header class="top">
     <div>
       <h1>Cotisations sociales et superbrut</h1>
-      <p class="sub">Du coût réel d'un emploi ou d'une activité au revenu net, selon le statut, et où va chaque euro prélevé</p>
+      <p class="sub">Du coût réel d'un emploi ou d'une activité au revenu net après impôt, selon le statut et le foyer fiscal, et où va chaque euro prélevé</p>
     </div>
     <div class="legend-nature"><span class="badge reel">Barèmes officiels</span> moteur de calcul de l'Urssaf, règles en vigueur</div>
   </header>
@@ -29,6 +29,15 @@
       </span>
       <label id="bloc-effectif">Entreprise <select id="effectif"></select></label>
       <label id="bloc-charges" hidden>Charges annuelles (€) <input type="number" id="charges" value="0" min="0" step="500"></label>
+    </div>
+    <div class="toolbar">
+      <label>Foyer fiscal <select id="famille">
+        <option value="célibataire">Célibataire, divorcé(e), union libre</option>
+        <option value="couple">Marié(e)s ou pacsé(e)s</option>
+        <option value="veuf">Veuf ou veuve</option>
+      </select></label>
+      <label>Enfants à charge <input type="number" id="enfants" value="0" min="0" max="10" step="1"></label>
+      <label>Autres revenus imposables du foyer (€/an) <input type="number" id="autres" value="0" min="0" step="1000"></label>
     </div>
     <p class="hint" id="etat"></p>
 
@@ -64,6 +73,7 @@
         <li><b>Superbrut</b> : salaire brut + cotisations patronales − allègements. Ce que l'emploi coûte vraiment à l'employeur ; le « net » est ce qui arrive sur le compte du salarié, avant impôt sur le revenu.</li>
         <li>Les calculs sont faits par le <b>moteur officiel de l'Urssaf</b> (règles « modele-social », celles de mon-entreprise.urssaf.fr), toujours à jour des barèmes de l'année. Seuls les montants et le statut saisis sont envoyés à l'API publique de l'Urssaf ; aucune donnée n'est conservée.</li>
         <li>Les <b>allègements</b> (réduction générale sur les salaires jusqu'à environ 3 SMIC) sont importants au niveau du SMIC ; dans les rubans, ils sont répartis au prorata des cotisations patronales.</li>
+        <li><b>Impôt sur le revenu</b> : barème progressif avec quotient familial, décote et abattement de 10 % (ou abattement forfaitaire du régime micro), calculé par le même moteur. Pour un couple, le montant affiché est l'impôt du foyer attribuable à ce revenu (son revenu imposable × le taux moyen du foyer). Hors réductions et crédits d'impôt (emploi à domicile, dons, garde d'enfants…).</li>
         <li>Hypothèses par défaut : temps plein, droit commun, hors Alsace-Moselle, sans heures supplémentaires, ni avantage en nature, ni dispositif particulier (ACRE, JEI, outre-mer). Le taux accidents du travail est le taux moyen.</li>
         <li>Où va cet argent ensuite : voir <a href="impots.html">Impôts : qui perçoit ?</a> et <a href="protection-sociale.html">Retraites et prestations sociales</a>.</li>
       </ul>
