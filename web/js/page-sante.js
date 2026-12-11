@@ -108,7 +108,7 @@
     if (params.get("unite")) selU.value = params.get("unite");
     const go = () => rendre(selA.value, selU.value);
     selA.addEventListener("change", go); selU.addEventListener("change", go);
-    window.addEventListener("resize", () => { go(); historique(); });
+    globalThis.FinsimCommun.surLargeur(() => { go(); historique(); });
     go(); historique();
   }).catch(erreur);
 })();

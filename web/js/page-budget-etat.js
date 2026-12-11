@@ -213,7 +213,7 @@
     $("annee").addEventListener("change", () => { mission = null; rendre(); });
     $("rd").addEventListener("change", rendre);
     $("retour").addEventListener("click", () => { mission = null; rendre(); });
-    window.addEventListener("resize", () => { rendre(); if (ex) profilMensuel(); });
+    globalThis.FinsimCommun.surLargeur(() => { rendre(); if (ex) profilMensuel(); });
     rendre();
     if (ex) profilMensuel();
   }).catch(erreur);

@@ -73,7 +73,7 @@
       rendre();
     });
     $("reset").addEventListener("click", () => { etat.h = { ...etat.h, chocs: {}, croissance_supplementaire: {} }; synchroniserControles(); rendre(); });
-    window.addEventListener("resize", () => rendre());
+    globalThis.FinsimCommun.surLargeur(() => rendre());
     construireMacro();
     synchroniserControles();
     rendre();

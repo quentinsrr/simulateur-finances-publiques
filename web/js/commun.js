@@ -126,7 +126,7 @@
     };
     selA.addEventListener("change", maj);
     selU.addEventListener("change", maj);
-    window.addEventListener("resize", () => rendre(selA.value, selU.value));
+    surLargeur(() => rendre(selA.value, selU.value));
     maj();
   }
 
@@ -194,7 +194,17 @@
     nav.append(b);
   }
 
-  globalThis.FinsimCommun = { navigation, getJSON, apuHelpers, formateur, erreur, controles, nf };
+  // Redessine après un redimensionnement, une seule fois quand il se termine et seulement si la
+  // largeur change (sur mobile, la barre d'adresse qui se masque change la hauteur à chaque défilement)
+  function surLargeur(fn) {
+    let w = window.innerWidth, t;
+    window.addEventListener("resize", () => {
+      clearTimeout(t);
+      t = setTimeout(() => { if (window.innerWidth !== w) { w = window.innerWidth; fn(); } }, 150);
+    });
+  }
+
+  globalThis.FinsimCommun = { navigation, surLargeur, getJSON, apuHelpers, formateur, erreur, controles, nf };
   // Toute erreur JavaScript est notée sur <html data-erreur-js> : les tests de pages la détectent
   const noter = (msg) => { document.documentElement.dataset.erreurJs = String(msg).slice(0, 300); };
   window.addEventListener("error", (e) => noter(e.message));

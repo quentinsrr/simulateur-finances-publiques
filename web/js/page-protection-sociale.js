@@ -182,7 +182,7 @@
     const go = () => rendre(selA.value, selU.value);
     selA.addEventListener("change", go); selU.addEventListener("change", go);
     $("vues").addEventListener("change", (e) => { vue = e.target.value; go(); });
-    window.addEventListener("resize", () => { go(); historique(); });
+    globalThis.FinsimCommun.surLargeur(() => { go(); historique(); });
     go(); historique();
   }).catch(erreur);
 })();

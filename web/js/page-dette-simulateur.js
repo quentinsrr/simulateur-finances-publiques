@@ -181,7 +181,7 @@
       try { await navigator.clipboard.writeText(location.href); } catch { /* file:// : presse-papiers parfois refusé */ }
       $("copie").hidden = false; setTimeout(() => { $("copie").hidden = true; }, 2000);
     });
-    window.addEventListener("resize", rendre);
+    globalThis.FinsimCommun.surLargeur(rendre);
     // Lecture de l'URL : scénario, puis curseurs explicitement fournis
     charger(params.get("s") ?? "tendanciel");
     let perso = false;

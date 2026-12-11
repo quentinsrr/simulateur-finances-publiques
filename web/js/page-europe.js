@@ -86,7 +86,7 @@
     $("annee").replaceChildren(...annees.map((x) => new Option(x, x)));
     if (annees.includes(params.get("annee"))) $("annee").value = params.get("annee");
     $("indic").addEventListener("change", rendre); $("annee").addEventListener("change", rendre);
-    window.addEventListener("resize", rendre);
+    globalThis.FinsimCommun.surLargeur(rendre);
     rendre();
   }).catch(erreur);
 })();
