@@ -21,6 +21,8 @@
   function sankey(container, opts) {
     const { nodes, links, format, onNodeClick } = opts;
     container.querySelector("svg")?.remove();
+    const lib = Object.fromEntries(nodes.map((n) => [n.id, n.label]));
+    container.__donnees = { entetes: ["Origine", "Destination", "Montant"], lignes: links.filter((l) => l.value > 0).map((l) => [lib[l.source], lib[l.target], l.value]) };
     const W = Math.max(container.clientWidth || 900, 640);
     const H = opts.height ?? 560;
     const narrow = W < 760;
@@ -55,7 +57,8 @@
       let ty = n.y0; for (const l of n.tgtLinks) { l.ty = ty; ty += l.value * k; }
     }
 
-    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart sankey", role: "img" });
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart sankey", role: "img",
+      "aria-label": `Diagramme de flux, ${nodes.length} postes. Principaux flux : ${container.__donnees.lignes.slice().sort((a, b) => b[2] - a[2]).slice(0, 4).map(([a, b, v]) => `${a} vers ${b}, ${format ? format(v) : v}`).join(" ; ")}. Détail via le bouton CSV.` });
     container.prepend(svg);
     let tip = container.querySelector(".tip");
     if (!tip) { tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; container.append(tip); }

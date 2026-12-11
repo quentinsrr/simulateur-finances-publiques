@@ -13,15 +13,22 @@
   };
   const opt = (p) => p.catch(() => null);
 
-  Promise.all([getJSON("data/apu.json"), opt(getJSON("data/protection_sociale.json")), opt(getJSON("data/sante.json")), opt(getJSON("data/budget_etat.json")), opt(getJSON("data/execution_etat.json"))])
-    .then(([apu, ps, sa, be, ex]) => {
+  Promise.all([getJSON("data/apu.json"), opt(getJSON("data/protection_sociale.json")), opt(getJSON("data/sante.json")), opt(getJSON("data/budget_etat.json")), opt(getJSON("data/execution_etat.json")), opt(getJSON("data/europe.json"))])
+    .then(([apu, ps, sa, be, ex, eu]) => {
       const dep = (s, f) => apu.depenses[s]?.MIO_EUR?.[f] ?? {};
       const sol = (s, p) => apu.soldes[s]?.[p] ?? {};
       const det = (s) => apu.dette[s]?.MIO_EUR ?? {};
       const C = [];
+      // Écart relatif B/A (%) par année commune : sert à repérer une rupture d'une année sur l'autre
+      const ecart = (a, b, an) => (a[an] ? ((b[an] - a[an]) / Math.abs(a[an])) * 100 : null);
       const ajout = (nom, la, a, lb, b, expl) => {
         const an = derniere(a, b);
-        if (an) C.push([nom, an, la, a[an], lb, b[an], expl]);
+        if (!an) return;
+        const prec = Object.keys(a).filter((x) => x < an && a[x] != null && b?.[x] != null).sort().pop();
+        const e1 = ecart(a, b, an), e0 = prec ? ecart(a, b, prec) : null;
+        const alerte = e1 != null && e0 != null && Math.abs(e1 - e0) > 5
+          ? `L'écart passe de ${nf(e0, 1)} % en ${prec} à ${nf(e1, 1)} % en ${an} : changement de méthode, révision ou donnée provisoire à vérifier.` : "";
+        C.push([nom, an, la, a[an], lb, b[an], expl, alerte]);
       };
       if (ps) {
         ajout("Retraites et réversions", "Eurostat, vieillesse + survivants (GF1002+GF1003)", somme(dep("S13", "GF1002"), dep("S13", "GF1003")),
@@ -31,6 +38,19 @@
           "DREES, ensemble des prestations (E11-0)", ps.totaux["E11-0"],
           "La DREES compte les soins remboursés (classés en santé GF07 chez Eurostat) et les prestations privées.");
       }
+      if (eu) {
+        const pens = {};
+        for (const k of Object.keys(eu.valeurs).filter((x) => x.startsWith("PENS_EXP_"))) {
+          for (const [a, v] of Object.entries(eu.valeurs[k].FR ?? {})) pens[a] = (pens[a] ?? 0) + v;
+        }
+        ajout("Pensions de vieillesse et de survie", "Eurostat, dépense publique vieillesse + survivants (GF1002+GF1003)", somme(dep("S13", "GF1002"), dep("S13", "GF1003")),
+          "Eurostat, pensions versées (spr_exp_pens, SESPROS)", pens,
+          "SESPROS ne compte que les pensions en espèces, mais y ajoute les régimes privés obligatoires et les retraites anticipées ; COFOG inclut aussi des services aux personnes âgées.");
+      }
+      const cpt = (c) => apu.comptes.MIO_EUR?.[c] ?? {};
+      ajout("Prélèvements obligatoires", "Eurostat, impôts et cotisations reçus (gov_10a_taxag, S13)", apu.impots?.S13?.D2_D5_D91_D61_M_D995 ?? {},
+        "Eurostat, comptes des APU : D2 + D5 + D61 reçus (gov_10a_main)", somme(cpt("D2REC"), cpt("D5REC"), cpt("D61REC")),
+        "Même source, deux tableaux : taxag ajoute les impôts en capital (D91) et retire les impôts et cotisations dus mais jamais perçus (D995).");
       if (sa) {
         const an = (hf) => Object.fromEntries(Object.entries(sa.valeurs).map(([a, v]) => [a, v?.[hf]?.HC_0 ?? null]));
         ajout("Santé, financement public", "Eurostat, santé (GF07)", dep("S13", "GF07"),
@@ -76,9 +96,9 @@
 
       document.getElementById("table").innerHTML =
         "<thead><tr><th>Grandeur</th><th>Année</th><th>Source A</th><th>Source B</th><th>Écart B − A</th><th>Explication</th></tr></thead><tbody>" +
-        C.map(([nom, an, la, a, lb, b, ex]) => `<tr><th scope="row">${nom}</th><td>${an}</td>` +
+        C.map(([nom, an, la, a, lb, b, ex, alerte]) => `<tr><th scope="row">${nom}${alerte ? ' <span class="badge alerte" title="Écart en rupture">⚠ à vérifier</span>' : ""}</th><td>${an}</td>` +
           `<td>${md(a)}<br><small>${la}</small></td><td>${md(b)}<br><small>${lb}</small></td>` +
-          `<td>${md(b - a)}<br><small>${a ? `${nf(((b - a) / Math.abs(a)) * 100, 1)} %` : ""}</small></td><td><small>${ex}</small></td></tr>`).join("") +
+          `<td>${md(b - a)}<br><small>${a ? `${nf(((b - a) / Math.abs(a)) * 100, 1)} %` : ""}</small></td><td><small>${ex}${alerte ? `<br><b>${alerte}</b>` : ""}</small></td></tr>`).join("") +
         "</tbody>";
     }).catch(erreur);
 })();

@@ -115,7 +115,11 @@ dégrèvements) est exclue par défaut des totaux.
   S1314, S212 = institutions de l'UE). Le total des prélèvements obligatoires est le poste
   `D2_D5_D91_D61_M_D995`. Liste des postes : bloc `eurostat.postes_impots`.
 - Comparaison européenne : la liste `eurostat.europe` donne les pays (codes Eurostat, dont
-  `EA20` zone euro et `EU27_2020`) ; valeurs en % du PIB.
+  `EA20` zone euro et `EU27_2020`) ; valeurs en % du PIB. Jeux complémentaires (bloc
+  `eurostat.europe`) : `spr_pns_ben` (bénéficiaires de pensions, `OLD_SRV`), `spr_exp_pens`
+  (pensions versées en M€ : `OLD`, `AOLD`, `PART`, `SRV`), `demo_pjanind` (`OLDDEP1`),
+  `nama_10_pc` (`CP_PPS_EU27_2020_HAB`), `irt_lt_mcby_a` et `irt_lt_mcby_m` (taux à 10 ans,
+  critère de convergence ; périodes mensuelles `AAAA-MM`). Un jeu sans observation n'est pas écrit.
 
 ## Exécution du budget de l'État
 
@@ -128,3 +132,17 @@ API SDMX sans clé : `https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/<idBank>`
 trouvent sur insee.fr (page de la série) ou en listant un flux, par exemple
 `/data/CNA-2020-PIB?startPeriod=2024`. Utilisés : `011779992` (PIB en valeur, M€) et `011779990`
 (indice de prix du PIB, base 100 en 2020), depuis 1949.
+
+## Carte des départements
+
+- Contours : `https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/latest/geojson/departements-1000m.geojson`
+  (mis en cache, projeté en SVG par `finsim.carte.projeter` ; 975, 977, 978 et 98x écartés).
+- Valeurs : OFGL `ofgl-base-departements-consolidee`. `exer` est une date : filtrer avec
+  `year(exer) >= 2022`, pas `exer="2024"` (HTTP 400). Codes propres : `67A` (Collectivité
+  européenne d'Alsace, affichée sur 67 et 68), `691` (métropole de Lyon) ; la Corse, la Martinique
+  et la Guyane sont absentes.
+
+## Effectifs de la fonction publique
+
+Non intégrés : la DGAFP et l'Insee (SIASP) publient ces séries sous forme de classeurs, sans API
+stable. À reprendre si un jeu tabulaire apparaît sur data.gouv.fr.

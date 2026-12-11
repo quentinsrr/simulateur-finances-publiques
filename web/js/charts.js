@@ -52,6 +52,10 @@
     const m = { t: 14, r: 16, b: 28, l: 72 };
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "chart" });
     container.prepend(svg);
+    // Données exportables (bouton CSV) et résumé lu par les lecteurs d'écran
+    container.__donnees = { entetes: ["Année", ...series.map((s) => s.nom)], lignes: annees.map((a, i) => [a, ...series.map((s) => s.valeurs[i])]) };
+    const dernier = (s) => { for (let i = s.valeurs.length - 1; i >= 0; i--) if (s.valeurs[i] !== null) return `${s.nom} : ${fmt(s.valeurs[i])} en ${annees[i]}`; return s.nom; };
+    svg.setAttribute("aria-label", `Courbes de ${annees[0]} à ${annees[annees.length - 1]}. ${series.map(dernier).join(" ; ")}.`);
 
     const vals = series.flatMap((s) => s.valeurs).filter((v) => v !== null);
     if (zero) vals.push(0);
@@ -136,6 +140,8 @@
     const H = m.t + m.b + libelles.length * groupe;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "chart" });
     container.prepend(svg);
+    container.__donnees = { entetes: ["Libellé", ...series.map((s) => s.nom)], lignes: libelles.map((l, i) => [l, ...series.map((s) => s.valeurs[i])]) };
+    svg.setAttribute("aria-label", `Barres : ${libelles.slice(0, 5).map((l, i) => `${l} ${fmt(series[0].valeurs[i])}`).join(", ")}${libelles.length > 5 ? `, et ${libelles.length - 5} autres (tableau via le bouton CSV)` : ""}.`);
     const max = Math.max(...series.flatMap((s) => s.valeurs.map(Math.abs)), 1);
     const w = (v) => (Math.abs(v) * (W - m.l - m.r)) / max;
     const tip = tooltip(container);

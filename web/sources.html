@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Méthode et sources</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Méthode et sources</h1>
+      <p class="sub">D'où viennent les chiffres, à quel rythme ils sont mis à jour, et ce qu'ils ne disent pas</p>
+    </div>
+    <div class="legend-nature" id="genere"></div>
+  </header>
+  <main class="page">
+    <section class="card">
+      <h2>Jeux de données utilisés</h2>
+      <p class="hint">Toutes les sources sont publiques et téléchargées sans clé d'accès. Les données sont rechargées chaque semaine par un traitement automatique, puis publiées telles quelles : aucun chiffre n'est saisi à la main.</p>
+      <div class="table-wrap"><table id="table" class="texte"></table></div>
+    </section>
+    <div class="grid2">
+      <section class="card">
+        <h2>Réel, projection, hypothèse</h2>
+        <ul class="hyp">
+          <li><span class="badge reel">Donnée réelle</span> chiffre publié par le producteur, sans retraitement autre qu'un changement d'unité.</li>
+          <li><span class="badge estim">Estimation</span> calcul fait ici à partir de données réelles (par exemple la part des retraites dans chaque mission du budget). La méthode est décrite sur la page concernée.</li>
+          <li><span class="badge proj">Projection</span> résultat d'un simulateur, qui dépend des hypothèses choisies.</li>
+          <li>Les montants en % du PIB et par habitant utilisent le PIB et la population d'Eurostat de la même année.</li>
+          <li>Les euros constants sont calculés avec l'indice de prix du PIB de l'Insee.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Limites à connaître</h2>
+        <ul class="hyp">
+          <li><b>Périmètres différents</b> : Eurostat (comptabilité nationale), la DGFiP (comptabilité budgétaire) et la DREES (protection sociale publique et privée) ne mesurent pas la même chose. La page <a href="controles.html">Contrôles croisés</a> chiffre et explique les écarts.</li>
+          <li><b>Dernière année provisoire</b> : la dernière année publiée est souvent révisée l'année suivante.</li>
+          <li><b>Comptes des collectivités</b> : l'OFGL publie avec environ un an de décalage ; Paris, la Corse, la Martinique et la Guyane ont des statuts particuliers.</li>
+          <li><b>Cotisations</b> : le calcul est fait par l'API publique de l'Urssaf (mon-entreprise.urssaf.fr). Les montants saisis lui sont envoyés.</li>
+          <li><b>Effectifs de la fonction publique</b> : pas encore intégrés, faute d'un jeu ouvert stable et lisible automatiquement (les séries de la DGAFP et de l'Insee sont publiées en classeurs).</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>Code et données : dépôt public du projet, sous licence libre. Les données restent soumises à la licence de chaque producteur (Licence Ouverte Etalab, licence Eurostat).</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/page-sources.js"></script>
+</body>
+</html>

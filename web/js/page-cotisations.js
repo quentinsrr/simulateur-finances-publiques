@@ -1,6 +1,9 @@
 // Page « Cotisations et superbrut » : du coût total au net, selon le statut (moteur Urssaf).
 (() => {
-  const { erreur, nf } = globalThis.FinsimCommun;
+  const { erreur, nf, getJSON } = globalThis.FinsimCommun;
+  const { COFOG } = globalThis.FinsimLabels;
+  let apu = null;
+  getJSON("data/apu.json").then((d) => { apu = d; }).catch(() => {});
   const { sankey } = globalThis.FinsimSankey;
   const { barChart } = globalThis.FinsimCharts;
   const { evaluer } = globalThis.FinsimUrssaf;
@@ -164,12 +167,26 @@
       ? `<tr class="lvl0"><th scope="row">Total</th><td>${eur(tEmp)}</td><td>${eur(tSal)}</td><td>${nf(((tEmp + tSal) / base) * 100, 1)} %</td></tr>`
       : `<tr class="lvl0"><th scope="row">Total</th><td>${eur(total)}</td><td>${nf((total / base) * 100, 1)} %</td></tr>`;
     $("table").innerHTML = `${html}</tbody>`;
+    financer(r.cout - apres);
     $("note-statut").textContent = {
       salarie: "Superbrut = brut + cotisations patronales − allègements. C'est ce que coûte réellement l'emploi à l'entreprise.",
       sas: "Le président de SAS est « assimilé salarié » : mêmes cotisations qu'un salarié, sans l'assurance chômage.",
       ei: "Indépendant : les cotisations sont calculées sur le bénéfice (chiffre d'affaires moins charges), régularisées l'année suivante.",
       micro: "Micro-entrepreneur : cotisations forfaitaires sur le chiffre d'affaires encaissé. Les frais professionnels ne sont pas déductibles : le « net » affiché est avant frais.",
     }[st.type];
+  }
+
+  // Répartit les prélèvements selon la structure de la dépense publique (COFOG, toutes administrations)
+  function financer(total) {
+    const box = $("finance");
+    const dep = apu?.depenses?.S13?.MIO_EUR;
+    if (!dep?.TOTAL) { box.hidden = true; return; }
+    const a = Object.keys(dep.TOTAL).sort().pop();
+    const fns = Object.keys(dep).filter((c) => /^GF\d\d$/.test(c) && dep[c][a]).sort((x, y) => dep[y][a] - dep[x][a]);
+    const parts = fns.map((c) => (total * dep[c][a]) / dep.TOTAL[a]);
+    box.hidden = false;
+    $("titre-finance").textContent = `Vos ${eur(total)} de prélèvements, répartis comme la dépense publique de ${a}`;
+    barChart($("finance-barres"), { libelles: fns.map((c) => COFOG[c] ?? c), fmt: eur, series: [{ nom: "Montant", cls: "c1", valeurs: parts }] });
   }
 
   async function lancer() {

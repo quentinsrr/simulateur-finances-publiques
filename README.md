@@ -14,17 +14,19 @@ Chaque valeur affichée est marquée **réelle** (année de base, source publiqu
 | `qui-depense.html` | Rubans État / collectivités / Sécurité sociale → politiques publiques, et tableau de répartition. |
 | `fonction.html?f=GF10` | Une page par politique publique (`GF10` retraites et protection sociale, `GF07` santé, `GF09` enseignement, `GF02` défense…) : chiffres clés, rubans administrations → sous-postes, évolution depuis 2010 en % du PIB (un petit graphique par sous-poste), tableau. |
 | `impots.html` | Impôts et cotisations : rubans de chaque prélèvement (TVA, impôt sur le revenu et CSG, cotisations…) vers l'administration qui le perçoit ; évolution en % du PIB. |
-| `cotisations.html` | Cotisations sociales et superbrut selon le statut (salarié cadre ou non, président de SAS, indépendant, micro-entrepreneur vente / services / libéral) : coût total → net, rubans par branche (retraite, maladie, famille…), détail ligne à ligne part employeur / salarié, comparaison des statuts à enveloppe égale. Calcul par l'API publique de l'Urssaf (moteur officiel mon-entreprise, barèmes à jour) : nécessite une connexion. |
-| `protection-sociale.html` | Retraites et prestations sociales (DREES, comptes de la protection sociale) : rubans risques → régimes, publics et privés ; séries par risque depuis 1959. |
+| `cotisations.html` | Cotisations sociales et superbrut selon le statut (salarié cadre ou non, président de SAS, indépendant, micro-entrepreneur vente / services / libéral) : coût total → net, rubans par branche (retraite, maladie, famille…), détail ligne à ligne part employeur / salarié, comparaison des statuts à enveloppe égale ; vos prélèvements répartis comme la dépense publique (COFOG). Calcul par l'API publique de l'Urssaf (moteur officiel mon-entreprise, barèmes à jour) : nécessite une connexion. |
+| `protection-sociale.html` | Retraites et prestations sociales (DREES, comptes de la protection sociale) : rubans risques → régimes, publics et privés ; séries par risque depuis 1959 ; encadré « les retraités en chiffres » (bénéficiaires, pension moyenne, ratio de dépendance, Eurostat). |
 | `sante.html` | Santé : qui paie quoi (DREES, comptes de la santé SHA) : financeurs → fonctions de soins → détail ; part de chaque financeur depuis 2010. |
 | `budget-etat.html` | Budget de l'État (PLF, data.economie.gouv.fr) : missions → nature des dépenses, clic pour les programmes ; voté contre exécuté (DGFiP) par titre et solde budgétaire cumulé mois par mois. |
 | `dette.html` | Dette Maastricht et solde de chaque administration publique depuis 2010 (Eurostat). |
-| `dette-simulateur.html` | Simulateur de trajectoire de la dette sur 10 ans : croissance, inflation, taux de marché (diffusion selon la maturité), effort budgétaire, multiplicateur, choc, fraude ; 9 scénarios prêts à charger, lien partageable, seuils de Maastricht, tableau année par année. |
-| `europe.html` | La France comparée à 12 pays et agrégats européens (dépenses par politique, recettes, solde, dette, en % du PIB). |
-| `controles.html` | Contrôles croisés : les mêmes grandeurs (retraites, santé, protection sociale, dette, déficit, budget de l'État) mesurées par deux sources indépendantes, écart et explication. |
+| `dette-simulateur.html` | Simulateur de trajectoire de la dette sur 10 ans : croissance, inflation, taux de marché (diffusion selon la maturité), effort budgétaire, multiplicateur, choc, fraude ; levier « une dépense accélère » (politique publique au choix), taux de marché de départ = dernier taux à 10 ans mensuel (Eurostat) ; 10 scénarios prêts à charger, lien partageable, seuils de Maastricht, tableau année par année. |
+| `europe.html` | La France comparée à 12 pays et agrégats européens (dépenses par politique, recettes, solde, dette, en % du PIB ou en SPA par habitant ; taux à 10 ans, ratio de dépendance, bénéficiaires et pension moyenne). |
+| `controles.html` | Contrôles croisés : les mêmes grandeurs (retraites, santé, protection sociale, dette, déficit, budget de l'État) mesurées par deux sources indépendantes, écart et explication ; alerte quand l'écart varie de plus de 5 points d'une année sur l'autre. |
+| `carte.html` | Carte des départements (OFGL) : dépenses, RSA, APA, PCH, dette, DMTO… en euros par habitant, recherche, classement. |
+| `sources.html` | Méthode et sources : chaque jeu, sa source exacte, sa fréquence, les années couvertes, la date du dernier chargement et les limites. |
 | `index.html` | Simulateur : projections pour l'État, une collectivité ou un EPCI. |
 
-Toutes les pages fonctionnent depuis GitHub Pages comme en ouvrant le fichier directement.
+Toutes les pages fonctionnent depuis GitHub Pages comme en ouvrant le fichier directement. Chaque graphique et tableau a un bouton **CSV** ; « Copier le lien » garde les réglages de la vue dans l'URL. Mode sombre automatique (préférence du système) ; les graphiques portent un résumé lisible par les lecteurs d'écran.
 
 - Pipeline Python : connecteurs Eurostat (comptes des administrations publiques, dette), DREES
   (protection sociale, comptes de la santé), PLF (data.economie.gouv.fr), OFGL, data.economie.gouv.fr, API tabulaire data.gouv.fr

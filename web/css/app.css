@@ -218,3 +218,13 @@ svg.carte { width: 100%; height: auto; display: block; }
 svg.carte path.dep { stroke: var(--surface-1); stroke-width: 0.6; cursor: pointer; }
 svg.carte path.dep:hover, svg.carte path.dep:focus { stroke: var(--text-primary); stroke-width: 1.4; outline: none; }
 svg.carte path.choisi { stroke: var(--c2); stroke-width: 2; }
+.badge.alerte { background: var(--proj-bg); color: var(--bad); }
+.card { position: relative; }
+.card.avec-csv { padding-bottom: 40px; }
+button.csv { position: absolute; bottom: 10px; right: 12px; font-size: 12px; padding: 2px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); color: var(--text-secondary); cursor: pointer; z-index: 1; }
+button.csv:hover, button.csv:focus-visible { color: var(--text-primary); border-color: var(--text-secondary); }
+nav.site-nav button.lien { margin-left: auto; font: inherit; font-size: 14px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+table.texte th, table.texte td { white-space: normal; text-align: left; vertical-align: top; }
+table.texte tbody th { min-width: 0; }
+#cherche { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }

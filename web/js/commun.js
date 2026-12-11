@@ -15,6 +15,7 @@
     { href: "europe.html", lib: "Comparaison européenne" },
     { href: "carte.html", lib: "Carte des départements" },
     { href: "controles.html", lib: "Contrôles croisés" },
+    { href: "sources.html", lib: "Méthode et sources" },
     { href: "index.html", lib: "Simulateur" },
   ];
 
@@ -88,6 +89,66 @@
     maj();
   }
 
+  // Export CSV (séparateur « ; », virgule décimale : s'ouvre tel quel dans un tableur français)
+  function telecharger(nom, entetes, lignes) {
+    const cell = (v) => {
+      if (v === null || v === undefined) return "";
+      if (typeof v === "number") return String(+v.toFixed(6)).replace(".", ",");
+      const t = String(v).trim();
+      return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+    };
+    const csv = "\ufeff" + [entetes, ...lignes].map((l) => l.map(cell).join(";")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = `${nom.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").toLowerCase() || "donnees"}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  // Ajoute un bouton CSV à chaque carte qui contient un graphique ou un tableau, quand il apparaît
+  function boutonsCsv() {
+    const titre = (card) => card.querySelector("h2")?.textContent || document.title;
+    const ajouter = () => {
+      for (const card of document.querySelectorAll("main .card")) {
+        if (card.querySelector(":scope > button.csv") || !(card.querySelector("table tbody tr") || [...card.querySelectorAll(".chart-box")].some((b) => b.__donnees))) continue;
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "csv"; b.textContent = "CSV";
+        b.title = "Télécharger les données de ce bloc (CSV)";
+        b.addEventListener("click", () => {
+          const table = card.querySelector("table");
+          if (table) {
+            const lignes = [...table.querySelectorAll("tr")].map((tr) => [...tr.children].map((c) => {
+              const t = c.textContent.replace(/\s+/g, " ").trim();
+              const n = t.replace(/[\s\u202f]/g, "").replace(/(Md€|M€|€|%|SPA)$/, "").replace(",", ".");
+              return /^[-−]?\d+(\.\d+)?$/.test(n) ? +n.replace("−", "-") : t;
+            }));
+            telecharger(titre(card), lignes[0], lignes.slice(1));
+          } else {
+            for (const box of card.querySelectorAll(".chart-box")) if (box.__donnees) telecharger(titre(card), box.__donnees.entetes, box.__donnees.lignes);
+          }
+        });
+        card.append(b); card.classList.add("avec-csv");
+      }
+    };
+    new MutationObserver(() => ajouter()).observe(document.body, { childList: true, subtree: true });
+  }
+
+  // « Copier le lien » : l'URL de chaque page porte ses réglages (année, unité, indicateur…)
+  function boutonLien() {
+    const nav = document.querySelector("nav.site-nav");
+    if (!nav) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "lien"; b.textContent = "Copier le lien";
+    b.title = "Copier l'adresse de cette vue, avec ses réglages";
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(location.href); b.textContent = "Lien copié"; } catch { b.textContent = "Copie refusée"; }
+      setTimeout(() => { b.textContent = "Copier le lien"; }, 2000);
+    });
+    nav.append(b);
+  }
+
   globalThis.FinsimCommun = { navigation, getJSON, apuHelpers, formateur, erreur, controles, nf };
   navigation();
+  boutonLien();
+  boutonsCsv();
 })();
