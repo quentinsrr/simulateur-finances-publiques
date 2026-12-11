@@ -8,7 +8,9 @@
    *  depart: {annee, dette (% PIB), pib (Md€), tauxApparent (%), deficitPrimaire (% PIB)}
    *  croissance, inflation, productivite, tauxMarche (%/an), maturite (ans),
    *  effort (point de PIB par an), plancher (déficit primaire minimal, % PIB, négatif = excédent),
-   *  choc (% PIB, année 1), fraude (Md€/an), multiplicateur (effet de l'effort sur la croissance), horizon
+   *  choc (% PIB, année 1), fraude (Md€/an), multiplicateur (effet de l'effort sur la croissance), horizon,
+   *  derive: {part (% PIB), acceleration (%/an)} : une dépense qui croît plus vite que le PIB
+   *  ajoute part × ((1 + x)^k − 1) au déficit primaire de l'année k
    */
   function trajectoire(p) {
     const d = p.depart;
@@ -25,12 +27,13 @@
       pib *= 1 + g / 100;
       const interets = (r / 100) * b / (1 + g / 100); // % du PIB de l'année
       const fraude = (p.fraude / pib) * 100;
-      const primaire = dp + (k === 1 ? p.choc : 0) - fraude;
+      const derive = p.derive ? p.derive.part * ((1 + p.derive.acceleration / 100) ** k - 1) : 0;
+      const primaire = dp + (k === 1 ? p.choc : 0) - fraude + derive;
       b = b / (1 + g / 100) + interets + primaire;
       lignes.push({
         annee: d.annee + k, croissanceNominale: g, croissanceReelle: gReel, tauxApparent: r,
         ecartRG: r - g, interets, deficitPrimaire: primaire, deficit: interets + primaire,
-        dette: b, detteMd: (b / 100) * pib, interetsMd: (interets / 100) * pib, pib, effortCumule,
+        dette: b, detteMd: (b / 100) * pib, interetsMd: (interets / 100) * pib, pib, effortCumule, derive,
         // déficit primaire qui stabiliserait le ratio cette année-là
         primaireStabilisant: (b * (g - r)) / (100 + g),
       });

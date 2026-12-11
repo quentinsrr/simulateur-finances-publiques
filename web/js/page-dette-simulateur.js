@@ -1,6 +1,7 @@
 // Page « Simuler la trajectoire de la dette » : curseurs -> FinsimDette.trajectoire -> graphiques.
 (() => {
   const { getJSON, apuHelpers, erreur, nf } = globalThis.FinsimCommun;
+  const { COFOG } = globalThis.FinsimLabels;
   const { lineChart } = globalThis.FinsimCharts;
   const { trajectoire } = globalThis.FinsimDette;
   const $ = (id) => document.getElementById(id);
@@ -25,9 +26,11 @@
     ["Chocs et leviers", [
       ["sh", "Choc ponctuel l'an prochain", -2, 10, 0.5, "% PIB", "Récession, crise sanitaire, plan de relance…"],
       ["fr", "Fraude récupérée en plus", 0, 30, 1, "Md€/an", "Recettes supplémentaires nettes chaque année"],
+      ["ac", "Une dépense accélère", -3, 5, 0.1, "%/an", "Croissance en plus (ou en moins) de la politique choisie ci-dessous, par rapport au PIB"],
     ]],
   ];
-  const DEFAUT = { g: 1, i: 1.8, pr: 0, t: 3.2, m: 8.5, ef: 0, pl: -1, mu: 0, sh: 0, fr: 0 };
+  const DEFAUT = { g: 1, i: 1.8, pr: 0, t: 3.2, m: 8.5, ef: 0, pl: -1, mu: 0, sh: 0, fr: 0, ac: 0 };
+  let fonction = "GF10"; // politique publique du levier « une dépense accélère »
   const SCENARIOS = [
     ["tendanciel", "Rien ne change", "Le déficit primaire actuel est maintenu, croissance et taux à leur niveau moyen.", {}],
     ["effort", "Redressement progressif", "Effort de 0,5 point de PIB par an jusqu'à un léger excédent primaire, avec un effet modéré sur la croissance.", { ef: 0.5, pl: -0.5, mu: 0.5 }],
@@ -38,6 +41,7 @@
     ["dynamique", "Croissance dynamique", "Croissance de 1,6 % portée par la productivité, effort modéré.", { g: 1.3, pr: 0.3, ef: 0.3, pl: 0, mu: 0.5 }],
     ["recession", "Récession l'an prochain", "Choc ponctuel de 3 points de PIB (comme 2020, en plus petit), puis retour au tendanciel.", { sh: 3 }],
     ["fraude", "Lutte contre la fraude", "15 Md€ de recettes récupérées en plus chaque année, sans autre effort.", { fr: 15 }],
+    ["vieillissement", "Protection sociale qui accélère", "Les dépenses de protection sociale croissent de 1 % par an plus vite que le PIB (vieillissement), sans effort.", { ac: 1 }],
   ];
 
   let apu, h, depart, histo, valeurs = { ...DEFAUT };
@@ -61,8 +65,16 @@
     $("leviers").innerHTML = GROUPES.map(([titre, ls]) => `<fieldset class="levier-groupe"><legend>${titre}</legend>` +
       ls.map(([k, lib, min, max, pas, u, aide]) => `<label class="levier"><span class="levier-lib">${lib}<b id="v-${k}"></b></span>` +
         `<input type="range" id="r-${k}" min="${min}" max="${max}" step="${pas}" data-u="${u}"><small>${aide}</small></label>`).join("") + "</fieldset>").join("");
+    // Choix de la politique publique qui accélère : part dans le PIB, dernière année connue (COFOG)
+    const sel = document.createElement("select");
+    sel.id = "fonction"; sel.setAttribute("aria-label", "Politique publique qui accélère");
+    sel.replaceChildren(...Object.keys(apu.depenses.S13.PC_GDP ?? {}).filter((c) => /^GF\d\d$/.test(c))
+      .map((c) => new Option(`${COFOG[c] ?? c} (${nf(partFonction(c), 1)} % du PIB)`, c)));
+    sel.value = fonction;
+    sel.addEventListener("change", () => { fonction = sel.value; rendre(); });
+    $("r-ac").closest("label").append(sel);
     for (const [, ls] of GROUPES) for (const [k] of ls) {
-      $(`r-${k}`).addEventListener("input", (e) => { valeurs[k] = +e.target.value; $("scenario").value = ""; $("desc-scenario").textContent = "Scénario personnalisé."; rendre(); });
+      $(`r-${k}`)?.addEventListener("input", (e) => { valeurs[k] = +e.target.value; $("scenario").value = ""; $("desc-scenario").textContent = "Scénario personnalisé."; rendre(); });
     }
   }
 
@@ -73,6 +85,12 @@
     }
   }
 
+  function partFonction(c) {
+    const s = apu.depenses.S13.PC_GDP?.[c] ?? {};
+    const a = Object.keys(s).sort().pop();
+    return a ? s[a] : 0;
+  }
+
   function rendre() {
     synchroCurseurs();
     const v = valeurs;
@@ -80,6 +98,7 @@
       depart: { ...depart, deficitPrimaire: v.dp },
       croissance: v.g, inflation: v.i, productivite: v.pr, tauxMarche: v.t, maturite: v.m,
       effort: v.ef, plancher: v.pl, multiplicateur: v.mu, choc: v.sh, fraude: v.fr, horizon: 10,
+      derive: v.ac ? { part: partFonction(fonction), acceleration: v.ac } : null,
     });
     const L = res.lignes, a5 = L[4], a10 = L[9];
     const pct = (x) => `${nf(x, 1)} %`;
@@ -126,19 +145,31 @@
     const q = new URLSearchParams();
     if ($("scenario").value) q.set("s", $("scenario").value);
     for (const [k, x] of Object.entries(v)) q.set(k, String(+x.toFixed(2)));
+    if (v.ac) q.set("fn", fonction);
     history.replaceState(null, "", `?${q}`);
   }
 
   function charger(id) {
     const sc = SCENARIOS.find((s) => s[0] === id) ?? SCENARIOS[0];
     valeurs = { ...DEFAUT, dp: +depart.deficitPrimaire.toFixed(1), ...sc[3] };
+    if (sc[3].ac && $("fonction")) { fonction = "GF10"; $("fonction").value = fonction; }
     $("scenario").value = sc[0];
     $("desc-scenario").textContent = sc[2];
     rendre();
   }
 
-  getJSON("data/apu.json").then((d) => {
+  Promise.all([getJSON("data/apu.json"), getJSON("data/europe.json").catch(() => null)]).then(([d, eu]) => {
     apu = d; h = apuHelpers(apu);
+    // Taux de marché de départ : dernier taux à 10 ans mensuel de la France (Eurostat)
+    const tm = Object.entries(eu?.taux_10ans_mensuel_fr ?? {}).sort().pop();
+    if (tm) {
+      DEFAUT.t = +tm[1].toFixed(1);
+      for (const sc of SCENARIOS) if (sc[0].startsWith("taux")) sc[3].t = +(tm[1] + 1.5).toFixed(1);
+      SCENARIOS.find((s) => s[0] === "taux")[2] = `Les marchés exigent 1,5 point de plus qu'aujourd'hui (${nf(tm[1], 2)} % en ${tm[0]}) ; aucun effort supplémentaire.`;
+      SCENARIOS.find((s) => s[0] === "taux-effort")[2] = `Taux de marché à ${nf(tm[1] + 1.5, 1)} % malgré un effort de 0,5 point par an.`;
+      $("aide-taux").textContent = `Taux de marché de départ : ${nf(tm[1], 2)} %, rendement de l'État à 10 ans en ${tm[0]} (Eurostat irt_lt_mcby_m).`;
+    }
+    if (/^GF\d\d$/.test(params.get("fn") ?? "")) fonction = params.get("fn");
     depart = pointDeDepart();
     histo = Object.entries(apu.dette.S13.PC_GDP).map(([a, x]) => [+a, x]).filter(([a]) => a <= depart.annee).sort((x, y) => x[0] - y[0]);
     DEFAUT.dp = +depart.deficitPrimaire.toFixed(1);

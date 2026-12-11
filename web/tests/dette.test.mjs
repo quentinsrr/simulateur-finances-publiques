@@ -35,3 +35,10 @@ test("un choc ne joue que la première année", () => {
   assert.equal(+t.lignes[0].deficitPrimaire.toFixed(6), 3);
   assert.equal(+t.lignes[1].deficitPrimaire.toFixed(6), 0);
 });
+
+test("une dépense qui accélère creuse le déficit primaire de façon composée", () => {
+  const t = trajectoire({ ...base, derive: { part: 10, acceleration: 2 } });
+  assert.ok(Math.abs(t.lignes[0].derive - 0.2) < 1e-9);
+  assert.ok(Math.abs(t.lignes[1].derive - 10 * (1.02 ** 2 - 1)) < 1e-9);
+  assert.ok(t.lignes[9].dette > trajectoire(base).lignes[9].dette);
+});

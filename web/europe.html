@@ -19,6 +19,10 @@
     <div class="toolbar">
       <label>Indicateur <select id="indic"></select></label>
       <label>Année <select id="annee"></select></label>
+      <label>Unité <select id="unite">
+        <option value="pib">% du PIB</option>
+        <option value="spa">SPA par habitant (pouvoir d'achat)</option>
+      </select></label>
     </div>
     <section class="kpis" id="kpis"></section>
 
@@ -40,14 +44,16 @@
     <section class="card">
       <h2>Lecture et méthode</h2>
       <ul class="hyp">
-        <li>Toutes les valeurs sont en <b>% du PIB</b> de chaque pays, pour l'ensemble des administrations publiques (État, collectivités, sécurité sociale), selon les règles communes du SEC 2010.</li>
+        <li>Toutes les valeurs sont en <b>% du PIB</b> de chaque pays, pour l'ensemble des administrations publiques (État, collectivités, sécurité sociale), selon les règles communes du SEC 2010. L'unité <b>SPA par habitant</b> multiplie cette part par le PIB par habitant en standard de pouvoir d'achat : elle compare ce que la dépense représente par personne, à prix égaux.</li>
+        <li>Pension moyenne : dépenses de pensions de vieillesse et de survie (y compris anticipées et partielles) divisées par le nombre de bénéficiaires. Une personne qui touche deux pensions n'est comptée qu'une fois ; les montants sont en euros courants, sans correction des prix.</li>
+        <li>Taux à 10 ans : rendement des obligations d'État retenu pour le critère de convergence.</li>
         <li>Les écarts de dépense de protection sociale reflètent aussi des choix d'organisation : un pays où les retraites passent par des fonds privés obligatoires dépense moins en public.</li>
         <li>Dette : au sens de Maastricht (dette brute consolidée, valeur nominale).</li>
       </ul>
     </section>
   </main>
 
-  <footer>Source : Eurostat, gov_10a_exp, gov_10a_main, gov_10dd_edpt1.</footer>
+  <footer>Source : Eurostat, gov_10a_exp, gov_10a_main, gov_10dd_edpt1, spr_pns_ben, spr_exp_pens, demo_pjanind, nama_10_pc, irt_lt_mcby_a.</footer>
   <script src="data/bundle.js"></script>
   <script src="js/labels.js"></script>
   <script src="js/commun.js"></script>
