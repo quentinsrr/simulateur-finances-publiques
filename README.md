@@ -193,5 +193,5 @@ ingestion + export de bout en bout.
 
 Données : Licence Ouverte 2.0 (Etalab) et politique de réutilisation d'Eurostat. Sources : Eurostat
 (gov_10a_exp, gov_10a_main, gov_10a_taxag, gov_10q_ggdebt, gov_10dd_edpt1, tps00001), DREES (comptes de la protection sociale,
-comptes de la santé SHA), OFGL, DGFiP / data.economie.gouv.fr (PLF, situations mensuelles budgétaires),
+comptes de la santé SHA), Insee (PIB et prix depuis 1949, BDM), OFGL, DGFiP / data.economie.gouv.fr (PLF, situations mensuelles budgétaires),
 data.gouv.fr (DECP consolidées), API Découpage administratif.

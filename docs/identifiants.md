@@ -121,3 +121,10 @@ dégrèvements) est exclue par défaut des totaux.
 
 `situations-mensuelles-budgetaires-series-longues` (DGFiP) : 26 lignes, une colonne `JJ_MM_AAAA`
 par mois, en cumul depuis le 1er janvier. La colonne du 31 décembre donne l'exécution de l'année.
+
+## Insee (Banque de données macroéconomiques)
+
+API SDMX sans clé : `https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/<idBank>`. Les idBank se
+trouvent sur insee.fr (page de la série) ou en listant un flux, par exemple
+`/data/CNA-2020-PIB?startPeriod=2024`. Utilisés : `011779992` (PIB en valeur, M€) et `011779990`
+(indice de prix du PIB, base 100 en 2020), depuis 1949.

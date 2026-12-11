@@ -17,7 +17,6 @@ import duckdb
 
 from finsim.apu import exporter_apu, exporter_europe
 from finsim.complements import exporter_complements
-from finsim.insee import exporter_insee
 from finsim.config import (
     ROOT,
     MappingConfig,
@@ -31,6 +30,7 @@ from finsim.connectors.ods import OdsClient
 from finsim.connectors.ofgl import FILTRES, OfglConnector
 from finsim.connectors.tabular import TabularConnector
 from finsim.http import HttpClient
+from finsim.insee import exporter_insee
 from finsim.log import get_logger, log_event
 from finsim.models import OfglAgregat, Perimetre
 from finsim.referentiel import resoudre

@@ -17,9 +17,9 @@ from pathlib import Path
 from finsim import log
 from finsim.apu import ingerer_apu, ingerer_europe
 from finsim.complements import ingerer_complements
-from finsim.insee import ingerer_insee
 from finsim.config import ROOT, load_mapping, load_perimetres, load_presets, load_sources
 from finsim.http import HttpClient
+from finsim.insee import ingerer_insee
 from finsim.pipeline import Context, exporter, ingerer
 from finsim.simulation.engine import appliquer_preset, comparer, projeter
 

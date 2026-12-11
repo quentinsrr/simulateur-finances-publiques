@@ -21,7 +21,7 @@ log = get_logger(__name__)
 
 
 def parse_sdmx(xml: str) -> dict[int, float]:
-    """Observations annuelles d'une série SDMX-ML (TIME_PERIOD, OBS_VALUE) multipliées par UNIT_MULT."""
+    """Observations annuelles d'une série SDMX-ML, multipliées par UNIT_MULT."""
     racine = ET.fromstring(xml)
     out: dict[int, float] = {}
     for serie in racine.iter():
@@ -49,7 +49,10 @@ def ingerer_insee(ctx: Context) -> bool:
             log_event(log, "insee.failed", logging.ERROR, serie=nom, error=str(exc)[:300])
             ok = False
             continue
-        rows = [{"serie": nom, "idbank": idbank, "annee": a, "valeur": v} for a, v in sorted(obs.items())]
+        rows = [
+            {"serie": nom, "idbank": idbank, "annee": a, "valeur": v}
+            for a, v in sorted(obs.items())
+        ]
         lake.write_partition(ctx.lake_root, "insee", {"serie": nom}, rows)
     return ok
 
@@ -59,7 +62,8 @@ def exporter_insee(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
     if "insee" not in vues:
         return None
     series: dict[str, dict[str, float]] = {}
-    for nom, annee, v in con.execute("SELECT serie, annee, valeur FROM insee ORDER BY annee").fetchall():
+    requete = "SELECT serie, annee, valeur FROM insee ORDER BY annee"
+    for nom, annee, v in con.execute(requete).fetchall():
         series.setdefault(nom, {})[str(annee)] = v
     return {
         "source": "Insee, comptes nationaux annuels base 2020 (BDM)",
