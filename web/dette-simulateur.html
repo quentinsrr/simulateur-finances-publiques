@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simuler la trajectoire de la dette</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Simuler la trajectoire de la dette</h1>
+      <p class="sub">La dette peut-elle se stabiliser ? Croissance, taux d'intérêt et effort budgétaire, sur 10 ans</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> point de départ <span class="badge proj">Projection</span> résultats <span class="badge estim">Hypothèse</span> curseurs</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Scénario <select id="scenario"></select></label>
+      <button type="button" id="reset">Réinitialiser</button>
+      <button type="button" id="copier">Copier le lien du scénario</button>
+      <span class="hint" id="copie" hidden>Lien copié</span>
+    </div>
+    <p class="hint" id="desc-scenario"></p>
+
+    <section class="kpis" id="kpis"></section>
+    <p class="verdict" id="verdict"></p>
+
+    <div class="sim-grid">
+      <section class="card" id="leviers"></section>
+      <div>
+        <section class="card">
+          <div class="card-head">
+            <h2>Dette publique, en % du PIB</h2>
+            <div class="legend"><span><i class="key c1"></i>Observée (Eurostat)</span><span><i class="key c2"></i>Projetée</span></div>
+          </div>
+          <div class="chart-box" id="chart-dette"></div>
+        </section>
+        <section class="card">
+          <div class="card-head">
+            <h2>Déficit public, en % du PIB</h2>
+            <div class="legend"><span><i class="key c2"></i>Déficit total</span><span><i class="key c4"></i>dont intérêts</span><span><i class="key c3"></i>Déficit hors intérêts (primaire)</span></div>
+          </div>
+          <div class="chart-box" id="chart-deficit"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Année par année</h2>
+      <div class="table-wrap"><table id="table"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Lecture et méthode</h2>
+      <ul class="hyp">
+        <li><span class="badge reel">Donnée réelle</span> Point de départ : dette, PIB, déficit et intérêts de la dernière année publiée par Eurostat. Le taux apparent est la charge d'intérêts rapportée à la dette de l'année précédente.</li>
+        <li><b>Équation de la dette</b> : dette(t) = dette(t−1) × (1 + r) / (1 + g) + déficit primaire, en % du PIB, où r est le taux apparent et g la croissance nominale. Quand r dépasse g, la dette grossit d'elle-même (« effet boule de neige ») ; il faut alors un excédent primaire pour la stabiliser.</li>
+        <li><b>Taux</b> : seule la dette renouvelée chaque année se refinance au taux de marché. Le taux apparent s'en rapproche donc progressivement, au rythme de la maturité moyenne (environ 8,5 ans pour la dette de l'État).</li>
+        <li><b>Effort</b> : baisse du déficit primaire chaque année, jusqu'au plancher choisi. Le multiplicateur traduit le fait qu'une économie budgétaire freine la croissance la même année (0 = aucun effet ; les estimations courantes vont de 0,5 à 1).</li>
+        <li><span class="badge estim">Hypothèse</span> Modèle simplifié et pédagogique : il ignore les opérations financières, les effets de trésorerie, l'inflation sur les dépenses et les réactions des marchés. Ce n'est pas une prévision.</li>
+        <li>Seuils de Maastricht en pointillés : dette de 60 % du PIB, déficit de 3 %.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Source du point de départ : Eurostat (gov_10a_main, gov_10q_ggdebt). Curseurs et scénarios : hypothèses de l'utilisateur.</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dette-sim.js"></script>
+  <script src="js/page-dette-simulateur.js"></script>
+</body>
+</html>

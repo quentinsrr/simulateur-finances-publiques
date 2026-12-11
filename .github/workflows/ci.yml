@@ -24,4 +24,4 @@ jobs:
         with:
           node-version: "22"
       - name: Parité moteur Python / JS
-        run: node --test web/tests/engine.test.mjs
+        run: node --test web/tests/engine.test.mjs web/tests/dette.test.mjs

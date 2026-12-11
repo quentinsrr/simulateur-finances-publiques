@@ -30,10 +30,11 @@
     const legende = SECT.map(([, l, c]) => `<span><i class="key ${c}"></i>${l}</span>`).join("");
     $("titre-dette").textContent = `Dette au sens de Maastricht, ${annees[0]}–${annees[annees.length - 1]}, ${unLib}`;
     $("leg-dette").innerHTML = legende;
-    lineChart($("chart-dette"), { annees: annees.map(Number), nReel: annees.length, series: series(dette), fmt: fmtAxe, height: 300 });
+    lineChart($("chart-dette"), { annees: annees.map(Number), nReel: annees.length, series: series(dette), fmt: fmtAxe, height: 300, refs: unite === "pib" ? [{ v: 60, lib: "Maastricht : 60 % (ensemble des administrations)" }] : [] });
+    $("aide-maastricht").textContent = unite === "pib" ? "" : "Passez l'unité en % du PIB pour voir les seuils de Maastricht.";
     $("titre-solde").textContent = `Solde (capacité + / besoin − de financement), ${unLib}`;
     $("leg-solde").innerHTML = legende;
-    lineChart($("chart-solde"), { annees: annees.map(Number), nReel: annees.length, series: series(solde), fmt: fmtAxe, height: 300 });
+    lineChart($("chart-solde"), { annees: annees.map(Number), nReel: annees.length, series: series(solde), fmt: fmtAxe, height: 300, refs: unite === "pib" ? [{ v: -3, lib: "Maastricht : déficit de 3 %" }] : [] });
   }
 
   getJSON("data/apu.json").then((d) => { apu = d; h = apuHelpers(apu); controles(apu, rendre); }).catch(erreur);

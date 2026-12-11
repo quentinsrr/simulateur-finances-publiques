@@ -196,3 +196,18 @@ tr.lvl0 th a { color: var(--text-primary); font-weight: 600; }
 .bar.c4 { fill: var(--c4); } .bar.c5 { fill: var(--c5); } .bar.c6 { fill: var(--c6); }
 .bar.gris { fill: color-mix(in srgb, var(--text-secondary) 45%, transparent); }
 tr.accent th, tr.accent td { background: color-mix(in srgb, var(--c1) 8%, transparent); font-weight: 600; }
+.ref-line { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.ref-label { font-size: 11px; fill: var(--bad); font-weight: 600; }
+.badge.estim { background: #fdf3d8; color: #7a5200; }
+
+/* Simulateur de dette */
+.sim-grid { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 1rem; align-items: start; }
+@media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+.levier-groupe { border: 0; padding: 0; margin: 0 0 1rem; }
+.levier-groupe legend { font-weight: 700; margin-bottom: 0.4rem; }
+.levier { display: block; margin-bottom: 0.7rem; }
+.levier-lib { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.levier small { color: var(--text-secondary); font-size: 0.75rem; }
+.verdict { padding: 0.7rem 1rem; border-radius: 8px; margin: 0 0 1rem; }
+.verdict.ok { background: color-mix(in srgb, var(--good) 10%, transparent); }
+.verdict.ko { background: color-mix(in srgb, var(--bad) 9%, transparent); }

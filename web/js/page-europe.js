@@ -22,7 +22,7 @@
     const V = eu.valeurs[ind] ?? {};
     const lib = INDICS.find(([c]) => c === ind)[1];
     const rang = Object.keys(V).filter((g) => V[g][a] != null).sort((x, y) => V[y][a] - V[x][a]);
-    const pays = rang.filter((g) => !g.startsWith("E"));
+    const pays = rang.filter((g) => !["EA20", "EU27_2020"].includes(g)); // sans les agrégats
     const fr = V.FR?.[a], ea = V.EA20?.[a];
     $("kpis").innerHTML = [
       [`France · ${a}`, fr != null ? fmt(fr) : "–", lib],
@@ -41,6 +41,7 @@
     $("leg-evol").innerHTML = COMPARES.map(([g, c]) => `<span><i class="key ${c}"></i>${nom(eu, g)}</span>`).join("");
     lineChart($("evol"), {
       annees: annees.map(Number), nReel: annees.length, height: 320, fmt: (x) => `${nf(x, 0)} %`,
+      refs: ind === "GD" ? [{ v: 60, lib: "Maastricht : 60 %" }] : ind === "B9" ? [{ v: -3, lib: "Maastricht : −3 %" }] : [],
       series: COMPARES.map(([g, cls]) => ({ nom: nom(eu, g), cls, valeurs: annees.map((x) => V[g]?.[x] ?? null) })),
     });
     params.set("indic", ind); params.set("annee", a);

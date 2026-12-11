@@ -10,6 +10,7 @@
     { href: "sante.html", lib: "Santé : qui paie ?" },
     { href: "budget-etat.html", lib: "Budget de l'État" },
     { href: "dette.html", lib: "Dette et déficits" },
+    { href: "dette-simulateur.html", lib: "Simuler la dette" },
     { href: "europe.html", lib: "Comparaison européenne" },
     { href: "controles.html", lib: "Contrôles croisés" },
     { href: "index.html", lib: "Simulateur" },

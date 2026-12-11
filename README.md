@@ -18,6 +18,7 @@ Chaque valeur affichée est marquée **réelle** (année de base, source publiqu
 | `sante.html` | Santé : qui paie quoi (DREES, comptes de la santé SHA) : financeurs → fonctions de soins → détail ; part de chaque financeur depuis 2010. |
 | `budget-etat.html` | Budget de l'État (PLF, data.economie.gouv.fr) : missions → nature des dépenses, clic pour les programmes ; voté contre exécuté (DGFiP) par titre et solde budgétaire cumulé mois par mois. |
 | `dette.html` | Dette Maastricht et solde de chaque administration publique depuis 2010 (Eurostat). |
+| `dette-simulateur.html` | Simulateur de trajectoire de la dette sur 10 ans : croissance, inflation, taux de marché (diffusion selon la maturité), effort budgétaire, multiplicateur, choc, fraude ; 9 scénarios prêts à charger, lien partageable, seuils de Maastricht, tableau année par année. |
 | `europe.html` | La France comparée à 12 pays et agrégats européens (dépenses par politique, recettes, solde, dette, en % du PIB). |
 | `controles.html` | Contrôles croisés : les mêmes grandeurs (retraites, santé, protection sociale, dette, déficit, budget de l'État) mesurées par deux sources indépendantes, écart et explication. |
 | `index.html` | Simulateur : projections pour l'État, une collectivité ou un EPCI. |
@@ -161,7 +162,7 @@ pas leur SIREN).
 ```bash
 pytest                                   # 35 tests, tous hors réseau (respx)
 ruff check src tests
-node --test web/tests/engine.test.mjs    # parité du moteur JS avec les cas Python
+node --test web/tests/engine.test.mjs web/tests/dette.test.mjs   # moteur JS (parité avec Python) et trajectoire de dette
 finsim golden                            # régénère tests/fixtures/golden.json après un
                                          # changement volontaire des règles du moteur
 ```

@@ -65,7 +65,7 @@
     $("kpis").innerHTML = [
       [mission ?? `Budget général, PLF ${loi}`, fmt(kt), mission ? `${nf((kt / total) * 100, 1)} % du budget général` : $("rd").checked ? "y compris remboursements et dégrèvements" : "hors remboursements et dégrèvements"],
       ["Personnel (titre 2)", fmt(kTitre(2)), `${nf((kTitre(2) / kt) * 100, 0)} % des crédits`],
-      ["dont retraites des agents (est.)", fmt(kRet), `${nf((kRet / kt) * 100, 1)} % des crédits, contribution au CAS Pensions`],
+      ['dont retraites des agents <span class="badge estim">estimation</span>', fmt(kRet), `${nf((kRet / kt) * 100, 1)} % des crédits, contribution au CAS Pensions`],
       mission ? ["Intervention (titre 6)", fmt(kTitre(6)), `${nf((kTitre(6) / kt) * 100, 0)} % des crédits`]
         : ["Charge de la dette (titre 4)", fmt(kTitre(4)), `${nf((kTitre(4) / kt) * 100, 0)} % des crédits`],
     ].map(([t, v, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${v}</div><div class="kpi-n">${n}</div></div>`).join("");
@@ -181,7 +181,7 @@
     lignesD.sort((x, y) => y[1] - x[1]);
     $("titre-detail").textContent = `À quoi servent les crédits : ${nom} (${fmt(tot)})`;
     $("detail").innerHTML = "<thead><tr><th>Nature de la dépense</th><th>Crédits</th><th>Part</th></tr></thead><tbody>" +
-      lignesD.map(([l, v, c]) => `<tr${c === "22r" ? ' class="accent"' : ""}><th scope="row">${c === "22" ? "Autres cotisations sociales employeur (maladie, famille…)" : l}</th><td>${fmt(v)}</td><td>${nf((v / tot) * 100, 1)} %</td></tr>`).join("") + "</tbody>";
+      lignesD.map(([l, v, c]) => `<tr${c === "22r" ? ' class="accent"' : ""}><th scope="row">${c === "22" ? "Autres cotisations sociales employeur (maladie, famille…)" : l}${c === "22r" ? ' <span class="badge estim">estimation</span>' : ""}</th><td>${fmt(v)}</td><td>${nf((v / tot) * 100, 1)} %</td></tr>`).join("") + "</tbody>";
   }
 
   function profilMensuel() {

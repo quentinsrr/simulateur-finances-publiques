@@ -46,7 +46,7 @@
    * @param {HTMLElement} container
    * @param {{annees:number[], nReel:number, series:{nom:string, cls:string, valeurs:(number|null)[]}[], zero?:boolean}} opts
    */
-  function lineChart(container, { annees, nReel, series, zero = true, fmt = formatEuros, height = 240 }) {
+  function lineChart(container, { annees, nReel, series, zero = true, fmt = formatEuros, height = 240, refs = [] }) {
     container.querySelector("svg")?.remove();
     const W = container.clientWidth || 520, H = height;
     const m = { t: 14, r: 16, b: 28, l: 72 };
@@ -55,6 +55,7 @@
 
     const vals = series.flatMap((s) => s.valeurs).filter((v) => v !== null);
     if (zero) vals.push(0);
+    for (const r of refs) vals.push(r.v);
     const ticks = niceTicks(Math.min(...vals), Math.max(...vals));
     const y0 = ticks[0], y1 = ticks[ticks.length - 1];
     const x = (i) => m.l + (annees.length === 1 ? 0 : (i * (W - m.l - m.r)) / (annees.length - 1));
@@ -63,6 +64,11 @@
     for (const t of ticks) {
       el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: t === 0 ? "axis-zero" : "grid" }, svg);
       el("text", { x: m.l - 8, y: y(t) + 4, class: "tick", "text-anchor": "end" }, svg).textContent = fmt(t);
+    }
+    // seuils de référence (critères de Maastricht…) : trait pointillé et libellé à gauche
+    for (const r of refs) {
+      el("line", { x1: m.l, x2: W - m.r, y1: y(r.v), y2: y(r.v), class: "ref-line" }, svg);
+      el("text", { x: m.l + 6, y: y(r.v) - 5, class: "ref-label" }, svg).textContent = r.lib;
     }
     // une année sur n quand la place manque (environ 44 px par étiquette)
     const pasX = Math.max(1, Math.ceil((annees.length * 44) / (W - m.l - m.r)));
