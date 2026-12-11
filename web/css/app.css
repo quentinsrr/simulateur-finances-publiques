@@ -211,3 +211,4 @@ tr.accent th, tr.accent td { background: color-mix(in srgb, var(--c1) 8%, transp
 .verdict { padding: 0.7rem 1rem; border-radius: 8px; margin: 0 0 1rem; }
 .verdict.ok { background: color-mix(in srgb, var(--good) 10%, transparent); }
 .verdict.ko { background: color-mix(in srgb, var(--bad) 9%, transparent); }
+[hidden] { display: none !important; }

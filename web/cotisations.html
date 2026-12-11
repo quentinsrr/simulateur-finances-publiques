@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cotisations sociales et superbrut</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Cotisations sociales et superbrut</h1>
+      <p class="sub">Du coût réel d'un emploi ou d'une activité au revenu net, selon le statut, et où va chaque euro prélevé</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Barèmes officiels</span> moteur de calcul de l'Urssaf, règles en vigueur</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Statut <select id="statut"></select></label>
+      <label><span id="lib-montant">Montant annuel (€)</span> <input type="number" id="montant" value="36000" min="0" step="500"></label>
+      <span id="bloc-saisie">
+        <label>Le montant est <select id="saisie">
+          <option value="brut">le salaire brut</option>
+          <option value="cout">le coût total (superbrut)</option>
+          <option value="net">le salaire net</option>
+        </select></label>
+        <label>par <select id="periode"><option value="an">an</option><option value="mois">mois</option></select></label>
+      </span>
+      <label id="bloc-effectif">Entreprise <select id="effectif"></select></label>
+      <label id="bloc-charges" hidden>Charges annuelles (€) <input type="number" id="charges" value="0" min="0" step="500"></label>
+    </div>
+    <p class="hint" id="etat"></p>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2 id="titre-sankey"></h2>
+      <p class="hint" id="note-statut"></p>
+      <div class="chart-box" id="sankey"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Détail des cotisations</h2>
+        <div class="table-wrap"><table id="table"></table></div>
+      </section>
+      <section class="card">
+        <h2>Comparer les statuts</h2>
+        <div class="toolbar">
+          <label>Enveloppe annuelle (€) <input type="number" id="enveloppe" value="60000" min="1000" step="1000"></label>
+          <button type="button" id="go-comp">Comparer</button>
+        </div>
+        <p class="hint" id="titre-comp"></p>
+        <p class="hint" id="etat-comp"></p>
+        <div class="chart-box" id="comp"></div>
+        <p class="hint">Même somme de départ pour chaque statut : coût total employeur pour un salarié ou un président de SAS, bénéfice avant cotisations pour un indépendant, chiffre d'affaires sans frais pour un micro-entrepreneur. Les droits ouverts (retraite, chômage, indemnités journalières) diffèrent fortement d'un statut à l'autre.</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Lecture et méthode</h2>
+      <ul class="hyp">
+        <li><b>Superbrut</b> : salaire brut + cotisations patronales − allègements. Ce que l'emploi coûte vraiment à l'employeur ; le « net » est ce qui arrive sur le compte du salarié, avant impôt sur le revenu.</li>
+        <li>Les calculs sont faits par le <b>moteur officiel de l'Urssaf</b> (règles « modele-social », celles de mon-entreprise.urssaf.fr), toujours à jour des barèmes de l'année. Seuls les montants et le statut saisis sont envoyés à l'API publique de l'Urssaf ; aucune donnée n'est conservée.</li>
+        <li>Les <b>allègements</b> (réduction générale sur les salaires jusqu'à environ 3 SMIC) sont importants au niveau du SMIC ; dans les rubans, ils sont répartis au prorata des cotisations patronales.</li>
+        <li>Hypothèses par défaut : temps plein, droit commun, hors Alsace-Moselle, sans heures supplémentaires, ni avantage en nature, ni dispositif particulier (ACRE, JEI, outre-mer). Le taux accidents du travail est le taux moyen.</li>
+        <li>Où va cet argent ensuite : voir <a href="impots.html">Impôts : qui perçoit ?</a> et <a href="protection-sociale.html">Retraites et prestations sociales</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Calcul : Urssaf, moteur publicodes « modele-social » (API publique mon-entreprise.urssaf.fr). Nécessite une connexion à internet.</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/sankey.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/urssaf.js"></script>
+  <script src="js/page-cotisations.js"></script>
+</body>
+</html>

@@ -6,6 +6,7 @@
     { href: "argent.html", lib: "Où va l'argent ?" },
     { href: "qui-depense.html", lib: "Qui dépense ?" },
     { href: "impots.html", lib: "Impôts : qui perçoit ?" },
+    { href: "cotisations.html", lib: "Cotisations et superbrut" },
     { href: "protection-sociale.html", lib: "Retraites et prestations sociales" },
     { href: "sante.html", lib: "Santé : qui paie ?" },
     { href: "budget-etat.html", lib: "Budget de l'État" },
