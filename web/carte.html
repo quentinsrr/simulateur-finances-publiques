@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte des départements</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Carte des départements</h1>
+      <p class="sub">Dépenses, dette et recettes des conseils départementaux, en euros par habitant</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> comptes consolidés, OFGL</div>
+  </header>
+  <main class="page">
+    <div class="toolbar">
+      <label>Indicateur <select id="agregat"></select></label>
+      <label>Année <select id="annee"></select></label>
+      <label>Département <input id="cherche" list="liste-dep" placeholder="Nom ou numéro"></label>
+      <datalist id="liste-dep"></datalist>
+    </div>
+    <section class="kpis" id="kpis"></section>
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-carte"></h2>
+        <div class="legend" id="legende"></div>
+        <div class="chart-box" id="carte"></div>
+        <p class="hint">Hachuré : donnée non disponible. La Corse, la Martinique et la Guyane sont des collectivités uniques, hors de ce jeu. Le Rhône est tracé sans la métropole de Lyon (présente dans le tableau). Les deux départements alsaciens affichent la Collectivité européenne d'Alsace.</p>
+      </section>
+      <section class="card">
+        <h2 id="titre-table"></h2>
+        <div class="table-wrap" style="max-height:640px"><table id="table"></table></div>
+      </section>
+    </div>
+  </main>
+  <footer>Source : OFGL, « Comptes consolidés des départements » (data.ofgl.fr), contours : Etalab (geo.data.gouv.fr).</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/page-carte.js"></script>
+</body>
+</html>

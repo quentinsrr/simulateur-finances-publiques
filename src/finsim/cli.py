@@ -16,6 +16,7 @@ from pathlib import Path
 
 from finsim import log
 from finsim.apu import ingerer_apu, ingerer_europe
+from finsim.carte import ingerer_carte
 from finsim.complements import ingerer_complements
 from finsim.config import ROOT, load_mapping, load_perimetres, load_presets, load_sources
 from finsim.http import HttpClient
@@ -118,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
                     echecs.append("europe")
                 if not ingerer_insee(ctx):
                     echecs.append("insee")
+                if not ingerer_carte(ctx):
+                    echecs.append("carte")
                 echecs += ingerer_complements(ctx)
         if args.cmd in ("export", "all"):
             exporter(ctx, Path(args.out), load_presets())

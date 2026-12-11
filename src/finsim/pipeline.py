@@ -16,6 +16,7 @@ from typing import Any
 import duckdb
 
 from finsim.apu import exporter_apu, exporter_europe
+from finsim.carte import exporter_carte
 from finsim.complements import exporter_complements
 from finsim.config import (
     ROOT,
@@ -295,6 +296,8 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
     _write_json(out_dir / "presets.json", presets)
     if apu is not None:
         _write_json(out_dir / "apu.json", apu)
+    for nom, contenu in exporter_carte(con, ctx.cache_dir).items():
+        _write_json(out_dir / nom, contenu)
     macro = exporter_insee(con)
     if macro is not None:
         _write_json(out_dir / "macro.json", macro)

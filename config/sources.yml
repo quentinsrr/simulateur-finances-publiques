@@ -121,6 +121,16 @@ sources:
       pib: "011779992"       # PIB, prix courants, millions d'euros (comptes nationaux base 2020)
       prix_pib: "011779990"  # indice de prix du PIB (déflateur), base 100 en 2020
 
+  # Carte des départements : contours officiels (Etalab, Licence Ouverte, simplifiés à 1 km) et
+  # agrégats financiers consolidés (budget principal + annexes) de l'OFGL, en euros par habitant.
+  carte:
+    contours_url: https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/latest/geojson/departements-1000m.geojson
+    dataset_id: ofgl-base-departements-consolidee
+    annees: 4
+    agregats: ["Dépenses totales hors remb", "Dépenses de fonctionnement", "Frais de personnel",
+               "Allocations RSA", "Allocations APA", "Allocations PCH", "Dépenses d'équipement",
+               "Encours de dette", "Epargne brute", "DMTO après péreq.", "Impôts locaux"]
+
   # Référentiel géographique (communes, EPCI, départements, régions)
   geo:
     base_url: https://geo.api.gouv.fr

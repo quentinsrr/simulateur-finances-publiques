@@ -212,3 +212,9 @@ tr.accent th, tr.accent td { background: color-mix(in srgb, var(--c1) 8%, transp
 .verdict.ok { background: color-mix(in srgb, var(--good) 10%, transparent); }
 .verdict.ko { background: color-mix(in srgb, var(--bad) 9%, transparent); }
 [hidden] { display: none !important; }
+
+/* Carte des départements */
+svg.carte { width: 100%; height: auto; display: block; }
+svg.carte path.dep { stroke: var(--surface-1); stroke-width: 0.6; cursor: pointer; }
+svg.carte path.dep:hover, svg.carte path.dep:focus { stroke: var(--text-primary); stroke-width: 1.4; outline: none; }
+svg.carte path.choisi { stroke: var(--c2); stroke-width: 2; }

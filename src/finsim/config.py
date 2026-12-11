@@ -115,6 +115,15 @@ class InseeSource(_Strict):
     series: dict[str, str]  # nom -> idBank
 
 
+class CarteSource(_Strict):
+    """Carte des départements : contours Etalab + agrégats consolidés de l'OFGL."""
+
+    contours_url: str
+    dataset_id: str
+    annees: int = Field(3, ge=1, le=10)  # nombre d'exercices récents exportés
+    agregats: list[str]
+
+
 class GeoSource(_Strict):
     base_url: str
 
@@ -138,6 +147,7 @@ class Sources(_Strict):
     eurostat: EurostatSource
     drees: DreesSource
     insee: InseeSource | None = None
+    carte: CarteSource | None = None
 
 
 class SourcesConfig(_Strict):

@@ -96,6 +96,11 @@ def test_comparaison_europeenne(tmp_path, sources, mapping, http):
     respx.get(f"{BASE}/gov_10a_exp").mock(return_value=pays("cofog99", "TOTAL"))
     respx.get(f"{BASE}/gov_10a_main").mock(return_value=pays("na_item", "TE"))
     respx.get(f"{BASE}/gov_10dd_edpt1").mock(return_value=pays("na_item", "GD"))
+    vide = httpx.Response(200, json=jsonstat({"time": ["2024"]}, {}))
+    for jeu in ("spr_pns_ben", "spr_exp_pens", "demo_pjanind", "nama_10_pc", "irt_lt_mcby_a"):
+        respx.get(f"{BASE}/{jeu}").mock(return_value=vide)
+    respx.get(f"{BASE}/irt_lt_mcby_m").mock(return_value=httpx.Response(200, json=jsonstat(
+        {"geo": ["FR"], "time": ["2026-10", "2026-11"]}, {"0": 3.4, "1": 3.5})))
     ctx = Context(sources=sources, perimetres=PerimetresConfig(annees=[2024], perimetres=[{"type": "etat", "code": "FR"}]),
                   mapping=mapping, http=http, data_dir=tmp_path)
     assert ingerer_europe(ctx) is True
@@ -103,3 +108,4 @@ def test_comparaison_europeenne(tmp_path, sources, mapping, http):
     assert out["pays"]["DE"] == "Allemagne"
     assert out["valeurs"]["TE"] == {"DE": {"2024": 48.0}, "FR": {"2024": 57.0}}
     assert out["valeurs"]["GD"]["FR"] == {"2024": 57.0}
+    assert out["taux_10ans_mensuel_fr"] == {"2026-10": 3.4, "2026-11": 3.5}

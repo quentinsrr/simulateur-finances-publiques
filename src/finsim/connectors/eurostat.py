@@ -21,6 +21,7 @@ class Observation(BaseModel):
     dims: dict[str, str]  # code par dimension (hors temps)
     annee: int
     valeur: float
+    mois: int | None = None  # séries mensuelles (AAAA-MM)
 
 
 def parse_jsonstat(doc: dict[str, Any]) -> tuple[list[Observation], dict[str, dict[str, str]]]:
@@ -44,12 +45,15 @@ def parse_jsonstat(doc: dict[str, Any]) -> tuple[list[Observation], dict[str, di
             pos[dim] = codes[rest % size]
             rest //= size
         periode = pos.pop("time")
-        if "-Q" in periode:  # série trimestrielle : on garde le 4e trimestre (fin d'année)
+        mois = None
+        if len(periode) == 7 and periode[4] == "-" and periode[5:].isdigit():  # mensuel AAAA-MM
+            mois, periode = int(periode[5:]), periode[:4]
+        elif "-Q" in periode:  # série trimestrielle : on garde le 4e trimestre (fin d'année)
             if not periode.endswith("Q4"):
                 continue
             periode = periode[:4]
         annee = int(periode)
-        out.append(Observation(dims=pos, annee=annee, valeur=float(valeur)))
+        out.append(Observation(dims=pos, annee=annee, valeur=float(valeur), mois=mois))
     return out, labels
 
 
