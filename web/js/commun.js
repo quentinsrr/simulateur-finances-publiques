@@ -150,6 +150,11 @@
   function boutonsCsv() {
     const titre = (card) => card.querySelector("h2")?.textContent || document.title;
     const ajouter = () => {
+      // Tableaux défilants : atteignables au clavier et nommés pour les lecteurs d'écran
+      for (const w of document.querySelectorAll(".table-wrap:not([tabindex])")) {
+        w.tabIndex = 0; w.setAttribute("role", "region");
+        w.setAttribute("aria-label", w.closest(".card")?.querySelector("h2")?.textContent || "Tableau");
+      }
       for (const card of document.querySelectorAll("main .card")) {
         if (card.querySelector(":scope > button.csv") || !(card.querySelector("table tbody tr") || [...card.querySelectorAll(".chart-box")].some((b) => b.__donnees))) continue;
         const b = document.createElement("button");

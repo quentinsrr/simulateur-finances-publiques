@@ -13,6 +13,7 @@
   --bad: #c62828;
   --reel-bg: #e8eef8;
   --proj-bg: #fff1e6;
+  --lien: #1a64c4;   /* contraste ≥ 4,9:1 sur toutes les surfaces claires (WCAG AA) */
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -31,12 +32,13 @@
     --bad: #ef6b6b;
     --reel-bg: #1d2a3d;
     --proj-bg: #3a2616;
+    --lien: #7ab8ff;
   }
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--surface-0); color: var(--text-primary); font-size: 14px; line-height: 1.45; }
-a { color: var(--series-sc); }
+a { color: var(--lien); }
 h1 { font-size: 1.35rem; margin: 0; }
 h2 { font-size: 0.95rem; margin: 0 0 0.6rem; }
 h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin: 0.8rem 0 0.3rem; }
