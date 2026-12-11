@@ -113,6 +113,14 @@ sources:
     postes_comptes: [TR, TE, B9, D2REC, D211REC, D5REC, D51A_C1REC, D51B_C2REC, D61REC,
                      P11_P12_P131, D1PAY, P2, D62PAY, D632PAY, D41PAY, D3PAY, P5, D7PAY, D9PAY]
 
+  # Insee, Banque de données macroéconomiques (API SDMX, sans clé) : séries longues depuis 1949,
+  # pour exprimer les séries historiques (DREES depuis 1959) en % du PIB ou en euros constants.
+  insee:
+    base_url: https://bdm.insee.fr/series/sdmx
+    series:
+      pib: "011779992"       # PIB, prix courants, millions d'euros (comptes nationaux base 2020)
+      prix_pib: "011779990"  # indice de prix du PIB (déflateur), base 100 en 2020
+
   # Référentiel géographique (communes, EPCI, départements, régions)
   geo:
     base_url: https://geo.api.gouv.fr

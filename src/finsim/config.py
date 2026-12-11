@@ -108,6 +108,13 @@ class TabularSource(_Strict):
     resources: dict[str, TabularResource]
 
 
+class InseeSource(_Strict):
+    """API SDMX de la Banque de données macroéconomiques (BDM) de l'Insee, sans clé."""
+
+    base_url: str
+    series: dict[str, str]  # nom -> idBank
+
+
 class GeoSource(_Strict):
     base_url: str
 
@@ -130,6 +137,7 @@ class Sources(_Strict):
     geo: GeoSource
     eurostat: EurostatSource
     drees: DreesSource
+    insee: InseeSource | None = None
 
 
 class SourcesConfig(_Strict):

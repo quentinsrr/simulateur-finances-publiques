@@ -126,31 +126,50 @@
 
   const sum = (o) => Object.values(o).reduce((s, v) => s + v, 0);
 
+  // Unité des séries longues : euros courants, % du PIB (Insee) ou euros constants (déflateur du PIB)
   function historique() {
     const annees = Object.keys(ps.totaux["E11-0"]).sort();
+    const unite = $("unite-histo").value;
+    const pib = macro?.pib ?? {}, prix = macro?.prix_pib ?? {};
+    const derPrix = annees.filter((a) => prix[a]).pop();
+    const conv = (v, an) => {
+      if (v === null || v === undefined) return null;
+      if (unite === "pib") return pib[an] ? (v * 1e6 * 100) / pib[an] : null;
+      if (unite === "constants") return prix[an] ? (v / 1000) * (prix[derPrix] / prix[an]) : null;
+      return v / 1000;
+    };
+    const fmt = unite === "pib" ? (x) => `${nf(x, x === 0 ? 0 : x < 1 ? 2 : 1)} %` : (x) => `${nf(x, 0)} Md€`;
+    const lib = { courants: "en milliards d'euros courants (non corrigés de l'inflation)", pib: "en % du PIB", constants: `en milliards d'euros constants de ${derPrix} (corrigés de l'inflation par le prix du PIB)` }[unite];
     $("titre-histo").textContent = `Prestations par risque, ${annees[0]}–${annees[annees.length - 1]}`;
+    $("aide-histo").textContent = `Prestations versées par risque, ${lib}. Un graphique par risque, chacun avec sa propre échelle.`;
     const box = $("histo");
     box.replaceChildren();
     for (const r of ["E11-0", ...Object.keys(RISQUES)]) {
-      const valeurs = annees.map((an) => (ps.totaux[r]?.[an] ?? null) === null ? null : ps.totaux[r][an] / 1000);
+      const valeurs = annees.map((an) => conv(ps.totaux[r]?.[an], an));
       const cell = document.createElement("div");
       cell.className = "multiple";
       const der = valeurs[valeurs.length - 1];
-      cell.innerHTML = `<div class="multiple-head"><span>${r === "E11-0" ? "Total des prestations" : RISQUES[r]}</span><b>${nf(der, 0)} Md€</b></div><div class="chart-box"></div>`;
+      cell.innerHTML = `<div class="multiple-head"><span>${r === "E11-0" ? "Total des prestations" : RISQUES[r]}</span><b>${der === null ? "–" : fmt(der)}</b></div><div class="chart-box"></div>`;
       box.append(cell);
       lineChart(cell.querySelector(".chart-box"), {
         annees: annees.map(Number), nReel: annees.length, height: 150,
-        series: [{ nom: RISQUES[r] ?? "Total", cls: "c1", valeurs }], fmt: (v) => `${nf(v, 0)} Md€`,
+        series: [{ nom: RISQUES[r] ?? "Total", cls: "c1", valeurs }], fmt,
       });
     }
+    params.set("histo", unite);
+    history.replaceState(null, "", `?${params}`);
   }
 
   function majBoutons() {
     $("vues").querySelectorAll("input").forEach((i) => { i.checked = i.value === vue; });
   }
 
-  Promise.all([getJSON("data/protection_sociale.json"), getJSON("data/apu.json")]).then(([d, apu]) => {
-    ps = d; h = apuHelpers(apu);
+  let macro = null;
+  Promise.all([getJSON("data/protection_sociale.json"), getJSON("data/apu.json"), getJSON("data/macro.json").catch(() => null)]).then(([d, apu, m]) => {
+    ps = d; h = apuHelpers(apu); macro = m;
+    if (!macro) $("unite-histo").querySelectorAll("option:not([value=courants])").forEach((o) => { o.disabled = true; });
+    if (macro && ["courants", "pib", "constants"].includes(params.get("histo"))) $("unite-histo").value = params.get("histo");
+    $("unite-histo").addEventListener("change", historique);
     const choix = [["E11-2", "Retraites"], ["E11-1", "Santé"], ["E11-3", "Famille"], ["E11-4", "Chômage"], ["E11-5", "Logement"], ["E11-6", "Pauvreté"], ["tout", "Vue d'ensemble"]];
     $("vues").insertAdjacentHTML("beforeend", choix.map(([v, l]) => `<label><input type="radio" name="vue" value="${v}"> ${l}</label>`).join(""));
     majBoutons();

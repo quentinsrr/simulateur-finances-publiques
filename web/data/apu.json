@@ -32,7 +32,6 @@
   "2026": 69112309.0
  },
  "libelles": {
-  "GD": "Dette brute consolidée du gouvernement",
   "B9": "Capacité de financement (+)/besoin de financement (-)",
   "D1PAY": "Rémunération des salariés, dépenses",
   "D211REC": "Impôts de type « taxe sur la valeur ajoutée (TVA) », recettes",
@@ -52,6 +51,7 @@
   "P5": "Formation brute de capital",
   "TE": "Total des dépenses des administrations publiques",
   "TR": "Total des recettes des administrations publiques",
+  "GD": "Dette brute consolidée du gouvernement",
   "D211": "Taxes du type TVA",
   "D212": "Impôts et droits sur les importations, à l'exclusion de la TVA",
   "D214": "Impôts sur les produits, à l'exclusion de la TVA et des impôts sur les importations",

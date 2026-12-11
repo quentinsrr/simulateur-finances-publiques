@@ -17,6 +17,7 @@ import duckdb
 
 from finsim.apu import exporter_apu, exporter_europe
 from finsim.complements import exporter_complements
+from finsim.insee import exporter_insee
 from finsim.config import (
     ROOT,
     MappingConfig,
@@ -294,6 +295,9 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
     _write_json(out_dir / "presets.json", presets)
     if apu is not None:
         _write_json(out_dir / "apu.json", apu)
+    macro = exporter_insee(con)
+    if macro is not None:
+        _write_json(out_dir / "macro.json", macro)
     europe = exporter_europe(con)
     if europe is not None:
         _write_json(out_dir / "europe.json", europe)

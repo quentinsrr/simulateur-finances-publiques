@@ -42,8 +42,15 @@
     </section>
 
     <section class="card">
-      <h2 id="titre-histo">Depuis 1959</h2>
-      <p class="hint">Prestations versées par risque, en milliards d'euros courants (non corrigés de l'inflation). Un graphique par risque, chacun avec sa propre échelle.</p>
+      <div class="card-head">
+        <h2 id="titre-histo">Depuis 1959</h2>
+        <label>Unité <select id="unite-histo">
+          <option value="pib">% du PIB</option>
+          <option value="constants">Milliards d'euros constants</option>
+          <option value="courants">Milliards d'euros courants</option>
+        </select></label>
+      </div>
+      <p class="hint" id="aide-histo"></p>
       <div class="multiples" id="histo"></div>
     </section>
 
@@ -65,7 +72,7 @@
     </div>
   </main>
 
-  <footer>Source : DREES, « Les comptes de la protection sociale » (data.drees.solidarites-sante.gouv.fr, jeu 305), PIB et population : Eurostat.</footer>
+  <footer>Source : DREES, « Les comptes de la protection sociale » (data.drees.solidarites-sante.gouv.fr, jeu 305), PIB et population : Eurostat ; séries longues de PIB et de prix depuis 1949 : Insee.</footer>
   <script src="data/bundle.js"></script>
   <script src="js/labels.js"></script>
   <script src="js/commun.js"></script>
