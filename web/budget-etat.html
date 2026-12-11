@@ -34,13 +34,32 @@
 
     <div class="grid2">
       <section class="card">
+        <div class="card-head">
+          <h2 id="titre-exec">Voté et exécuté</h2>
+          <div class="legend"><span><i class="key c4"></i>Voté (PLF)</span><span><i class="key c1"></i>Exécuté</span></div>
+        </div>
+        <p class="hint" id="aide-exec"></p>
+        <div class="chart-box" id="exec"></div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <h2>Solde budgétaire, cumul mois par mois</h2>
+          <div class="legend" id="leg-mois"></div>
+        </div>
+        <p class="hint">Le déficit se creuse en cours d'année puis se resserre en fin d'année (encaissements de l'impôt sur les sociétés, de l'impôt sur le revenu…).</p>
+        <div class="chart-box" id="mois"></div>
+      </section>
+    </div>
+
+    <div class="grid2">
+      <section class="card">
         <h2 id="titre-table">Missions</h2>
         <div class="table-wrap"><table id="table"></table></div>
       </section>
       <section class="card">
         <h2>Lecture et méthode</h2>
         <ul class="hyp">
-          <li>Montants <b>votés</b> (crédits de paiement du projet de loi de finances), pas encore exécutés. L'exécution figure dans le <a href="index.html">simulateur</a> (périmètre État) et la comparaison prévu / exécuté dans les <a href="controles.html">contrôles croisés</a>.</li>
+          <li>Montants <b>votés</b> (crédits de paiement du projet de loi de finances), pas encore exécutés ; l'exécution (DGFiP, situations mensuelles budgétaires) est comparée titre par titre ci-dessus et dans les <a href="controles.html">contrôles croisés</a>.</li>
           <li>Budget général uniquement (hors budgets annexes et comptes spéciaux).</li>
           <li>Les <b>remboursements et dégrèvements</b> (restitutions de TVA, d'impôt…) sont des moindres recettes plus que des dépenses : ils sont exclus par défaut, comme dans le calcul des « dépenses nettes ».</li>
           <li><b>Nature</b> (titre) : personnel, fonctionnement, intervention (transferts aux ménages, entreprises, collectivités), investissement, charge de la dette, opérations financières.</li>
@@ -49,11 +68,12 @@
     </div>
   </main>
 
-  <footer>Source : data.economie.gouv.fr, PLF 2024 et PLF 2025, « dépenses selon nomenclatures destination et nature ».</footer>
+  <footer>Source : data.economie.gouv.fr, PLF 2024 et PLF 2025, « dépenses selon nomenclatures destination et nature » ; DGFiP, situations mensuelles budgétaires de l'État (exécution).</footer>
   <script src="data/bundle.js"></script>
   <script src="js/labels.js"></script>
   <script src="js/commun.js"></script>
   <script src="js/sankey.js"></script>
+  <script src="js/charts.js"></script>
   <script src="js/page-budget-etat.js"></script>
 </body>
 </html>

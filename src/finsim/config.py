@@ -106,6 +106,8 @@ class EurostatSource(_Strict):
     secteurs: list[str]
     postes_secteurs: list[str] = ["TR", "TE", "B9"]
     postes_comptes: list[str]
+    postes_impots: list[str] = []
+    europe: list[str] = []
 
 
 class Sources(_Strict):

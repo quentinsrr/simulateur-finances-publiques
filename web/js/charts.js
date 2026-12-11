@@ -122,7 +122,7 @@
    * Barres horizontales groupées (une ligne par poste, une barre par série).
    * @param {{libelles:string[], series:{nom:string, cls:string, valeurs:number[]}[]}} opts
    */
-  function barChart(container, { libelles, series }) {
+  function barChart(container, { libelles, series, fmt = formatEuros, accent = null }) {
     container.querySelector("svg")?.remove();
     const W = container.clientWidth || 520;
     const bar = 9, gap = 2, groupe = series.length * (bar + gap) + 14;
@@ -138,15 +138,16 @@
       const gy = m.t + i * groupe;
       const t = el("text", { x: m.l - 8, y: gy + groupe / 2, class: "tick cat", "text-anchor": "end" }, svg);
       t.textContent = lib.length > 34 ? `${lib.slice(0, 33)}…` : lib;
+      if (accent !== null && i === accent) t.setAttribute("font-weight", "700");
       series.forEach((s, j) => {
         const v = s.valeurs[i];
         const by = gy + 4 + j * (bar + gap);
-        el("rect", { x: m.l, y: by, width: Math.max(w(v), 1), height: bar, rx: 2, class: `bar ${s.cls}` }, svg);
+        el("rect", { x: m.l, y: by, width: Math.max(w(v), 1), height: bar, rx: 2, class: `bar ${accent !== null && i !== accent && series.length === 1 ? "gris" : s.cls}` }, svg);
         const hit = el("rect", { x: 0, y: by - 1, width: W, height: bar + 2, fill: "transparent" }, svg);
         hit.addEventListener("mousemove", (ev) => {
           const r = svg.getBoundingClientRect();
           tip.hidden = false;
-          tip.innerHTML = `<strong>${lib}</strong><div><i class="key ${s.cls}"></i>${s.nom} : <b>${formatEuros(v)}</b></div>`;
+          tip.innerHTML = `<strong>${lib}</strong><div><i class="key ${s.cls}"></i>${s.nom} : <b>${fmt(v)}</b></div>`;
           tip.style.left = `${Math.min(ev.clientX - r.left + 12, r.width - tip.offsetWidth - 4)}px`;
           tip.style.top = `${ev.clientY - r.top + 12}px`;
         });
@@ -154,7 +155,7 @@
       });
       // valeur directe de la dernière série seulement (étiquetage sélectif)
       const last = series[series.length - 1].valeurs[i];
-      el("text", { x: m.l + w(Math.max(...series.map((s) => Math.abs(s.valeurs[i])))) + 6, y: gy + groupe / 2, class: "tick" }, svg).textContent = formatEuros(last);
+      el("text", { x: m.l + w(Math.max(...series.map((s) => Math.abs(s.valeurs[i])))) + 6, y: gy + groupe / 2, class: "tick" }, svg).textContent = fmt(last);
     });
   }
 

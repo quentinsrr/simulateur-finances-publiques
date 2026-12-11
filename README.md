@@ -13,10 +13,12 @@ Chaque valeur affichée est marquée **réelle** (année de base, source publiqu
 | `argent.html` | **D'où vient l'argent, où va-t-il** : rubans recettes (TVA, impôt sur le revenu et CSG, cotisations…) et déficit → administrations publiques → politiques publiques → sous-postes (clic pour déplier), ou → nature des dépenses (salaires, prestations, intérêts…) ; « sur 100 € de dépense » ; unités Md€, % du PIB, €/habitant. |
 | `qui-depense.html` | Rubans État / collectivités / Sécurité sociale → politiques publiques, et tableau de répartition. |
 | `fonction.html?f=GF10` | Une page par politique publique (`GF10` retraites et protection sociale, `GF07` santé, `GF09` enseignement, `GF02` défense…) : chiffres clés, rubans administrations → sous-postes, évolution depuis 2010 en % du PIB (un petit graphique par sous-poste), tableau. |
+| `impots.html` | Impôts et cotisations : rubans de chaque prélèvement (TVA, impôt sur le revenu et CSG, cotisations…) vers l'administration qui le perçoit ; évolution en % du PIB. |
 | `protection-sociale.html` | Retraites et prestations sociales (DREES, comptes de la protection sociale) : rubans risques → régimes, publics et privés ; séries par risque depuis 1959. |
 | `sante.html` | Santé : qui paie quoi (DREES, comptes de la santé SHA) : financeurs → fonctions de soins → détail ; part de chaque financeur depuis 2010. |
-| `budget-etat.html` | Budget de l'État (PLF, data.economie.gouv.fr) : missions → nature des dépenses, clic pour les programmes. |
+| `budget-etat.html` | Budget de l'État (PLF, data.economie.gouv.fr) : missions → nature des dépenses, clic pour les programmes ; voté contre exécuté (DGFiP) par titre et solde budgétaire cumulé mois par mois. |
 | `dette.html` | Dette Maastricht et solde de chaque administration publique depuis 2010 (Eurostat). |
+| `europe.html` | La France comparée à 12 pays et agrégats européens (dépenses par politique, recettes, solde, dette, en % du PIB). |
 | `controles.html` | Contrôles croisés : les mêmes grandeurs (retraites, santé, protection sociale, dette, déficit, budget de l'État) mesurées par deux sources indépendantes, écart et explication. |
 | `index.html` | Simulateur : projections pour l'État, une collectivité ou un EPCI. |
 
@@ -188,6 +190,6 @@ ingestion + export de bout en bout.
    - `pages.yml` : publie `web/` à chaque modification, et après chaque rafraîchissement réussi.
 
 Données : Licence Ouverte 2.0 (Etalab) et politique de réutilisation d'Eurostat. Sources : Eurostat
-(gov_10a_exp, gov_10a_main, gov_10q_ggdebt, tps00001), DREES (comptes de la protection sociale,
-comptes de la santé SHA), OFGL, DGFiP / data.economie.gouv.fr,
+(gov_10a_exp, gov_10a_main, gov_10a_taxag, gov_10q_ggdebt, gov_10dd_edpt1, tps00001), DREES (comptes de la protection sociale,
+comptes de la santé SHA), OFGL, DGFiP / data.economie.gouv.fr (PLF, situations mensuelles budgétaires),
 data.gouv.fr (DECP consolidées), API Découpage administratif.

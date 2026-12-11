@@ -108,3 +108,16 @@ Un jeu par loi de finances sur data.economie.gouv.fr (bloc `economie.budget_etat
 année avec le nom de ses champs, qui changent d'une année à l'autre). Chercher « PLF dépenses
 selon nomenclatures destination et nature » dans le catalogue. La mission `RD` (remboursements et
 dégrèvements) est exclue par défaut des totaux.
+
+## Autres jeux Eurostat
+
+- `gov_10a_taxag` : impôts et cotisations par administration bénéficiaire (`sector` S1311, S1313,
+  S1314, S212 = institutions de l'UE). Le total des prélèvements obligatoires est le poste
+  `D2_D5_D91_D61_M_D995`. Liste des postes : bloc `eurostat.postes_impots`.
+- Comparaison européenne : la liste `eurostat.europe` donne les pays (codes Eurostat, dont
+  `EA20` zone euro et `EU27_2020`) ; valeurs en % du PIB.
+
+## Exécution du budget de l'État
+
+`situations-mensuelles-budgetaires-series-longues` (DGFiP) : 26 lignes, une colonne `JJ_MM_AAAA`
+par mois, en cumul depuis le 1er janvier. La colonne du 31 décembre donne l'exécution de l'année.

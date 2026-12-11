@@ -95,6 +95,11 @@ sources:
     secteurs: [S13, S1311, S1313, S1314]   # APU, État (adm. centrales), collectivités, Sécurité sociale
     # Dette au sens de Maastricht (gov_10q_ggdebt) et soldes par sous-secteur (gov_10a_main)
     postes_secteurs: [TR, TE, B9]
+    # Impôts et cotisations par administration bénéficiaire (gov_10a_taxag). S212 = institutions de l'UE.
+    postes_impots: [D2_D5_D91_D61_M_D995, D211, D212, D214, D214A, D214C, D214G, D29, D29A, D29C,
+                    D51A, D51B, D59, D91, D611, D612, D613, D995]
+    # Comparaison européenne (% du PIB, administrations publiques S13)
+    europe: [FR, DE, IT, ES, NL, BE, AT, SE, DK, FI, PT, EU27_2020, EA20]
     postes_comptes: [TR, TE, B9, D2REC, D211REC, D5REC, D51A_C1REC, D51B_C2REC, D61REC,
                      P11_P12_P131, D1PAY, P2, D62PAY, D632PAY, D41PAY, D3PAY, P5, D7PAY, D9PAY]
 

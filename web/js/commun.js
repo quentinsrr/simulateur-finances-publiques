@@ -5,10 +5,12 @@
   const PAGES = [
     { href: "argent.html", lib: "Où va l'argent ?" },
     { href: "qui-depense.html", lib: "Qui dépense ?" },
+    { href: "impots.html", lib: "Impôts : qui perçoit ?" },
     { href: "protection-sociale.html", lib: "Retraites et prestations sociales" },
     { href: "sante.html", lib: "Santé : qui paie ?" },
     { href: "budget-etat.html", lib: "Budget de l'État" },
     { href: "dette.html", lib: "Dette et déficits" },
+    { href: "europe.html", lib: "Comparaison européenne" },
     { href: "controles.html", lib: "Contrôles croisés" },
     { href: "index.html", lib: "Simulateur" },
   ];

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La France comparée à ses voisins</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>La France comparée à ses voisins</h1>
+      <p class="sub">Dépenses, recettes, déficit et dette publics en % du PIB, avec les mêmes définitions pour chaque pays</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> comptes nationaux harmonisés, Eurostat</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Indicateur <select id="indic"></select></label>
+      <label>Année <select id="annee"></select></label>
+    </div>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-barres"></h2>
+        <p class="hint">Pays classés du plus élevé au plus bas ; la France est en gras.</p>
+        <div class="chart-box" id="barres"></div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <h2 id="titre-evol"></h2>
+          <div class="legend" id="leg-evol"></div>
+        </div>
+        <div class="chart-box" id="evol"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Lecture et méthode</h2>
+      <ul class="hyp">
+        <li>Toutes les valeurs sont en <b>% du PIB</b> de chaque pays, pour l'ensemble des administrations publiques (État, collectivités, sécurité sociale), selon les règles communes du SEC 2010.</li>
+        <li>Les écarts de dépense de protection sociale reflètent aussi des choix d'organisation : un pays où les retraites passent par des fonds privés obligatoires dépense moins en public.</li>
+        <li>Dette : au sens de Maastricht (dette brute consolidée, valeur nominale).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Source : Eurostat, gov_10a_exp, gov_10a_main, gov_10dd_edpt1.</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-europe.js"></script>
+</body>
+</html>

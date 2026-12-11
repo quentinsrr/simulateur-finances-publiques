@@ -2,6 +2,14 @@
 (() => {
   const { getJSON, erreur, nf } = globalThis.FinsimCommun;
   const { sankey } = globalThis.FinsimSankey;
+  const { barChart, lineChart } = globalThis.FinsimCharts;
+  // Lignes de la situation mensuelle budgétaire correspondant à chaque titre du PLF
+  const SMB_TITRES = {
+    1: "Dotation des pouvoirs publics", 2: "Dépenses de personnel", 3: "Dépenses de fonctionnement",
+    4: "Charges de la dette de l’Etat", 5: "Dépenses d’investissement", 6: "Dépenses d’intervention",
+    7: "Dépenses d’opérations financières",
+  };
+  let ex = null;
   const $ = (id) => document.getElementById(id);
   const TITRES = {
     1: "Dotations des pouvoirs publics", 2: "Personnel", 3: "Fonctionnement", 4: "Charge de la dette",
@@ -88,15 +96,58 @@
     $("table").querySelectorAll("a[data-m]").forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault(); mission = a.dataset.m; rendre(); window.scrollTo({ top: 0, behavior: "smooth" });
     }));
+    if (ex) execution(loi, parTitre, total);
     params.set("loi", loi); mission ? params.set("mission", mission) : params.delete("mission");
     params.set("rd", $("rd").checked ? "1" : "0");
     history.replaceState(null, "", `?${params}`);
   }
 
+  // Exécution : valeur d'une ligne de la situation mensuelle à une date donnée
+  function execution(loi, parTitre, total) {
+    const idx = (lib) => ex.lignes.findIndex((l) => l[2] === lib);
+    const dates = Object.keys(ex.mois).filter((d) => d.startsWith(loi)).sort();
+    const box = $("exec");
+    if (!dates.length || $("rd").checked) {
+      box.replaceChildren();
+      $("aide-exec").textContent = $("rd").checked ? "Comparaison disponible hors remboursements et dégrèvements (décochez la case)." : `Exécution ${loi} pas encore publiée.`;
+      return;
+    }
+    const d = dates[dates.length - 1];
+    const complet = d.endsWith("12-31");
+    const val = (lib) => ex.mois[d][idx(lib)] ?? 0;
+    const tot = val("Total dépenses nettes du budget général");
+    $("titre-exec").textContent = `Voté (PLF ${loi}) et exécuté ${complet ? `en ${loi}` : `au ${d.split("-").reverse().join("/")}`}`;
+    $("aide-exec").textContent = `Budget général hors remboursements et dégrèvements : ${fmt(total)} votés, ${fmt(tot)} exécutés` +
+      (complet ? ` (écart ${nf(((tot - total) / total) * 100, 1)} %).` : " (cumul depuis janvier, année en cours).");
+    const ts = Object.keys(SMB_TITRES).filter((t) => parTitre[t] || val(SMB_TITRES[t]));
+    barChart(box, {
+      libelles: ts.map((t) => TITRES[t]), fmt,
+      series: [{ nom: "Voté (PLF)", cls: "c4", valeurs: ts.map((t) => parTitre[t] ?? 0) },
+        { nom: "Exécuté", cls: "c1", valeurs: ts.map((t) => val(SMB_TITRES[t])) }],
+    });
+  }
+
+  function profilMensuel() {
+    const i = ex.lignes.findIndex((l) => l[2] === "Solde budgétaire");
+    const ans = [...new Set(Object.keys(ex.mois).map((d) => d.slice(0, 4)))].sort();
+    const cls = ["c4", "c2", "c1", "c3", "c5"];
+    $("leg-mois").innerHTML = ans.map((a, k) => `<span><i class="key ${cls[k % 5]}"></i>${a}</span>`).join("");
+    lineChart($("mois"), {
+      annees: Array.from({ length: 12 }, (_, k) => k + 1), nReel: 12, height: 300, fmt: (x) => `${nf(x, 0)} Md€`,
+      series: ans.map((a, k) => ({
+        nom: a, cls: cls[k % 5],
+        valeurs: Array.from({ length: 12 }, (_, m) => {
+          const d = Object.keys(ex.mois).find((x) => x.startsWith(`${a}-${String(m + 1).padStart(2, "0")}`));
+          return d ? ex.mois[d][i] / 1e9 : null;
+        }),
+      })),
+    });
+  }
+
   const sum = (o) => Object.values(o).reduce((s, v) => s + v, 0);
 
-  getJSON("data/budget_etat.json").then((d) => {
-    be = d;
+  Promise.all([getJSON("data/budget_etat.json"), getJSON("data/execution_etat.json").catch(() => null)]).then(([d, e]) => {
+    be = d; ex = e;
     const lois = Object.keys(be.lois).sort().reverse();
     $("annee").replaceChildren(...lois.map((l) => new Option(`PLF ${l}`, l)));
     if (lois.includes(params.get("loi"))) $("annee").value = params.get("loi");
@@ -105,7 +156,8 @@
     $("annee").addEventListener("change", () => { mission = null; rendre(); });
     $("rd").addEventListener("change", rendre);
     $("retour").addEventListener("click", () => { mission = null; rendre(); });
-    window.addEventListener("resize", rendre);
+    window.addEventListener("resize", () => { rendre(); if (ex) profilMensuel(); });
     rendre();
+    if (ex) profilMensuel();
   }).catch(erreur);
 })();

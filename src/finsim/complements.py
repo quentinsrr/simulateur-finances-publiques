@@ -82,6 +82,7 @@ def ingerer_complements(ctx: Context) -> list[str]:
         ("protection_sociale", _protection_sociale),
         ("sante", _sante),
         ("budget_etat", _budget_etat),
+        ("execution_etat", _execution_etat),
     ):
         try:
             job(ctx)
@@ -130,6 +131,27 @@ def _budget_etat(ctx: Context) -> None:
             for r in brut
         ]
         _job(ctx, "budget_etat", {"annee": str(jeu.annee)}, rows)
+
+
+def _execution_etat(ctx: Context) -> None:
+    """Situation mensuelle budgétaire (format large) -> une ligne par poste et par mois."""
+    src = ctx.sources.sources.economie
+    ods = OdsClient(ctx.http, src.base_url)
+    rows = []
+    for r in ods.records(src.datasets["etat"]):
+        for col, v in r.items():
+            parts = col.split("_")
+            if len(parts) != 3 or not all(x.isdigit() for x in parts) or v is None:
+                continue
+            j, m, a = parts
+            rows.append({
+                "niveau": int(r["niveau_hierarchique"]), "categorie": r["categorie"],
+                "sous_categorie": r["sous_categorie"], "ligne": r["ligne_d_information"],
+                "annee": int(a), "mois": int(m), "date": f"{a}-{m}-{j}", "valeur": float(v),
+            })
+    if not rows:
+        raise RuntimeError("situation mensuelle vide")
+    _job(ctx, "execution_etat", {"jeu": "smb"}, rows)
 
 
 # --- export ------------------------------------------------------------------------------
@@ -190,5 +212,24 @@ def exporter_complements(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
             "colonnes": ["type", "code_mission", "mission", "programme", "libelle_programme",
                          "titre", "credits"],
             "unite": "€", "lois": par_annee,
+        }
+    if "execution_etat" in vues:
+        lignes: list[list] = []
+        idx: dict[tuple, int] = {}
+        mois: dict[str, list[float | None]] = {}
+        cur = con.execute(
+            "SELECT niveau, categorie, sous_categorie, ligne, date, valeur FROM execution_etat "
+            "ORDER BY date"
+        ).fetchall()
+        for niv, cat, sc, lig, _d, _v in cur:
+            if (cat, sc, lig) not in idx:
+                idx[(cat, sc, lig)] = len(lignes)
+                lignes.append([cat, sc, lig, niv])
+        for _n, cat, sc, lig, d, v in cur:
+            mois.setdefault(d, [None] * len(lignes))[idx[(cat, sc, lig)]] = v
+        out["execution_etat.json"] = {
+            "source": "DGFiP, situations mensuelles budgétaires de l'État (data.economie.gouv.fr)",
+            "unite": "€, cumul depuis le 1er janvier",
+            "lignes": lignes, "mois": mois,
         }
     return out

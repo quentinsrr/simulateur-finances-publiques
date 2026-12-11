@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impôts et cotisations : qui perçoit quoi ?</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Impôts et cotisations : qui perçoit quoi ?</h1>
+      <p class="sub">Chaque prélèvement obligatoire, de l'impôt vers l'administration qui l'encaisse</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> comptes nationaux, Eurostat</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Année <select id="annee"></select></label>
+      <label>Unité
+        <select id="unite">
+          <option value="md">Milliards d'euros</option>
+          <option value="pib">% du PIB</option>
+          <option value="hab">Euros par habitant</option>
+        </select>
+      </label>
+    </div>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="titre-sankey"></h2>
+        <div class="legend" id="legende"></div>
+      </div>
+      <p class="hint">Rubans : de chaque impôt ou cotisation vers l'administration qui le perçoit. Survolez pour les montants et les parts.</p>
+      <div class="chart-box" id="sankey"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="titre-histo"></h2>
+        <div class="legend" id="leg-histo"></div>
+      </div>
+      <div class="chart-box" id="histo"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-table"></h2>
+        <div class="table-wrap"><table id="table"></table></div>
+      </section>
+      <section class="card">
+        <h2>Lecture et méthode</h2>
+        <ul class="hyp">
+          <li><b>Prélèvements obligatoires</b> : impôts et cotisations sociales obligatoires, nets des montants jugés non recouvrables, au sens des comptes nationaux.</li>
+          <li><b>Impôt sur le revenu et CSG</b> sont réunis : la CSG est un impôt sur le revenu en comptabilité nationale. C'est pourquoi la Sécurité sociale en perçoit la plus grande partie.</li>
+          <li><b>Cotisations imputées</b> : contrepartie comptable des retraites que l'État employeur verse directement à ses anciens fonctionnaires.</li>
+          <li>La TVA est partagée : l'État en reverse une part aux collectivités (en remplacement de la taxe d'habitation et de la CVAE) et à la Sécurité sociale.</li>
+          <li>Les ressources propres de l'UE perçues directement (droits de douane) apparaissent en « Union européenne » ; la contribution française au budget européen, versée par l'État, n'y figure pas.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>Source : Eurostat, gov_10a_taxag (impôts par administration bénéficiaire) ; PIB et population : Eurostat.</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/sankey.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-impots.js"></script>
+</body>
+</html>

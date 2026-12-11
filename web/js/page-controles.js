@@ -13,8 +13,8 @@
   };
   const opt = (p) => p.catch(() => null);
 
-  Promise.all([getJSON("data/apu.json"), opt(getJSON("data/protection_sociale.json")), opt(getJSON("data/sante.json")), opt(getJSON("data/budget_etat.json"))])
-    .then(([apu, ps, sa, be]) => {
+  Promise.all([getJSON("data/apu.json"), opt(getJSON("data/protection_sociale.json")), opt(getJSON("data/sante.json")), opt(getJSON("data/budget_etat.json")), opt(getJSON("data/execution_etat.json"))])
+    .then(([apu, ps, sa, be, ex]) => {
       const dep = (s, f) => apu.depenses[s]?.MIO_EUR?.[f] ?? {};
       const sol = (s, p) => apu.soldes[s]?.[p] ?? {};
       const det = (s) => apu.dette[s]?.MIO_EUR ?? {};
@@ -46,12 +46,32 @@
       ajout("Déficit public", "Eurostat, solde des APU (S13 B9)", sol("S13", "B9"),
         "Somme des soldes des sous-secteurs", somme(sol("S1311", "B9"), sol("S1313", "B9"), sol("S1314", "B9")),
         "Les transferts entre administrations s'annulent : l'écart doit être quasi nul.");
+      // Exécution budgétaire (DGFiP) : valeur au 31 décembre de chaque année, en M€
+      const fin = (lib) => {
+        if (!ex) return {};
+        const i = ex.lignes.findIndex((l) => l[2] === lib);
+        return Object.fromEntries(Object.entries(ex.mois).filter(([d]) => d.endsWith("-12-31")).map(([d, v]) => [d.slice(0, 4), v[i] / 1e6]));
+      };
       if (be) {
         const plf = {};
         for (const [loi, rows] of Object.entries(be.lois)) plf[loi] = rows.filter((r) => r[0] === "BG" && r[1] !== "RD").reduce((t, r) => t + r[6], 0) / 1e6;
-        ajout("Budget de l'État", "PLF, budget général hors remboursements et dégrèvements", plf,
-          "Eurostat, dépenses de l'État et des opérateurs (S1311 TE)", sol("S1311", "TE"),
-          "Le PLF est une prévision budgétaire ; Eurostat mesure l'exécution en comptabilité nationale et inclut les opérateurs (universités, agences…), les transferts aux autres administrations et les dépenses financées par prélèvements sur recettes (UE, collectivités).");
+        ajout("Budget de l'État : voté et exécuté", "PLF, budget général hors remboursements et dégrèvements", plf,
+          "DGFiP, dépenses nettes exécutées du budget général", fin("Total dépenses nettes du budget général"),
+          "Écart entre la prévision et l'exécution : lois de finances rectificatives, annulations et reports de crédits.");
+      }
+      if (ex) {
+        ajout("Solde de l'État", "DGFiP, solde budgétaire (comptabilité budgétaire)", fin("Solde budgétaire"),
+          "Eurostat, solde de l'État et des opérateurs (S1311 B9)", sol("S1311", "B9"),
+          "Comptabilité de caisse contre droits constatés ; Eurostat ajoute les opérateurs et retraite certaines opérations financières.");
+        const recettesEtat = {};
+        const I = apu.impots?.S1311 ?? {};
+        // impôts seuls : total des prélèvements moins les cotisations sociales
+        for (const [a, v] of Object.entries(I.D2_D5_D91_D61_M_D995 ?? {})) {
+          recettesEtat[a] = v - ["D611", "D612", "D613"].reduce((t, c) => t + (I[c]?.[a] ?? 0), 0);
+        }
+        ajout("Impôts perçus par l'État", "DGFiP, recettes fiscales nettes du budget général", fin("Total recettes fiscales"),
+          "Eurostat, impôts perçus par l'État et les opérateurs (hors cotisations)", recettesEtat,
+          "La DGFiP déduit les remboursements et dégrèvements et les crédits d'impôt ; Eurostat enregistre une partie des crédits d'impôt en dépense et ajoute les impôts affectés aux opérateurs.");
       }
 
       document.getElementById("table").innerHTML =
