@@ -5,6 +5,8 @@
   const $ = (id) => document.getElementById(id);
   const SECT = [["S13", "Ensemble des administrations", "c1"], ["S1311", "État et opérateurs", "c2"], ["S1313", "Collectivités locales", "c3"], ["S1314", "Sécurité sociale", "c4"]];
   let apu, h;
+  // La dette et le solde sont publiés avant la ventilation par politique (COFOG) : années propres
+  const anneesDette = () => Object.keys(apu.dette.S13?.MIO_EUR ?? {}).filter((a) => apu.soldes.S13?.B9?.[a] != null && h.pib(a)).sort();
 
   function rendre(a, unite) {
     const fmt = formateur(unite, a, h);
@@ -16,7 +18,7 @@
         `<div class="kpi-n">${h.pib(a) ? `${nf((d / h.pib(a)) * 100, 1)} % du PIB · ` : ""}solde ${b === null ? "–" : fmt(b)}</div></div>`;
     }).join("");
 
-    const annees = apu.annees.map(String);
+    const annees = anneesDette();
     // Convertit une série en M€ dans l'unité choisie, année par année
     const conv = (v, an) => {
       if (v === null) return null;
@@ -37,5 +39,5 @@
     lineChart($("chart-solde"), { annees: annees.map(Number), nReel: annees.length, series: series(solde), fmt: fmtAxe, height: 300, refs: unite === "pib" ? [{ v: -3, lib: "Maastricht : déficit de 3 %" }] : [] });
   }
 
-  getJSON("data/apu.json").then((d) => { apu = d; h = apuHelpers(apu); controles(apu, rendre); }).catch(erreur);
+  getJSON("data/apu.json").then((d) => { apu = d; h = apuHelpers(apu); controles(apu, rendre, anneesDette()); }).catch(erreur);
 })();

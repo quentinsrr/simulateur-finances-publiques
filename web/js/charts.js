@@ -136,7 +136,7 @@
     container.querySelector("svg")?.remove();
     const W = container.clientWidth || 520;
     const bar = 9, gap = 2, groupe = series.length * (bar + gap) + 14;
-    const m = { t: 6, r: 80, b: 6, l: 220 };
+    const m = { t: 6, r: W < 500 ? 64 : 80, b: 6, l: Math.min(220, Math.round(W * 0.38)) };
     const H = m.t + m.b + libelles.length * groupe;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "chart" });
     container.prepend(svg);

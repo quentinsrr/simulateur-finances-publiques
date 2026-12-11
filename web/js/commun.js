@@ -32,6 +32,9 @@
       if (e.target.value) location.href = `fonction.html?f=${e.target.value}`;
     });
     document.querySelector("header.top").after(nav);
+    // Sur mobile, le menu défile en une ligne : on amène la page courante en vue
+    const ici2 = nav.querySelector("[aria-current]");
+    if (ici2 && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = ici2.offsetLeft - 16;
   }
 
   // Depuis le disque (file://), fetch est interdit : on lit data/bundle.js (window.FINSIM_DATA).
@@ -71,10 +74,10 @@
   }
 
   /** Sélecteurs année / unité ; appelle rendre() à chaque changement et garde l'état dans l'URL. */
-  function controles(apu, rendre) {
+  function controles(apu, rendre, listeAnnees = apu.annees) {
     const params = new URLSearchParams(location.search);
     const selA = document.getElementById("annee"), selU = document.getElementById("unite");
-    const annees = apu.annees.map(String);
+    const annees = listeAnnees.map(String);
     selA.replaceChildren(...annees.slice().reverse().map((a) => new Option(a, a)));
     selA.value = annees.includes(params.get("annee")) ? params.get("annee") : annees[annees.length - 1];
     if (params.get("unite")) selU.value = params.get("unite");
@@ -118,7 +121,8 @@
           const table = card.querySelector("table");
           if (table) {
             const lignes = [...table.querySelectorAll("tr")].map((tr) => [...tr.children].map((c) => {
-              const t = c.textContent.replace(/\s+/g, " ").trim();
+              // innerText garde les retours à la ligne (<br>) : « 432,6 Md€ · Eurostat… »
+              const t = (c.innerText || c.textContent).split("\n").map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean).join(" · ");
               const n = t.replace(/[\s\u202f]/g, "").replace(/(Md€|M€|€|%|SPA)$/, "").replace(",", ".");
               return /^[-−]?\d+(\.\d+)?$/.test(n) ? +n.replace("−", "-") : t;
             }));

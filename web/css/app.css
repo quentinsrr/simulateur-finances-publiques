@@ -228,3 +228,21 @@ nav.site-nav button.lien { margin-left: auto; font: inherit; font-size: 14px; pa
 table.texte th, table.texte td { white-space: normal; text-align: left; vertical-align: top; }
 table.texte tbody th { min-width: 0; }
 #cherche { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); }
+
+/* Mobile : un élément de grille ne doit pas imposer la largeur de son contenu (SVG, tableaux) */
+.page { grid-template-columns: minmax(0, 1fr); }
+.page > *, .grid2 > *, .sim-grid > *, .layout > *, .kpis > * { min-width: 0; }
+.chart-box { overflow-x: auto; }
+@media (max-width: 600px) {
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .kpi-v { font-size: 1.35rem; overflow-wrap: anywhere; }
+  .toolbar { gap: 0.5rem 1rem; }
+  .toolbar select, .toolbar input { max-width: 100%; }
+  .toolbar label { max-width: 100%; }
+  .card { padding: 0.75rem; }
+}
+@media (max-width: 600px) {
+  nav.site-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  nav.site-nav > * { flex: none; }
+  header.top { padding: 0.75rem; }
+}
