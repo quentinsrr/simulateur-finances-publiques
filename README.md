@@ -22,7 +22,7 @@ Chaque valeur affichée est marquée **réelle** (année de base, source publiqu
 | `dette-simulateur.html` | Simulateur de trajectoire de la dette sur 10 ans : croissance, inflation, taux de marché (diffusion selon la maturité), effort budgétaire, multiplicateur, choc, fraude ; levier « une dépense accélère » (politique publique au choix), taux de marché de départ = dernier taux à 10 ans mensuel (Eurostat) ; 10 scénarios prêts à charger, lien partageable, seuils de Maastricht, tableau année par année. |
 | `europe.html` | La France comparée à 12 pays et agrégats européens (dépenses par politique, recettes, solde, dette, en % du PIB ou en SPA par habitant ; taux à 10 ans, ratio de dépendance, bénéficiaires et pension moyenne). |
 | `controles.html` | Contrôles croisés : les mêmes grandeurs (retraites, santé, protection sociale, dette, déficit, budget de l'État) mesurées par deux sources indépendantes, écart et explication ; alerte quand l'écart varie de plus de 5 points d'une année sur l'autre. |
-| `carte.html` | Carte des départements (OFGL) : dépenses, RSA, APA, PCH, dette, DMTO… en euros par habitant ou en évolution (comparée à l'inflation), recherche, classement. |
+| `carte.html` | Carte des départements et des régions (OFGL) : dépenses, RSA, APA, PCH, dette, DMTO… en euros par habitant ou en évolution (comparée à l'inflation), recherche, classement. |
 | `sources.html` | Méthode et sources : chaque jeu, sa source exacte, sa fréquence, les années couvertes, la date du dernier chargement et les limites. |
 | `index.html` | Simulateur : projections pour l'État, une collectivité ou un EPCI. |
 

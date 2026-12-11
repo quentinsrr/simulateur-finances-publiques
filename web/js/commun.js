@@ -13,7 +13,7 @@
     { href: "dette.html", lib: "Dette et déficits" },
     { href: "dette-simulateur.html", lib: "Simuler la dette" },
     { href: "europe.html", lib: "Comparaison européenne" },
-    { href: "carte.html", lib: "Carte des départements" },
+    { href: "carte.html", lib: "Carte des collectivités" },
     { href: "controles.html", lib: "Contrôles croisés" },
     { href: "sources.html", lib: "Méthode et sources" },
     { href: "index.html", lib: "Simulateur" },

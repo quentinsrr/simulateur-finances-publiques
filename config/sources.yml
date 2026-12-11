@@ -130,6 +130,12 @@ sources:
     agregats: ["Dépenses totales hors remb", "Dépenses de fonctionnement", "Frais de personnel",
                "Allocations RSA", "Allocations APA", "Allocations PCH", "Dépenses d'équipement",
                "Encours de dette", "Epargne brute", "DMTO après péreq.", "Impôts locaux"]
+    regions:
+      contours_url: https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/latest/geojson/regions-1000m.geojson
+      dataset_id: ofgl-base-regions-consolidee
+      agregats: ["Dépenses totales hors remb", "Dépenses de fonctionnement", "Frais de personnel",
+                 "Dépenses d'intervention", "Dépenses d'équipement", "Subventions d'équipement versées",
+                 "Encours de dette", "Epargne brute", "TVA", "TICPE", "Cartes grises"]
 
   # Référentiel géographique (communes, EPCI, départements, régions)
   geo:

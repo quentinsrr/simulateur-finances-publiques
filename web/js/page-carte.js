@@ -5,6 +5,7 @@
   const params = new URLSearchParams(location.search);
   // Contours sans code propre dans les données : l'Alsace est une seule collectivité depuis 2021
   const ALIAS = { 67: "67A", 68: "67A" };
+  let ALIAS_COURANT = ALIAS;
   const OPAC = [0.14, 0.32, 0.52, 0.74, 1];
   let prix = null; // indice de prix du PIB (Insee), pour lire une évolution en euros courants
   let dep, carte, choisi = params.get("dep");
@@ -25,10 +26,10 @@
     const med = q(0.5), tot = codes.reduce((t, c) => t + v[c][1], 0), pop = codes.reduce((t, c) => t + (v[c][2] ?? 0), 0);
 
     $("kpis").innerHTML = [
-      ["Médiane des départements", eur(med) + (evol ? "" : " /hab"), evol ? `par habitant depuis ${a0}${prix?.[a] && prix?.[a0] ? ` · prix du PIB : ${eur((prix[a] / prix[a0] - 1) * 100)}` : ""}` : `${codes.length} départements`],
+      [`Médiane des ${NIVEAUX[niveau].lib}`, eur(med) + (evol ? "" : " /hab"), evol ? `par habitant depuis ${a0}${prix?.[a] && prix?.[a0] ? ` · prix du PIB : ${eur((prix[a] / prix[a0] - 1) * 100)}` : ""}` : `${codes.length} ${NIVEAUX[niveau].lib}`],
       ["Écart", `${eur(tri[0])} à ${eur(tri[tri.length - 1])}`, "par habitant, min. et max."],
       evol
-        ? (() => { const t0 = codes.reduce((t, c) => t + (base[c]?.[1] ?? 0), 0); return ["Total des départements", eur((tot / t0 - 1) * 100), `de ${nf(t0 / 1e9, 1)} à ${nf(tot / 1e9, 1)} Md€ (euros courants)`]; })()
+        ? (() => { const t0 = codes.reduce((t, c) => t + (base[c]?.[1] ?? 0), 0); return [`Total des ${NIVEAUX[niveau].lib}`, eur((tot / t0 - 1) * 100), `de ${nf(t0 / 1e9, 1)} à ${nf(tot / 1e9, 1)} Md€ (euros courants)`]; })()
         : ["Total", `${nf(tot / 1e9, 1)} Md€`, pop ? `soit ${nf(tot / pop, 0)} € par habitant en moyenne` : ""],
     ].concat(choisi && v[choisi] ? [[dep.noms[choisi], eur(v[choisi][0]) + (evol ? "" : " /hab"), `rang ${tri.length - tri.indexOf(v[choisi][0])} sur ${tri.length} · ${nf(v[choisi][1] / 1e6, 0)} M€`]] : [])
       .map(([t, x, n]) => `<div class="kpi"><div class="kpi-t">${t} · ${a}</div><div class="kpi-v">${x}</div><div class="kpi-n">${n}</div></div>`).join("");
@@ -46,33 +47,59 @@
       ? ["moins de −10 %", "−10 à −2 %", "stable (±2 %)", "+2 à +10 %", "plus de +10 %"].map((l, i) => `<span><i class="key" style="background:${DIV[i][0]};opacity:${DIV[i][1]}"></i>${l}</span>`).join("")
       : OPAC.map((o, i) => `<span><i class="key" style="background:var(--c1);opacity:${o}"></i>${eur(bornes[i])} – ${eur(bornes[i + 1])}</span>`).join("");
     const chemins = Object.entries(carte.chemins).map(([c0, p]) => {
-      const c = v[c0] ? c0 : ALIAS[c0] ?? c0;
+      const c = v[c0] ? c0 : ALIAS_COURANT[c0] ?? c0;
       const x = v[c]?.[0];
       const lib = `${c === c0 ? p.nom : dep.noms[c]} (${c0}) : ${x == null ? "non disponible" : eur(x) + (evol ? ` par habitant depuis ${a0}` : " par habitant")}`;
       const style = x == null ? 'fill="url(#hach)"' : remplir(x);
       return `<path d="${p.d}" ${style} class="dep${c === choisi ? " choisi" : ""}" data-c="${c}" tabindex="0" role="img" aria-label="${lib}"><title>${lib}</title></path>`;
     }).join("");
-    $("carte").innerHTML = `<svg viewBox="${carte.viewBox}" class="carte" role="group" aria-label="Carte de ${ag} par département, ${a}">` +
+    $("carte").innerHTML = `<svg viewBox="${carte.viewBox}" class="carte" role="group" aria-label="Carte de ${ag} par ${niveau === "regions" ? "région" : "département"}, ${a}">` +
       `<defs><pattern id="hach" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--surface-1)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--text-secondary)" stroke-width="1"/></pattern></defs>${chemins}</svg>`;
     $("carte").querySelectorAll("path").forEach((p) => p.addEventListener("click", () => { choisi = p.dataset.c; rendre(); }));
 
     $("titre-table").textContent = `Classement, ${a}`;
-    $("table").innerHTML = `<thead><tr><th>Rang</th><th>Département</th><th>${evol ? `Évolution depuis ${a0}` : "€ / hab"}</th><th>Montant (M€)</th></tr></thead><tbody>` +
+    $("table").innerHTML = `<thead><tr><th>Rang</th><th>${niveau === "regions" ? "Région" : "Département"}</th><th>${evol ? `Évolution depuis ${a0}` : "€ / hab"}</th><th>Montant (M€)</th></tr></thead><tbody>` +
       codes.sort((x, y) => v[y][0] - v[x][0]).map((c, i) => `<tr${c === choisi ? ' class="accent"' : ""}><td>${i + 1}</td><th scope="row">${dep.noms[c]} (${c})</th><td>${evol ? eur(v[c][0]) : nf(v[c][0], 0)}</td><td>${nf(v[c][1] / 1e6, 0)}</td></tr>`).join("") + "</tbody>";
     params.set("agregat", ag); params.set("annee", a); params.set("mode", $("mode").value);
     if (choisi) params.set("dep", choisi); else params.delete("dep");
     history.replaceState(null, "", `?${params}`);
   }
 
-  Promise.all([getJSON("data/departements.json"), getJSON("data/carte_departements.json"), getJSON("data/macro.json").catch(() => null)]).then(([d, c, m]) => {
-    dep = d; carte = c; prix = m?.prix_pib ?? null;
+  // Deux niveaux : départements (par défaut) et régions, mêmes agrégats OFGL et même rendu
+  const NIVEAUX = {
+    departements: { lib: "départements", alias: ALIAS, note: "Hachuré : donnée non disponible. La Corse, la Martinique et la Guyane sont des collectivités uniques, hors de ce jeu. La métropole de Lyon figure dans le tableau ; la carte colore le Rhône. Les deux départements alsaciens affichent la Collectivité européenne d'Alsace." },
+    regions: { lib: "régions", alias: {}, note: "Hachuré : donnée non disponible (Mayotte est une collectivité unique, comptée avec les départements). Depuis 2018, les régions sont financées surtout par une part de TVA, la TICPE et les cartes grises." },
+  };
+  let jeux = {};
+  let niveau = params.get("niveau") === "regions" ? "regions" : "departements";
+
+  function choisirNiveau() {
+    ({ dep, carte } = jeux[niveau]);
+    ALIAS_COURANT = NIVEAUX[niveau].alias;
+    document.querySelector("h1").textContent = `Carte des ${NIVEAUX[niveau].lib}`;
+    document.getElementById("note-carte").textContent = NIVEAUX[niveau].note;
     const ags = Object.keys(dep.valeurs).sort((x, y) => x.localeCompare(y, "fr"));
+    const avant = $("agregat").value || params.get("agregat");
     $("agregat").replaceChildren(...ags.map((x) => new Option(x, x)));
-    $("agregat").value = ags.includes(params.get("agregat")) ? params.get("agregat") : "Dépenses totales hors remb";
+    $("agregat").value = ags.includes(avant) ? avant : "Dépenses totales hors remb";
     const annees = Object.keys(dep.valeurs[ags[0]]).sort().reverse();
+    const anneeAvant = $("annee").value || params.get("annee");
     $("annee").replaceChildren(...annees.map((x) => new Option(x, x)));
-    if (annees.includes(params.get("annee"))) $("annee").value = params.get("annee");
+    if (annees.includes(anneeAvant)) $("annee").value = anneeAvant;
     $("liste-dep").replaceChildren(...Object.entries(dep.noms).map(([c, n]) => new Option(`${n} (${c})`)));
+    if (choisi && !dep.noms[choisi]) choisi = null;
+    params.set("niveau", niveau);
+  }
+
+  Promise.all([getJSON("data/departements.json"), getJSON("data/carte_departements.json"), getJSON("data/macro.json").catch(() => null),
+    getJSON("data/regions.json").catch(() => null), getJSON("data/carte_regions.json").catch(() => null)]).then(([d, c, m, r, cr]) => {
+    prix = m?.prix_pib ?? null;
+    jeux = { departements: { dep: d, carte: c } };
+    if (r && cr) jeux.regions = { dep: r, carte: cr };
+    else { $("niveau").closest("label").hidden = true; niveau = "departements"; }
+    $("niveau").value = niveau;
+    choisirNiveau();
+    $("niveau").addEventListener("change", () => { niveau = $("niveau").value; choisi = null; choisirNiveau(); rendre(); });
     $("cherche").addEventListener("change", (e) => {
       const m = e.target.value.match(/\(([0-9AB]+)\)$/) || [null, Object.keys(dep.noms).find((c) => c === e.target.value.trim() || dep.noms[c].toLowerCase() === e.target.value.trim().toLowerCase())];
       if (m[1]) { choisi = m[1]; rendre(); }

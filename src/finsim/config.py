@@ -115,13 +115,22 @@ class InseeSource(_Strict):
     series: dict[str, str]  # nom -> idBank
 
 
+class CarteNiveau(_Strict):
+    """Un niveau de collectivités supplémentaire sur la carte (régions)."""
+
+    contours_url: str
+    dataset_id: str
+    agregats: list[str]
+
+
 class CarteSource(_Strict):
-    """Carte des départements : contours Etalab + agrégats consolidés de l'OFGL."""
+    """Carte des départements (et des régions) : contours Etalab + agrégats consolidés de l'OFGL."""
 
     contours_url: str
     dataset_id: str
     annees: int = Field(3, ge=1, le=10)  # nombre d'exercices récents exportés
     agregats: list[str]
+    regions: CarteNiveau | None = None
 
 
 class GeoSource(_Strict):

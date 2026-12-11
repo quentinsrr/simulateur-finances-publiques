@@ -11,3 +11,22 @@ def test_projeter_ecarte_les_com_et_place_les_encarts():
     assert set(c["chemins"]) == {"01", "29", "974"}
     assert c["chemins"]["29"]["d"].startswith("M140.0")  # point le plus à l'ouest de la métropole
     assert c["viewBox"].startswith("0 0 ")
+
+
+def test_exporter_carte_par_niveau(tmp_path):
+    from types import SimpleNamespace
+
+    import duckdb
+
+    from finsim.carte import exporter_carte
+    con = duckdb.connect()
+    for t, code in (("departements", "33"), ("regions", "75")):
+        con.execute(f"CREATE VIEW {t} AS SELECT 2024 AS annee, '{code}' AS dep, 'x' AS nom, "
+                    "'TVA' AS agregat, 10.0 AS montant, 1.0 AS par_habitant, 10 AS population")
+    src = SimpleNamespace(contours_url="u/dep.geojson", dataset_id="d", agregats=[],
+                          regions=SimpleNamespace(contours_url="u/reg.geojson", dataset_id="r",
+                                                  agregats=[]))
+    out = exporter_carte(con, tmp_path, src)
+    assert out["departements.json"]["valeurs"]["TVA"]["2024"] == {"33": [1.0, 10.0, 10]}
+    assert out["regions.json"]["source"].endswith("régions (budget principal + annexes)")
+    assert "carte_regions.json" not in out  # pas de contours en cache

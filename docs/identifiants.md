@@ -133,7 +133,7 @@ trouvent sur insee.fr (page de la série) ou en listant un flux, par exemple
 `/data/CNA-2020-PIB?startPeriod=2024`. Utilisés : `011779992` (PIB en valeur, M€) et `011779990`
 (indice de prix du PIB, base 100 en 2020), depuis 1949.
 
-## Carte des départements
+## Carte des départements et des régions
 
 - Contours : `https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/latest/geojson/departements-1000m.geojson`
   (mis en cache, projeté en SVG par `finsim.carte.projeter` ; 975, 977, 978 et 98x écartés).
@@ -141,6 +141,8 @@ trouvent sur insee.fr (page de la série) ou en listant un flux, par exemple
   `year(exer) >= 2022`, pas `exer="2024"` (HTTP 400). Codes propres : `67A` (Collectivité
   européenne d'Alsace, affichée sur 67 et 68), `691` (métropole de Lyon) ; la Corse, la Martinique
   et la Guyane sont absentes.
+- Régions : bloc `carte.regions` (`ofgl-base-regions-consolidee`, champs `reg_code` / `reg_name`,
+  contours `regions-1000m.geojson`). Mayotte n'a pas de ligne région (collectivité unique).
 
 ## Effectifs de la fonction publique
 
