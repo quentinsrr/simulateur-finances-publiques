@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les finances publiques en un coup d'œil</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Les finances publiques en un coup d'œil</h1>
+      <p class="sub">Les derniers chiffres publiés, chacun avec sa source et un lien vers le détail</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> <span id="genere"></span></div>
+  </header>
+  <main class="page">
+    <section class="kpis essentiel" id="kpis"></section>
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-cent">Sur 100 € de dépense publique</h2>
+        <div class="chart-box" id="cent"></div>
+      </section>
+      <section class="card">
+        <h2 id="titre-eu">La France et la zone euro</h2>
+        <div class="table-wrap"><table id="eu"></table></div>
+      </section>
+    </div>
+  </main>
+  <footer>Sources : Eurostat (comptes des administrations publiques, taux d'intérêt), DREES, Insee. Détail : page <a href="sources.html">Méthode et sources</a>.</footer>
+  <script src="data/bundle.js"></script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-essentiel.js"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@
   const { COFOG, DIVISIONS } = globalThis.FinsimLabels;
 
   const PAGES = [
+    { href: "essentiel.html", lib: "L'essentiel" },
     { href: "argent.html", lib: "Où va l'argent ?" },
     { href: "qui-depense.html", lib: "Qui dépense ?" },
     { href: "impots.html", lib: "Impôts : qui perçoit ?" },
@@ -16,6 +17,7 @@
     { href: "carte.html", lib: "Carte des collectivités" },
     { href: "controles.html", lib: "Contrôles croisés" },
     { href: "sources.html", lib: "Méthode et sources" },
+    { href: "lexique.html", lib: "Lexique" },
     { href: "index.html", lib: "Simulateur" },
   ];
 
