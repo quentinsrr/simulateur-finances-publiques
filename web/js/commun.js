@@ -32,6 +32,15 @@
       if (e.target.value) location.href = `fonction.html?f=${e.target.value}`;
     });
     document.querySelector("header.top").after(nav);
+    // Lien d'évitement : au clavier, Tab puis Entrée saute le menu
+    const main = document.querySelector("main");
+    if (main) {
+      main.id ||= "contenu";
+      main.tabIndex = -1;
+      const saut = document.createElement("a");
+      saut.href = `#${main.id}`; saut.className = "evitement"; saut.textContent = "Aller au contenu";
+      document.body.prepend(saut);
+    }
     // Sur mobile, le menu défile en une ligne : on amène la page courante en vue
     const ici2 = nav.querySelector("[aria-current]");
     if (ici2 && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = ici2.offsetLeft - 16;

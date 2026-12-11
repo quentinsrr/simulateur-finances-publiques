@@ -246,3 +246,7 @@ table.texte tbody th { min-width: 0; }
   nav.site-nav > * { flex: none; }
   header.top { padding: 0.75rem; }
 }
+#legende span { white-space: nowrap; }
+a.evitement { position: absolute; left: -9999px; top: 0; z-index: 10; padding: 0.5rem 1rem; background: var(--surface-1); color: var(--text-primary); border: 2px solid var(--c1); }
+a.evitement:focus { left: 1rem; top: 1rem; }
+main:focus { outline: none; }
