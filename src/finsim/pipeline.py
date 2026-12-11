@@ -318,7 +318,7 @@ def _write_json(path: Path, data: Any) -> None:
 
 
 def _write_bundle(out_dir: Path) -> None:
-    """Copie de tous les JSON dans data/bundle.js (window.FINSIM_DATA), pour que index.html
+    """Copie de tous les JSON dans data/bundle.js (window.FINSIM_DATA), pour que les pages
     fonctionne aussi ouvert depuis le disque, où le navigateur interdit fetch()."""
     bundle = {
         f"data/{p.relative_to(out_dir).as_posix()}": json.loads(p.read_text())

@@ -10,7 +10,7 @@ Chaque valeur affichée est marquée **réelle** (année de base, source publiqu
 
 | Page | Contenu |
 |---|---|
-| `essentiel.html` | **L'essentiel** : dépense, prélèvements, déficit, dette, intérêts, taux à 10 ans, prestations sociales, masse salariale publique ; sur 100 € de dépense ; France, zone euro et Allemagne côte à côte. Chaque chiffre renvoie à sa page. |
+| `index.html` | **L'essentiel** (page d'accueil) : dépense, prélèvements, déficit, dette, intérêts, taux à 10 ans, prestations sociales, masse salariale publique ; sur 100 € de dépense ; France, zone euro et Allemagne côte à côte. Chaque chiffre renvoie à sa page. |
 | `argent.html` | **D'où vient l'argent, où va-t-il** : rubans recettes (TVA, impôt sur le revenu et CSG, cotisations…) et déficit → administrations publiques → politiques publiques → sous-postes (clic pour déplier), ou → nature des dépenses (salaires, prestations, intérêts…) ; « sur 100 € de dépense » ; unités Md€, % du PIB, €/habitant. |
 | `qui-depense.html` | Rubans État / collectivités / Sécurité sociale → politiques publiques, et tableau de répartition. |
 | `fonction.html?f=GF10` | Une page par politique publique (`GF10` retraites et protection sociale, `GF07` santé, `GF09` enseignement, `GF02` défense…) : chiffres clés, rubans administrations → sous-postes, évolution depuis 2010 en % du PIB (un petit graphique par sous-poste), tableau. |
@@ -26,9 +26,10 @@ Chaque valeur affichée est marquée **réelle** (année de base, source publiqu
 | `carte.html` | Carte des départements et des régions (OFGL) : dépenses, RSA, APA, PCH, dette, DMTO… en euros par habitant ou en évolution (comparée à l'inflation), recherche, classement. |
 | `lexique.html` | Lexique filtrable : APU, Maastricht, déficit primaire, effet boule de neige, COFOG, superbrut, CAS Pensions, SPA, DMTO… |
 | `sources.html` | Méthode et sources : chaque jeu, sa source exacte, sa fréquence, les années couvertes, la date du dernier chargement et les limites. |
-| `index.html` | Simulateur : projections pour l'État, une collectivité ou un EPCI. |
+| `collectivites.html` | Simulateur : projections pour l'État, une collectivité ou un EPCI. |
+| `mentions.html` | Mentions légales, hébergement, données personnelles, licences des données, signalement d'erreurs. |
 
-Toutes les pages fonctionnent depuis GitHub Pages comme en ouvrant le fichier directement. Chaque graphique et tableau a un bouton **CSV** ; « Copier le lien » garde les réglages de la vue dans l'URL. Mode sombre automatique (préférence du système), mise en page adaptée à l'impression et au mobile ; les graphiques portent un résumé lisible par les lecteurs d'écran.
+Toutes les pages fonctionnent depuis GitHub Pages comme en ouvrant le fichier directement. Le menu est rangé en six rubriques (Vue d'ensemble, Recettes, Social et santé, État et dette, Territoires et Europe, À propos). Chaque graphique et tableau a un bouton **CSV** ; « Copier le lien » garde les réglages de la vue dans l'URL. Mode sombre automatique (préférence du système), mise en page adaptée à l'impression et au mobile ; les graphiques portent un résumé lisible par les lecteurs d'écran.
 
 - Pipeline Python : connecteurs Eurostat (comptes des administrations publiques, dette), DREES
   (protection sociale, comptes de la santé), PLF (data.economie.gouv.fr), OFGL, data.economie.gouv.fr, API tabulaire data.gouv.fr
@@ -69,7 +70,7 @@ Toutes les pages fonctionnent depuis GitHub Pages comme en ouvrant le fichier di
 │   └── cli.py             # commande `finsim`
 ├── tests/                 # pytest + respx (aucun appel réseau), fixtures, cas de référence
 ├── web/                   # site statique (GitHub Pages)
-│   ├── index.html, argent.html, qui-depense.html, fonction.html
+│   ├── index.html (accueil), collectivites.html, argent.html, qui-depense.html, fonction.html
 │   ├── js/                # engine, charts, sankey (rubans), commun, labels, page-*.js
 │   ├── data/              # JSON générés par `finsim export` (versionnés)
 │   └── tests/engine.test.mjs  # parité JS / Python
@@ -113,7 +114,8 @@ finsim simuler epci-243300316 --preset relance_investissement --horizon 6
 
 # servir le frontend en local
 python -m http.server 8000 --directory web    # puis http://127.0.0.1:8000
-# ou ouvrir directement web/index.html (les données viennent alors de web/data/bundle.js)
+# ou ouvrir directement web/index.html (les données viennent alors de web/data/bundle.js ;
+# en ligne, chaque page ne télécharge que ses propres fichiers JSON)
 ```
 
 Les logs sont en JSON sur stderr (`finsim all 2>&1 | jq .`). La base analytique est dans
@@ -165,7 +167,8 @@ pas leur SIREN).
 ## Tests
 
 ```bash
-pytest                                   # 35 tests, tous hors réseau (respx)
+pytest                                   # tests unitaires hors réseau (respx) + tests des pages
+pytest tests/test_pages.py               # chaque page servie en HTTP, ouverte dans Chrome headless
 ruff check src tests
 node --test web/tests/engine.test.mjs web/tests/dette.test.mjs   # moteur JS (parité avec Python) et trajectoire de dette
 finsim golden                            # régénère tests/fixtures/golden.json après un
@@ -177,7 +180,10 @@ une erreur 4xx, le rate-limit, le téléchargement atomique avec revalidation ET
 Opendatasoft et le repli sur `/exports`, la validation des réponses, le repli de l'API tabulaire
 (ressource non indexée ou trop volumineuse), la résolution des périmètres, les résidus du
 mapping, l'idempotence des partitions, les identités comptables du moteur et un parcours
-ingestion + export de bout en bout.
+ingestion + export de bout en bout. `tests/test_pages.py` ouvre chaque page dans Chrome
+headless (servie en HTTP, comme sur GitHub Pages) et échoue sur toute erreur JavaScript, un
+message d'erreur de données, un titre manquant ou un champ de formulaire sans libellé. Chrome est
+cherché dans `CHROME`, `google-chrome`, `chromium` ou le cache Playwright ; sinon le test est ignoré.
 
 ## Déploiement sur GitHub
 

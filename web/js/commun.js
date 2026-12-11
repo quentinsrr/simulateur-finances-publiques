@@ -2,24 +2,39 @@
 (() => {
   const { COFOG, DIVISIONS } = globalThis.FinsimLabels;
 
-  const PAGES = [
-    { href: "essentiel.html", lib: "L'essentiel" },
-    { href: "argent.html", lib: "Où va l'argent ?" },
-    { href: "qui-depense.html", lib: "Qui dépense ?" },
-    { href: "impots.html", lib: "Impôts : qui perçoit ?" },
-    { href: "cotisations.html", lib: "Cotisations et superbrut" },
-    { href: "protection-sociale.html", lib: "Retraites et prestations sociales" },
-    { href: "sante.html", lib: "Santé : qui paie ?" },
-    { href: "budget-etat.html", lib: "Budget de l'État" },
-    { href: "dette.html", lib: "Dette et déficits" },
-    { href: "dette-simulateur.html", lib: "Simuler la dette" },
-    { href: "europe.html", lib: "Comparaison européenne" },
-    { href: "carte.html", lib: "Carte des collectivités" },
-    { href: "controles.html", lib: "Contrôles croisés" },
-    { href: "sources.html", lib: "Méthode et sources" },
-    { href: "lexique.html", lib: "Lexique" },
-    { href: "index.html", lib: "Simulateur" },
+  // Menu en rubriques : [libellé de la rubrique, pages]
+  const RUBRIQUES = [
+    ["Vue d'ensemble", [
+      { href: "index.html", lib: "L'essentiel" },
+      { href: "argent.html", lib: "Où va l'argent ?" },
+      { href: "qui-depense.html", lib: "Qui dépense ?" },
+    ]],
+    ["Recettes", [
+      { href: "impots.html", lib: "Impôts : qui perçoit ?" },
+      { href: "cotisations.html", lib: "Cotisations et superbrut" },
+    ]],
+    ["Social et santé", [
+      { href: "protection-sociale.html", lib: "Retraites et prestations sociales" },
+      { href: "sante.html", lib: "Santé : qui paie ?" },
+    ]],
+    ["État et dette", [
+      { href: "budget-etat.html", lib: "Budget de l'État" },
+      { href: "dette.html", lib: "Dette et déficits" },
+      { href: "dette-simulateur.html", lib: "Simuler la dette" },
+    ]],
+    ["Territoires et Europe", [
+      { href: "carte.html", lib: "Carte des collectivités" },
+      { href: "collectivites.html", lib: "Simuler une collectivité" },
+      { href: "europe.html", lib: "Comparaison européenne" },
+    ]],
+    ["À propos", [
+      { href: "controles.html", lib: "Contrôles croisés" },
+      { href: "sources.html", lib: "Méthode et sources" },
+      { href: "lexique.html", lib: "Lexique" },
+      { href: "mentions.html", lib: "Mentions légales et licence" },
+    ]],
   ];
+  const PAGES = RUBRIQUES.flatMap(([, ps]) => ps);
 
   function navigation() {
     const ici = location.pathname.split("/").pop() || "index.html";
@@ -27,13 +42,27 @@
     const nav = document.createElement("nav");
     nav.className = "site-nav";
     nav.setAttribute("aria-label", "Pages");
-    nav.innerHTML = PAGES.map((p) => `<a href="${p.href}"${p.href === ici ? ' aria-current="page"' : ""}>${p.lib}</a>`).join("") +
+    // Une rubrique = un menu déroulant natif (<details>), utilisable au clavier sans script
+    nav.innerHTML = `<a class="marque" href="index.html">Finances publiques</a>` + RUBRIQUES.map(([lib, ps]) => {
+      const actif = ps.some((p) => p.href === ici) || (lib === "Vue d'ensemble" && ici === "fonction.html");
+      return `<details class="rubrique${actif ? " actif" : ""}"><summary>${lib}</summary><div class="sous-menu">` +
+        ps.map((p) => `<a href="${p.href}"${p.href === ici ? ' aria-current="page"' : ""}>${p.lib}</a>`).join("") + "</div></details>";
+    }).join("") +
       `<select aria-label="Politiques publiques"${ici === "fonction.html" ? ' class="actif"' : ""}><option value="">Politiques publiques…</option>${DIVISIONS
         .map((d) => `<option value="${d}"${f === d ? " selected" : ""}>${COFOG[d]}</option>`).join("")}</select>`;
     nav.querySelector("select").addEventListener("change", (e) => {
       if (e.target.value) location.href = `fonction.html?f=${e.target.value}`;
     });
     document.querySelector("header.top").after(nav);
+    // Un seul sous-menu ouvert à la fois ; clic ailleurs ou Échap pour fermer
+    const rubriques = [...nav.querySelectorAll("details.rubrique")];
+    for (const d of rubriques) d.addEventListener("toggle", () => { if (d.open) for (const o of rubriques) if (o !== d) o.open = false; });
+    document.addEventListener("click", (e) => { if (!nav.contains(e.target)) for (const d of rubriques) d.open = false; });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const ouvert = rubriques.find((d) => d.open);
+      if (ouvert) { ouvert.open = false; ouvert.querySelector("summary").focus(); }
+    });
     // Lien d'évitement : au clavier, Tab puis Entrée saute le menu
     const main = document.querySelector("main");
     if (main) {
@@ -43,9 +72,6 @@
       saut.href = `#${main.id}`; saut.className = "evitement"; saut.textContent = "Aller au contenu";
       document.body.prepend(saut);
     }
-    // Sur mobile, le menu défile en une ligne : on amène la page courante en vue
-    const ici2 = nav.querySelector("[aria-current]");
-    if (ici2 && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = ici2.offsetLeft - 16;
   }
 
   // Depuis le disque (file://), fetch est interdit : on lit data/bundle.js (window.FINSIM_DATA).
@@ -81,6 +107,7 @@
 
   function erreur(err) {
     const main = document.querySelector("main");
+    document.documentElement.dataset.erreurJs = `données : ${err.message}`;
     main.innerHTML = `<p class="error">Impossible de charger les données : ${err.message}. Lancez <code>finsim all</code>.</p>`;
   }
 
@@ -163,6 +190,10 @@
   }
 
   globalThis.FinsimCommun = { navigation, getJSON, apuHelpers, formateur, erreur, controles, nf };
+  // Toute erreur JavaScript est notée sur <html data-erreur-js> : les tests de pages la détectent
+  const noter = (msg) => { document.documentElement.dataset.erreurJs = String(msg).slice(0, 300); };
+  window.addEventListener("error", (e) => noter(e.message));
+  window.addEventListener("unhandledrejection", (e) => noter(e.reason?.message ?? e.reason));
   navigation();
   boutonLien();
   boutonsCsv();

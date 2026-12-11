@@ -67,14 +67,14 @@
       <h2>Lecture et méthode</h2>
       <ul class="hyp">
         <li><b>Dette au sens de Maastricht</b> : dette brute consolidée, en valeur nominale. La dette de l'ensemble est inférieure à la somme des sous-secteurs, car les titres qu'une administration détient sur une autre sont retirés.</li>
-        <li>« État » désigne les administrations centrales : l'État et ses opérateurs (universités, agences…). C'est cette dette qui sert d'encours initial au <a href="index.html">simulateur</a> pour le périmètre État.</li>
+        <li>« État » désigne les administrations centrales : l'État et ses opérateurs (universités, agences…). C'est cette dette qui sert d'encours initial au <a href="collectivites.html">simulateur</a> pour le périmètre État.</li>
         <li><b>Solde</b> : capacité (+) ou besoin (−) de financement en comptabilité nationale ; il diffère du solde budgétaire de l'État (voir les <a href="controles.html">contrôles croisés</a>).</li>
       </ul>
     </section>
   </main>
 
   <footer>Source : Eurostat, gov_10q_ggdebt (dette Maastricht, 4e trimestre), gov_10a_main (solde par sous-secteur).</footer>
-  <script src="data/bundle.js"></script>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
   <script src="js/labels.js"></script>
   <script src="js/commun.js"></script>
   <script src="js/charts.js"></script>

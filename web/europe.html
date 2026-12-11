@@ -58,7 +58,7 @@
   </main>
 
   <footer>Source : Eurostat, gov_10a_exp, gov_10a_main, gov_10dd_edpt1, spr_pns_ben, spr_exp_pens, demo_pjanind, nama_10_pc, irt_lt_mcby_a.</footer>
-  <script src="data/bundle.js"></script>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
   <script src="js/labels.js"></script>
   <script src="js/commun.js"></script>
   <script src="js/charts.js"></script>

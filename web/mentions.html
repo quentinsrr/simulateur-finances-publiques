@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Éditeur, hébergement, données personnelles, licences des données et signalement d'erreurs.">
+  <meta name="color-scheme" content="light dark">
+  <title>Mentions légales et licence</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Mentions légales et licence</h1>
+      <p class="sub">Qui publie ce site, où il est hébergé, ce qu'il fait de vos données</p>
+    </div>
+  </header>
+  <main class="page">
+    <div class="grid2">
+      <section class="card">
+        <h2>Éditeur et hébergement</h2>
+        <ul class="hyp">
+          <li><b>Éditeur</b> : projet personnel non commercial, publié par le compte GitHub <a href="https://github.com/quentinsrr">quentinsrr</a>. Ce site n'est affilié à aucune administration.</li>
+          <li><b>Hébergeur</b> : GitHub Pages, GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</li>
+          <li><b>Code source</b> : <a href="https://github.com/quentinsrr/simulateur-finances-publiques">dépôt public</a>, avec l'historique complet des modifications (<a href="https://github.com/quentinsrr/simulateur-finances-publiques/commits/main">journal des mises à jour</a>).</li>
+          <li><b>Contact et erreurs</b> : <a href="https://github.com/quentinsrr/simulateur-finances-publiques/issues">ouvrir un ticket</a> en indiquant la page, le chiffre et la source attendue.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Données personnelles</h2>
+        <ul class="hyp">
+          <li>Aucun cookie, aucune mesure d'audience, aucun compte.</li>
+          <li>Page <a href="cotisations.html">Cotisations</a> : le statut et les montants saisis sont envoyés à l'API publique de l'Urssaf (mon-entreprise.urssaf.fr) pour le calcul. Rien n'est conservé par ce site.</li>
+          <li>Les réglages des pages (année, unité…) ne sont gardés que dans l'adresse de la page.</li>
+          <li>GitHub, en tant qu'hébergeur, peut journaliser les adresses IP des visiteurs (<a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>).</li>
+        </ul>
+      </section>
+    </div>
+    <section class="card">
+      <h2>Licences des données</h2>
+      <ul class="hyp">
+        <li><b>Insee, DREES, DGFiP, direction du Budget, OFGL, Etalab</b> : Licence Ouverte 2.0. Réutilisation libre, avec mention de la source.</li>
+        <li><b>Eurostat</b> : réutilisation autorisée avec mention de la source (politique de droits d'auteur de la Commission européenne).</li>
+        <li><b>Urssaf</b> : calculs fournis par le moteur public « modele-social ».</li>
+        <li>Les chiffres repris de ce site doivent citer la source d'origine indiquée sous chaque graphique. Les estimations propres à ce site sont signalées par le badge <span class="badge estim">Estimation</span>.</li>
+        <li>Ce site est un outil de compréhension : il ne remplace ni les publications officielles ni un conseil fiscal ou social.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>Dernière mise à jour des données : voir la page <a href="sources.html">Méthode et sources</a>.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+</body>
+</html>

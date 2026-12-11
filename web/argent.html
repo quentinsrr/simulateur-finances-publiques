@@ -67,7 +67,7 @@
   </main>
 
   <footer>Source : Eurostat (gov_10a_exp, gov_10a_main, tps00001), comptes nationaux SEC 2010 transmis par l'Insee. Dépenses par fonction selon la nomenclature COFOG.</footer>
-  <script src="data/bundle.js"></script>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
   <script src="js/labels.js"></script>
   <script src="js/commun.js"></script>
   <script src="js/sankey.js"></script>

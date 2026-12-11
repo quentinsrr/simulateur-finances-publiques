@@ -3,112 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="État, collectivités, EPCI : comptes exécutés (open data) et projections paramétrables">
-  <meta property="og:title" content="Simulateur de finances publiques">
-  <meta property="og:description" content="État, collectivités, EPCI : comptes exécutés (open data) et projections paramétrables">
+  <meta name="description" content="Les derniers chiffres publiés, chacun avec sa source et un lien vers le détail">
+  <meta property="og:title" content="Les finances publiques en un coup d&#x27;œil">
+  <meta property="og:description" content="Les derniers chiffres publiés, chacun avec sa source et un lien vers le détail">
   <meta name="color-scheme" content="light dark">
-  <title>Simulateur de finances publiques</title>
+  <title>Les finances publiques en un coup d'œil</title>
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
   <header class="top">
     <div>
-      <h1>Simulateur de finances publiques</h1>
-      <p class="sub">État, collectivités, EPCI : comptes exécutés (open data) et projections paramétrables</p>
+      <h1>Les finances publiques en un coup d'œil</h1>
+      <p class="sub">Les derniers chiffres publiés, chacun avec sa source et un lien vers le détail</p>
     </div>
-    <div class="legend-nature">
-      <span class="badge reel">Donnée réelle</span> exécuté, source publique
-      <span class="badge proj">Projection</span> calcul du moteur selon vos hypothèses
-    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> <span id="genere"></span></div>
   </header>
-
-  <main class="layout">
-    <aside class="panel" aria-label="Paramètres">
-      <section>
-        <h2>Périmètre</h2>
-        <label>Entité <select id="perimetre"></select></label>
-        <label>Année de base (réelle) <select id="annee"></select></label>
-        <p class="source" id="source"></p>
-      </section>
-
-      <section>
-        <h2>Profil</h2>
-        <label>Preset <select id="preset"></select></label>
-        <p class="hint" id="preset-desc"></p>
-        <label>Horizon <output id="horizon-out"></output>
-          <input type="range" id="horizon" min="1" max="15" step="1"></label>
-      </section>
-
-      <section>
-        <h2>Hypothèses macroéconomiques</h2>
-        <div id="macro"></div>
-        <label id="encours-wrap">Encours de dette initial (€)
-          <input type="number" id="encours" min="0" step="1000000" placeholder="inconnu : dette additionnelle seulement">
-        </label>
-      </section>
-
-      <section>
-        <h2>Leviers par poste</h2>
-        <p class="hint">Variation de niveau permanente dès la première année projetée.</p>
-        <div id="leviers"></div>
-        <button id="reset" type="button">Réinitialiser les leviers</button>
-      </section>
-    </aside>
-
-    <div class="content">
-      <section class="kpis" id="kpis" aria-live="polite"></section>
-
+  <main class="page">
+    <section class="kpis essentiel" id="kpis"></section>
+    <div class="grid2">
       <section class="card">
-        <div class="card-head">
-          <h2>Solde (recettes − dépenses, hors emprunts)</h2>
-          <div class="legend"><span><i class="key ref"></i>Référence</span><span><i class="key sc"></i>Scénario</span></div>
-        </div>
-        <div class="chart-box" id="chart-solde"></div>
+        <h2 id="titre-cent">Sur 100 € de dépense publique</h2>
+        <div class="chart-box" id="cent"></div>
       </section>
-
       <section class="card">
-        <div class="card-head">
-          <h2 id="titre-dette">Encours de dette</h2>
-          <div class="legend"><span><i class="key ref"></i>Référence</span><span><i class="key sc"></i>Scénario</span></div>
-        </div>
-        <div class="chart-box" id="chart-dette"></div>
-      </section>
-
-      <section class="card">
-        <div class="card-head">
-          <h2 id="titre-postes">Répartition par poste</h2>
-          <div class="legend"><span><i class="key ref"></i><span id="leg-base">Réel</span></span><span><i class="key sc"></i><span id="leg-fin">Scénario</span></span></div>
-        </div>
-        <div class="chart-box" id="chart-postes"></div>
-      </section>
-
-      <section class="card">
-        <h2>Tableau détaillé (scénario)</h2>
-        <div class="table-wrap"><table id="table"></table></div>
-      </section>
-
-      <section class="card" id="cp-card" hidden>
-        <h2 id="cp-titre">Commande publique</h2>
-        <p class="hint" id="cp-desc"></p>
-        <div class="table-wrap"><table id="cp-table"></table></div>
-      </section>
-
-      <section class="card">
-        <h2>Hypothèses et méthode</h2>
-        <ul id="hypotheses" class="hyp"></ul>
+        <h2 id="titre-eu">La France et la zone euro</h2>
+        <div class="table-wrap"><table id="eu"></table></div>
       </section>
     </div>
   </main>
-
-  <footer>
-    Sources : OFGL, data.economie.gouv.fr (DGFiP), data.gouv.fr (DECP), geo.api.gouv.fr — Licence Ouverte 2.0.
-    <span id="genere"></span>
-  </footer>
-  <script src="data/bundle.js"></script>
+  <footer>Sources : Eurostat (comptes des administrations publiques, taux d'intérêt), DREES, Insee. Détail : page <a href="sources.html">Méthode et sources</a>.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
   <script src="js/labels.js"></script>
   <script src="js/commun.js"></script>
-  <script src="js/engine.js"></script>
   <script src="js/charts.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/page-essentiel.js"></script>
 </body>
 </html>
