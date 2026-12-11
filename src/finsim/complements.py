@@ -61,13 +61,18 @@ class CreditBudget(_Rec):
     mission: str
     programme: str
     libelle_programme: str
+    action: str
+    libelle_action: str
+    categorie: str
     titre: str
     credits: float
 
-    @field_validator("programme", "titre", mode="before")
+    @field_validator("programme", "titre", "action", "categorie", mode="before")
     @classmethod
     def _code(cls, v: Any) -> str:
         # les codes arrivent parfois en flottant (176.0) : on les normalise en texte
+        if v is None:
+            return ""
         return str(int(v)) if isinstance(v, float) else str(v)
 
 
@@ -116,21 +121,36 @@ def _sante(ctx: Context) -> None:
 def _budget_etat(ctx: Context) -> None:
     src = ctx.sources.sources.economie
     ods = OdsClient(ctx.http, src.base_url)
+    noms = ["type", "code_mission", "mission", "programme", "libelle_programme", "action",
+            "libelle_action", "categorie", "titre"]
     for jeu in src.budget_etat:
         c = jeu.champs
-        cles = [c.type, c.code_mission, c.mission, c.programme, c.libelle_programme, c.titre]
+        cles = [c.type, c.code_mission, c.mission, c.programme, c.libelle_programme, c.action,
+                c.libelle_action, c.categorie, c.titre]
+        # agrégé côté serveur au niveau action x catégorie (le détail par sous-action est inutile)
         brut = ods.records(
             jeu.dataset_id,
             select=f"sum({c.credits}) as credits",
             group_by=",".join(cles),
         )
-        noms = ["type", "code_mission", "mission", "programme", "libelle_programme", "titre"]
         rows = [
             CreditBudget.model_validate({**{n: r[k] for n, k in zip(noms, cles, strict=True)},
                                          "credits": r["credits"] or 0.0}).model_dump()
             for r in brut
         ]
         _job(ctx, "budget_etat", {"annee": str(jeu.annee)}, rows)
+        if jeu.pensions:
+            p = jeu.pensions
+            lignes = p.lignes_civils + p.lignes_militaires
+            where = odsql_any("code_ligne_de_recette", lignes)
+            par_ligne = {
+                r["code_ligne_de_recette"]: float(r[p.montant] or 0)
+                for r in ods.records(p.dataset_id, where=where)
+            }
+            _job(ctx, "budget_pensions", {"annee": str(jeu.annee)}, [{
+                "civils": sum(par_ligne.get(x, 0.0) for x in p.lignes_civils),
+                "militaires": sum(par_ligne.get(x, 0.0) for x in p.lignes_militaires),
+            }])
 
 
 def _execution_etat(ctx: Context) -> None:
@@ -203,15 +223,25 @@ def exporter_complements(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
         par_annee = defaultdict(list)
         cur = con.execute(
             "SELECT annee, type, code_mission, mission, programme, libelle_programme, titre, "
-            "credits FROM budget_etat ORDER BY annee, credits DESC"
+            "credits, action, libelle_action, categorie FROM budget_etat "
+            "WHERE type = 'BG' ORDER BY annee, credits DESC"
         )
         for annee, *r in cur.fetchall():
             par_annee[str(annee)].append(r)
         out["budget_etat.json"] = {
-            "source": "data.economie.gouv.fr, PLF : dépenses selon destination et nature",
+            "source": "data.economie.gouv.fr, PLF : dépenses selon destination et nature "
+            "(budget général, action x catégorie)",
             "colonnes": ["type", "code_mission", "mission", "programme", "libelle_programme",
-                         "titre", "credits"],
+                         "titre", "credits", "action", "libelle_action", "categorie"],
             "unite": "€", "lois": par_annee,
+            # contributions de l'État employeur au CAS Pensions (€), pour estimer la part retraites
+            "pensions": {
+                str(a): {"civils": c, "militaires": m}
+                for a, c, m in (
+                    con.execute("SELECT annee, civils, militaires FROM budget_pensions").fetchall()
+                    if "budget_pensions" in vues else []
+                )
+            },
         }
     if "execution_etat" in vues:
         lignes: list[list] = []

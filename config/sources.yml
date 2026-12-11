@@ -35,11 +35,21 @@ sources:
       - annee: 2024
         dataset_id: plf-2024-depenses-2024-selon-nomenclatures-destination-et-nature
         champs: { type: type_mission, mission: mission, code_mission: code_mission, programme: programme,
-                  libelle_programme: libelle_programme, titre: code_titre, credits: cp_plf }
+                  libelle_programme: libelle_programme, titre: code_titre, credits: cp_plf,
+                  action: action, libelle_action: libelle_action, categorie: categorie }
+        # Contributions de l'État employeur au CAS Pensions (pour estimer la part retraites)
+        pensions: { dataset_id: plf-2024-recettes-des-cas-et-ccf, montant: montant_recettes_plf_2024,
+                    lignes_civils: [YD-1-21, YD-1-22, YD-1-27, YD-1-33],
+                    lignes_militaires: [YD-1-51, YD-1-52, YD-1-57] }
       - annee: 2025
         dataset_id: plf25-depenses-2025-du-bg-et-des-ba-selon-nomenclatures-destination-et-nature
         champs: { type: type_mission, mission: mission, code_mission: code_mission, programme: programme,
-                  libelle_programme: libelle_programme, titre: code_titre, credits: cp_plf }
+                  libelle_programme: libelle_programme, titre: code_titre, credits: cp_plf,
+                  action: action, libelle_action: libelle_action, categorie: categorie }
+        # Contributions de l'État employeur au CAS Pensions (pour estimer la part retraites)
+        pensions: { dataset_id: plf25-recettes-des-cas-et-des-ccf, montant: montant_recettes_plf_2025,
+                    lignes_civils: [YD-1-21, YD-1-22, YD-1-27, YD-1-33],
+                    lignes_militaires: [YD-1-51, YD-1-52, YD-1-57] }
 
   # DREES (ministère des Solidarités et de la Santé), Opendatasoft Explore v2.1
   drees:

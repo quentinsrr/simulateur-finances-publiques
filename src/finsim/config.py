@@ -48,13 +48,26 @@ class ChampsBudget(_Strict):
     programme: str
     libelle_programme: str
     titre: str
+    action: str
+    libelle_action: str
+    categorie: str
     credits: str
+
+
+class PensionsJeu(_Strict):
+    """Recettes du CAS Pensions : contributions de l'État employeur (lignes déclarées)."""
+
+    dataset_id: str
+    montant: str
+    lignes_civils: list[str]
+    lignes_militaires: list[str]
 
 
 class BudgetEtatJeu(_Strict):
     annee: int
     dataset_id: str
     champs: ChampsBudget
+    pensions: PensionsJeu | None = None
 
 
 class EconomieSource(_Strict):
