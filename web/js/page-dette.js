@@ -4,7 +4,7 @@
   const { lineChart } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
   const SECT = [["S13", "Ensemble des administrations", "c1"], ["S1311", "État et opérateurs", "c2"], ["S1313", "Collectivités locales", "c3"], ["S1314", "Sécurité sociale", "c4"]];
-  let apu, h, taux = null;
+  let apu, h, taux = null, prix = null;
   // La dette et le solde sont publiés avant la ventilation par politique (COFOG) : années propres
   const anneesDette = () => Object.keys(apu.dette.S13?.MIO_EUR ?? {}).filter((a) => apu.soldes.S13?.B9?.[a] != null && h.pib(a)).sort();
 
@@ -24,10 +24,12 @@
       if (v === null) return null;
       if (unite === "pib") return h.pib(an) ? (v / h.pib(an)) * 100 : null;
       if (unite === "hab") return h.pop(an) ? (v * 1e6) / h.pop(an) : null;
+      // euros constants de la dernière année, avec l'indice de prix du PIB (Insee)
+      if (unite === "const") return prix?.[an] && prix?.[annees[annees.length - 1]] ? (v / 1000) * (prix[annees[annees.length - 1]] / prix[an]) : null;
       return v / 1000;
     };
     const fmtAxe = unite === "pib" ? (x) => `${nf(x, 0)} %` : unite === "hab" ? (x) => `${nf(x, 0)} €` : (x) => `${nf(x, 0)} Md€`;
-    const unLib = unite === "pib" ? "en % du PIB" : unite === "hab" ? "en euros par habitant" : "en milliards d'euros";
+    const unLib = unite === "pib" ? "en % du PIB" : unite === "hab" ? "en euros par habitant" : unite === "const" ? `en milliards d'euros de ${annees[annees.length - 1]}` : "en milliards d'euros";
     const series = (f) => SECT.map(([s, lib, cls]) => ({ nom: lib, cls, valeurs: annees.map((an) => conv(f(s, an), an)) }));
     const legende = SECT.map(([, l, c]) => `<span><i class="key ${c}"></i>${l}</span>`).join("");
     $("titre-dette").textContent = `Dette au sens de Maastricht, ${annees[0]}–${annees[annees.length - 1]}, ${unLib}`;
@@ -52,5 +54,5 @@
     lineChart($("chart-solde"), { annees: annees.map(Number), nReel: annees.length, series: series(solde), fmt: fmtAxe, height: 300, refs: unite === "pib" ? [{ v: -3, lib: "Maastricht : déficit de 3 %" }] : [] });
   }
 
-  Promise.all([getJSON("data/apu.json"), getJSON("data/europe.json").catch(() => null)]).then(([d, eu]) => { apu = d; h = apuHelpers(apu); taux = eu?.taux_10ans_mensuel_fr ?? null; controles(apu, rendre, anneesDette()); }).catch(erreur);
+  Promise.all([getJSON("data/apu.json"), getJSON("data/europe.json").catch(() => null), getJSON("data/macro.json").catch(() => null)]).then(([d, eu, m]) => { prix = m?.prix_pib ?? null; apu = d; h = apuHelpers(apu); taux = eu?.taux_10ans_mensuel_fr ?? null; controles(apu, rendre, anneesDette()); }).catch(erreur);
 })();
