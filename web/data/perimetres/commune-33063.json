@@ -22,7 +22,7 @@
   ]
  },
  "source": "ofgl:ofgl-base-communes",
- "extrait_le": "2026-12-10T20:11:21+00:00",
+ "extrait_le": "2026-12-14T21:57:32+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -660,17 +660,17 @@
      "nb": 2
     },
     {
-     "nom": "Antoine Dufour Architectes",
-     "montant": 955000.0,
-     "nb": 1
-    },
-    {
      "nom": "B2IX",
      "montant": 955000.0,
      "nb": 1
     },
     {
-     "nom": "Batiserf Ingénierie",
+     "nom": "Meta",
+     "montant": 955000.0,
+     "nb": 1
+    },
+    {
+     "nom": "Antoine Dufour Architectes",
      "montant": 955000.0,
      "nb": 1
     }
@@ -813,12 +813,12 @@
      "nb": 2
     },
     {
-     "nom": "Alto Step",
+     "nom": "Trouillot Hermel Paysagistes",
      "montant": 986250.0,
      "nb": 1
     },
     {
-     "nom": "Trouillot Hermel Paysagistes",
+     "nom": "Alto Step",
      "montant": 986250.0,
      "nb": 1
     },
@@ -927,12 +927,12 @@
      "nb": 1
     },
     {
-     "nom": "Etba Thomas",
+     "nom": "Thibaut Lucas Architecte",
      "montant": 215000.0,
      "nb": 1
     },
     {
-     "nom": "Isabelle Elnaimi",
+     "nom": "Etba Thomas",
      "montant": 215000.0,
      "nb": 1
     },
@@ -942,7 +942,7 @@
      "nb": 1
     },
     {
-     "nom": "Thibaut Lucas Architecte",
+     "nom": "Isabelle Elnaimi",
      "montant": 215000.0,
      "nb": 1
     },
@@ -952,12 +952,12 @@
      "nb": 1
     },
     {
-     "nom": "Nicolas Morel",
+     "nom": "Bordeaux Métropole Aménagement",
      "montant": 72252.2,
      "nb": 1
     },
     {
-     "nom": "Bordeaux Métropole Aménagement",
+     "nom": "Freelance Études",
      "montant": 72252.2,
      "nb": 1
     }
@@ -1006,12 +1006,17 @@
      "nb": 2
     },
     {
+     "nom": "C.D.2.I",
+     "montant": 16875840.0,
+     "nb": 2
+    },
+    {
      "nom": "Cabin Études Structure Metalli Aquitaine",
      "montant": 16875840.0,
      "nb": 2
     },
     {
-     "nom": "Moon Safari",
+     "nom": "A-Corros",
      "montant": 16875840.0,
      "nb": 2
     },
@@ -1021,17 +1026,12 @@
      "nb": 2
     },
     {
+     "nom": "Moon Safari",
+     "montant": 16875840.0,
+     "nb": 2
+    },
+    {
      "nom": "Groupe Gamba (Gamba Acoustique)",
-     "montant": 16875840.0,
-     "nb": 2
-    },
-    {
-     "nom": "C.D.2.I",
-     "montant": 16875840.0,
-     "nb": 2
-    },
-    {
-     "nom": "A-Corros",
      "montant": 16875840.0,
      "nb": 2
     },
@@ -1140,12 +1140,12 @@
      "nb": 1
     },
     {
-     "nom": "Diagobat",
+     "nom": "Christophe Blamm Architecte",
      "montant": 6530672.0,
      "nb": 1
     },
     {
-     "nom": "Sabine Haristoy",
+     "nom": "BC Inoxeo",
      "montant": 6530672.0,
      "nb": 1
     }

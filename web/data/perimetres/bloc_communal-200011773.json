@@ -45,7 +45,7 @@
   ]
  },
  "source": "ofgl:ofgl-base-gfp+ofgl-base-communes",
- "extrait_le": "2026-12-10T20:11:21+00:00",
+ "extrait_le": "2026-12-14T21:57:32+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -971,7 +971,7 @@
    "mode": "download"
   },
   "2022": {
-   "montant_total": 69262693.91,
+   "montant_total": 69113336.81,
    "nb_marches": 194,
    "top_titulaires": [
     {
@@ -995,17 +995,17 @@
      "nb": 4
     },
     {
-     "nom": "Annecy Structures",
-     "montant": 13666545.4,
-     "nb": 4
-    },
-    {
      "nom": "Agence Vincent Rocques Architecte",
      "montant": 13666545.4,
      "nb": 4
     },
     {
      "nom": "Venathec",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Annecy Structures",
      "montant": 13666545.4,
      "nb": 4
     },
@@ -1028,7 +1028,7 @@
    "top_cpv": [
     {
      "nom": "45",
-     "montant": 149279517.02,
+     "montant": 149125159.92,
      "nb": 178
     },
     {
@@ -1213,12 +1213,12 @@
      "nb": 2
     },
     {
-     "nom": "Thermi Fluides",
+     "nom": "SARL E.D.S. (E.D.S.)",
      "montant": 62831154.89,
      "nb": 19
     },
     {
-     "nom": "SARL E.D.S. (E.D.S.)",
+     "nom": "Thermi Fluides",
      "montant": 62831154.89,
      "nb": 19
     },

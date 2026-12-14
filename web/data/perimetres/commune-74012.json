@@ -22,7 +22,7 @@
   ]
  },
  "source": "ofgl:ofgl-base-communes",
- "extrait_le": "2026-12-10T20:11:21+00:00",
+ "extrait_le": "2026-12-14T21:57:32+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -764,12 +764,12 @@
      "nb": 1
     },
     {
-     "nom": "MC.K.Archi",
+     "nom": "SCE",
      "montant": 372870.0,
      "nb": 2
     },
     {
-     "nom": "SCE",
+     "nom": "MC.K.Archi",
      "montant": 372870.0,
      "nb": 2
     },
@@ -779,7 +779,7 @@
      "nb": 2
     },
     {
-     "nom": "Fradet Ingénieries",
+     "nom": "Atelier Catherine Boidevaix Architecte - en Abrege Atelier CAT. B",
      "montant": 302000.0,
      "nb": 2
     }
@@ -948,13 +948,28 @@
    "mode": "download"
   },
   "2022": {
-   "montant_total": 32317291.73,
+   "montant_total": 32167934.63,
    "nb_marches": 84,
    "top_titulaires": [
     {
      "nom": "Tecta",
      "montant": 15419055.4,
      "nb": 7
+    },
+    {
+     "nom": "SARL E.D.S. (E.D.S.)",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Venathec",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Annecy Structures",
+     "montant": 13666545.4,
+     "nb": 4
     },
     {
      "nom": "Dauphine Savoie Maintenance Services (Dsms)",
@@ -967,17 +982,7 @@
      "nb": 4
     },
     {
-     "nom": "Annecy Structures",
-     "montant": 13666545.4,
-     "nb": 4
-    },
-    {
      "nom": "Thermi Fluides",
-     "montant": 13666545.4,
-     "nb": 4
-    },
-    {
-     "nom": "SARL E.D.S. (E.D.S.)",
      "montant": 13666545.4,
      "nb": 4
     },
@@ -987,17 +992,12 @@
      "nb": 4
     },
     {
-     "nom": "Venathec",
-     "montant": 13666545.4,
-     "nb": 4
-    },
-    {
      "nom": "Entreprise Berlioz",
      "montant": 6002473.62,
      "nb": 14
     },
     {
-     "nom": "Stebat",
+     "nom": "Ingénierie Conception Energetique (ICE)",
      "montant": 3550639.7,
      "nb": 2
     }
@@ -1005,7 +1005,7 @@
    "top_cpv": [
     {
      "nom": "45",
-     "montant": 123743643.06,
+     "montant": 123589285.96,
      "nb": 101
     },
     {
@@ -1086,16 +1086,6 @@
      "nb": 2
     },
     {
-     "nom": "Campenon Bernard Dauphine Savoie",
-     "montant": 6833272.7,
-     "nb": 2
-    },
-    {
-     "nom": "Thermi Fluides",
-     "montant": 6833272.7,
-     "nb": 2
-    },
-    {
      "nom": "Annecy Structures",
      "montant": 6833272.7,
      "nb": 2
@@ -1106,7 +1096,17 @@
      "nb": 2
     },
     {
-     "nom": "Venathec",
+     "nom": "Campenon Bernard Dauphine Savoie",
+     "montant": 6833272.7,
+     "nb": 2
+    },
+    {
+     "nom": "Agence Vincent Rocques Architecte",
+     "montant": 6833272.7,
+     "nb": 2
+    },
+    {
+     "nom": "Thermi Fluides",
      "montant": 6833272.7,
      "nb": 2
     }
@@ -1190,12 +1190,7 @@
      "nb": 18
     },
     {
-     "nom": "Thermi Fluides",
-     "montant": 62052609.0,
-     "nb": 18
-    },
-    {
-     "nom": "Annecy Structures",
+     "nom": "Agence Vincent Rocques Architecte",
      "montant": 62052609.0,
      "nb": 18
     },
@@ -1205,7 +1200,12 @@
      "nb": 18
     },
     {
-     "nom": "Agence Vincent Rocques Architecte",
+     "nom": "Annecy Structures",
+     "montant": 62052609.0,
+     "nb": 18
+    },
+    {
+     "nom": "Thermi Fluides",
      "montant": 62052609.0,
      "nb": 18
     },

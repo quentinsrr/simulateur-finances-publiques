@@ -20,7 +20,7 @@
   "membres_insee": []
  },
  "source": "ofgl:ofgl-base-gfp",
- "extrait_le": "2026-12-10T20:11:21+00:00",
+ "extrait_le": "2026-12-14T21:57:32+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -859,12 +859,12 @@
      "nb": 1
     },
     {
-     "nom": "Connexing",
+     "nom": "Betoobe",
      "montant": 20000000.0,
      "nb": 1
     },
     {
-     "nom": "Betoobe",
+     "nom": "Connexing",
      "montant": 20000000.0,
      "nb": 1
     },

@@ -20,7 +20,7 @@
   "membres_insee": []
  },
  "source": "ofgl:ofgl-base-gfp",
- "extrait_le": "2026-12-10T20:11:21+00:00",
+ "extrait_le": "2026-12-14T21:57:32+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -856,7 +856,7 @@
      "nb": 4
     },
     {
-     "nom": "Soletanche Bachy Fondations Speciales (Mccf Soletanche Bachy Pieux)",
+     "nom": "Terelian",
      "montant": 10934732.38,
      "nb": 1
     },
@@ -921,7 +921,7 @@
    "mode": "download"
   },
   "2022": {
-   "montant_total": 172210186.87,
+   "montant_total": 171650186.87,
    "nb_marches": 163,
    "top_titulaires": [
     {
@@ -930,7 +930,7 @@
      "nb": 3
     },
     {
-     "nom": "3D Conseil (JPS Conseil Amiante)",
+     "nom": "Catherine Cloup",
      "montant": 13352494.96,
      "nb": 2
     },
@@ -940,22 +940,7 @@
      "nb": 2
     },
     {
-     "nom": "SAS Etchart Construction",
-     "montant": 13352494.96,
-     "nb": 2
-    },
-    {
-     "nom": "Catherine Cloup",
-     "montant": 13352494.96,
-     "nb": 2
-    },
-    {
-     "nom": "Atelier d'Architecture BPM Boulain Pirrovani Mazieres",
-     "montant": 13352494.96,
-     "nb": 2
-    },
-    {
-     "nom": "Etchart Énergies",
+     "nom": "Centre d'Études Techniques Aquitaine Bâtiment",
      "montant": 13352494.96,
      "nb": 2
     },
@@ -965,7 +950,22 @@
      "nb": 2
     },
     {
-     "nom": "Centre d'Études Techniques Aquitaine Bâtiment",
+     "nom": "Atelier d'Architecture BPM Boulain Pirrovani Mazieres",
+     "montant": 13352494.96,
+     "nb": 2
+    },
+    {
+     "nom": "SAS Etchart Construction",
+     "montant": 13352494.96,
+     "nb": 2
+    },
+    {
+     "nom": "3D Conseil (JPS Conseil Amiante)",
+     "montant": 13352494.96,
+     "nb": 2
+    },
+    {
+     "nom": "Etchart Énergies",
      "montant": 13352494.96,
      "nb": 2
     },
@@ -983,7 +983,7 @@
     },
     {
      "nom": "79",
-     "montant": 65377282.5,
+     "montant": 62577282.5,
      "nb": 19
     },
     {
@@ -1030,7 +1030,7 @@
    "mode": "download"
   },
   "2023": {
-   "montant_total": 3211630580.62,
+   "montant_total": 3211675273.62,
    "nb_marches": 259,
    "top_titulaires": [
     {
@@ -1059,12 +1059,12 @@
      "nb": 3
     },
     {
-     "nom": "GCA Bordeaux",
+     "nom": "S.O. Véhicules Industriels Automobiles",
      "montant": 70000000.0,
      "nb": 1
     },
     {
-     "nom": "S.O. Véhicules Industriels Automobiles",
+     "nom": "GCA Bordeaux",
      "montant": 70000000.0,
      "nb": 1
     },
@@ -1097,7 +1097,7 @@
     },
     {
      "nom": "45",
-     "montant": 787135434.28,
+     "montant": 787224820.28,
      "nb": 140
     },
     {
@@ -1139,7 +1139,7 @@
    "mode": "download"
   },
   "2024": {
-   "montant_total": 4703319735.97,
+   "montant_total": 4703409251.45,
    "nb_marches": 1138,
    "top_titulaires": [
     {
@@ -1163,7 +1163,7 @@
      "nb": 3
     },
     {
-     "nom": "Totalenergies Électricité et Gaz France",
+     "nom": "Octopus Energy France",
      "montant": 900000000.0,
      "nb": 2
     },
@@ -1173,7 +1173,7 @@
      "nb": 2
     },
     {
-     "nom": "Octopus Energy France",
+     "nom": "Totalenergies Électricité et Gaz France",
      "montant": 900000000.0,
      "nb": 2
     },
@@ -1188,7 +1188,7 @@
      "nb": 2
     },
     {
-     "nom": "Orange (Services Divers)",
+     "nom": "Orange Business Services",
      "montant": 50000000.0,
      "nb": 1
     }
