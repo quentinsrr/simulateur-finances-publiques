@@ -250,6 +250,28 @@ def load_mapping(path: Path | None = None) -> MappingConfig:
     return MappingConfig.model_validate(_read_yaml(path or CONFIG_DIR / "mapping.yml"))
 
 
+class HorsPO(_Strict):
+    """Prélèvement imposé par la loi mais hors prélèvements obligatoires (liste tenue à la main)."""
+
+    nom: str
+    nature: Literal["quasi_prelevement", "redevance", "sanction"]
+    montant: float = Field(gt=0)  # euros
+    annee: int = Field(ge=2000)
+    collecteur: str
+    definition: str
+    source: str
+    url: str = Field(pattern=r"^https://")
+    fiabilite: Literal["officielle", "organisme", "estimation"]
+
+
+class HorsPOConfig(_Strict):
+    prelevements: list[HorsPO] = Field(min_length=1)
+
+
+def load_hors_po(path: Path | None = None) -> HorsPOConfig:
+    return HorsPOConfig.model_validate(_read_yaml(path or CONFIG_DIR / "hors_po.yml"))
+
+
 def load_presets(path: Path | None = None) -> dict[str, dict[str, Any]]:
     """Les presets sont validés par le moteur (Hypotheses) au moment de leur application."""
     return _read_yaml(path or CONFIG_DIR / "presets.yml")["presets"]

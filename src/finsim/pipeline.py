@@ -24,6 +24,7 @@ from finsim.config import (
     PerimetresConfig,
     SourcesConfig,
     TabularResource,
+    load_hors_po,
 )
 from finsim.connectors.economie import EconomieConnector
 from finsim.connectors.geo import GeoConnector
@@ -307,6 +308,7 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
         _write_json(out_dir / "europe.json", europe)
     impots = exporter_impots(con)
     if impots is not None:
+        impots["hors_po"] = [p.model_dump() for p in load_hors_po().prelevements]
         _write_json(out_dir / "impots.json", impots)
     for nom, contenu in exporter_complements(con).items():
         _write_json(out_dir / nom, contenu)

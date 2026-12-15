@@ -1,0 +1,169 @@
+# Prélèvements imposés par la loi mais exclus des prélèvements obligatoires (Insee), ou versés à
+# des organismes privés : le « halo » des prélèvements. Liste tenue à la main, chaque montant avec
+# sa source. Les redevances déjà publiques (passeports, CVEC, taxe d'aéroport, agences de l'eau…)
+# figurent dans la liste des taxes affectées et ne sont pas répétées ici.
+#
+# nature : quasi_prelevement (obligation légale, au profit d'un organisme privé ou hors budget),
+#          redevance (prix réglementé d'un service en monopole), sanction (amendes).
+# fiabilite : officielle (Cour des comptes, régulateur, administration),
+#             organisme (le collecteur lui-même), estimation (presse, calcul, chiffre ancien).
+prelevements:
+  - nom: Rémunération pour copie privée
+    nature: quasi_prelevement
+    montant: 246.3e6
+    annee: 2024
+    collecteur: Copie France (société privée de gestion collective)
+    definition: >-
+      Redevance incluse dans le prix des supports de stockage (smartphones, tablettes, disques,
+      clés USB, box…), en compensation des copies que les particuliers peuvent faire d'œuvres
+      protégées. Barèmes fixés par une commission administrative ; 25 % financent l'action
+      culturelle (code de la propriété intellectuelle, art. L311-1 et suivants). Les smartphones
+      en apportent 72 %.
+    source: Copie France, présenté en commission copie privée (juin 2026) ; Next
+    url: https://next.ink/198926/la-collecte-de-la-copie-privee-repart-a-la-hausse-en-attendant-la-refonte-des-baremes/
+    fiabilite: organisme
+
+  - nom: Certificats d'économies d'énergie (CEE)
+    nature: quasi_prelevement
+    montant: 6.0e9
+    annee: 2023
+    collecteur: Fournisseurs d'énergie (obligés), répercuté sur les factures
+    definition: >-
+      Obligation faite aux vendeurs d'énergie de financer des travaux d'économies d'énergie, ou
+      d'acheter des certificats, en proportion de leurs ventes. Le coût est répercuté sur les prix
+      de l'électricité, du gaz et des carburants. L'Insee ne le compte ni en prélèvement ni en
+      dépense publique ; la Cour des comptes a proposé de le remplacer par un fonds budgétaire.
+    source: Cour des comptes, « Les certificats d'économies d'énergie », septembre 2024 (moyenne 2022-2023)
+    url: https://www.ccomptes.fr/sites/default/files/2024-09/20240917-Certificats-economie-energie_0.pdf
+    fiabilite: officielle
+
+  - nom: Éco-contributions (filières à responsabilité élargie du producteur)
+    nature: quasi_prelevement
+    montant: 2.272e9
+    annee: 2023
+    collecteur: 25 éco-organismes agréés par l'État (Citeo, Ecosystem, Refashion…)
+    definition: >-
+      Contribution incluse dans le prix des emballages, appareils électriques, meubles, textiles,
+      jouets, articles de bricolage…, qui finance la collecte et le recyclage de ces produits en
+      fin de vie (code de l'environnement, art. L541-10). En forte hausse avec les nouvelles
+      filières : jusqu'à 7 ou 8 Md€ attendus vers 2029.
+    source: ADEME, « Mémo des REP – données 2023 » ; Sénat, rapport n° 11 (2025-2026)
+    url: https://www.senat.fr/rap/r25-011/r25-011_mono.html
+    fiabilite: officielle
+
+  - nom: Surprime catastrophes naturelles
+    nature: quasi_prelevement
+    montant: 2.17e9
+    annee: 2024
+    collecteur: Assureurs, réassurés par la Caisse centrale de réassurance (garantie de l'État)
+    definition: >-
+      Pourcentage obligatoire ajouté à toute assurance de biens (habitation 20 % depuis 2025,
+      automobile 9 %), qui finance l'indemnisation des catastrophes naturelles reconnues par arrêté
+      (code des assurances, art. L125-1 et suivants). Hors prélèvements obligatoires car versée à
+      des assureurs.
+    source: Caisse centrale de réassurance, « Les catastrophes naturelles en France, bilan 1982-2024 »
+    url: https://www.ccr.fr/wp-content/uploads/2026/02/20250610_BILAN_CAT_NAT_2024-3-3-1.pdf
+    fiabilite: officielle
+
+  - nom: Cotisations volontaires obligatoires des interprofessions agricoles
+    nature: quasi_prelevement
+    montant: 363e6
+    annee: 2013
+    collecteur: Plus de 50 interprofessions (lait, viande, vins, céréales…)
+    definition: >-
+      Cotisations décidées par une interprofession puis rendues obligatoires pour toute la filière
+      par arrêté (« extension »), y compris pour les non-adhérents ; elles financent promotion,
+      recherche et communication (code rural, art. L632-6). Dernier total public : 2013.
+    source: Cour des comptes, cartographie des taxes affectées 2007-2013
+    url: https://www.fcd.fr/media/filer_public/16/dc/16dc315e-a6fd-46a5-b7e7-f5b4be5c9ebe/361_ccomptes-cotisations-interprofessions-agricoles.pdf
+    fiabilite: estimation
+
+  - nom: Cotisations obligatoires à l'ordre des médecins
+    nature: quasi_prelevement
+    montant: 85e6
+    annee: 2017
+    collecteur: Ordre national des médecins
+    definition: >-
+      Cotisation annuelle obligatoire pour exercer (365 € en 2026), qui finance l'ordre (code de la
+      santé publique, art. L4122-2). Les autres ordres (avocats, pharmaciens, architectes,
+      infirmiers, kinésithérapeutes…) prélèvent de même ; aucun total consolidé n'est publié.
+    source: Cour des comptes, « L'ordre des médecins », décembre 2019
+    url: https://www.ccomptes.fr/fr/publications/lordre-des-medecins
+    fiabilite: officielle
+
+  - nom: Amendes de circulation et de stationnement
+    nature: sanction
+    montant: 2.07e9
+    annee: 2024
+    collecteur: État (compte d'affectation spéciale), reversé en partie aux collectivités
+    definition: >-
+      Amendes forfaitaires des radars automatiques, procès-verbaux électroniques et amendes
+      majorées. Financent la sécurité routière, les collectivités (transports) et le désendettement
+      de l'État. Ce ne sont pas des impôts : elles sanctionnent une infraction.
+    source: Cour des comptes, analyse de l'exécution budgétaire 2024, « Contrôle de la circulation et du stationnement routiers »
+    url: https://www.ccomptes.fr/sites/default/files/2025-04/NEB-2024-Controle-circulation-et-stationnement-routiers.pdf
+    fiabilite: officielle
+
+  - nom: Forfaits post-stationnement
+    nature: redevance
+    montant: 452e6
+    annee: 2024
+    collecteur: Communes (stationnement payant)
+    definition: >-
+      Somme due quand on ne paie pas, ou pas assez, son stationnement sur voirie. Depuis 2018 c'est
+      une redevance d'occupation du domaine public fixée par la commune, non une amende.
+    source: Presse spécialisée, à partir des données de l'ANTAI (montant non publié par la Cour)
+    url: https://iletaitunepub.fr/auto/341408-radars-amendes-2025/
+    fiabilite: estimation
+
+  - nom: Péages autoroutiers
+    nature: redevance
+    montant: 12.4e9
+    annee: 2024
+    collecteur: 23 sociétés concessionnaires d'autoroutes (privées pour l'essentiel)
+    definition: >-
+      Prix d'usage des autoroutes concédées, fixé par les contrats de concession et indexé chaque
+      année. Ce n'est pas un impôt, mais un tarif imposé par l'État concédant sur un réseau sans
+      alternative équivalente ; les concessions historiques arrivent à échéance entre 2031 et 2036.
+    source: Autorité de régulation des transports, synthèse des comptes des concessions autoroutières 2024
+    url: https://www.autorite-transports.fr/actualites/la-synthese-des-comptes-des-societes-concessionnaires-dautoroute-celebre-ses-10-ans-dinformations-aupres-du-public-et-des-decideurs-et-continue-de-senrichir-avec-de-nouveaux/
+    fiabilite: officielle
+
+  - nom: Tarif d'utilisation des réseaux publics d'électricité (TURPE)
+    nature: redevance
+    montant: 18.5e9
+    annee: 2025
+    collecteur: Enedis, RTE et les distributeurs locaux
+    definition: >-
+      Part « acheminement » de chaque facture d'électricité, fixée par la Commission de régulation
+      de l'énergie pour couvrir les coûts des réseaux (environ un tiers de la facture). Monopole
+      régulé : le niveau dépend des investissements décidés par les gestionnaires et la CRE.
+    source: Synthèse des données de la CRE (Hellowatt) ; recettes 2024 Enedis 15,8 Md€ et RTE 4,2 Md€ (délibérations CRE 2025-134 et 2025-130)
+    url: https://www.cre.fr/fileadmin/Documents/Deliberations/2025/250603_2025-134_Solde_definitif_CRCP_TURPE_6.pdf
+    fiabilite: estimation
+
+  - nom: Contribution tarifaire d'acheminement (CTA)
+    nature: quasi_prelevement
+    montant: 1.7e9
+    annee: 2025
+    collecteur: Fournisseurs d'électricité et de gaz, au profit de la Caisse nationale des industries électriques et gazières
+    definition: >-
+      Pourcentage de la part fixe du tarif d'acheminement (15 % depuis février 2026), payé sur
+      chaque facture d'électricité et de gaz, qui finance les droits à retraite spécifiques des
+      salariés des industries électriques et gazières acquis avant 2005.
+    source: "Données CRE reprises par Hellowatt (2025) ; taux : délibération CRE 2026-06"
+    url: https://www.hellowatt.fr/blog/cre-financement-systeme-electrique-francais/
+    fiabilite: estimation
+
+  - nom: Redevances de navigation aérienne
+    nature: redevance
+    montant: 1.892e9
+    annee: 2024
+    collecteur: Direction des services de la navigation aérienne (budget annexe de l'État)
+    definition: >-
+      Redevances de route et redevances terminales payées par les compagnies aériennes pour le
+      contrôle aérien, selon des règles européennes (Ciel unique). 84 % sont payées par des
+      compagnies étrangères.
+    source: DSNA, rapport d'activité 2024 ; Cour des comptes, NEB 2024 budget annexe Contrôle et exploitation aériens
+    url: https://www.ccomptes.fr/sites/default/files/2025-04/NEB-2024-Controle-exploitation-aeriens.pdf
+    fiabilite: officielle

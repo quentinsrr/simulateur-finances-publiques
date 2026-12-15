@@ -12,7 +12,9 @@
 
   // Montant en euros -> texte lisible (Md€ ou M€)
   const euros = (v) => v == null ? "–" : Math.abs(v) >= 1e9 ? `${nf(v / 1e9, 1)} Md€` : Math.abs(v) >= 1e6 ? `${nf(v / 1e6, 1)} M€` : `${nf(v / 1e3, 0)} k€`;
-  const LISTES = { insee: ["Grand impôt", "reel"], affectees: ["Taxe affectée", "proj"], niches: ["Niche fiscale", "estim"] };
+  const LISTES = { insee: ["Grand impôt", "reel"], affectees: ["Taxe affectée", "proj"], hors_po: ["Hors prélèvements obligatoires", "alerte"], niches: ["Niche fiscale", "estim"] };
+  const NATURE = { quasi_prelevement: "Quasi-prélèvement : obligation légale, au profit d'un organisme privé ou hors budget", redevance: "Redevance : prix réglementé d'un service en monopole", sanction: "Sanction : amende pour infraction" };
+  const FIAB = { officielle: "source officielle", organisme: "chiffre du collecteur", estimation: "estimation ou chiffre ancien" };
 
   function construire(d) {
     const out = [];
@@ -46,6 +48,14 @@
         });
       }
     }
+    for (const h of d.hors_po ?? []) {
+      out.push({
+        liste: "hors_po", nom: h.nom, montant: h.montant, annee: h.annee, def: esc(h.definition),
+        detail: `${NATURE[h.nature]}. Perçu par : ${esc(h.collecteur)}.`,
+        serie: `Source (${FIAB[h.fiabilite]}) : <a href="${esc(h.url)}" rel="noopener">${esc(h.source)}</a>`,
+        note: "", cherche: h.collecteur,
+      });
+    }
     const ni = d.niches;
     if (ni) {
       const ref = ni.annee - 2;
@@ -70,6 +80,7 @@
     $("kpis").innerHTML = [
       ins && ["Prélèvements obligatoires · " + der, `${nf(ins.po[der], 0)} Md€`, `${fiches.filter((f) => f.liste === "insee").length} grandes lignes (Insee)`],
       aff && [`Taxes affectées · ${aff.annee}`, euros(total(aff.taxes.map((t) => t.m[aff.annee]))), `${aff.taxes.length} taxes, souvent des fractions de grands impôts`],
+      d.hors_po && ["Hors prélèvements obligatoires", euros(total(d.hors_po.map((h) => h.montant))), `${d.hors_po.length} prélèvements imposés par la loi, années diverses`],
       ni && [`Niches fiscales · ${ni.annee - 2}`, euros(total(ni.niches.map((n) => n.m[ni.annee - 2]))), `${ni.niches.length} dépenses fiscales : coût estimé`],
       ["Dans cet index", nf(fiches.length, 0), "fiches, avec définition et montant"],
     ].filter(Boolean).map(([t, v, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${v}</div><div class="kpi-n">${n}</div></div>`).join("");

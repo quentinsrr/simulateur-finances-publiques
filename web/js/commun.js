@@ -12,6 +12,7 @@
     ["Recettes", [
       { href: "impots.html", lib: "Impôts : qui perçoit ?" },
       { href: "index-impots.html", lib: "Index des impôts et taxes" },
+      { href: "simplifier.html", lib: "Simplifier et couper (point de vue)" },
       { href: "cotisations.html", lib: "Cotisations et superbrut" },
     ]],
     ["Social et santé", [
