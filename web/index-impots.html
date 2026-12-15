@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plusieurs centaines d'impôts, taxes et niches fiscales, avec leur définition et ce qu'ils rapportent ou coûtent">
+  <meta property="og:title" content="Index des impôts et taxes">
+  <meta property="og:description" content="Plusieurs centaines d'impôts, taxes et niches fiscales, avec leur définition et ce qu'ils rapportent ou coûtent">
+  <meta name="color-scheme" content="light dark">
+  <title>Index des impôts et taxes</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Index des impôts et taxes</h1>
+      <p class="sub">Plusieurs centaines d'impôts, taxes et niches fiscales, avec leur définition et ce qu'ils rapportent ou coûtent</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> Insee, direction du Budget</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <div class="card-head"><h2 id="titre-top"></h2></div>
+      <p class="hint">Grands impôts du tableau Insee, hors cotisations sociales et crédits d'impôt.</p>
+      <div class="chart-box" id="top"></div>
+    </section>
+
+    <section class="card">
+      <h2>Rechercher</h2>
+      <div class="toolbar">
+        <label>Nom, sigle ou bénéficiaire <input id="q" type="search" placeholder="CSG, TICPE, taxe de séjour, CNC…"></label>
+        <label>Liste
+          <select id="liste">
+            <option value="tout">Les trois listes</option>
+            <option value="insee">Grands impôts (Insee)</option>
+            <option value="affectees">Taxes affectées</option>
+            <option value="niches">Niches fiscales (coût)</option>
+          </select>
+        </label>
+        <label>Trier
+          <select id="tri">
+            <option value="montant">Par montant</option>
+            <option value="nom">Par nom</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint" id="compte" aria-live="polite"></p>
+      <div id="resultats" class="index-impots"></div>
+      <p><button type="button" id="plus" hidden>Afficher plus</button></p>
+    </section>
+
+    <section class="card">
+      <h2>Lire cet index</h2>
+      <ul class="hyp">
+        <li><b>Grands impôts (Insee)</b> : le tableau 3.217 des comptes nationaux, qui couvre l'ensemble des prélèvements obligatoires, regroupés en une soixantaine de lignes. Montants de l'année, encaissés.</li>
+        <li><b>Taxes affectées</b> : impôts dont le produit va directement à un organisme (Sécurité sociale, opérateur de l'État, collectivité, chambre consulaire…) plutôt qu'au budget général. Liste et montants de l'annexe « Voies et moyens », tome 1, du projet de loi de finances : prévisions pour l'année du PLF, exécution pour les années précédentes.</li>
+        <li><b>Niches fiscales</b> (dépenses fiscales) : réductions, exonérations et crédits d'impôt. Leur montant est un <b>manque à gagner</b> estimé par l'administration, pas une recette. « ε » : moins de 0,5 M€ ; « nc » : non chiffré.</li>
+        <li>Les trois listes <b>ne s'additionnent pas</b> : une taxe affectée est souvent une fraction d'un grand impôt (la CSG ou la TVA versée à la Sécurité sociale, par exemple), et une niche réduit un impôt déjà compté.</li>
+        <li>Les définitions des grands impôts sont rédigées pour ce site, en simplifiant ; pour les taxes affectées, la référence juridique renvoie au texte qui fait foi.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Sources : Insee, comptes nationaux base 2020, tableau 3.217 « Principaux impôts par catégorie » ; direction du Budget, PLF 2024, « Évaluation des voies et moyens » tome 1, liste des taxes affectées ; PLF 2026, rapport sur l'impact environnemental du budget (budget vert), liste des dépenses fiscales (data.economie.gouv.fr, Licence Ouverte).</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/impots-definitions.js"></script>
+  <script src="js/page-index-impots.js"></script>
+</body>
+</html>

@@ -73,6 +73,9 @@ class HttpClient:
     def get_text(self, url: str, params: dict[str, Any] | None = None) -> str:
         return self._request("GET", url, params=params).text
 
+    def get_bytes(self, url: str, params: dict[str, Any] | None = None) -> bytes:
+        return self._request("GET", url, params=params).content
+
     def download(self, url: str, dest: Path) -> bool:
         """Télécharge ``url`` vers ``dest``. Renvoie False si le fichier local est à jour."""
         dest.parent.mkdir(parents=True, exist_ok=True)

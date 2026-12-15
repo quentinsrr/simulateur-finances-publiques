@@ -137,6 +137,24 @@ sources:
                  "Dépenses d'intervention", "Dépenses d'équipement", "Subventions d'équipement versées",
                  "Encours de dette", "Epargne brute", "TVA", "TICPE", "Cartes grises"]
 
+  # Index des impôts et taxes. Trois listes officielles, qui ne s'additionnent pas entre elles
+  # (une taxe affectée est souvent une fraction d'un grand impôt de la liste Insee).
+  impots:
+    # Insee, comptes nationaux (base 2020), tableau 3.217 « Principaux impôts par catégorie ».
+    # Page : https://www.insee.fr/fr/statistiques/8988845 (changer l'identifiant chaque année)
+    insee_xlsx: https://www.insee.fr/fr/statistiques/fichier/8988845/t_3217_fr.xlsx
+    base_url: https://data.economie.gouv.fr/api/explore/v2.1
+    # PLF, voies et moyens tome 1 : taxes affectées (colonnes empty5/8/11 = exécution N-2,
+    # prévision N-1, prévision N ; empty12 = plafond N)
+    taxes_affectees: plf2024-v-and-m-t1-liste-des-taxes-affectees
+    taxes_affectees_annee: 2024
+    # Le jeu 2024 a perdu la colonne « Référence juridique » : on la reprend du classeur 2023
+    references_xlsx: https://data.economie.gouv.fr/api/v2/catalog/datasets/plf2023_voies_et_moyens_t1_liste_taxes_affectees/attachments/plf2023_voies_et_moyens_t1_liste_taxes_affectees_xlsx
+    # Budget vert du PLF : seule liste ouverte et récente des dépenses fiscales avec leur coût
+    depenses_fiscales: plf-2026-budget-vert
+    depenses_fiscales_annee: 2026
+    depenses_fiscales_note: depenses_fiscales_e_montant_inferieur_a_0_5_meur_nc_montant_non_calcule_en_prevision_2026
+
   # Référentiel géographique (communes, EPCI, départements, régions)
   geo:
     base_url: https://geo.api.gouv.fr

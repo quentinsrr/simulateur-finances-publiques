@@ -31,6 +31,7 @@ from finsim.connectors.ods import OdsClient
 from finsim.connectors.ofgl import FILTRES, OfglConnector
 from finsim.connectors.tabular import TabularConnector
 from finsim.http import HttpClient
+from finsim.impots import exporter_impots
 from finsim.insee import exporter_insee
 from finsim.log import get_logger, log_event
 from finsim.models import OfglAgregat, Perimetre
@@ -304,6 +305,9 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
     europe = exporter_europe(con)
     if europe is not None:
         _write_json(out_dir / "europe.json", europe)
+    impots = exporter_impots(con)
+    if impots is not None:
+        _write_json(out_dir / "impots.json", impots)
     for nom, contenu in exporter_complements(con).items():
         _write_json(out_dir / nom, contenu)
     _write_bundle(out_dir)

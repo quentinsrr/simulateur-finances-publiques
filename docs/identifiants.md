@@ -148,3 +148,19 @@ trouvent sur insee.fr (page de la série) ou en listant un flux, par exemple
 
 Non intégrés : la DGAFP et l'Insee (SIASP) publient ces séries sous forme de classeurs, sans API
 stable. À reprendre si un jeu tabulaire apparaît sur data.gouv.fr.
+
+## Index des impôts (`sources.impots`)
+
+- **Insee, tableau 3.217** « Principaux impôts par catégorie » (comptes nationaux, base 2020) : un xlsx
+  par édition, à l'adresse `https://www.insee.fr/fr/statistiques/fichier/<id>/t_3217_fr.xlsx`, où `<id>`
+  est celui de la page « Dépenses et recettes des administrations publiques en AAAA ». Lu sans pandas
+  (`finsim.impots.lire_xlsx`). Le libellé est dans la colonne qui précède la première année.
+- **Taxes affectées** : `plf2024-v-and-m-t1-liste-des-taxes-affectees` (data.economie). Colonnes
+  sans nom : `empty3` bénéficiaire, `empty4` taxe, `empty5`/`empty8`/`empty11` montants N-2/N-1/N,
+  `empty12` plafond N. Ce jeu a perdu la colonne « Référence juridique » : elle est reprise du
+  classeur 2023 (`references_xlsx`), par libellé. budget.gouv.fr bloque les téléchargements
+  automatiques : les éditions plus récentes ne sont accessibles qu'à la main.
+- **Dépenses fiscales** : `plf-2026-budget-vert`, lignes `type_depense = "Dépenses fiscales"`.
+  Certaines niches y sont découpées en parts (« - part artificialisante 16 % ») : l'export les
+  réunit par `code_depense`.
+- Les trois listes ne s'additionnent pas (une taxe affectée est souvent une fraction d'un grand impôt).

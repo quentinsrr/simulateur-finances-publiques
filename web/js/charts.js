@@ -149,7 +149,10 @@
     libelles.forEach((lib, i) => {
       const gy = m.t + i * groupe;
       const t = el("text", { x: m.l - 8, y: gy + groupe / 2, class: "tick cat", "text-anchor": "end" }, svg);
-      t.textContent = lib.length > 34 ? `${lib.slice(0, 33)}…` : lib;
+      // coupe le libellé à la largeur de la marge (environ 6 px par caractère à cette taille)
+      const nMax = Math.max(10, Math.min(34, Math.floor((m.l - 10) / 6)));
+      t.textContent = lib.length > nMax ? `${lib.slice(0, nMax - 1)}…` : lib;
+      if (lib.length > nMax) el("title", {}, t).textContent = lib;
       if (accent !== null && i === accent) t.setAttribute("font-weight", "700");
       series.forEach((s, j) => {
         const v = s.valeurs[i];

@@ -20,6 +20,7 @@ from finsim.carte import ingerer_carte
 from finsim.complements import ingerer_complements
 from finsim.config import ROOT, load_mapping, load_perimetres, load_presets, load_sources
 from finsim.http import HttpClient
+from finsim.impots import ingerer_impots
 from finsim.insee import ingerer_insee
 from finsim.pipeline import Context, exporter, ingerer
 from finsim.simulation.engine import appliquer_preset, comparer, projeter
@@ -121,6 +122,8 @@ def main(argv: list[str] | None = None) -> int:
                     echecs.append("insee")
                 if not ingerer_carte(ctx):
                     echecs.append("carte")
+                if not ingerer_impots(ctx):
+                    echecs.append("impots")
                 echecs += ingerer_complements(ctx)
         if args.cmd in ("export", "all"):
             exporter(ctx, Path(args.out), load_presets())

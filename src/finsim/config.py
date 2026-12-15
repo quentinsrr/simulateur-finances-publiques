@@ -148,6 +148,19 @@ class EurostatSource(_Strict):
     europe: list[str] = []
 
 
+class ImpotsSource(_Strict):
+    """Index des impôts : tableau Insee 3.217, taxes affectées et dépenses fiscales du PLF."""
+
+    insee_xlsx: str
+    base_url: str
+    taxes_affectees: str
+    taxes_affectees_annee: int
+    references_xlsx: str | None = None
+    depenses_fiscales: str
+    depenses_fiscales_annee: int
+    depenses_fiscales_note: str | None = None
+
+
 class Sources(_Strict):
     ofgl: OfglSource
     economie: EconomieSource
@@ -157,6 +170,7 @@ class Sources(_Strict):
     drees: DreesSource
     insee: InseeSource | None = None
     carte: CarteSource | None = None
+    impots: ImpotsSource | None = None
 
 
 class SourcesConfig(_Strict):
