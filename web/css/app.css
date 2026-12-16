@@ -387,3 +387,8 @@ ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tab
 .part-titre { font-weight: 600; margin: 0.4rem 0; }
 .cent-row b { white-space: nowrap; }
 .cent-row { grid-template-columns: minmax(7rem, 14rem) 1fr auto; }
+.invisible { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--border); }
+.invisible h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.saisie-libre { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.4rem 0; }
+.saisie-libre input { width: 7rem; }
+.invisible-res { margin: 0.3rem 0 0; padding-left: 1.2rem; }

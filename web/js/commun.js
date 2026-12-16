@@ -296,7 +296,9 @@
       .map(([k, l]) => `<label><input type="radio" name="${id}-mesure" value="${k}"${k === mesure ? " checked" : ""}><span>${l}</span></label>`).join("")}</fieldset>` +
       `<label class="saisie" data-pour="salaire">Salaire brut mensuel (€) <input type="number" min="0" step="50" inputmode="numeric" data-k="salaire" value="${lire("salaire", "2500")}"></label>` +
       `<label class="saisie" data-pour="impots">Ce que je paie par an (€) <input type="number" min="0" step="100" inputmode="numeric" data-k="impots" value="${lire("impots", "10000")}"></label></div>` +
-      `<p class="part-titre"></p><div class="part-barres"></div><p class="hint part-note"></p>`;
+      `<p class="part-titre"></p><div class="part-barres"></div><p class="hint part-note"></p>` +
+      (pop ? `<div class="invisible"><h3>Ce qu'on ne voit pas</h3><p class="hint">Chaque euro public a d'abord été gagné par quelqu'un, qui ne l'a ni dépensé, ni épargné, ni investi lui-même (Bastiat, « Ce qu'on voit et ce qu'on ne voit pas »). Entre le coût d'une mesure, d'un projet ou d'un poste ci-dessus.</p>` +
+        `<label class="saisie-libre">Une dépense de <input type="number" min="0" step="any" inputmode="decimal" data-k="montant" value="${lire("montant", "1")}"> <select data-k="unite">${[["1e6", "M€"], ["1e9", "Md€"]].map(([v, l]) => `<option value="${v}"${lire("unite", "1e9") === v ? " selected" : ""}>${l}</option>`).join("")}</select> par an</label><ul class="invisible-res"></ul></div>` : "");
     const tri = [...postes].sort((x, y) => y.v - x.v), max = tri[0]?.v || 1;
     const eur = (x, d = 0) => `${nf(x, d)} €`;
     function dessiner() {
@@ -312,6 +314,16 @@
         impots: [(v) => eur((v / total) * impots), impots ? `Où vont tes ${eur(impots)} par an` : "Saisis le total que tu paies par an",
           `Additionne cotisations salariales et patronales (fiche de paie), CSG, impôt sur le revenu, TVA estimée, taxe foncière… Ils sont répartis comme la dépense publique.${recettes && total > recettes && impots ? ` Comme ${nf((1 - recettes / total) * 100, 0)} % de la dépense est financée par l'emprunt, ${eur(impots * (total / recettes - 1))} de plus sont empruntés pour chaque contribuable dans ton cas, à rembourser plus tard.` : ""}`],
       }[mesure];
+      const res = zone.querySelector(".invisible-res");
+      if (res) {
+        const m = (+zone.querySelector('[data-k="montant"]').value || 0) * +zone.querySelector('[data-k="unite"]').value, h = m / pop;
+        res.innerHTML = m ? [
+          `<b>${eur(h, h < 10 ? 2 : 0)}</b> par habitant et par an, soit <b>${eur(h * 2.2, h < 10 ? 2 : 0)}</b> pour un ménage moyen de 2,2 personnes (Insee)`,
+          salaire ? `<b>${nf(h / jour, h / jour < 10 ? 1 : 0)} jour(s)</b> de ton salaire brut (${eur(salaire)} par mois, modifiable dans « Mon salaire brut ») ; ${nf((h * 2.2) / jour, 1)} pour un ménage` : "",
+          `<b>${nf((m / 1e6 / total) * 100, 2)} %</b> de la dépense publique de ${annee}`,
+          `sur 10 ans, <b>${nf((m * 10) / 1e9, 1)} Md€</b>, soit ${eur(h * 10)} par habitant, sans compter les intérêts si elle est financée par l'emprunt`,
+        ].filter(Boolean).map((x) => `<li>${x}</li>`).join("") : "";
+      }
       zone.querySelector(".part-titre").textContent = M[1];
       zone.querySelector(".part-note").textContent = M[2];
       zone.querySelector(".part-barres").innerHTML = tri.map((p) => `<${p.href ? `a href="${p.href}"` : "div"} class="cent-row"><span class="cent-lib">${p.lib}</span>` +
