@@ -17,7 +17,7 @@
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="clair"]) {
     color-scheme: dark;
     --surface-0: #111111;
     --surface-1: #191919;
@@ -34,6 +34,23 @@
     --proj-bg: #3a2616;
     --lien: #7ab8ff;
   }
+}
+:root[data-theme="sombre"] {
+  color-scheme: dark;
+  --surface-0: #111111;
+  --surface-1: #191919;
+  --border: #2c2c2c;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --grid: #2a2a2a;
+  --series-ref: #e76624;
+  --series-sc: #338ced;
+  --proj-zone: rgba(51, 140, 237, 0.08);
+  --good: #4cc26b;
+  --bad: #ef6b6b;
+  --reel-bg: #1d2a3d;
+  --proj-bg: #3a2616;
+  --lien: #7ab8ff;
 }
 
 * { box-sizing: border-box; }
@@ -122,11 +139,16 @@ footer { padding: 1rem 1.5rem 2rem; font-size: 0.78rem; }
   --rib-dep2: rgba(37, 125, 224, 0.22); --node: #3c3c3c;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="clair"]) {
     --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23;
     --rib-rec: rgba(231, 102, 36, 0.42); --rib-def: rgba(160, 160, 160, 0.35); --rib-dep: rgba(51, 140, 237, 0.38);
     --rib-dep2: rgba(51, 140, 237, 0.26); --node: #d8d8d8;
   }
+}
+:root[data-theme="sombre"] {
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23;
+  --rib-rec: rgba(231, 102, 36, 0.42); --rib-def: rgba(160, 160, 160, 0.35); --rib-dep: rgba(51, 140, 237, 0.38);
+  --rib-dep2: rgba(51, 140, 237, 0.26); --node: #d8d8d8;
 }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; padding: 0.4rem 1.5rem; background: var(--surface-1); border-bottom: 1px solid var(--border); }
 .site-nav a { padding: 0.35rem 0.7rem; border-radius: 6px; color: var(--text-primary); text-decoration: none; font-size: 0.85rem; }
@@ -432,3 +454,8 @@ tr.famille th, tr.famille td { font-weight: 600; background: var(--surface-0); }
 .retrait { padding-left: 1rem; display: inline-block; font-weight: 400; }
 input[readonly] { background: var(--surface-0); color: var(--text-secondary); }
 .case-constants { display: inline-flex; gap: 0.35rem; align-items: center; font-size: 0.85rem; margin: 0 0 0.4rem; }
+
+/* Choix du thème (barre du haut, ordinateur seulement) */
+.theme-choix { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--text-secondary); margin-left: auto; margin-right: 0.5rem; cursor: pointer; white-space: nowrap; }
+.theme-choix input { margin: 0; }
+@media (max-width: 760px) { .theme-choix { display: none; } }

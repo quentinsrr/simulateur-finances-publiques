@@ -64,8 +64,21 @@
         return `<details class="rubrique${actif ? " actif" : ""}"><summary>${lib}</summary><div class="sous-menu">` +
           ps.map((p) => `<a href="${p.href}"${p.href === courante ? ' aria-current="page"' : ""}>${p.lib}</a>`).join("") + "</div></details>";
       }).join("") + "</div>" +
+      `<label class="theme-choix" title="Sinon, le site suit le réglage de votre système"><input type="checkbox" id="theme-sombre"> Mode sombre</label>` +
       `<button type="button" class="recherche-bouton" aria-haspopup="dialog" title="Rechercher (touche /)">Rechercher</button>`;
     document.body.prepend(nav);
+
+    // Thème : choix mémorisé (clair / sombre) ; sans choix, on suit le système
+    const caseTheme = nav.querySelector("#theme-sombre");
+    const systemeSombre = matchMedia("(prefers-color-scheme: dark)");
+    const majCase = () => { caseTheme.checked = (document.documentElement.dataset.theme ?? (systemeSombre.matches ? "sombre" : "clair")) === "sombre"; };
+    majCase();
+    systemeSombre.addEventListener("change", majCase);
+    caseTheme.addEventListener("change", () => {
+      const t = caseTheme.checked ? "sombre" : "clair";
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem("finsim.theme", t); } catch { /* navigation privée */ }
+    });
 
     // Mobile : les rubriques se replient derrière le bouton « Menu »
     const bouton = nav.querySelector(".menu-bouton");
@@ -401,6 +414,8 @@
       if (e.target.dataset.k) { ecrire(e.target.dataset.k, e.target.value); dessiner(); } }, { signal });
     dessiner();
   }
+
+  try { const t = localStorage.getItem("finsim.theme"); if (t === "clair" || t === "sombre") document.documentElement.dataset.theme = t; } catch { /* navigation privée */ }
 
   globalThis.FinsimCommun = { navigation, surLargeur, getJSON, apuHelpers, formateur, erreur, controles, nf, repartition, eurosConstants };
   // Toute erreur JavaScript est notée sur <html data-erreur-js> : les tests de pages la détectent
