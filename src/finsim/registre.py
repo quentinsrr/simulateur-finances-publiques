@@ -29,9 +29,9 @@ from finsim.fonctionnaires import exporter_fonctionnaires, ingerer_fonctionnaire
 from finsim.impots import exporter_impots, ingerer_impots
 from finsim.insee import exporter_insee, ingerer_insee
 from finsim.log import get_logger, log_event
+from finsim.operateurs import exporter_operateurs, ingerer_operateurs
 from finsim.pensions import exporter_pensions, ingerer_pensions
 from finsim.storage import lake
-from finsim.operateurs import exporter_operateurs, ingerer_operateurs
 from finsim.transferts import exporter_transferts, ingerer_transferts
 from finsim.ue import (
     exporter_budget_ue,

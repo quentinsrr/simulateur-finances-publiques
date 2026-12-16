@@ -92,7 +92,8 @@ def exporter_operateurs(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None
     cols = ["nom", "nombre", "statut", "mission", "ministere", "annee", *POSTES,
             "emplois", "emplois_etat"]
     try:
-        rows = con.execute(f"SELECT {', '.join(cols)} FROM operateurs ORDER BY charges DESC").fetchall()
+        sql = f"SELECT {', '.join(cols)} FROM operateurs ORDER BY charges DESC"
+        rows = con.execute(sql).fetchall()
     except Exception:
         return None
     if not rows:
