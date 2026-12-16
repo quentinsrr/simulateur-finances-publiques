@@ -170,3 +170,12 @@ sources:
   pensions:
     base_url: https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1
     distribution: 4178_distribution-des-pensions-mensuelles
+  # Fonction publique (Insee) : effectifs SIASP au 31 décembre par versant, ministère, département
+  # (BDM) ; salaires nets EQTP en séries longues et par métier (Melodi) ; indice de traitement.
+  fonction_publique:
+    bdm_url: https://bdm.insee.fr/series/sdmx
+    bdm_flux: [TCRED-TRAVAIL-EMPLOI-EFF-FP-RATIO, TCRED-TRAVAIL-EMPLOI-EFF-FPE,
+               TCRED-TRAVAIL-EMPLOI-EFF-FPT, TCRED-TRAVAIL-EMPLOI-EFF-FPH, INDICE-TRAITEMENT-FP]
+    melodi_url: https://api.insee.fr/melodi
+    salaires_series: DS_DERA_PUBLIC_SERIES_LONGUES
+    salaires_metiers: DS_DERA_PUBLIC_ANNUEL

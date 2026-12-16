@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Combien d'agents publics, où, dans quels métiers, payés combien : effectifs, salaires, point d'indice, masse salariale">
+  <meta property="og:title" content="Fonction publique">
+  <meta property="og:description" content="Combien d'agents publics, où, dans quels métiers, payés combien : effectifs, salaires, point d'indice, masse salariale">
+  <meta name="color-scheme" content="light dark">
+  <title>Fonction publique</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Fonction publique</h1>
+      <p class="sub">Combien d'agents, où, dans quels métiers, payés combien · État, collectivités territoriales, hôpitaux</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> Insee (SIASP), Eurostat</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-evol">Effectifs par versant</h2>
+        <div class="chart-box" id="evol"></div>
+        <p class="hint">Agents au 31 décembre, militaires exclus, France hors Mayotte : fonctionnaires, contractuels, personnels médicaux et autres statuts, en nombre de personnes.</p>
+      </section>
+      <section class="card">
+        <h2 id="titre-statuts">Statuts</h2>
+        <div class="chart-box" id="statuts"></div>
+        <p class="hint">En équivalent temps plein (EQTP). Catégorie A : conception et encadrement ; B : application ; C : exécution. Contractuels : agents non titulaires, hors personnels médicaux.</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head"><h2 id="titre-repartition">Où travaillent-ils ?</h2>
+        <label>Versant <select id="versant-rep"><option value="FPE">État, par ministère</option><option value="FPT">Territoriale, par employeur</option><option value="FPH">Hospitalière, par établissement</option></select></label>
+      </div>
+      <div class="chart-box" id="repartition"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2 id="titre-salaires">Salaire net moyen</h2>
+        <label>Comparer <select id="ventil">
+          <option value="versant">les versants</option><option value="statut">les statuts</option><option value="sexe">femmes et hommes</option><option value="age">les âges</option>
+        </select></label>
+      </div>
+      <div class="chart-box" id="salaires"></div>
+      <p class="hint" id="note-salaires"></p>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-deciles">Répartition des salaires</h2>
+        <div class="table-wrap"><table id="deciles"></table></div>
+        <p class="hint">Déciles du salaire net mensuel en équivalent temps plein : 10 % des agents gagnent moins que le 1er décile (D1), la moitié moins que la médiane (D5), 10 % plus que D9.</p>
+      </section>
+      <section class="card">
+        <h2 id="titre-indice">Point d'indice</h2>
+        <div class="chart-box" id="indice"></div>
+        <p class="hint">Indice de traitement des grilles indiciaires (base 100 fin 2000), hors primes, mesures catégorielles et avancement. L'écart entre brut et net vient surtout de la hausse des cotisations retraite des fonctionnaires.</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head"><h2 id="titre-metiers">Métiers</h2>
+        <label>Rechercher <input id="q-metier" type="search" placeholder="professeur, infirmier, policier…"></label>
+      </div>
+      <div class="table-wrap" style="max-height:560px"><table id="metiers"></table></div>
+      <p class="hint">Effectifs en équivalent temps plein et salaire net mensuel moyen, tous versants. Nomenclature des professions de l'Insee (PCS-ESE) : un intitulé regroupe parfois plusieurs corps.</p>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-masse">Masse salariale</h2>
+        <div class="chart-box" id="masse"></div>
+        <p class="hint">Rémunération des salariés de l'ensemble des administrations publiques (traitements, primes et cotisations employeur), comptabilité nationale (Eurostat), en milliards d'euros courants. Elle couvre aussi les militaires et les agents publics hors SIASP.</p>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2 id="titre-dep">Par département</h2>
+          <label>Rechercher <input id="q-dep" type="search" placeholder="nom ou numéro"></label>
+        </div>
+        <div class="table-wrap" style="max-height:460px"><table id="departements"></table></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Sources : Insee, système d'information sur les agents des services publics (SIASP), effectifs au 31 décembre (Banque de données macroéconomiques, tableaux régionaux) ; Insee, séries longues des salaires et salaires par catégorie socioprofessionnelle dans la fonction publique (Melodi) ; Insee, indice de traitement brut et net de la fonction publique ; Eurostat, comptes des administrations publiques (rémunération des salariés).</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-fonctionnaires.js"></script>
+</body>
+</html>

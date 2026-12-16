@@ -8,6 +8,7 @@
       { href: "index.html", lib: "L'essentiel", mots: "accueil chiffres clés résumé" },
       { href: "argent.html", lib: "Où va l'argent ?", mots: "dépenses recettes rubans sankey cofog" },
       { href: "qui-depense.html", lib: "Qui dépense ?", mots: "état collectivités sécurité sociale administrations" },
+      { href: "fonctionnaires.html", lib: "Fonction publique", mots: "fonctionnaires agents publics effectifs salaires point d'indice contractuels enseignants" },
     ]],
     ["Recettes", [
       { href: "impots.html", lib: "Impôts : qui perçoit ?", mots: "tva csg impôt sur le revenu cotisations prélèvements" },

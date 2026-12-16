@@ -25,6 +25,7 @@ from finsim.carte import exporter_carte, ingerer_carte
 from finsim.complements import exporter_complements, ingerer_complements
 from finsim.config import load_hors_po
 from finsim.croisements import exporter_croisements, ingerer_croisements
+from finsim.fonctionnaires import exporter_fonctionnaires, ingerer_fonctionnaires
 from finsim.impots import exporter_impots, ingerer_impots
 from finsim.insee import exporter_insee, ingerer_insee
 from finsim.log import get_logger, log_event
@@ -107,6 +108,12 @@ JEUX: tuple[Jeu, ...] = (
         "DREES, échantillon interrégimes de retraités (EIR)", "pièces jointes xlsx (Opendatasoft)",
         "Licence Ouverte 2.0", "tous les quatre ans (vague EIR)", 1900,
         ("protection-sociale.html",)),
+    Jeu("fonction_publique", ingerer_fonctionnaires,
+        lambda con, _c: _un("fonctionnaires.json", exporter_fonctionnaires(con)),
+        ("fp_bdm", "fp_salaires", "fp_metiers"),
+        "Insee (SIASP : effectifs et salaires de la fonction publique ; indice de traitement)",
+        "API SDMX (BDM) et fichiers Melodi", "Licence Ouverte 2.0", "annuelle ; indice trimestriel",
+        500, ("fonctionnaires.html",)),
 )
 
 

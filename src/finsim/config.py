@@ -173,6 +173,14 @@ class PensionsSource(_Strict):
     distribution: str
 
 
+class FonctionPubliqueSource(_Strict):
+    bdm_url: str
+    bdm_flux: list[str]
+    melodi_url: str
+    salaires_series: str
+    salaires_metiers: str
+
+
 class Sources(_Strict):
     ofgl: OfglSource
     economie: EconomieSource
@@ -185,6 +193,7 @@ class Sources(_Strict):
     impots: ImpotsSource | None = None
     croisements: CroisementsSource | None = None
     pensions: PensionsSource | None = None
+    fonction_publique: FonctionPubliqueSource | None = None
 
 
 class SourcesConfig(_Strict):
