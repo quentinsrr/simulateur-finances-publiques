@@ -11,7 +11,7 @@
   const sg = (x, d = 0) => (x >= 0 ? "+" : "−") + nf(Math.abs(x), d);
   const kpis = (el, k) => { el.innerHTML = k.map(([t, v, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${v}</div><div class="kpi-n">${n}</div></div>`).join(""); };
 
-  Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_avis.json").catch(() => null), getJSON("data/apu.json").catch(() => null)]).then(([d, av, apu]) => {
+  Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_estimations.json").catch(() => null), getJSON("data/apu.json").catch(() => null)]).then(([d, est, apu]) => {
     const dep = d.depart, pt = d.pib_point_md;
     const def0 = dep.deficit_2026_prevision_pct_pib ?? dep.deficit_pct_pib, dette0 = dep.dette_pct_pib;
     const cands = d.candidats.filter((c) => c.statut === "grille");
@@ -26,15 +26,16 @@
     ]);
 
     const def32 = (s) => def0 - s / pt;
-    const solde = (c, l) => (l === "annonce" ? c.solde_annonce?.solde_md : l === "fragiles" ? c.solde_avec_fragiles : c.solde_verifie) ?? 0;
-    const LECT = { annonce: "annoncé par le candidat", fragiles: "mesures détaillées, y compris juridiquement fragiles", verifie: "mesures détaillées et juridiquement solides" };
+    const lecture = (c, l) => est?.lignes.find((x) => x.candidat === c.id && x.lecture === l)?.montant;
+    const solde = (c, l) => (l === "annonce" ? c.solde_annonce?.solde_md : l === "fragiles" ? c.solde_avec_fragiles : l === "large" ? lecture(c, "large") : c.solde_verifie) ?? 0;
+    const LECT = { annonce: "annoncé par le candidat", large: "si les économies non détaillées sont obtenues", fragiles: "mesures détaillées, y compris juridiquement fragiles", verifie: "mesures détaillées et juridiquement solides" };
     const objectif = (c) => c.trajectoire.map((t) => `${t.comparateur === "<" ? "sous " : ""}${nf(t.deficit, 1)} % en ${t.annee}`).join(", ") || "–";
     const max = Math.max(...cands.flatMap((c) => [Math.abs(solde(c, "annonce")), Math.abs(solde(c, "verifie"))]), 1);
     const barre = (x, cls) => `<span style="display:inline-block;height:9px;width:${(Math.abs(x) / max) * 90}px;background:var(--${x >= 0 ? cls : "bad"});border-radius:2px;vertical-align:middle;${x < 0 ? "opacity:.8" : ""}"></span>`;
-    $("table").innerHTML = `<thead><tr><th style="text-align:left">Candidat</th><th>Programme lu</th><th>Annoncé (Md€)</th><th>Détaillé (Md€)</th><th>Déficit 2032 annoncé</th><th>Déficit 2032 détaillé</th><th>Objectif déclaré</th></tr></thead><tbody>` +
-      cands.map((c) => { const a = solde(c, "annonce"), v = solde(c, "verifie"); return `<tr><td style="text-align:left"><a href="?programme=${c.id}#titre-sim">${esc(c.nom)}</a> <span class="hint">${esc(c.formation)}</span></td><td class="num">${esc(c.programme_date ?? "")}</td>
-        <td class="num">${barre(a, "c1")} ${sg(a)}</td><td class="num">${barre(v, "c2")} ${sg(v)}</td>
-        <td class="num">${nf(def32(a), 1)} %</td><td class="num">${nf(def32(v), 1)} %</td><td class="num">${objectif(c)}</td></tr>`; }).join("") + "</tbody>";
+    $("table").innerHTML = `<thead><tr><th style="text-align:left">Candidat</th><th>Programme lu</th><th>Annoncé (Md€)</th><th>Estimations indépendantes (Md€)</th><th>Déficit 2032 annoncé</th><th>Déficit 2032 selon les estimations</th><th>Objectif déclaré</th></tr></thead><tbody>` +
+      cands.map((c) => { const a = solde(c, "annonce"), v = solde(c, "verifie"), f = est?.fourchettes[c.id]; return `<tr><td style="text-align:left"><a href="?programme=${c.id}#titre-sim">${esc(c.nom)}</a> <span class="hint">${esc(c.formation)}</span></td><td class="num">${esc(c.programme_date ?? "")}</td>
+        <td class="num">${barre(a, "c1")} ${sg(a)}</td><td class="num">${f ? `${sg(f.min)} à ${sg(f.max)}<br><span class="hint">${f.auteurs.map(esc).join(", ")}</span>` : `${barre(v, "c2")} ${sg(v)}`}</td>
+        <td class="num">${nf(def32(a), 1)} %</td><td class="num">${f ? `${nf(def32(f.max), 1)} à ${nf(def32(f.min), 1)} %` : `${nf(def32(v), 1)} %`}</td><td class="num">${objectif(c)}</td></tr>`; }).join("") + "</tbody>";
 
     // Simulation pour un candidat
     const sel = $("cand");
@@ -65,8 +66,8 @@
       const parT = {};
       for (const m of c.mesures) (parT[m.theme] ??= []).push(m);
       $("titre-mesures").textContent = `Mesures phares : ${c.nom} (programme lu : ${c.programme_date ?? "date inconnue"})`;
-      const avis = av?.avis?.[c.id] ?? [];
-      $("mesures").innerHTML = `<h3>Avis extérieurs</h3>` + (avis.length ? `<ul class="hyp">${avis.map(([qui, quoi, url]) => `<li><b>${esc(qui)}</b> : ${esc(quoi)} <a href="${esc(url)}" rel="noopener" target="_blank" class="hint">[source]</a></li>`).join("")}</ul><p class="hint">${esc(av.source)}</p>` : `<p class="hint">Aucune évaluation extérieure trouvée à ce jour.</p>`) + (c.resume ? `<p>${esc(c.resume)}</p>` : "") + Object.entries(parT).map(([t, ms]) => `<h3>${esc(t)}</h3><ul class="hyp">${ms.map((m) => `<li>${esc(m.intitule)} : <b>${montant(m)}</b>${m.horizon ? ` <span class="hint">(${esc(m.horizon)})</span>` : ""}${m.origine && m.origine !== "candidat" && m.cout != null ? ` <span class="hint">chiffrage : ${esc(m.origine)}</span>` : ""}${m.sources.map((u, i) => ` <a href="${esc(u)}" rel="noopener" target="_blank" class="hint">[${i + 1}]</a>`).join("")}</li>`).join("")}</ul>`).join("");
+      dessinerBase(c.id);
+      $("mesures").innerHTML = (c.resume ? `<p>${esc(c.resume)}</p>` : "") + Object.entries(parT).map(([t, ms]) => `<h3>${esc(t)}</h3><ul class="hyp">${ms.map((m) => `<li>${esc(m.intitule)} : <b>${montant(m)}</b>${m.horizon ? ` <span class="hint">(${esc(m.horizon)})</span>` : ""}${m.origine && m.origine !== "candidat" && m.cout != null ? ` <span class="hint">chiffrage : ${esc(m.origine)}</span>` : ""}${m.sources.map((u, i) => ` <a href="${esc(u)}" rel="noopener" target="_blank" class="hint">[${i + 1}]</a>`).join("")}</li>`).join("")}</ul>`).join("");
     }
     // Éventail : moteur de la page « Simuler la dette », départ 2026 repris de chiffrage2027.fr
     // Intérêts de toutes les administrations publiques (Insee, D41 versés), pas la charge
@@ -135,6 +136,16 @@
       $("nommes").innerHTML = Object.entries(hyp).map(([k, h]) => `<li><b style="color:${COUL[k]}">${NOMS[k]}</b> : ${DESC(h)}.</li>`).join("");
       $("titre-eventail").textContent = `Dans la durée : l'éventail des possibles jusqu'en ${fin}, ${c.nom}`;
     }
+    // Base des estimations : toutes les lignes sourcées, filtrées par candidat
+    const TYPES = { candidat: "candidat", institut: "groupe de réflexion", expert: "expert", suivi_independant: "suivi indépendant", presse: "presse" };
+    const val = (x) => x.montant != null ? `${sg(x.montant, 1)}${x.min != null ? ` <span class="hint">(${sg(x.min, 1)} à ${sg(x.max, 1)})</span>` : ""}` : x.min != null && x.max != null ? `${sg(x.min, 1)} à ${sg(x.max, 1)}` : x.max != null ? `au plus ${sg(x.max, 1)}` : `au moins ${sg(x.min, 1)}`;
+    function dessinerBase(cid) {
+      const xs = (est?.lignes ?? []).filter((x) => x.candidat === cid).sort((p, q) => (p.objet === q.objet ? p.mesure.localeCompare(q.mesure, "fr") : p.objet === "solde" ? -1 : 1));
+      $("titre-base").textContent = `Base des estimations : ${cands.find((x) => x.id === cid)?.nom ?? ""} (${xs.length} lignes)`;
+      $("base").innerHTML = `<thead><tr><th style="text-align:left">Objet</th><th>Md€ par an</th><th style="text-align:left">Horizon</th><th style="text-align:left">Auteur</th><th style="text-align:left">Type</th><th>Lu à la source</th><th style="text-align:left">Date</th></tr></thead><tbody>` +
+        xs.map((x) => `<tr><td style="text-align:left">${x.objet === "solde" ? "<b>Programme</b> : " : ""}${esc(x.mesure)}${x.note ? `<br><span class="hint">${esc(x.note)}</span>` : ""}</td><td class="num">${val(x)}</td><td style="text-align:left">${esc(x.horizon ?? "")}</td><td style="text-align:left"><a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.auteur)}</a></td><td style="text-align:left">${TYPES[x.auteur_type] ?? ""}</td><td class="num">${x.verifie ? "oui" : "non"}</td><td style="text-align:left">${esc(x.date ?? "")}</td></tr>`).join("") + "</tbody>";
+    }
+
     $("var-eventail").addEventListener("change", () => dessinerEventail(cands.find((x) => x.id === sel.value)));
 
     sel.addEventListener("change", rendre);

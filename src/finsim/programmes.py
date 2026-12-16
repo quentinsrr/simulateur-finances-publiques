@@ -104,3 +104,67 @@ def exporter_programmes(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None
         "candidats": sorted(({"id": k, **json.loads(v)} for k, v in d.items()),
                            key=lambda c: c["ordre"]),
     }
+
+
+NON_DETAILLEES = "économies et recettes non détaillées ou non créditées"
+
+
+def lectures_chiffrage(c: dict[str, Any]) -> list[dict[str, Any]]:
+    """Les quatre lectures du solde 2032 tirées de chiffrage2027.fr pour un candidat.
+
+    « large » : le chiffre du candidat moins toutes les corrections de chiffrage2027, sauf le
+    retrait des économies non détaillées (calcul de ce site) ; c'est ce que donnerait le programme
+    si ces économies étaient obtenues.
+    """
+    a = c.get("solde_annonce") or {}
+    if a.get("solde_md") is None or c.get("solde_verifie") is None:
+        return []
+    url, base = "https://chiffrage2027.fr/", {"candidat": c["id"], "objet": "solde",
+                                              "mesure": "Programme entier", "horizon": "2032",
+                                              "date": None, "verifie": True, "min": None,
+                                              "max": None}
+    ecart = a.get("ecart_md") or (a["solde_md"] - c["solde_verifie"])
+    large = a["solde_md"] - (ecart - (a.get("postes") or {}).get(NON_DETAILLEES, 0))
+    return [
+        {**base, "lecture": "annonce", "montant": a["solde_md"], "auteur_type": "candidat",
+         "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)", "url": url},
+        {**base, "lecture": "large", "montant": round(large, 2), "auteur_type": "suivi_independant",
+         "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées "
+                   "(calcul de ce site)", "url": url},
+        {**base, "lecture": "fragiles", "montant": c.get("solde_avec_fragiles"),
+         "auteur_type": "suivi_independant",
+         "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles", "url": url},
+        {**base, "lecture": "stricte", "montant": c["solde_verifie"],
+         "auteur_type": "suivi_independant",
+         "auteur": "chiffrage2027.fr, mesures détaillées et solides", "url": url},
+    ]
+
+
+def base_estimations(programmes: dict[str, Any], saisies: Any) -> dict[str, Any]:
+    """Fusionne les lectures de chiffrage2027.fr et les estimations relevées à la main."""
+    connus = {c["id"]: c for c in programmes["candidats"]}
+    lignes: list[dict[str, Any]] = []
+    for c in programmes["candidats"]:
+        for x in lectures_chiffrage(c):
+            lignes.append({**x, "date": programmes.get("date")})
+    for e in saisies.estimations:
+        if e.candidat not in connus:
+            raise ValueError(f"candidat inconnu dans les estimations : {e.candidat}")
+        lignes.append({**e.model_dump(), "lecture": None})
+    # Fourchette 2027 du solde de chaque candidat : lectures de chiffrage2027 et estimations du
+    # programme entier pour 2032 (hors repères du programme 2022 et budgets d'une seule année)
+    fourchettes = {}
+    for cid in connus:
+        xs = [x for x in lignes if x["candidat"] == cid and x["objet"] == "solde"
+              and x["auteur_type"] != "candidat" and (x["horizon"] or "") not in
+              ("programme 2022", "2027")]
+        vals = [v for x in xs for v in (x["montant"], x["min"], x["max"]) if v is not None]
+        if vals:
+            fourchettes[cid] = {"min": min(vals), "max": max(vals),
+                                "auteurs": sorted({x["auteur"].split(",")[0] for x in xs})}
+    return {
+        "source": "Base des estimations : lectures de chiffrage2027.fr (CC BY 4.0) et relevé "
+                  "manuel de ce site (config/estimations_programmes.yml). Signe : positif = "
+                  "améliore le solde public. Md€ par an.",
+        "releve": saisies.releve, "lignes": lignes, "fourchettes": fourchettes,
+    }

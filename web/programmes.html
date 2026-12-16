@@ -31,14 +31,14 @@
 
     <section class="card">
       <h2>Comparer tous les candidats</h2>
-      <p class="hint">Effet de tout le programme sur le solde public en 2032, en milliards d'euros par an, comparé à 2026. Positif : le déficit baisse. « Annoncé » : total du candidat. « Détaillé » : lecture stricte de chiffrage2027.fr, qui ne crédite que les mesures au levier précis (une économie annoncée sans mesure ni mécanisme compte zéro), retire les mesures juridiquement fragiles, corrige les chiffres contredits par une source publique et compte ce que le candidat ne chiffre pas. C'est un plancher prudent, pas un verdict : pour les programmes fondés sur de fortes économies encore peu détaillées (Zemmour, Lisnard, Philippe, Le Pen), l'écart entre les deux colonnes est surtout fait d'économies non détaillées.</p>
+      <p class="hint">Effet de tout le programme sur le solde public en 2032, en milliards d'euros par an, comparé à 2026. Positif : le déficit baisse. « Annoncé » : total du candidat. « Estimations indépendantes » : fourchette de toutes les estimations relevées pour le programme entier en 2032. Le bas de la fourchette est en général la lecture stricte de chiffrage2027.fr, qui ne crédite que les mesures au levier précis (une économie annoncée sans mesure ni mécanisme compte zéro), retire les mesures juridiquement fragiles, corrige les chiffres contredits par une source publique et compte ce que le candidat ne chiffre pas. Le haut de la fourchette crédite en plus les économies non détaillées, toutes les autres corrections restant appliquées (calcul de ce site). Pour les programmes fondés sur de fortes économies encore peu détaillées (Zemmour, Lisnard, Philippe, Le Pen), l'écart entre les deux colonnes est surtout fait d'économies non détaillées.</p>
       <div class="table-wrap"><table id="table"></table></div>
     </section>
 
     <section class="card">
       <h2 id="titre-sim">Simulation : maintenant ou demain</h2>
       <div class="toolbar"><label>Programme <select id="cand"></select></label>
-        <label>Chiffres <select id="lecture"><option value="annonce">annoncés par le candidat</option><option value="fragiles">mesures détaillées, y compris fragiles</option><option value="verifie">mesures détaillées et solides</option></select></label></div>
+        <label>Chiffres <select id="lecture"><option value="annonce">annoncés par le candidat</option><option value="large">si les économies non détaillées sont obtenues</option><option value="fragiles">mesures détaillées, y compris fragiles</option><option value="verifie">mesures détaillées et solides</option></select></label></div>
       <section class="kpis" id="kpis-sim"></section>
       <p class="hint" id="hyp-sim"></p>
     </section>
@@ -51,6 +51,12 @@
       <div class="chart-box" id="eventail"></div>
       <p class="hint">Chaque trajectoire croise quatre incertitudes : la part des économies annoncées réellement obtenue (de 0 %, la lecture stricte, à 100 %, le chiffre du candidat), le multiplicateur budgétaire (une coupe de 1 point de PIB retire 0,3 à 1 point de croissance l'année où elle a lieu ; une baisse d'impôts ou une dépense nouvelle en ajoute autant), la croissance réelle (0,5 à 1,6 % par an) et le taux d'emprunt à 10 ans (3,5 à 5,5 %), qui ne se répercute sur la dette qu'à mesure qu'elle est renouvelée (maturité moyenne de 8,5 ans), à partir du taux apparent des administrations publiques (intérêts versés sur dette, Insee, dernière année connue). Inflation : 1,5 % par an. Bande foncée : la moitié centrale des 135 scénarios ; bande claire : 80 % d'entre eux. En gris : la politique actuelle, avec les mêmes incertitudes de croissance et de taux. Les scénarios favorable et défavorable cumulent toutes les hypothèses dans le même sens : ce sont les bords extrêmes, hors de la bande des 80 %.</p>
       <ul class="hyp" id="nommes"></ul>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-base">Base des estimations</h2>
+      <p class="hint">Chaque chiffre connu sur le programme, avec son auteur, sa date et sa source. « Lu à la source » : oui si le chiffre a été lu chez l'auteur lui-même, non s'il vient d'une reprise (presse, autre site). Signe : positif = le solde public s'améliore. Les repères du programme de 2022 sont donnés pour comparaison et ne comptent pas dans la fourchette.</p>
+      <div class="table-wrap" style="max-height:600px"><table id="base"></table></div>
     </section>
 
     <section class="card">

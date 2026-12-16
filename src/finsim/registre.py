@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING, Any
 from finsim.apu import exporter_apu, exporter_europe, ingerer_apu, ingerer_europe
 from finsim.carte import exporter_carte, ingerer_carte
 from finsim.complements import exporter_complements, ingerer_complements
-from finsim.config import load_hors_po
+from finsim.config import load_estimations, load_hors_po
 from finsim.croisements import exporter_croisements, ingerer_croisements
 from finsim.fonctionnaires import exporter_fonctionnaires, ingerer_fonctionnaires
 from finsim.impots import exporter_impots, ingerer_impots
@@ -31,7 +31,7 @@ from finsim.insee import exporter_insee, ingerer_insee
 from finsim.log import get_logger, log_event
 from finsim.operateurs import exporter_operateurs, ingerer_operateurs
 from finsim.pensions import exporter_pensions, ingerer_pensions
-from finsim.programmes import exporter_programmes, ingerer_programmes
+from finsim.programmes import base_estimations, exporter_programmes, ingerer_programmes
 from finsim.storage import lake
 from finsim.transferts import exporter_transferts, ingerer_transferts
 from finsim.ue import (
@@ -68,6 +68,14 @@ class Jeu:
 
 def _un(nom: str, contenu: Any) -> dict[str, Any]:
     return {} if contenu is None else {nom: contenu}
+
+
+def _programmes(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
+    p = exporter_programmes(con)
+    if p is None:
+        return {}
+    return {"programmes.json": p,
+            "programmes_estimations.json": base_estimations(p, load_estimations())}
 
 
 def _impots(con: duckdb.DuckDBPyConnection, _ctx: Context) -> dict[str, Any]:
@@ -133,7 +141,7 @@ JEUX: tuple[Jeu, ...] = (
         "Direction du Budget, jaune « Opérateurs de l'État » (PLF)", "API Opendatasoft",
         "Licence Ouverte 2.0", "annuelle (PLF)", 500, ("operateurs.html",)),
     Jeu("programmes", ingerer_programmes,
-        lambda con, _c: _un("programmes.json", exporter_programmes(con)), ("programmes",),
+        lambda con, _c: _programmes(con), ("programmes",),
         "chiffrage2027.fr (chiffrage indépendant des programmes présidentiels, non officiel)",
         "CSV et JSON publiés (empreintes sha256 vérifiées)", "CC BY 4.0", "hebdomadaire", 14,
         ("programmes.html",)),

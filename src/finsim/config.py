@@ -196,6 +196,42 @@ class TransfertsSource(_Strict):
     depuis: int = Field(2013, ge=1995)
 
 
+class Estimation(_Strict):
+    """Une estimation sourcée (config/estimations_programmes.yml). Signe : + améliore le solde."""
+
+    candidat: str
+    objet: Literal["solde", "mesure"]
+    mesure: str
+    montant: float | None = None
+    min: float | None = None
+    max: float | None = None
+    horizon: str | None = None
+    auteur: str
+    auteur_type: Literal["candidat", "institut", "expert", "suivi_independant", "presse"]
+    url: str = Field(pattern=r"^https://")
+    date: str = Field(pattern=r"^\d{4}(-\d{2}(-\d{2})?)?$")
+    verifie: bool
+    note: str | None = None
+
+    @model_validator(mode="after")
+    def _une_valeur(self) -> Estimation:
+        if self.montant is None and self.min is None and self.max is None:
+            raise ValueError(f"{self.candidat} / {self.mesure} : ni montant ni fourchette")
+        if self.min is not None and self.max is not None and self.min > self.max:
+            raise ValueError(f"{self.candidat} / {self.mesure} : min > max")
+        return self
+
+
+class EstimationsConfig(_Strict):
+    releve: str
+    estimations: list[Estimation]
+
+
+def load_estimations(path: Path | None = None) -> EstimationsConfig:
+    return EstimationsConfig.model_validate(
+        _read_yaml(path or CONFIG_DIR / "estimations_programmes.yml"))
+
+
 class ProgrammesSource(_Strict):
     index_url: str = "https://chiffrage2027.fr/donnees/index.json"
 
