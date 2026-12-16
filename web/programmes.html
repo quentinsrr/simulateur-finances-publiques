@@ -40,8 +40,17 @@
       <div class="toolbar"><label>Programme <select id="cand"></select></label>
         <label>Chiffres <select id="lecture"><option value="annonce">annoncés par le candidat</option><option value="fragiles">mesures détaillées, y compris fragiles</option><option value="verifie">mesures détaillées et solides</option></select></label></div>
       <section class="kpis" id="kpis-sim"></section>
-      <div class="chart-box" id="dette"></div>
       <p class="hint" id="hyp-sim"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-eventail">Dans la durée : l'éventail des possibles jusqu'en 2037</h2>
+      <div class="toolbar"><label>Afficher <select id="var-eventail"><option value="dette">Dette (% du PIB)</option><option value="deficit">Déficit (% du PIB)</option></select></label></div>
+      <section class="kpis" id="kpis-eventail"></section>
+      <div class="legend" id="legende-eventail"></div>
+      <div class="chart-box" id="eventail"></div>
+      <p class="hint">Chaque trajectoire croise quatre incertitudes : la part des économies annoncées réellement obtenue (de 0 %, la lecture stricte, à 100 %, le chiffre du candidat), le multiplicateur budgétaire (une coupe de 1 point de PIB retire 0,3 à 1 point de croissance l'année où elle a lieu ; une baisse d'impôts ou une dépense nouvelle en ajoute autant), la croissance réelle (0,5 à 1,6 % par an) et le taux d'emprunt à 10 ans (3,5 à 5,5 %), qui ne se répercute sur la dette qu'à mesure qu'elle est renouvelée (maturité moyenne de 8,5 ans). Inflation : 1,5 % par an. Bande foncée : la moitié centrale des 135 scénarios ; bande claire : 80 % d'entre eux. En gris : la politique actuelle, avec les mêmes incertitudes de croissance et de taux. Les scénarios favorable et défavorable cumulent toutes les hypothèses dans le même sens : ce sont les bords extrêmes, hors de la bande des 80 %.</p>
+      <ul class="hyp" id="nommes"></ul>
     </section>
 
     <section class="card">
@@ -66,6 +75,8 @@
   <script src="js/labels.js"></script>
   <script src="js/commun.js"></script>
   <script src="js/charts.js"></script>
+  <script src="js/dette-sim.js"></script>
+  <script src="js/eventail.js"></script>
   <script src="js/page-programmes.js"></script>
 </body>
 </html>

@@ -17,7 +17,9 @@
     let b = d.dette, pib = d.pib, r = d.tauxApparent, dp = d.deficitPrimaire, effortCumule = 0;
     const lignes = [];
     for (let k = 1; k <= p.horizon; k++) {
-      const effortAn = Math.max(0, Math.min(p.effort, dp - p.plancher));
+      // effort négatif (programme qui creuse le déficit) : même logique, jusqu'au plancher par le haut
+      const effortAn = p.effort >= 0 ? Math.max(0, Math.min(p.effort, dp - p.plancher))
+        : Math.min(0, Math.max(p.effort, dp - p.plancher));
       dp -= effortAn;
       effortCumule += effortAn;
       // l'effort de l'année freine la croissance de l'année (multiplicateur budgétaire)

@@ -4,7 +4,7 @@
 // dette(t) = dette(t-1) / (1 + g) + déficit(t), g = croissance nominale du PIB.
 (() => {
   const { getJSON, erreur, nf } = globalThis.FinsimCommun;
-  const { lineChart } = globalThis.FinsimCharts;
+  const { eventail, scenario, NOMMES } = globalThis.FinsimEventail;
   const $ = (id) => document.getElementById(id);
   const G = 0.03, AN0 = 2026, AN1 = 2032;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -58,11 +58,8 @@
         ["Dette 2032, politique actuelle", `${nf(dA.at(-1), 0)} %`, "du PIB"],
         [`Dette 2032, ${c.nom}`, `${nf(dC.at(-1), 0)} %`, `${sg(dC.at(-1) - dA.at(-1), 1)} point${Math.abs(dC.at(-1) - dA.at(-1)) >= 2 ? "s" : ""} par rapport à maintenant`],
       ]);
-      lineChart($("dette"), {
-        annees, zero: false, fmt: (x) => `${nf(x, 1)} %`, nReel: 1,
-        series: [{ nom: "Politique actuelle", cls: "c3", valeurs: dA }, { nom: c.nom, cls: "c1", valeurs: dC }],
-      });
-      $("hyp-sim").textContent = `Dette publique en % du PIB. Hypothèses de ce site : déficit de ${nf(def0, 1)} % du PIB chaque année à politique inchangée ; effet du programme monté en ligne droite de 2027 à 2032 ; croissance nominale du PIB de ${nf(G * 100, 0)} % par an ; pas d'effet des mesures sur la croissance ni sur les taux. Ordre de grandeur, pas une prévision.`;
+      $("hyp-sim").textContent = `Calcul statique de ce site : déficit de ${nf(def0, 1)} % du PIB chaque année à politique inchangée ; effet du programme monté en ligne droite de 2027 à 2032 ; croissance nominale du PIB de ${nf(G * 100, 0)} % par an ; pas d'effet des mesures sur la croissance ni sur les taux. Ordre de grandeur, pas une prévision.`;
+      dessinerEventail(c);
       const p = c.solde_annonce?.postes;
       $("hyp-sim").textContent += p ? ` Écart entre l'annoncé (${sg(c.solde_annonce.solde_md)} Md€) et la lecture la plus stricte (${sg(c.solde_verifie)} Md€) : ${Object.entries(p).filter(([, x]) => Math.abs(x) >= 0.5).map(([k, x]) => `${k} ${nf(x, 0)} Md€`).join(" ; ")}. Une économie sans levier précis n'est pas fausse pour autant : elle n'est simplement pas encore vérifiable.` : "";
       const parT = {};
@@ -71,6 +68,69 @@
       const avis = av?.avis?.[c.id] ?? [];
       $("mesures").innerHTML = `<h3>Avis extérieurs</h3>` + (avis.length ? `<ul class="hyp">${avis.map(([qui, quoi, url]) => `<li><b>${esc(qui)}</b> : ${esc(quoi)} <a href="${esc(url)}" rel="noopener" target="_blank" class="hint">[source]</a></li>`).join("")}</ul><p class="hint">${esc(av.source)}</p>` : `<p class="hint">Aucune évaluation extérieure trouvée à ce jour.</p>`) + (c.resume ? `<p>${esc(c.resume)}</p>` : "") + Object.entries(parT).map(([t, ms]) => `<h3>${esc(t)}</h3><ul class="hyp">${ms.map((m) => `<li>${esc(m.intitule)} : <b>${montant(m)}</b>${m.horizon ? ` <span class="hint">(${esc(m.horizon)})</span>` : ""}${m.origine && m.origine !== "candidat" && m.cout != null ? ` <span class="hint">chiffrage : ${esc(m.origine)}</span>` : ""}${m.sources.map((u, i) => ` <a href="${esc(u)}" rel="noopener" target="_blank" class="hint">[${i + 1}]</a>`).join("")}</li>`).join("")}</ul>`).join("");
     }
+    // Éventail : moteur de la page « Simuler la dette », départ 2026 repris de chiffrage2027.fr
+    const pib = pt * 100, interets0 = (dep.charge_dette_mds / pib) * 100;
+    const depart = { annee: AN0, dette: dette0, pib, tauxApparent: (dep.charge_dette_mds / dep.dette_mds) * 100, deficitPrimaire: def0 - interets0 };
+    const NOMS = { favorable: "Scénario favorable", central: "Scénario central", defavorable: "Scénario défavorable" };
+    const DESC = (h) => `${nf(h.realisation * 100, 0)} % des économies annoncées obtenues, multiplicateur ${nf(h.multiplicateur, 1)}, croissance réelle ${nf(h.croissance, 1)} %, taux à 10 ans ${nf(h.tauxMarche, 1)} %`;
+    const COUL = { favorable: "var(--good, #2e7d32)", central: "var(--series-sc)", defavorable: "var(--bad)" };
+    const NS = "http://www.w3.org/2000/svg";
+    const mk = (n, a, parent) => { const e = document.createElementNS(NS, n); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); parent?.append(e); return e; };
+
+    function dessinerEventail(c) {
+      const cle = $("var-eventail").value, unite = (x) => `${nf(x, 1)} %`;
+      const soldes = { strict: c.solde_verifie ?? 0, annonce: c.solde_annonce?.solde_md ?? 0 };
+      const P = eventail({ depart, soldes }, cle), A = eventail({ depart }, cle);
+      // Un programme qui creuse le déficit gagne à un multiplicateur fort : on inverse alors les bornes
+      const creuse = (soldes.strict + soldes.annonce) / 2 < 0;
+      const hyp = Object.fromEntries(Object.entries(NOMMES).map(([k, h]) => [k, creuse && k !== "central" ? { ...h, multiplicateur: 1.3 - h.multiplicateur } : h]));
+      const lignes = Object.fromEntries(Object.entries(hyp).map(([k, h]) => [k, scenario({ depart, soldes }, h).map((l) => l[cle])]));
+      const annees = [AN0, ...P.annees], v0 = cle === "dette" ? dette0 : def0;
+      const avec0 = (xs) => [v0, ...xs];
+      const box = $("eventail"); box.querySelector("svg")?.remove();
+      const W = box.clientWidth || 700, H = 340, m = { t: 14, r: W < 560 ? 120 : 160, b: 28, l: 48 };
+      const tout = [P.p10, P.p90, A.p10, A.p90, ...Object.values(lignes)].flat().concat(v0);
+      let lo = Math.min(...tout), hi = Math.max(...tout); const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+      const x = (i) => m.l + (i * (W - m.l - m.r)) / (annees.length - 1), y = (v) => m.t + ((hi - v) * (H - m.t - m.b)) / (hi - lo);
+      const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": `Éventail ${cle} ${c.nom} : en ${annees.at(-1)}, entre ${unite(P.p10.at(-1))} et ${unite(P.p90.at(-1))}, médiane ${unite(P.p50.at(-1))}` });
+      box.prepend(svg);
+      const pas = (hi - lo) > 30 ? 10 : (hi - lo) > 12 ? 5 : (hi - lo) > 5 ? 2 : 1;
+      for (let t = Math.ceil(lo / pas) * pas; t <= hi; t += pas) {
+        mk("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: "grid" }, svg);
+        mk("text", { x: m.l - 6, y: y(t) + 4, class: "tick", "text-anchor": "end" }, svg).textContent = `${t} %`;
+      }
+      annees.forEach((a, i) => { if (i % 2 === 0 || i === annees.length - 1) mk("text", { x: x(i), y: H - 8, class: "tick", "text-anchor": "middle" }, svg).textContent = a; });
+      const bande = (bas, haut, fill, op) => mk("path", { d: `M${avec0(haut).map((v, i) => `${x(i)},${y(v)}`).join("L")}L${avec0(bas).map((v, i) => `${x(i)},${y(v)}`).reverse().join("L")}Z`, fill, "fill-opacity": op, stroke: "none" }, svg);
+      const ligne = (xs, stroke, dash = "", w = 2) => mk("path", { d: `M${avec0(xs).map((v, i) => `${x(i)},${y(v)}`).join("L")}`, fill: "none", stroke, "stroke-width": w, "stroke-dasharray": dash }, svg);
+      bande(A.p10, A.p90, "var(--text-secondary, #888)", 0.12);
+      ligne(A.p50, "var(--text-secondary, #888)", "5 4");
+      bande(P.p10, P.p90, "var(--series-sc)", 0.16);
+      bande(P.p25, P.p75, "var(--series-sc)", 0.3);
+      for (const [k, xs] of Object.entries(lignes)) ligne(xs, COUL[k], k === "central" ? "" : "2 3", k === "central" ? 2.5 : 1.8);
+      // étiquettes à droite, décalées si elles se chevauchent
+      const etiq = [["Politique actuelle", A.p50.at(-1), "var(--text-secondary, #888)"], ...Object.entries(lignes).map(([k, xs]) => [NOMS[k].replace("Scénario ", ""), xs.at(-1), COUL[k]])].sort((p, q) => q[1] - p[1]);
+      let dernier = -Infinity;
+      for (const [t, v, col] of etiq) { let yy = Math.max(y(v) + 4, dernier + 13); dernier = yy; mk("text", { x: W - m.r + 6, y: yy, class: "tick", fill: col, style: `fill:${col}` }, svg).textContent = `${t} ${unite(v)}`; }
+      // survol : une colonne par année
+      annees.forEach((a, i) => {
+        if (!i) return;
+        const r = mk("rect", { x: x(i) - (W - m.l - m.r) / (annees.length - 1) / 2, y: m.t, width: (W - m.l - m.r) / (annees.length - 1), height: H - m.t - m.b, fill: "transparent" }, svg);
+        mk("title", {}, r).textContent = `${a} — ${c.nom} : médiane ${unite(P.p50[i - 1])}, 80 % des scénarios entre ${unite(P.p10[i - 1])} et ${unite(P.p90[i - 1])} ; favorable ${unite(lignes.favorable[i - 1])}, central ${unite(lignes.central[i - 1])}, défavorable ${unite(lignes.defavorable[i - 1])} ; politique actuelle ${unite(A.p50[i - 1])}`;
+      });
+      box.__donnees = { entetes: ["Année", "P10", "P25", "Médiane", "P75", "P90", "Favorable", "Central", "Défavorable", "Politique actuelle (médiane)"], lignes: P.annees.map((a, i) => [a, P.p10[i], P.p25[i], P.p50[i], P.p75[i], P.p90[i], lignes.favorable[i], lignes.central[i], lignes.defavorable[i], A.p50[i]]) };
+      $("legende-eventail").innerHTML = `<span><i class="key" style="background:var(--series-sc);opacity:.45"></i> ${esc(c.nom)} : 50 % et 80 % des scénarios</span> <span><i class="key" style="background:var(--text-secondary,#888);opacity:.35"></i> Politique actuelle</span>`;
+      const fin = annees.at(-1), lib = cle === "dette" ? "Dette" : "Déficit";
+      kpis($("kpis-eventail"), [
+        [`${lib} ${fin}, politique actuelle`, unite(A.p50.at(-1)), `80 % des scénarios entre ${unite(A.p10.at(-1))} et ${unite(A.p90.at(-1))}`],
+        [`${lib} ${fin}, ${c.nom} (médiane)`, unite(P.p50.at(-1)), `80 % des scénarios entre ${unite(P.p10.at(-1))} et ${unite(P.p90.at(-1))}`],
+        ["Scénario favorable", unite(lignes.favorable.at(-1)), `en ${fin}`],
+        ["Scénario défavorable", unite(lignes.defavorable.at(-1)), `en ${fin}`],
+      ]);
+      $("nommes").innerHTML = Object.entries(hyp).map(([k, h]) => `<li><b style="color:${COUL[k]}">${NOMS[k]}</b> : ${DESC(h)}.</li>`).join("");
+      $("titre-eventail").textContent = `Dans la durée : l'éventail des possibles jusqu'en ${fin}, ${c.nom}`;
+    }
+    $("var-eventail").addEventListener("change", () => dessinerEventail(cands.find((x) => x.id === sel.value)));
+
     sel.addEventListener("change", rendre);
     $("lecture").addEventListener("change", rendre);
     addEventListener("resize", rendre);
