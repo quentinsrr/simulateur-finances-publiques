@@ -418,3 +418,5 @@ ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tab
 .treemap .tm-val { fill: var(--text-primary); opacity: 0.85; font-variant-numeric: tabular-nums; }
 .treemap .tm-val.fort { fill: #fff; opacity: 1; }
 .treemap .tm-case.tm-accent + text, .treemap .tm-lib.fort { fill: #fff; }
+.seuil-pension { margin: 0.6rem 0; }
+.seuil-pension input[type=range] { width: 100%; accent-color: var(--c1); }
