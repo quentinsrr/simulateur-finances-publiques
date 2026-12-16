@@ -2,60 +2,70 @@
 (() => {
   const { COFOG, DIVISIONS } = globalThis.FinsimLabels;
 
-  // Menu en rubriques : [libellé de la rubrique, pages]
+  // Menu en rubriques : [libellé de la rubrique, pages]. « mots » nourrit la recherche du site.
   const RUBRIQUES = [
     ["Vue d'ensemble", [
-      { href: "index.html", lib: "L'essentiel" },
-      { href: "argent.html", lib: "Où va l'argent ?" },
-      { href: "qui-depense.html", lib: "Qui dépense ?" },
+      { href: "index.html", lib: "L'essentiel", mots: "accueil chiffres clés résumé" },
+      { href: "argent.html", lib: "Où va l'argent ?", mots: "dépenses recettes rubans sankey cofog" },
+      { href: "qui-depense.html", lib: "Qui dépense ?", mots: "état collectivités sécurité sociale administrations" },
     ]],
     ["Recettes", [
-      { href: "impots.html", lib: "Impôts : qui perçoit ?" },
-      { href: "index-impots.html", lib: "Index des impôts et taxes" },
-      { href: "simplifier.html", lib: "Simplifier et couper (point de vue)" },
-      { href: "cotisations.html", lib: "Cotisations et superbrut" },
+      { href: "impots.html", lib: "Impôts : qui perçoit ?", mots: "tva csg impôt sur le revenu cotisations prélèvements" },
+      { href: "index-impots.html", lib: "Index des impôts et taxes", mots: "taxes redevances niches fiscales copie privée liste" },
+      { href: "cotisations.html", lib: "Cotisations et superbrut", mots: "salaire brut net urssaf employeur statut" },
+      { href: "simplifier.html", lib: "Simplifier et couper (point de vue)", mots: "libertarien réforme économies coupes" },
     ]],
     ["Social et santé", [
-      { href: "protection-sociale.html", lib: "Retraites et prestations sociales" },
-      { href: "sante.html", lib: "Santé : qui paie ?" },
+      { href: "protection-sociale.html", lib: "Retraites et prestations sociales", mots: "pensions chômage famille drees" },
+      { href: "sante.html", lib: "Santé : qui paie ?", mots: "assurance maladie mutuelle reste à charge" },
     ]],
     ["État et dette", [
-      { href: "budget-etat.html", lib: "Budget de l'État" },
-      { href: "dette.html", lib: "Dette et déficits" },
-      { href: "dette-simulateur.html", lib: "Simuler la dette" },
+      { href: "budget-etat.html", lib: "Budget de l'État", mots: "missions programmes plf ministères" },
+      { href: "dette.html", lib: "Dette et déficits", mots: "maastricht intérêts taux" },
+      { href: "dette-simulateur.html", lib: "Simuler la dette", mots: "projection scénario soutenabilité" },
     ]],
     ["Territoires et Europe", [
-      { href: "carte.html", lib: "Carte des collectivités" },
-      { href: "collectivites.html", lib: "Simuler une collectivité" },
-      { href: "europe.html", lib: "Comparaison européenne" },
+      { href: "carte.html", lib: "Carte des collectivités", mots: "départements régions carte" },
+      { href: "collectivites.html", lib: "Simuler une collectivité", mots: "commune epci intercommunalité projection" },
+      { href: "europe.html", lib: "Comparaison européenne", mots: "allemagne zone euro pays" },
     ]],
     ["À propos", [
-      { href: "controles.html", lib: "Contrôles croisés" },
-      { href: "sources.html", lib: "Méthode et sources" },
-      { href: "lexique.html", lib: "Lexique" },
-      { href: "mentions.html", lib: "Mentions légales et licence" },
+      { href: "controles.html", lib: "Contrôles croisés", mots: "vérification cohérence sources" },
+      { href: "sources.html", lib: "Méthode et sources", mots: "données catalogue licence" },
+      { href: "lexique.html", lib: "Lexique", mots: "définitions vocabulaire" },
+      { href: "mentions.html", lib: "Mentions légales et licence", mots: "contact" },
     ]],
   ];
-  const PAGES = RUBRIQUES.flatMap(([, ps]) => ps);
+  // Une page par politique publique (COFOG), dans sa propre rubrique
+  const POLITIQUES = DIVISIONS.map((d) => ({ href: `fonction.html?f=${d}`, lib: COFOG[d], mots: "politique publique" }));
+  const PAGES = [...RUBRIQUES.flatMap(([, ps]) => ps), ...POLITIQUES];
+  const norm = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
   function navigation() {
     const ici = location.pathname.split("/").pop() || "index.html";
     const f = new URLSearchParams(location.search).get("f");
+    const courante = ici === "fonction.html" ? `fonction.html?f=${f}` : ici;
     const nav = document.createElement("nav");
     nav.className = "site-nav";
-    nav.setAttribute("aria-label", "Pages");
+    nav.setAttribute("aria-label", "Menu principal");
+    const groupes = [...RUBRIQUES, ["Politiques publiques", POLITIQUES]];
     // Une rubrique = un menu déroulant natif (<details>), utilisable au clavier sans script
-    nav.innerHTML = `<a class="marque" href="index.html">Finances publiques</a>` + RUBRIQUES.map(([lib, ps]) => {
-      const actif = ps.some((p) => p.href === ici) || (lib === "Vue d'ensemble" && ici === "fonction.html");
-      return `<details class="rubrique${actif ? " actif" : ""}"><summary>${lib}</summary><div class="sous-menu">` +
-        ps.map((p) => `<a href="${p.href}"${p.href === ici ? ' aria-current="page"' : ""}>${p.lib}</a>`).join("") + "</div></details>";
-    }).join("") +
-      `<select aria-label="Politiques publiques"${ici === "fonction.html" ? ' class="actif"' : ""}><option value="">Politiques publiques…</option>${DIVISIONS
-        .map((d) => `<option value="${d}"${f === d ? " selected" : ""}>${COFOG[d]}</option>`).join("")}</select>`;
-    nav.querySelector("select").addEventListener("change", (e) => {
-      if (e.target.value) location.href = `fonction.html?f=${e.target.value}`;
+    nav.innerHTML = `<a class="marque" href="index.html">Finances publiques</a>` +
+      `<button type="button" class="menu-bouton" aria-expanded="false" aria-controls="menu-rubriques">Menu</button>` +
+      `<div class="rubriques" id="menu-rubriques">` + groupes.map(([lib, ps]) => {
+        const actif = ps.some((p) => p.href === courante);
+        return `<details class="rubrique${actif ? " actif" : ""}"><summary>${lib}</summary><div class="sous-menu">` +
+          ps.map((p) => `<a href="${p.href}"${p.href === courante ? ' aria-current="page"' : ""}>${p.lib}</a>`).join("") + "</div></details>";
+      }).join("") + "</div>" +
+      `<button type="button" class="recherche-bouton" aria-haspopup="dialog" title="Rechercher (touche /)">Rechercher</button>`;
+    document.body.prepend(nav);
+
+    // Mobile : les rubriques se replient derrière le bouton « Menu »
+    const bouton = nav.querySelector(".menu-bouton");
+    bouton.addEventListener("click", () => {
+      const ouvert = nav.classList.toggle("ouvert");
+      bouton.setAttribute("aria-expanded", String(ouvert));
     });
-    document.querySelector("header.top").after(nav);
     // Un seul sous-menu ouvert à la fois ; clic ailleurs ou Échap pour fermer
     const rubriques = [...nav.querySelectorAll("details.rubrique")];
     for (const d of rubriques) d.addEventListener("toggle", () => { if (d.open) for (const o of rubriques) if (o !== d) o.open = false; });
@@ -65,6 +75,10 @@
       const ouvert = rubriques.find((d) => d.open);
       if (ouvert) { ouvert.open = false; ouvert.querySelector("summary").focus(); }
     });
+    recherche(nav.querySelector(".recherche-bouton"));
+    filAriane(courante, groupes);
+    piedDePage();
+
     // Lien d'évitement : au clavier, Tab puis Entrée saute le menu
     const main = document.querySelector("main");
     if (main) {
@@ -74,6 +88,66 @@
       saut.href = `#${main.id}`; saut.className = "evitement"; saut.textContent = "Aller au contenu";
       document.body.prepend(saut);
     }
+  }
+
+  // Fil d'Ariane au-dessus du titre : « Rubrique › Page », pour savoir où l'on est
+  function filAriane(courante, groupes) {
+    const h = document.querySelector("header.top > div");
+    const g = groupes.find(([, ps]) => ps.some((p) => p.href === courante));
+    if (!h || !g || courante === "index.html") return;
+    const fil = document.createElement("nav");
+    fil.className = "fil"; fil.setAttribute("aria-label", "Fil d'Ariane");
+    fil.innerHTML = `<a href="index.html">Accueil</a> › <span>${g[0]}</span>`;
+    h.prepend(fil);
+  }
+
+  // Pied de page commun : liens utiles et date des données, sous la mention de source propre à la page
+  function piedDePage() {
+    const pied = document.querySelector("body > footer");
+    if (!pied || pied.querySelector(".pied-liens")) return;
+    const liens = document.createElement("p");
+    liens.className = "pied-liens";
+    liens.innerHTML = `<a href="sources.html">Méthode et sources</a> · <a href="lexique.html">Lexique</a> · ` +
+      `<a href="index-impots.html">Index des impôts</a> · <a href="mentions.html">Mentions légales</a> · ` +
+      `<a href="https://github.com/quentinsrr/simulateur-finances-publiques" rel="noopener">Code source et signalement d'erreur</a>`;
+    pied.append(liens);
+  }
+
+  // Recherche du site : pages, politiques publiques, termes du lexique, et renvoi vers l'index des impôts
+  function recherche(bouton) {
+    const dlg = document.createElement("dialog");
+    dlg.className = "recherche";
+    dlg.setAttribute("aria-label", "Rechercher dans le site");
+    dlg.innerHTML = `<form method="dialog"><label>Rechercher une page, un impôt, une notion
+      <input type="search" autocomplete="off" placeholder="retraites, TVA, dette, ma commune…"></label>
+      <ul role="listbox"></ul><p class="hint">Entrée : ouvrir le premier résultat · Échap : fermer</p></form>`;
+    document.body.append(dlg);
+    const champ = dlg.querySelector("input"), liste = dlg.querySelector("ul");
+    const afficher = () => {
+      const q = norm(champ.value.trim());
+      const mots = q.split(/\s+/).filter(Boolean);
+      const res = q ? PAGES.filter((p) => mots.every((m) => norm(`${p.lib} ${p.mots}`).includes(m))).slice(0, 8) : PAGES.slice(0, 6);
+      const impots = q ? [{ href: `index-impots.html?q=${encodeURIComponent(champ.value.trim())}`, lib: `Chercher « ${champ.value.trim()} » dans l'index des impôts et taxes` },
+        { href: `lexique.html#`, lib: `Chercher « ${champ.value.trim()} » dans le lexique`, lexique: true }] : [];
+      liste.innerHTML = [...res, ...impots].map((p) => `<li><a href="${p.href}"${p.lexique ? ' data-lexique="1"' : ""}>${p.lib}</a></li>`).join("");
+    };
+    champ.addEventListener("input", afficher);
+    liste.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-lexique]");
+      if (a) { e.preventDefault(); location.href = `lexique.html?q=${encodeURIComponent(champ.value.trim())}`; }
+    });
+    dlg.querySelector("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const a = liste.querySelector("a");
+      if (a) a.click();
+    });
+    const ouvrir = () => { champ.value = ""; afficher(); dlg.showModal(); champ.focus(); };
+    bouton.addEventListener("click", ouvrir);
+    document.addEventListener("keydown", (e) => {
+      const cible = e.target.tagName;
+      if (e.key === "/" && !dlg.open && !["INPUT", "TEXTAREA", "SELECT"].includes(cible)) { e.preventDefault(); ouvrir(); }
+    });
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   }
 
   // Depuis le disque (file://), fetch est interdit : on lit data/bundle.js (window.FINSIM_DATA).
@@ -184,8 +258,8 @@
 
   // « Copier le lien » : l'URL de chaque page porte ses réglages (année, unité, indicateur…)
   function boutonLien() {
-    const nav = document.querySelector("nav.site-nav");
-    if (!nav) return;
+    const zone = document.querySelector("header.top");
+    if (!zone) return;
     const b = document.createElement("button");
     b.type = "button"; b.className = "lien"; b.textContent = "Copier le lien";
     b.title = "Copier l'adresse de cette vue, avec ses réglages";
@@ -193,7 +267,7 @@
       try { await navigator.clipboard.writeText(location.href); b.textContent = "Lien copié"; } catch { b.textContent = "Copie refusée"; }
       setTimeout(() => { b.textContent = "Copier le lien"; }, 2000);
     });
-    nav.append(b);
+    zone.append(b);
   }
 
   // Redessine après un redimensionnement, une seule fois quand il se termine et seulement si la
@@ -214,4 +288,8 @@
   navigation();
   boutonLien();
   boutonsCsv();
+  // ?audit : les tests de pages lisent la largeur du document (débordement horizontal sur mobile)
+  if (new URLSearchParams(location.search).has("audit")) {
+    setTimeout(() => { const d = document.documentElement; d.dataset.largeur = `${d.scrollWidth}/${d.clientWidth}`; }, 3000);
+  }
 })();

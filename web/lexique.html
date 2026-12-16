@@ -57,6 +57,9 @@
       const q = norm(e.target.value.trim());
       for (const t of document.querySelectorAll(".terme")) t.hidden = q && !norm(t.textContent).includes(q);
     });
+    // ?q=… : arrivée depuis la recherche du site
+    const q0 = new URLSearchParams(location.search).get("q");
+    if (q0) { const f = document.getElementById("filtre"); f.value = q0; f.dispatchEvent(new Event("input")); }
   </script>
 </body>
 </html>

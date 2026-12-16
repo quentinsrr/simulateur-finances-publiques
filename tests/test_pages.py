@@ -40,10 +40,10 @@ def serveur():
     srv.shutdown()
 
 
-def _dom(url: str) -> str:
+def _dom(url: str, taille: str = "1300,1000") -> str:
     out = subprocess.run(
         [CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=6000",
-         "--window-size=1300,1000", "--dump-dom", url],
+         f"--window-size={taille}", "--dump-dom", url],
         capture_output=True, text=True, timeout=90)
     return out.stdout
 
@@ -72,3 +72,21 @@ def test_graphiques_et_chiffres_presents(serveur):
     dom = _dom(f"{serveur}/index.html")
     assert dom.count('class="kpi kpi-lien"') >= 6
     assert '<svg' in dom and 'aria-label="Barres' in dom
+
+
+@pytest.mark.parametrize("page", PAGES)
+def test_pas_de_debordement_sur_mobile(serveur, page):
+    """Sur un téléphone (390 px), aucune page ne doit défiler horizontalement : les tableaux larges
+    défilent dans leur cadre (.table-wrap), pas la page entière."""
+    sep = "&" if "?" in page else "?"
+    dom = _dom(f"{serveur}/{page}{sep}audit", taille="390,844")
+    m = re.search(r'data-largeur="(\d+)/(\d+)"', dom)
+    assert m, "mesure absente"
+    assert int(m.group(1)) <= int(m.group(2)), f"débordement horizontal : {m.group(1)} px pour {m.group(2)} px"
+
+
+def test_recherche_et_fil_d_ariane(serveur):
+    dom = _dom(f"{serveur}/index-impots.html")
+    assert 'class="recherche-bouton"' in dom and "<dialog" in dom
+    assert 'class="fil"' in dom and "Recettes" in dom
+    assert 'class="pied-liens"' in dom
