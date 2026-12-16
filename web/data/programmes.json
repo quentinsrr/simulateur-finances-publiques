@@ -1,7 +1,6 @@
 {
  "source": "chiffrage2027.fr, Nicolas Langlois d'Estaintot, CC BY 4.0 (site indépendant, non officiel)",
  "date": "2026-12-16",
- "pib_point_md": 30.2,
  "depart": {
   "deficit_pct_pib": 5.1,
   "deficit_2026_prevision_pct_pib": 5.4,
@@ -31,21 +30,8 @@
    "programme_date": "2026-10-06",
    "resume": "Candidate du Rassemblement national. Le 6 octobre 2026, elle a annoncé 140 Md€ d'économies nettes d'ici 2032, au moins 30 Md€ de baisses d'impôts, dont 20 Md€ d'impôts de production, et 15 Md€ de droits nouveaux, avec un déficit sous 3 % en 2030 selon la presse ; le dossier écrit « en 2032 au plus tard ». Mesures pour les ménages : TVA à 5,5 % sur les carburants, part fiscale pleine dès le deuxième enfant, impôt sur le revenu exonéré jusqu'à 30 ans. Retraites (projet du 17 novembre 2026) : départ de 60 à 62 ans selon l'âge du premier emploi, décote renforcée, et un fonds de capitalisation alimenté par 12 Md€ par an de prélèvements réaffectés. Le détail par mesure vient du dossier chiffré du 6 octobre 2026, hébergé par un tiers.",
    "solde_annonce": {
-    "solde_md": 105.27,
-    "annonces_chiffrees": 123,
-    "mention": null,
-    "ecart_md": 193.94,
-    "postes": {
-     "économies et recettes non détaillées ou non créditées": 153.53,
-     "mesures juridiquement fragiles": 24.32,
-     "chiffres corrigés par un repère": 1.14,
-     "mesures que le candidat ne chiffre pas": 0.0,
-     "autres lectures de l'auteur": 14.95
-    },
-    "dont_credite_au_seul_chiffre_du_candidat": 21.54
+    "solde_md": 105.27
    },
-   "solde_verifie": -88.67,
-   "solde_avec_fragiles": -75.55,
    "trajectoire": [
     {
      "annee": 2030,
@@ -354,21 +340,8 @@
    "programme_date": "2026-11-06",
    "resume": "Candidat de La France insoumise. Son budget 2027 prévoit 106,4 Md€ de recettes nouvelles (taxe Zucman, ISF, niches, successions) et 81,7 Md€ de dépenses nouvelles, soit 24,7 Md€ de déficit en moins en 2027, sans cible de déficit ni de dette. L'Avenir en commun ajoute le SMIC à 1 700 € net, la retraite à 60 ans et le remboursement à 100 % des soins, hors de ce budget.",
    "solde_annonce": {
-    "solde_md": 16.35,
-    "annonces_chiffrees": 34,
-    "mention": null,
-    "ecart_md": 234.71,
-    "postes": {
-     "économies et recettes non détaillées ou non créditées": 48.5,
-     "mesures juridiquement fragiles": 15.0,
-     "chiffres corrigés par un repère": 59.36,
-     "mesures que le candidat ne chiffre pas": 111.85,
-     "autres lectures de l'auteur": 0.0
-    },
-    "dont_credite_au_seul_chiffre_du_candidat": 0
+    "solde_md": 16.35
    },
-   "solde_verifie": -218.36,
-   "solde_avec_fragiles": -203.36,
    "trajectoire": [],
    "mesures": [
     {
@@ -596,21 +569,8 @@
    "programme_date": "2026-11-09",
    "resume": "Candidat de Place publique et du Parti socialiste, candidature annoncée le 23 août 2026. Son livret prévoit 200 Md€ d'investissements publics sur le quinquennat et une contribution exceptionnelle de 50 Md€ sur les patrimoines (5 % au-delà de 100 M€, une année). Il propose aussi de porter le SMIC à 2 040,65 € brut et de baisser la CSG sur les salaires jusqu'à 4 000 € net par mois (simulateur de salaire : 1 700 € net au SMIC ; 1 600 € en deux ans dans ses premières annonces), un chèque énergie, le retour à 62 ans comme base de l'âge de départ, une hausse des salaires des enseignants (au moins 10 %, jusqu'à 25 % selon la carrière ; 6 Md€ selon lui) et un service civique obligatoire de dix mois. Ni total ni cible de déficit ; dette stabilisée à l'horizon 2032, sans niveau.",
    "solde_annonce": {
-    "solde_md": -46.0,
-    "annonces_chiffrees": 5,
-    "mention": null,
-    "ecart_md": 43.77,
-    "postes": {
-     "économies et recettes non détaillées ou non créditées": 0.0,
-     "mesures juridiquement fragiles": 0.0,
-     "chiffres corrigés par un repère": 0.0,
-     "mesures que le candidat ne chiffre pas": 43.77,
-     "autres lectures de l'auteur": 0.0
-    },
-    "dont_credite_au_seul_chiffre_du_candidat": 0
+    "solde_md": -46.0
    },
-   "solde_verifie": -89.77,
-   "solde_avec_fragiles": -69.77,
    "trajectoire": [],
    "mesures": [
     {
@@ -725,21 +685,8 @@
    "programme_date": "2026-11-18",
    "resume": "Candidat d'Horizons, déclaré depuis septembre 2024. Depuis le 18 novembre 2026, son site vise un déficit sous 2,5 % de la richesse nationale à la fin du quinquennat, « soit près de 150 milliards d'économies » ; il visait auparavant environ 2 % du PIB, sans total en euros. L'effort est réparti entre dépenses sociales (moitié), État et collectivités (un quart) et croissance (un quart), sans montant par mesure. Mesures : retraite à 65 ans avec 45 annuités (30 Md€ « en moins de dix ans »), 250 000 postes de fonctionnaires en moins, 50 Md€ d'aides aux entreprises en moins contre 50 Md€ d'impôts de production en moins, service national obligatoire et universel, allocation familiale unique de 350 € dès le premier enfant.",
    "solde_annonce": {
-    "solde_md": 148.0,
-    "annonces_chiffrees": 5,
-    "mention": null,
-    "ecart_md": 173.91,
-    "postes": {
-     "économies et recettes non détaillées ou non créditées": 170.0,
-     "mesures juridiquement fragiles": 0.0,
-     "chiffres corrigés par un repère": 12.28,
-     "mesures que le candidat ne chiffre pas": -7.06,
-     "autres lectures de l'auteur": -1.31
-    },
-    "dont_credite_au_seul_chiffre_du_candidat": 0
+    "solde_md": 148.0
    },
-   "solde_verifie": -25.91,
-   "solde_avec_fragiles": -25.91,
    "trajectoire": [
     {
      "annee": 2032,
@@ -849,21 +796,8 @@
    "programme_date": "2026-12-02",
    "resume": "Candidat de Renaissance, déclaré le 22 mai 2026 ; propose une primaire depuis le 28 octobre. Sa brochure du 2 décembre 2026, « Un temps d'avance », détaille « 150 Md€ d'économies sur le quinquennat » en trois étages : 20 Md€ dès l'été 2027, 32 Md€ au budget 2028, puis 98 Md€ de réformes structurelles, « économies cumulées sur la période 2029-2032 ». Il vise un déficit sous 3 % avant 2032 et l'équilibre en 2037, sans hausse d'impôts pendant cinq ans. Mesures : 100 000 postes de fonctionnaires en moins, année blanche en 2028 pour l'État et pour les prestations sociales, réforme de l'assurance chômage, « droit au brut ». Cette dernière mesure a changé trois fois : baisse de cotisations en juillet 2026 ; suppression de la CSG de tous les salariés, « en moyenne 270 euros », le 16 novembre ; puis, dans la brochure, « jusqu'à 270 € d'augmentation nette par mois pour tous les salariés » et une suppression « sur les salaires inférieurs à 3 000 € bruts », chiffrée par lui à « environ 40 Mds€ ». Il propose aussi 1 000 € placés par l'État à la naissance de chaque enfant sur un plan d'épargne retraite.",
    "solde_annonce": {
-    "solde_md": 23.34,
-    "annonces_chiffrees": 9,
-    "mention": null,
-    "ecart_md": 84.28,
-    "postes": {
-     "économies et recettes non détaillées ou non créditées": 53.75,
-     "mesures juridiquement fragiles": 0.0,
-     "chiffres corrigés par un repère": 26.73,
-     "mesures que le candidat ne chiffre pas": 3.8,
-     "autres lectures de l'auteur": 0.0
-    },
-    "dont_credite_au_seul_chiffre_du_candidat": 10.0
+    "solde_md": 23.34
    },
-   "solde_verifie": -60.94,
-   "solde_avec_fragiles": -60.94,
    "trajectoire": [
     {
      "annee": 2031,
@@ -989,21 +923,8 @@
    "programme_date": "2026-10-12",
    "resume": "Candidat des Républicains, désigné le 19 avril 2026 ; accepte le principe d'une primaire de la droite et du centre. Son livret détaille 197 Md€ d'économies par an en 2032 : 146 Md€ pour le déficit, 51 Md€ rendus en baisses d'impôts et de cotisations, 14 Md€ de mesures dites autofinancées. Il vise un déficit de 2,8 % en 2031 et de 2,2 % en 2032, avec une croissance de 0,8 % en 2027 puis 1,0 %. Mesures : 400 000 départs à la retraite non remplacés, revenu familial de 240 € par enfant, revenu d'incitation à l'activité.",
    "solde_annonce": {
-    "solde_md": 141.54,
-    "annonces_chiffrees": 41,
-    "mention": null,
-    "ecart_md": 100.2,
-    "postes": {
-     "économies et recettes non détaillées ou non créditées": 65.1,
-     "mesures juridiquement fragiles": 4.5,
-     "chiffres corrigés par un repère": 17.76,
-     "mesures que le candidat ne chiffre pas": 3.84,
-     "autres lectures de l'auteur": 9.0
-    },
-    "dont_credite_au_seul_chiffre_du_candidat": 67.3
+    "solde_md": 141.54
    },
-   "solde_verifie": 41.34,
-   "solde_avec_fragiles": 44.94,
    "trajectoire": [
     {
      "annee": 2031,
@@ -1173,21 +1094,8 @@
    "programme_date": "2026-10-16",
    "resume": "Candidat de Nouvelle Énergie, déclaré le 31 mars 2026 après avoir quitté LR ; demande une primaire ouverte. Annonce 200 Md€ de baisse de la dépense par an en fin de quinquennat (80 Md€ la première année), dont la liste n'est pas publiée : 120 Md€ rendus en salaire net par la baisse des cotisations, 40 Md€ d'impôts de production en moins, 40 Md€ pour la dette. Pas de cible de déficit. Retraite à 65 ans avec une part de capitalisation, désindexation des pensions au-dessus d'environ 2 000 € par mois.",
    "solde_annonce": {
-    "solde_md": 4.8,
-    "annonces_chiffrees": 14,
-    "mention": null,
-    "ecart_md": 247.89,
-    "postes": {
-     "économies et recettes non détaillées ou non créditées": 137.0,
-     "mesures juridiquement fragiles": 9.0,
-     "chiffres corrigés par un repère": 15.93,
-     "mesures que le candidat ne chiffre pas": 45.97,
-     "autres lectures de l'auteur": 40.0
-    },
-    "dont_credite_au_seul_chiffre_du_candidat": 4
+    "solde_md": 4.8
    },
-   "solde_verifie": -243.09,
-   "solde_avec_fragiles": -240.3,
    "trajectoire": [],
    "mesures": [
     {
@@ -1279,21 +1187,8 @@
    "programme_date": "2026-12",
    "resume": "Candidature officialisée le 10/11/2026. À son premier meeting, à Toulon le 21/11/2026, il a annoncé « un grand plan d'économie de 280 milliards d'euros », dont 140 Md€ pour financer des baisses d'impôts et 140 Md€ pour combler le déficit, avec des comptes à l'équilibre « et même en excédent » à l'horizon 2032. Il y a annoncé la suppression de la CSG pour tous les actifs, celle des droits de succession en ligne directe et la disparition des impôts de production, sans montant. Le 26/11/2026 (CNews et Europe 1), il a chiffré à 30 Md€ une réforme de l'assurance chômage (douze mois d'indemnisation au plus, rien après une rupture conventionnelle) et, selon le seul compte rendu d'Europe 1, la retraite à 64 ans, puis 65 ans à partir de 2032, avec un passage progressif à la capitalisation pour les personnes nées après 1980. Le site de campagne annonce aussi 40 centimes de taxes en moins par litre de carburant et la suppression de l'IFI, sans coût. Le plan de Sarah Knafo, refait sur budget2027.fr (relevé le 12/12/2026), rattache les 280 Md€ à 20 mesures « pour l'année 2032 », qui font 312 Md€ d'économies, et à 32 Md€ de dépenses nouvelles (défense, santé, intérieur et justice, école, petites communes et outre-mer). Plan d'économies de Sarah Knafo (Reconquête), repris à son compte par le candidat à Toulon le 21 novembre 2026 ; aucun programme écrit publié par le candidat.",
    "solde_annonce": {
-    "solde_md": 140.0,
-    "annonces_chiffrees": 28,
-    "mention": null,
-    "ecart_md": 202.38,
-    "postes": {
-     "économies et recettes non détaillées ou non créditées": 163.0,
-     "mesures juridiquement fragiles": 33.0,
-     "chiffres corrigés par un repère": 11.54,
-     "mesures que le candidat ne chiffre pas": -5.16,
-     "autres lectures de l'auteur": 0.0
-    },
-    "dont_credite_au_seul_chiffre_du_candidat": 36.0
+    "solde_md": 140.0
    },
-   "solde_verifie": -62.38,
-   "solde_avec_fragiles": -36.38,
    "trajectoire": [],
    "mesures": [
     {
@@ -1585,9 +1480,9 @@
    "statut": "retiré",
    "programme_date": "2026-07-13",
    "resume": "Candidature retirée le 13 décembre 2026 : les adhérents des Écologistes ont approuvé l'accord de coalition avec La France insoumise autour de la candidature de Jean-Luc Mélenchon. Le programme de juillet 2026 chiffre deux enveloppes (7 Md€ par an d'ici 2032 pour l'adaptation au climat, 3 Md€ contre les violences sexistes et sexuelles), sans total ni cible de déficit. Mesures : SMIC à 2 000 € brut dès 2027, garantie d'autonomie à 50 % du SMIC net, APL +10 %, taxe Zucman, ISF climatique, suppression de l'abattement de 10 % des retraités.",
-   "solde_annonce": null,
-   "solde_verifie": null,
-   "solde_avec_fragiles": null,
+   "solde_annonce": {
+    "solde_md": null
+   },
    "trajectoire": [],
    "mesures": []
   },
@@ -1599,9 +1494,9 @@
    "statut": "retiré",
    "programme_date": "2026-10-21",
    "resume": "Candidature retirée le 21 novembre 2026. A publié un plan de redressement chiffré (21/10/2026) : 48 à 62 Md€ d'économies et de recettes en 2027 par rapport à 2026. Le site met en avant le SMIC à 1 600 € et la retraite à 60 ans, annoncés hors chiffrage. Un SMIC à 1 700 € net, une prime de 1 000 € et l'ISF, cités par la presse, sont absents du site.",
-   "solde_annonce": null,
-   "solde_verifie": null,
-   "solde_avec_fragiles": null,
+   "solde_annonce": {
+    "solde_md": null
+   },
    "trajectoire": [],
    "mesures": [
     {
@@ -1637,21 +1532,8 @@
    "programme_date": "2026-11-20",
    "resume": "Candidat de La France humaniste, déclaré le 20 novembre 2026. Son programme vise un déficit de 2,9 % du PIB en 2031, avec une croissance de 0,8 % « les premières années », sans chiffrage d'ensemble ni plan de financement. Il propose d'éteindre les niches fiscales et sociales par paliers d'environ 35 Md€ par an sur cinq ans, de rétablir un impôt sur la fortune, de basculer plus de 200 Md€ de cotisations vers la CSG sur dix ans et de verser 15 Md€ par an sur des comptes de retraite par capitalisation. Les chiffres de ses textes d'août 2026 (effort de 125 Md€, impôt unique sur le patrimoine) ne figurent plus dans le programme.",
    "solde_annonce": {
-    "solde_md": 9.33,
-    "annonces_chiffrees": 8,
-    "mention": null,
-    "ecart_md": 21.88,
-    "postes": {
-     "économies et recettes non détaillées ou non créditées": 0.0,
-     "mesures juridiquement fragiles": 0.0,
-     "chiffres corrigés par un repère": 0.0,
-     "mesures que le candidat ne chiffre pas": 21.87,
-     "autres lectures de l'auteur": 0.0
-    },
-    "dont_credite_au_seul_chiffre_du_candidat": 0
+    "solde_md": 9.33
    },
-   "solde_verifie": -12.55,
-   "solde_avec_fragiles": -12.55,
    "trajectoire": [
     {
      "annee": 2032,
@@ -1716,21 +1598,8 @@
    "programme_date": "2026-12-11",
    "resume": "Candidate du mouvement « Nous sommes la France », déclarée le 14 octobre 2026. Ses « 15 mesures » du 11 décembre 2026 visent un déficit public sous 3 % du PIB d'ici 2032. Elle propose 250 € nets de plus par mois pour les salaires jusqu'à 4 500 € brut, par un basculement de cotisations vers une CSG à assiette élargie, un fonds souverain d'au moins 400 Md€ alimenté par l'épargne, une hausse de 20 à 30 % de la rémunération des professeurs, 200 000 places d'accueil des jeunes enfants d'ici 2032 et le statut de fonctionnaire pour les AESH. Financements annoncés : 30 Md€ d'économies sur les niches fiscales et 5 Md€ sur les très hauts patrimoines et les héritages. Ces mesures sont dites non exhaustives ; un programme « intégralement chiffré » est annoncé pour janvier 2027.",
    "solde_annonce": {
-    "solde_md": 32.51,
-    "annonces_chiffrees": 6,
-    "mention": null,
-    "ecart_md": 52.44,
-    "postes": {
-     "économies et recettes non détaillées ou non créditées": 35.0,
-     "mesures juridiquement fragiles": 0.0,
-     "chiffres corrigés par un repère": 0.0,
-     "mesures que le candidat ne chiffre pas": 17.43,
-     "autres lectures de l'auteur": 0.0
-    },
-    "dont_credite_au_seul_chiffre_du_candidat": 0
+    "solde_md": 32.51
    },
-   "solde_verifie": -19.93,
-   "solde_avec_fragiles": -19.93,
    "trajectoire": [
     {
      "annee": 2032,
@@ -1839,9 +1708,9 @@
    "statut": "retiré",
    "programme_date": "2026-07-15",
    "resume": "Candidat de La Convention, candidature annoncée mi-juillet 2026. Propose de baisser les impôts de production en réduisant les aides fiscales, de faire contribuer les très grandes fortunes et de rétablir les critères de pénibilité. Aides aux jeunes : au moins 2 000 € de plus par étudiant boursier et une avance jeunesse de 3 000 €. Aucun montant budgétaire, total ni cible de déficit.",
-   "solde_annonce": null,
-   "solde_verifie": null,
-   "solde_avec_fragiles": null,
+   "solde_annonce": {
+    "solde_md": null
+   },
    "trajectoire": [],
    "mesures": [
     {
@@ -1912,9 +1781,9 @@
    "statut": "liste à part",
    "programme_date": null,
    "resume": "Candidature validée par les adhérents du PCF le 06/09/2026. Aucun programme 2027 publié au 28/11/2026 : le site de campagne n'en publie pas. Document de campagne partiel : Plan Jeunesse 2027-2032 (90 000 enseignants ; volet scolaire de 8,5 Md€ par an une fois déployé, financé selon le document par 3,5 Md€ pris au budget de la défense et 5 Md€ repris sur les aides publiques aux entreprises). Le livre-programme de 2022, lu jusqu'au 28/11/2026 avec des résultats indicatifs, n'est plus compté : le programme est sur la liste à part en attendant un programme 2027.",
-   "solde_annonce": null,
-   "solde_verifie": null,
-   "solde_avec_fragiles": null,
+   "solde_annonce": {
+    "solde_md": null
+   },
    "trajectoire": [],
    "mesures": [
     {
@@ -1938,9 +1807,9 @@
    "statut": "liste à part",
    "programme_date": null,
    "resume": "Candidature annoncée le 9 novembre 2026. Aucune mesure économique chiffrée publiée au 28 novembre 2026.",
-   "solde_annonce": null,
-   "solde_verifie": null,
-   "solde_avec_fragiles": null,
+   "solde_annonce": {
+    "solde_md": null
+   },
    "trajectoire": [],
    "mesures": []
   },
@@ -1953,21 +1822,8 @@
    "programme_date": "2026-11-16",
    "resume": "Candidat de Debout la France, candidature annoncée le 8 mars 2025. Son plan du 16 novembre 2026 annonce 100 Md€ d'économies et 40 Md€ de recettes par an en 2032, qui financent 90 Md€ de dépenses nouvelles et de baisses d'impôts, soit 50 Md€ de déficit en moins, puis 50 Md€ de plus attendus de la croissance. Il propose la sortie de l'Union européenne, un SMIC à 1 600 € net par une baisse des cotisations salariales, un capital de 10 000 € à chaque naissance, la défense à 2,3 % puis 2,5 % du PIB et 40 000 places de prison. Cible : un déficit de 2,0 % du PIB en 2032.",
    "solde_annonce": {
-    "solde_md": 104.0,
-    "annonces_chiffrees": 70,
-    "mention": null,
-    "ecart_md": 200.1,
-    "postes": {
-     "économies et recettes non détaillées ou non créditées": 130.0,
-     "mesures juridiquement fragiles": 36.0,
-     "chiffres corrigés par un repère": 21.04,
-     "mesures que le candidat ne chiffre pas": 5.95,
-     "autres lectures de l'auteur": 7.1
-    },
-    "dont_credite_au_seul_chiffre_du_candidat": 0
+    "solde_md": 104.0
    },
-   "solde_verifie": -96.1,
-   "solde_avec_fragiles": -77.37,
    "trajectoire": [
     {
      "annee": 2027,

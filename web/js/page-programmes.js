@@ -12,11 +12,13 @@
   const kpis = (el, k) => { el.innerHTML = k.map(([t, v, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${v}</div><div class="kpi-n">${n}</div></div>`).join(""); };
 
   Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_estimations.json").catch(() => null), getJSON("data/apu.json").catch(() => null), getJSON("data/programmes_chiffrage.json").catch(() => null)]).then(([d, est, apu, ch]) => {
-    const dep = d.depart, pt = d.pib_point_md;
+    const dep = d.depart;
+    // 1 point de PIB, tiré de la dette publique en Md€ et en % du PIB (Insee, mi-2026)
+    const pt = dep.dette_mds && dep.dette_pct_pib ? dep.dette_mds / dep.dette_pct_pib : 30;
     const def0 = dep.deficit_2026_prevision_pct_pib ?? dep.deficit_pct_pib, dette0 = dep.dette_pct_pib;
     const cands = d.candidats.filter((c) => c.statut === "grille");
     const aPart = d.candidats.filter((c) => c.statut === "liste à part");
-    $("avert").innerHTML = `Chiffrage indépendant et non officiel (chiffrage2027.fr), données au ${esc(d.date)}. ${cands.length} candidats chiffrés${aPart.length ? ` ; sans chiffrage faute de programme : ${aPart.map((c) => esc(c.nom)).join(", ")}` : ""}.`;
+    $("avert").innerHTML = `Liste des mesures et montants annoncés par les candidats relevés par chiffrage2027.fr (site indépendant, non officiel), données au ${esc(d.date)} ; chiffrage de ce site. ${cands.length} candidats${aPart.length ? ` ; sans chiffrage faute de programme : ${aPart.map((c) => esc(c.nom)).join(", ")}` : ""}.`;
 
     kpis($("kpis"), [
       ["Déficit public, maintenant", `${nf(def0, 1)} % du PIB`, `prévision 2026 ; ${nf(dep.deficit_pct_pib, 1)} % observé en 2025`],
@@ -26,17 +28,16 @@
     ]);
 
     const def32 = (s) => def0 - s / pt;
-    const lecture = (c, l) => est?.lignes.find((x) => x.candidat === c.id && x.lecture === l)?.montant;
     const notre = (c) => ch?.candidats.find((x) => x.id === c.id);
-    const solde = (c, l) => (l === "notre" ? notre(c)?.centre : l === "annonce" ? c.solde_annonce?.solde_md : l === "fragiles" ? c.solde_avec_fragiles : l === "large" ? lecture(c, "large") : c.solde_verifie) ?? 0;
-    const LECT = { notre: "notre chiffrage (centre)", annonce: "annoncé par le candidat", large: "si les économies non détaillées sont obtenues", fragiles: "mesures détaillées, y compris juridiquement fragiles", verifie: "mesures détaillées et juridiquement solides" };
+    const solde = (c, l) => (l === "notre" ? notre(c)?.centre : c.solde_annonce?.solde_md) ?? 0;
+    const LECT = { notre: "notre chiffrage (centre)", annonce: "annoncé par le candidat" };
     const objectif = (c) => c.trajectoire.map((t) => `${t.comparateur === "<" ? "sous " : ""}${nf(t.deficit, 1)} % en ${t.annee}`).join(", ") || "–";
-    const max = Math.max(...cands.flatMap((c) => [Math.abs(solde(c, "annonce")), Math.abs(solde(c, "verifie"))]), 1);
+    const max = Math.max(...cands.flatMap((c) => [Math.abs(solde(c, "annonce")), Math.abs(solde(c, "notre"))]), 1);
     const barre = (x, cls) => `<span style="display:inline-block;height:9px;width:${(Math.abs(x) / max) * 90}px;background:var(--${x >= 0 ? cls : "bad"});border-radius:2px;vertical-align:middle;${x < 0 ? "opacity:.8" : ""}"></span>`;
-    $("table").innerHTML = `<thead><tr><th style="text-align:left">Candidat</th><th>Programme lu</th><th>Annoncé (Md€)</th><th>Estimations indépendantes (Md€)</th><th>Déficit 2032 annoncé</th><th>Déficit 2032 selon les estimations</th><th>Objectif déclaré</th></tr></thead><tbody>` +
-      cands.map((c) => { const a = solde(c, "annonce"), v = solde(c, "verifie"), f = est?.fourchettes[c.id]; return `<tr><td style="text-align:left"><a href="?programme=${c.id}#titre-sim">${esc(c.nom)}</a> <span class="hint">${esc(c.formation)}</span></td><td class="num">${esc(c.programme_date ?? "")}</td>
-        <td class="num">${barre(a, "c1")} ${sg(a)}</td><td class="num">${f ? `${sg(f.min)} à ${sg(f.max)}<br><span class="hint">${f.auteurs.map(esc).join(", ")}</span>` : `${barre(v, "c2")} ${sg(v)}`}</td>
-        <td class="num">${nf(def32(a), 1)} %</td><td class="num">${f ? `${nf(def32(f.max), 1)} à ${nf(def32(f.min), 1)} %` : `${nf(def32(v), 1)} %`}</td><td class="num">${objectif(c)}</td></tr>`; }).join("") + "</tbody>";
+    $("table").innerHTML = `<thead><tr><th style="text-align:left">Candidat</th><th>Programme lu</th><th>Annoncé (Md€)</th><th>Notre chiffrage (Md€)</th><th>Estimations publiées par des tiers (Md€)</th><th>Déficit 2032 annoncé</th><th>Déficit 2032, notre chiffrage</th><th>Objectif déclaré</th></tr></thead><tbody>` +
+      cands.map((c) => { const a = solde(c, "annonce"), n = notre(c), v = n?.centre ?? 0, f = est?.fourchettes[c.id]; return `<tr><td style="text-align:left"><a href="?programme=${c.id}#titre-sim">${esc(c.nom)}</a> <span class="hint">${esc(c.formation)}</span></td><td class="num">${esc(c.programme_date ?? "")}</td>
+        <td class="num">${barre(a, "c1")} ${sg(a)}</td><td class="num">${n ? `${barre(v, "c2")} ${sg(v)}<br><span class="hint">${sg(n.bas)} à ${sg(n.haut)}</span>` : "–"}</td><td class="num">${f ? `${f.min === f.max ? sg(f.min) : `${sg(f.min)} à ${sg(f.max)}`}<br><span class="hint">${f.auteurs.map(esc).join(", ")}</span>` : "–"}</td>
+        <td class="num">${nf(def32(a), 1)} %</td><td class="num">${n ? `${nf(def32(v), 1)} %<br><span class="hint">${nf(def32(n.haut), 1)} à ${nf(def32(n.bas), 1)} %</span>` : "–"}</td><td class="num">${objectif(c)}</td></tr>`; }).join("") + "</tbody>";
 
     // Simulation pour un candidat
     const sel = $("cand");
@@ -62,15 +63,13 @@
       ]);
       $("hyp-sim").textContent = `Calcul statique de ce site : déficit de ${nf(def0, 1)} % du PIB chaque année à politique inchangée ; effet du programme monté en ligne droite de 2027 à 2032 ; croissance nominale du PIB de ${nf(G * 100, 0)} % par an ; pas d'effet des mesures sur la croissance ni sur les taux. Ordre de grandeur, pas une prévision.`;
       dessinerEventail(c);
-      const p = c.solde_annonce?.postes;
-      $("hyp-sim").textContent += p ? ` Écart entre l'annoncé (${sg(c.solde_annonce.solde_md)} Md€) et la lecture la plus stricte (${sg(c.solde_verifie)} Md€) : ${Object.entries(p).filter(([, x]) => Math.abs(x) >= 0.5).map(([k, x]) => `${k} ${nf(x, 0)} Md€`).join(" ; ")}. Une économie sans levier précis n'est pas fausse pour autant : elle n'est simplement pas encore vérifiable.` : "";
       const parT = {};
       for (const m of c.mesures) (parT[m.theme] ??= []).push(m);
       $("titre-mesures").textContent = `Mesures phares : ${c.nom} (programme lu : ${c.programme_date ?? "date inconnue"})`;
       dessinerBase(c.id);
       $("mesures").innerHTML = (c.resume ? `<p>${esc(c.resume)}</p>` : "") + Object.entries(parT).map(([t, ms]) => `<h3>${esc(t)}</h3><ul class="hyp">${ms.map((m) => `<li>${esc(m.intitule)} : <b>${montant(m)}</b>${m.horizon ? ` <span class="hint">(${esc(m.horizon)})</span>` : ""}${m.origine && m.origine !== "candidat" && m.cout != null ? ` <span class="hint">chiffrage : ${esc(m.origine)}</span>` : ""}${m.sources.map((u, i) => ` <a href="${esc(u)}" rel="noopener" target="_blank" class="hint">[${i + 1}]</a>`).join("")}</li>`).join("")}</ul>`).join("");
     }
-    // Éventail : moteur de la page « Simuler la dette », départ 2026 repris de chiffrage2027.fr
+    // Éventail : moteur de la page « Simuler la dette », départ 2026 : Insee, PLF (relevés par chiffrage2027.fr)
     // Intérêts de toutes les administrations publiques (Insee, D41 versés), pas la charge
     // budgétaire de l'État : le taux apparent est celui de la dernière année connue
     const pib = pt * 100;
@@ -88,7 +87,8 @@
     function dessinerEventail(c) {
       const cle = $("var-eventail").value, unite = (x) => `${nf(x, 1)} %`;
       const n = $("lecture").value === "notre" ? notre(c) : null;
-      const soldes = n ? { strict: n.bas, centre: n.centre, annonce: n.haut } : { strict: c.solde_verifie ?? 0, annonce: c.solde_annonce?.solde_md ?? 0 };
+      const a = c.solde_annonce?.solde_md ?? 0, nc = notre(c);
+      const soldes = n ? { strict: n.bas, centre: n.centre, annonce: n.haut } : { strict: nc?.bas ?? a, annonce: a };
       const P = eventail({ depart, soldes }, cle), A = eventail({ depart }, cle);
       // Un programme qui creuse le déficit gagne à un multiplicateur fort : on inverse alors les bornes
       const creuse = (soldes.strict + soldes.annonce) / 2 < 0;
@@ -166,8 +166,8 @@
     const fiches = Object.fromEntries(ch.fiches.map((f) => [f.id, f]));
     const cands = ch.candidats.slice().sort((a, b) => b.centre - a.centre);
     const el = document.getElementById("notre");
-    el.innerHTML = `<thead><tr><th style="text-align:left">Candidat</th><th>Annoncé</th><th>chiffrage2027</th><th>Notre centre</th><th>Notre fourchette</th><th>Part recalculée</th><th>Lignes non chiffrées</th></tr></thead><tbody>` +
-      cands.map((c) => `<tr data-c="${c.id}" style="cursor:pointer"><td style="text-align:left">▸ ${esc(c.nom)}</td><td class="num">${sg(c.annonce)}</td><td class="num">${sg(c.chiffrage2027)}</td><td class="num"><b>${sg(c.centre)}</b></td><td class="num">${sg(c.bas)} à ${sg(c.haut)}</td><td class="num">${nf(c.part_rechiffree * 100, 0)} %</td><td class="num">${c.non_chiffrees.length || ""}</td></tr>`).join("") + "</tbody>";
+    el.innerHTML = `<thead><tr><th style="text-align:left">Candidat</th><th>Annoncé</th><th>Notre centre</th><th>Notre fourchette</th><th>Part recalculée</th><th>Lignes non chiffrées</th></tr></thead><tbody>` +
+      cands.map((c) => `<tr data-c="${c.id}" style="cursor:pointer"><td style="text-align:left">▸ ${esc(c.nom)}</td><td class="num">${sg(c.annonce)}</td><td class="num"><b>${sg(c.centre)}</b></td><td class="num">${sg(c.bas)} à ${sg(c.haut)}</td><td class="num">${nf(c.part_rechiffree * 100, 0)} %</td><td class="num">${c.non_chiffrees.length || ""}</td></tr>`).join("") + "</tbody>";
     const detail = (id) => {
       const c = ch.candidats.find((x) => x.id === id);
       const lignes = c.lignes.filter((x) => x.bas || x.haut || x.annonce);

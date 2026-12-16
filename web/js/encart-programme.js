@@ -34,7 +34,7 @@
   main.prepend(box);
   const sel = box.querySelector("select"), det = box.querySelector("#detail-programme");
 
-  Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_estimations.json").catch(() => null)]).then(([d, est]) => {
+  Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_estimations.json").catch(() => null), getJSON("data/programmes_chiffrage.json").catch(() => null)]).then(([d, est, ch]) => {
     const cands = d.candidats.filter((c) => c.statut === "grille" || c.statut === "liste à part");
     sel.innerHTML += cands.map((c) => `<option value="${c.id}">${esc(c.nom)} (${esc(c.formation)})</option>`).join("");
     const voulu = new URLSearchParams(location.search).get("programme") ?? lire();
@@ -47,12 +47,12 @@
       const c = cands.find((x) => x.id === sel.value);
       if (!c) { det.innerHTML = ""; return; }
       const ms = c.mesures.filter((m) => themes.includes(m.theme));
-      const s = c.solde_annonce?.solde_md, f = est?.fourchettes[c.id];
+      const s = c.solde_annonce?.solde_md, f = est?.fourchettes[c.id], n = ch?.candidats.find((x) => x.id === c.id);
       const sg = (x) => `${x >= 0 ? "+" : "−"}${nf(Math.abs(x), 0)}`;
       det.innerHTML = `<p style="margin:.6em 0 .3em"><b>${esc(c.nom)}</b> : ${ms.length ? `${ms.length} mesure${ms.length > 1 ? "s" : ""} sur ce thème` : "aucune mesure phare sur ce thème"}.
-        ${s != null ? `Effet de tout le programme sur le solde public en 2032 : ${sg(s)} Md€ par an selon le candidat${f ? `, de ${sg(f.min)} à ${sg(f.max)} Md€ selon les estimations indépendantes` : ""} (positif : le déficit baisse).` : ""}</p>` +
+        ${s != null ? `Effet de tout le programme sur le solde public en 2032 : ${sg(s)} Md€ par an selon le candidat${n ? `, ${sg(n.centre)} Md€ selon notre chiffrage (de ${sg(n.bas)} à ${sg(n.haut)})` : ""}${f ? `, de ${sg(f.min)} à ${sg(f.max)} Md€ selon les estimations publiées par des tiers` : ""} (positif : le déficit baisse).` : ""}</p>` +
         (ms.length ? `<ul class="hyp">${ms.map((m) => `<li>${esc(m.intitule)} : <b>${montant(m)}</b>${m.horizon ? ` <span class="hint">(${esc(m.horizon)})</span>` : ""}${m.origine && m.origine !== "candidat" && m.cout != null ? ` <span class="hint">chiffrage : ${esc(m.origine)}</span>` : ""}${m.sources.map((u, i) => ` <a href="${esc(u)}" rel="noopener" target="_blank" class="hint">[${i + 1}]</a>`).join("")}</li>`).join("")}</ul>` : "") +
-        `<p class="hint">Montants annoncés par le candidat, sauf mention. Source : chiffrage2027.fr (site indépendant, non officiel, CC BY 4.0), données au ${esc(d.date)}. <a href="programmes.html?programme=${c.id}">Voir le programme en entier</a>.</p>`;
+        `<p class="hint">Montants annoncés par le candidat ; mesures relevées par chiffrage2027.fr (site indépendant, non officiel, CC BY 4.0), données au ${esc(d.date)}. <a href="programmes.html?programme=${c.id}">Voir le programme en entier</a>.</p>`;
     }
     sel.addEventListener("change", rendre);
     rendre();

@@ -1,5 +1,5 @@
 {
- "source": "Base des estimations : lectures de chiffrage2027.fr (CC BY 4.0) et relevé manuel de ce site (config/estimations_programmes.yml). Signe : positif = améliore le solde public. Md€ par an.",
+ "source": "Base des estimations : total annoncé par chaque candidat et relevé manuel de ce site (config/estimations_programmes.yml). Signe : positif = améliore le solde public. Md€ par an.",
  "releve": "2026-12-16",
  "lignes": [
   {
@@ -14,52 +14,7 @@
    "lecture": "annonce",
    "montant": 105.27,
    "auteur_type": "candidat",
-   "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "le-pen",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "large",
-   "montant": 64.86,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées (calcul de ce site)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "le-pen",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "fragiles",
-   "montant": -75.55,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "le-pen",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "stricte",
-   "montant": -88.67,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées et solides",
+   "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
    "url": "https://chiffrage2027.fr/"
   },
   {
@@ -74,52 +29,7 @@
    "lecture": "annonce",
    "montant": 16.35,
    "auteur_type": "candidat",
-   "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "melenchon",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "large",
-   "montant": -169.86,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées (calcul de ce site)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "melenchon",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "fragiles",
-   "montant": -203.36,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "melenchon",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "stricte",
-   "montant": -218.36,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées et solides",
+   "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
    "url": "https://chiffrage2027.fr/"
   },
   {
@@ -134,52 +44,7 @@
    "lecture": "annonce",
    "montant": -46.0,
    "auteur_type": "candidat",
-   "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "glucksmann",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "large",
-   "montant": -89.77,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées (calcul de ce site)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "glucksmann",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "fragiles",
-   "montant": -69.77,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "glucksmann",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "stricte",
-   "montant": -89.77,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées et solides",
+   "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
    "url": "https://chiffrage2027.fr/"
   },
   {
@@ -194,52 +59,7 @@
    "lecture": "annonce",
    "montant": 148.0,
    "auteur_type": "candidat",
-   "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "philippe",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "large",
-   "montant": 144.09,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées (calcul de ce site)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "philippe",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "fragiles",
-   "montant": -25.91,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "philippe",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "stricte",
-   "montant": -25.91,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées et solides",
+   "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
    "url": "https://chiffrage2027.fr/"
   },
   {
@@ -254,52 +74,7 @@
    "lecture": "annonce",
    "montant": 23.34,
    "auteur_type": "candidat",
-   "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "attal",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "large",
-   "montant": -7.19,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées (calcul de ce site)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "attal",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "fragiles",
-   "montant": -60.94,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "attal",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "stricte",
-   "montant": -60.94,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées et solides",
+   "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
    "url": "https://chiffrage2027.fr/"
   },
   {
@@ -314,52 +89,7 @@
    "lecture": "annonce",
    "montant": 141.54,
    "auteur_type": "candidat",
-   "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "retailleau",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "large",
-   "montant": 106.44,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées (calcul de ce site)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "retailleau",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "fragiles",
-   "montant": 44.94,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "retailleau",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "stricte",
-   "montant": 41.34,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées et solides",
+   "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
    "url": "https://chiffrage2027.fr/"
   },
   {
@@ -374,52 +104,7 @@
    "lecture": "annonce",
    "montant": 4.8,
    "auteur_type": "candidat",
-   "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "lisnard",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "large",
-   "montant": -106.09,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées (calcul de ce site)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "lisnard",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "fragiles",
-   "montant": -240.3,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "lisnard",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "stricte",
-   "montant": -243.09,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées et solides",
+   "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
    "url": "https://chiffrage2027.fr/"
   },
   {
@@ -434,52 +119,7 @@
    "lecture": "annonce",
    "montant": 140.0,
    "auteur_type": "candidat",
-   "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "zemmour",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "large",
-   "montant": 100.62,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées (calcul de ce site)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "zemmour",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "fragiles",
-   "montant": -36.38,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "zemmour",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "stricte",
-   "montant": -62.38,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées et solides",
+   "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
    "url": "https://chiffrage2027.fr/"
   },
   {
@@ -494,52 +134,7 @@
    "lecture": "annonce",
    "montant": 9.33,
    "auteur_type": "candidat",
-   "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "villepin",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "large",
-   "montant": -12.55,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées (calcul de ce site)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "villepin",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "fragiles",
-   "montant": -12.55,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "villepin",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "stricte",
-   "montant": -12.55,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées et solides",
+   "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
    "url": "https://chiffrage2027.fr/"
   },
   {
@@ -554,52 +149,7 @@
    "lecture": "annonce",
    "montant": 32.51,
    "auteur_type": "candidat",
-   "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "polony",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "large",
-   "montant": 15.07,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées (calcul de ce site)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "polony",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "fragiles",
-   "montant": -19.93,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "polony",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "stricte",
-   "montant": -19.93,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées et solides",
+   "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
    "url": "https://chiffrage2027.fr/"
   },
   {
@@ -614,52 +164,7 @@
    "lecture": "annonce",
    "montant": 104.0,
    "auteur_type": "candidat",
-   "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "dupont-aignan",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "large",
-   "montant": 33.9,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées (calcul de ce site)",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "dupont-aignan",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "fragiles",
-   "montant": -77.37,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles",
-   "url": "https://chiffrage2027.fr/"
-  },
-  {
-   "candidat": "dupont-aignan",
-   "objet": "solde",
-   "mesure": "Programme entier",
-   "horizon": "2032",
-   "date": "2026-12-16",
-   "verifie": true,
-   "min": null,
-   "max": null,
-   "lecture": "stricte",
-   "montant": -96.1,
-   "auteur_type": "suivi_independant",
-   "auteur": "chiffrage2027.fr, mesures détaillées et solides",
+   "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
    "url": "https://chiffrage2027.fr/"
   },
   {
@@ -1064,83 +569,18 @@
   }
  ],
  "fourchettes": {
-  "le-pen": {
-   "min": -88.67,
-   "max": 64.86,
-   "auteurs": [
-    "chiffrage2027.fr"
-   ]
-  },
   "melenchon": {
-   "min": -218.36,
+   "min": -151.0,
    "max": -151.0,
    "auteurs": [
-    "La Grande Conversation",
-    "chiffrage2027.fr"
+    "La Grande Conversation"
    ]
   },
   "glucksmann": {
-   "min": -89.77,
-   "max": -69.77,
+   "min": -73.8,
+   "max": -73.8,
    "auteurs": [
-    "Trajectoires France",
-    "chiffrage2027.fr"
-   ]
-  },
-  "philippe": {
-   "min": -25.91,
-   "max": 144.09,
-   "auteurs": [
-    "chiffrage2027.fr"
-   ]
-  },
-  "attal": {
-   "min": -60.94,
-   "max": -7.19,
-   "auteurs": [
-    "chiffrage2027.fr"
-   ]
-  },
-  "retailleau": {
-   "min": 41.34,
-   "max": 106.44,
-   "auteurs": [
-    "chiffrage2027.fr"
-   ]
-  },
-  "lisnard": {
-   "min": -243.09,
-   "max": -106.09,
-   "auteurs": [
-    "chiffrage2027.fr"
-   ]
-  },
-  "zemmour": {
-   "min": -62.38,
-   "max": 100.62,
-   "auteurs": [
-    "chiffrage2027.fr"
-   ]
-  },
-  "villepin": {
-   "min": -12.55,
-   "max": -12.55,
-   "auteurs": [
-    "chiffrage2027.fr"
-   ]
-  },
-  "polony": {
-   "min": -19.93,
-   "max": 15.07,
-   "auteurs": [
-    "chiffrage2027.fr"
-   ]
-  },
-  "dupont-aignan": {
-   "min": -96.1,
-   "max": 33.9,
-   "auteurs": [
-    "chiffrage2027.fr"
+    "Trajectoires France"
    ]
   }
  }

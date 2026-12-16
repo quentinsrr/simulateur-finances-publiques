@@ -30,7 +30,7 @@ FICHE = {"id": "f", "libelle": "x", "mesures": ["c.a"], "sens": "degrade",
 
 
 def test_chiffrer_un_programme():
-    prog = {"candidats": [{"id": "c", "nom": "C", "solde_verifie": -3, "lignes": [
+    prog = {"candidats": [{"id": "c", "nom": "C", "lignes": [
         {"id": "c.a", "libelle": "fiche", "regle": "confrontée", "annonce": -4},
         {"id": "c.b", "libelle": "floue", "regle": "floue", "annonce": 30},
         {"id": "c.c", "libelle": "décrite", "regle": "confrontée", "annonce": -8},

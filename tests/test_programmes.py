@@ -23,7 +23,7 @@ def test_assembler_un_candidat():
     meta, c = assembler(f)
     assert json.loads(meta["contenu"])["depart"] == {"dette_pct_pib": 119.0}
     x = json.loads(c["contenu"])
-    assert x["solde_verifie"] == -5 and x["mesures"][0]["cout"] == -20.0
+    assert "solde_verifie" not in x and x["mesures"][0]["cout"] == -20.0
     assert x["lignes"] == [{"id": "c1.a", "libelle": "Postes", "sens": "améliore",
                             "regle": "confrontée", "fragile": False, "type": "postes",
                             "annonce": 43.0},

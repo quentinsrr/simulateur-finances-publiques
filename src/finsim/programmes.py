@@ -41,14 +41,16 @@ def assembler(f: dict[str, str]) -> list[dict[str, Any]]:
     meta = grille.get("meta", {})
     depart = {s["cle"]: s for s in lire("tables/situation_depart.csv")}
     rows = [{"candidat": "_meta", "contenu": json.dumps({
-        "date": meta.get("date"), "pib_point_md": meta.get("pib_point_md"),
+        "date": meta.get("date"),
         "depart": {k: _num(v.get("valeur")) for k, v in depart.items()},
     })}]
     mesures: dict[str, list] = {}
     for m in lire("tables/mesures_cles.csv"):
         srcs = [s.strip() for s in (m.get("sources") or "").split(";") if s.strip()]
         mesures.setdefault(m["candidat_id"], []).append({
-            "theme": m["theme"], "intitule": m["intitule"], "cout": _num(m["cout_annonce"]),
+            "theme": m["theme"], "intitule": m["intitule"],
+            # coût gardé seulement s'il est annoncé par le candidat (sinon c'est un calcul du site)
+            "cout": _num(m["cout_annonce"]) if m.get("origine_chiffrage") == "candidat" else None,
             "unite": m.get("unite") or None, "horizon": m.get("horizon") or None,
             "origine": m.get("origine_chiffrage") or None,
             "sources": [urls[s] for s in srcs if urls.get(s)][:3],
@@ -79,8 +81,9 @@ def assembler(f: dict[str, str]) -> list[dict[str, Any]]:
             "statut": c["grille_statut"],
             "programme_date": c.get("programme_date") or None,
             "resume": c.get("resume_neutre") or None,
-            "solde_annonce": g.get("solde_annonce"), "solde_verifie": g.get("solde_2032"),
-            "solde_avec_fragiles": g.get("solde_avec_fragiles"),
+            # seul le total des annonces du candidat est repris ; les soldes recalculés par
+            # chiffrage2027.fr ne sont pas des sources et ne sont pas importés
+            "solde_annonce": {"solde_md": (g.get("solde_annonce") or {}).get("solde_md")},
             "trajectoire": trajs.get(c["candidat_id"], []),
             "mesures": mesures.get(c["candidat_id"], []),
             "lignes": lignes.get(c["candidat_id"], []),
@@ -122,42 +125,21 @@ def exporter_programmes(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None
     }
 
 
-NON_DETAILLEES = "économies et recettes non détaillées ou non créditées"
-
-
 def lectures_chiffrage(c: dict[str, Any]) -> list[dict[str, Any]]:
-    """Les quatre lectures du solde 2032 tirées de chiffrage2027.fr pour un candidat.
-
-    « large » : le chiffre du candidat moins toutes les corrections de chiffrage2027, sauf le
-    retrait des économies non détaillées (calcul de ce site) ; c'est ce que donnerait le programme
-    si ces économies étaient obtenues.
-    """
-    a = c.get("solde_annonce") or {}
-    if a.get("solde_md") is None or c.get("solde_verifie") is None:
+    """Le total des annonces chiffrées du candidat (seul chiffre repris de chiffrage2027.fr,
+    qui en fait la somme ; ses soldes recalculés ne sont pas des sources)."""
+    m = (c.get("solde_annonce") or {}).get("solde_md")
+    if m is None:
         return []
-    url, base = "https://chiffrage2027.fr/", {"candidat": c["id"], "objet": "solde",
-                                              "mesure": "Programme entier", "horizon": "2032",
-                                              "date": None, "verifie": True, "min": None,
-                                              "max": None}
-    ecart = a.get("ecart_md") or (a["solde_md"] - c["solde_verifie"])
-    large = a["solde_md"] - (ecart - (a.get("postes") or {}).get(NON_DETAILLEES, 0))
-    return [
-        {**base, "lecture": "annonce", "montant": a["solde_md"], "auteur_type": "candidat",
-         "auteur": "Candidat (somme de ses annonces chiffrées, par chiffrage2027.fr)", "url": url},
-        {**base, "lecture": "large", "montant": round(large, 2), "auteur_type": "suivi_independant",
-         "auteur": "chiffrage2027.fr, corrections appliquées sauf les économies non détaillées "
-                   "(calcul de ce site)", "url": url},
-        {**base, "lecture": "fragiles", "montant": c.get("solde_avec_fragiles"),
-         "auteur_type": "suivi_independant",
-         "auteur": "chiffrage2027.fr, mesures détaillées y compris fragiles", "url": url},
-        {**base, "lecture": "stricte", "montant": c["solde_verifie"],
-         "auteur_type": "suivi_independant",
-         "auteur": "chiffrage2027.fr, mesures détaillées et solides", "url": url},
-    ]
+    return [{"candidat": c["id"], "objet": "solde", "mesure": "Programme entier",
+             "horizon": "2032", "date": None, "verifie": True, "min": None, "max": None,
+             "lecture": "annonce", "montant": m, "auteur_type": "candidat",
+             "auteur": "Candidat (somme de ses annonces chiffrées, relevée par chiffrage2027.fr)",
+             "url": "https://chiffrage2027.fr/"}]
 
 
 def base_estimations(programmes: dict[str, Any], saisies: Any) -> dict[str, Any]:
-    """Fusionne les lectures de chiffrage2027.fr et les estimations relevées à la main."""
+    """Fusionne le total annoncé par chaque candidat et les estimations relevées à la main."""
     connus = {c["id"]: c for c in programmes["candidats"]}
     lignes: list[dict[str, Any]] = []
     for c in programmes["candidats"]:
@@ -167,7 +149,7 @@ def base_estimations(programmes: dict[str, Any], saisies: Any) -> dict[str, Any]
         if e.candidat not in connus:
             raise ValueError(f"candidat inconnu dans les estimations : {e.candidat}")
         lignes.append({**e.model_dump(), "lecture": None})
-    # Fourchette 2027 du solde de chaque candidat : lectures de chiffrage2027 et estimations du
+    # Fourchette 2027 du solde de chaque candidat : estimations publiées par des tiers pour le
     # programme entier pour 2032 (hors repères du programme 2022 et budgets d'une seule année)
     fourchettes = {}
     for cid in connus:
@@ -179,7 +161,7 @@ def base_estimations(programmes: dict[str, Any], saisies: Any) -> dict[str, Any]
             fourchettes[cid] = {"min": min(vals), "max": max(vals),
                                 "auteurs": sorted({x["auteur"].split(",")[0] for x in xs})}
     return {
-        "source": "Base des estimations : lectures de chiffrage2027.fr (CC BY 4.0) et relevé "
+        "source": "Base des estimations : total annoncé par chaque candidat et relevé "
                   "manuel de ce site (config/estimations_programmes.yml). Signe : positif = "
                   "améliore le solde public. Md€ par an.",
         "releve": saisies.releve, "lignes": lignes, "fourchettes": fourchettes,

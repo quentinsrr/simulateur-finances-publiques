@@ -31,7 +31,7 @@
 
     <section class="card">
       <h2>Comparer tous les candidats</h2>
-      <p class="hint">Effet de tout le programme sur le solde public en 2032, en milliards d'euros par an, comparé à 2026. Positif : le déficit baisse. « Annoncé » : total du candidat. « Estimations indépendantes » : fourchette de toutes les estimations relevées pour le programme entier en 2032. Le bas de la fourchette est en général la lecture stricte de chiffrage2027.fr, qui ne crédite que les mesures au levier précis (une économie annoncée sans mesure ni mécanisme compte zéro), retire les mesures juridiquement fragiles, corrige les chiffres contredits par une source publique et compte ce que le candidat ne chiffre pas. Le haut de la fourchette crédite en plus les économies non détaillées, toutes les autres corrections restant appliquées (calcul de ce site). Pour les programmes fondés sur de fortes économies encore peu détaillées (Zemmour, Lisnard, Philippe, Le Pen), l'écart entre les deux colonnes est surtout fait d'économies non détaillées.</p>
+      <p class="hint">Effet de tout le programme sur le solde public en 2032, en milliards d'euros par an, comparé à 2026. Positif : le déficit baisse. « Annoncé » : somme des montants que le candidat annonce lui-même. « Notre chiffrage » : calcul de ce site (centre, puis fourchette), détaillé plus bas. « Estimations publiées par des tiers » : fourchette des chiffrages du programme entier publiés par des économistes, instituts ou la presse, chacun sourcé dans la base des estimations.</p>
       <div class="table-wrap"><table id="table"></table></div>
     </section>
 
@@ -45,7 +45,7 @@
     <section class="card">
       <h2 id="titre-sim">Simulation : maintenant ou demain</h2>
       <div class="toolbar"><label>Programme <select id="cand"></select></label>
-        <label>Chiffres <select id="lecture"><option value="notre" selected>notre chiffrage (centre)</option><option value="annonce">annoncés par le candidat</option><option value="large">si les économies non détaillées sont obtenues</option><option value="fragiles">mesures détaillées, y compris fragiles</option><option value="verifie">mesures détaillées et solides</option></select></label></div>
+        <label>Chiffres <select id="lecture"><option value="notre" selected>notre chiffrage (centre)</option><option value="annonce">annoncés par le candidat</option></select></label></div>
       <section class="kpis" id="kpis-sim"></section>
       <p class="hint" id="hyp-sim"></p>
     </section>
@@ -56,7 +56,7 @@
       <section class="kpis" id="kpis-eventail"></section>
       <div class="legend" id="legende-eventail"></div>
       <div class="chart-box" id="eventail"></div>
-      <p class="hint">Chaque trajectoire croise quatre incertitudes : la part des économies annoncées réellement obtenue (de 0 %, la lecture stricte, à 100 %, le chiffre du candidat ; avec « notre chiffrage », du bas au haut de notre fourchette, notre centre à 50 %), le multiplicateur budgétaire (une coupe de 1 point de PIB retire 0,3 à 1 point de croissance l'année où elle a lieu ; une baisse d'impôts ou une dépense nouvelle en ajoute autant), la croissance réelle (0,5 à 1,6 % par an) et le taux d'emprunt à 10 ans (3,5 à 5,5 %), qui ne se répercute sur la dette qu'à mesure qu'elle est renouvelée (maturité moyenne de 8,5 ans), à partir du taux apparent des administrations publiques (intérêts versés sur dette, Insee, dernière année connue). Inflation : 1,5 % par an. Bande foncée : la moitié centrale des 135 scénarios ; bande claire : 80 % d'entre eux. En gris : la politique actuelle, avec les mêmes incertitudes de croissance et de taux. Les scénarios favorable et défavorable cumulent toutes les hypothèses dans le même sens : ce sont les bords extrêmes, hors de la bande des 80 %.</p>
+      <p class="hint">Chaque trajectoire croise quatre incertitudes : la part des économies annoncées réellement obtenue (avec « notre chiffrage » : du bas au haut de notre fourchette, notre centre à 50 % ; avec les chiffres annoncés : du bas de notre fourchette au chiffre du candidat), le multiplicateur budgétaire (une coupe de 1 point de PIB retire 0,3 à 1 point de croissance l'année où elle a lieu ; une baisse d'impôts ou une dépense nouvelle en ajoute autant), la croissance réelle (0,5 à 1,6 % par an) et le taux d'emprunt à 10 ans (3,5 à 5,5 %), qui ne se répercute sur la dette qu'à mesure qu'elle est renouvelée (maturité moyenne de 8,5 ans), à partir du taux apparent des administrations publiques (intérêts versés sur dette, Insee, dernière année connue). Inflation : 1,5 % par an. Bande foncée : la moitié centrale des 135 scénarios ; bande claire : 80 % d'entre eux. En gris : la politique actuelle, avec les mêmes incertitudes de croissance et de taux. Les scénarios favorable et défavorable cumulent toutes les hypothèses dans le même sens : ce sont les bords extrêmes, hors de la bande des 80 %.</p>
       <ul class="hyp" id="nommes"></ul>
     </section>
 
@@ -74,7 +74,7 @@
     <section class="card">
       <h2>Ce qu'il faut savoir</h2>
       <ul class="hyp">
-        <li>Les chiffres viennent de <a href="https://chiffrage2027.fr/">chiffrage2027.fr</a>, un site indépendant, sans lien avec les candidats ni avec l'État. Son auteur publie sa méthode, ses sources et ses corrections. Aucun organisme public n'a chiffré les programmes ; l'Institut Montaigne annonce un chiffrage pour le premier trimestre 2027.</li>
+        <li>La liste des mesures et les montants annoncés par les candidats sont relevés par <a href="https://chiffrage2027.fr/">chiffrage2027.fr</a>, site indépendant, sans lien avec les candidats ni avec l'État. Ses propres soldes recalculés ne sont pas repris ici : le chiffrage est celui de ce site, à partir de chiffres officiels. Aucun organisme public n'a chiffré les programmes ; l'Institut Montaigne annonce un chiffrage pour le premier trimestre 2027.</li>
         <li>Les programmes changent : plusieurs ne sont pas encore complets. La date du programme lu est indiquée pour chaque candidat.</li>
         <li>La simulation est <b>statique</b> : elle ne tient pas compte de l'effet des mesures sur la croissance, l'emploi ou les taux d'intérêt, que chaque camp juge favorable au sien.</li>
         <li>Ordre d'affichage : celui du jeu de données publié, sans valeur de classement. Cette page ne recommande aucun vote.</li>
@@ -83,7 +83,7 @@
     </section>
   </main>
 
-  <footer>Source : chiffrage2027.fr, Nicolas Langlois d'Estaintot, CC BY 4.0 ; situation de départ : Insee, PLF 2027 et HCFP repris par ce site. Calcul de la trajectoire : ce site.</footer>
+  <footer>Liste des mesures et montants annoncés : chiffrage2027.fr, Nicolas Langlois d'Estaintot, CC BY 4.0 ; chiffrage : ce site (assiettes Insee, DGFiP, DREES, Eurostat, Commission européenne, OCDE) ; situation de départ : Insee, PLF 2027 et HCFP repris par ce site. Calcul de la trajectoire : ce site.</footer>
   <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
   <script src="js/labels.js"></script>
   <script src="js/commun.js"></script>

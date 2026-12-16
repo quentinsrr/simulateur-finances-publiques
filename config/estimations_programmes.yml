@@ -4,8 +4,8 @@
 # objet : solde (tout le programme, en 2032 sauf mention dans horizon) ou mesure.
 # auteur_type : candidat | institut (groupe de réflexion) | expert | suivi_independant | presse
 # verifie : true si le chiffre a été lu sur la page de l'auteur lui-même (pas via une reprise).
-# Les lectures de chiffrage2027.fr (annoncé, stricte, avec fragiles, large) sont ajoutées
-# automatiquement par le pipeline : ne pas les recopier ici.
+# Le total annoncé par chaque candidat est ajouté automatiquement par le pipeline. Les soldes
+# recalculés par chiffrage2027.fr ne sont pas des sources : ne pas les saisir ici.
 releve: "2026-12-16"
 estimations:
   # --- Le Pen

@@ -162,7 +162,6 @@ def chiffrer_programmes(programmes: dict[str, Any], cfg: Config | None = None) -
             continue
         out.append({"id": c["id"], "nom": c["nom"],
                     "annonce": round(annonce_tot, 1),
-                    "chiffrage2027": c.get("solde_verifie"),
                     **{k: round(v, 1) for k, v in tot.items()},
                     "part_rechiffree": round(couvert / total_abs, 3) if total_abs else 0.0,
                     "lignes": lignes, "non_chiffrees": sans_montant})
