@@ -85,6 +85,7 @@
     }
 
     const gNodes = el("g", {}, svg);
+    const etiquettes = [];
     for (const n of N) {
       const h = Math.max(n.y1 - n.y0, 1);
       const r = el("rect", { x: n.x, y: n.y0, width: nodeW, height: h, rx: 2, class: `node ${n.cls ?? ""} ${n.clickable ? "clickable" : ""}` }, gNodes);
@@ -96,6 +97,7 @@
         const name = el("tspan", {}, t); name.textContent = n.label;
         if (h >= 9) { const v = el("tspan", { class: "node-value", dx: 6 }, t); v.textContent = format(n.value); }
         if (h < 9) t.classList.add("tiny");
+        etiquettes.push({ t, v: n.value });
       }
       const survol = (ev) => {
         svg.classList.add("focus");
@@ -114,6 +116,15 @@
           cible.addEventListener("mouseleave", cacher);
         }
       }
+    }
+    // Étiquettes qui se chevauchent : on garde la plus grosse valeur, les autres restent au survol
+    const gardees = [];
+    for (const { t } of etiquettes.sort((a, b) => b.v - a.v)) {
+      if (t.classList.contains("tiny")) continue;
+      let b; try { b = t.getBBox(); } catch { break; } // SVG hors document : pas de mesure possible
+      if (!b.width) continue;
+      if (gardees.some((g) => b.x < g.x + g.width + 4 && g.x < b.x + b.width + 4 && b.y < g.y + g.height && g.y < b.y + b.height)) t.classList.add("tiny");
+      else gardees.push(b);
     }
   }
 
