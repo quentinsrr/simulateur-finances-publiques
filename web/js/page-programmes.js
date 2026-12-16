@@ -26,11 +26,12 @@
     ]);
 
     const def32 = (s) => def0 - s / pt;
-    const solde = (c, l) => (l === "annonce" ? c.solde_annonce?.solde_md : c.solde_verifie) ?? 0;
+    const solde = (c, l) => (l === "annonce" ? c.solde_annonce?.solde_md : l === "fragiles" ? c.solde_avec_fragiles : c.solde_verifie) ?? 0;
+    const LECT = { annonce: "annoncé par le candidat", fragiles: "mesures détaillées, y compris juridiquement fragiles", verifie: "mesures détaillées et juridiquement solides" };
     const objectif = (c) => c.trajectoire.map((t) => `${t.comparateur === "<" ? "sous " : ""}${nf(t.deficit, 1)} % en ${t.annee}`).join(", ") || "–";
     const max = Math.max(...cands.flatMap((c) => [Math.abs(solde(c, "annonce")), Math.abs(solde(c, "verifie"))]), 1);
     const barre = (x, cls) => `<span style="display:inline-block;height:9px;width:${(Math.abs(x) / max) * 90}px;background:var(--${x >= 0 ? cls : "bad"});border-radius:2px;vertical-align:middle;${x < 0 ? "opacity:.8" : ""}"></span>`;
-    $("table").innerHTML = `<thead><tr><th style="text-align:left">Candidat</th><th>Programme lu</th><th>Annoncé (Md€)</th><th>Vérifié (Md€)</th><th>Déficit 2032 annoncé</th><th>Déficit 2032 vérifié</th><th>Objectif déclaré</th></tr></thead><tbody>` +
+    $("table").innerHTML = `<thead><tr><th style="text-align:left">Candidat</th><th>Programme lu</th><th>Annoncé (Md€)</th><th>Détaillé (Md€)</th><th>Déficit 2032 annoncé</th><th>Déficit 2032 détaillé</th><th>Objectif déclaré</th></tr></thead><tbody>` +
       cands.map((c) => { const a = solde(c, "annonce"), v = solde(c, "verifie"); return `<tr><td style="text-align:left"><a href="?programme=${c.id}#titre-sim">${esc(c.nom)}</a> <span class="hint">${esc(c.formation)}</span></td><td class="num">${esc(c.programme_date ?? "")}</td>
         <td class="num">${barre(a, "c1")} ${sg(a)}</td><td class="num">${barre(v, "c2")} ${sg(v)}</td>
         <td class="num">${nf(def32(a), 1)} %</td><td class="num">${nf(def32(v), 1)} %</td><td class="num">${objectif(c)}</td></tr>`; }).join("") + "</tbody>";
@@ -53,7 +54,7 @@
       $("titre-sim").textContent = `Simulation : maintenant ou avec le programme de ${c.nom}`;
       kpis($("kpis-sim"), [
         ["Déficit 2032, politique actuelle", `${nf(def0, 1)} %`, "du PIB, si rien ne change"],
-        [`Déficit 2032, ${c.nom}`, `${nf(def32(s), 1)} %`, `solde ${l === "annonce" ? "annoncé" : "vérifié"} : ${sg(s)} Md€ par an`],
+        [`Déficit 2032, ${c.nom}`, `${nf(def32(s), 1)} %`, `${LECT[l]} : ${sg(s)} Md€ par an`],
         ["Dette 2032, politique actuelle", `${nf(dA.at(-1), 0)} %`, "du PIB"],
         [`Dette 2032, ${c.nom}`, `${nf(dC.at(-1), 0)} %`, `${sg(dC.at(-1) - dA.at(-1), 1)} point${Math.abs(dC.at(-1) - dA.at(-1)) >= 2 ? "s" : ""} par rapport à maintenant`],
       ]);
@@ -62,6 +63,8 @@
         series: [{ nom: "Politique actuelle", cls: "c3", valeurs: dA }, { nom: c.nom, cls: "c1", valeurs: dC }],
       });
       $("hyp-sim").textContent = `Dette publique en % du PIB. Hypothèses de ce site : déficit de ${nf(def0, 1)} % du PIB chaque année à politique inchangée ; effet du programme monté en ligne droite de 2027 à 2032 ; croissance nominale du PIB de ${nf(G * 100, 0)} % par an ; pas d'effet des mesures sur la croissance ni sur les taux. Ordre de grandeur, pas une prévision.`;
+      const p = c.solde_annonce?.postes;
+      $("hyp-sim").textContent += p ? ` Écart entre l'annoncé (${sg(c.solde_annonce.solde_md)} Md€) et la lecture la plus stricte (${sg(c.solde_verifie)} Md€) : ${Object.entries(p).filter(([, x]) => Math.abs(x) >= 0.5).map(([k, x]) => `${k} ${nf(x, 0)} Md€`).join(" ; ")}. Une économie sans levier précis n'est pas fausse pour autant : elle n'est simplement pas encore vérifiable.` : "";
       const parT = {};
       for (const m of c.mesures) (parT[m.theme] ??= []).push(m);
       $("titre-mesures").textContent = `Mesures phares : ${c.nom} (programme lu : ${c.programme_date ?? "date inconnue"})`;

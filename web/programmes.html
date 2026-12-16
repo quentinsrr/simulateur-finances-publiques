@@ -31,14 +31,14 @@
 
     <section class="card">
       <h2>Comparer tous les candidats</h2>
-      <p class="hint">Effet de tout le programme sur le solde public en 2032, en milliards d'euros par an, comparé à 2026. Positif : le déficit baisse. « Annoncé » additionne les chiffres du candidat ; « vérifié » retire les économies non détaillées et les mesures juridiquement fragiles, corrige les chiffres contredits par une source officielle et compte les mesures que le candidat ne chiffre pas.</p>
+      <p class="hint">Effet de tout le programme sur le solde public en 2032, en milliards d'euros par an, comparé à 2026. Positif : le déficit baisse. « Annoncé » : total du candidat. « Détaillé » : lecture stricte de chiffrage2027.fr, qui ne crédite que les mesures au levier précis (une économie annoncée sans mesure ni mécanisme compte zéro), retire les mesures juridiquement fragiles, corrige les chiffres contredits par une source publique et compte ce que le candidat ne chiffre pas. C'est un plancher prudent, pas un verdict : pour les programmes fondés sur de fortes économies encore peu détaillées (Zemmour, Lisnard, Philippe, Le Pen), l'écart entre les deux colonnes est surtout fait d'économies non détaillées.</p>
       <div class="table-wrap"><table id="table"></table></div>
     </section>
 
     <section class="card">
       <h2 id="titre-sim">Simulation : maintenant ou demain</h2>
       <div class="toolbar"><label>Programme <select id="cand"></select></label>
-        <label>Chiffres <select id="lecture"><option value="verifie">vérifiés</option><option value="annonce">annoncés par le candidat</option></select></label></div>
+        <label>Chiffres <select id="lecture"><option value="annonce">annoncés par le candidat</option><option value="fragiles">mesures détaillées, y compris fragiles</option><option value="verifie">mesures détaillées et solides</option></select></label></div>
       <section class="kpis" id="kpis-sim"></section>
       <div class="chart-box" id="dette"></div>
       <p class="hint" id="hyp-sim"></p>

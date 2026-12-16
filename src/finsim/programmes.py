@@ -65,6 +65,7 @@ def assembler(f: dict[str, str]) -> list[dict[str, Any]]:
             "programme_date": c.get("programme_date") or None,
             "resume": c.get("resume_neutre") or None,
             "solde_annonce": g.get("solde_annonce"), "solde_verifie": g.get("solde_2032"),
+            "solde_avec_fragiles": g.get("solde_avec_fragiles"),
             "trajectoire": trajs.get(c["candidat_id"], []),
             "mesures": mesures.get(c["candidat_id"], []),
         })})

@@ -49,7 +49,7 @@
       const ms = c.mesures.filter((m) => themes.includes(m.theme));
       const s = c.solde_annonce?.solde_md, v = c.solde_verifie;
       det.innerHTML = `<p style="margin:.6em 0 .3em"><b>${esc(c.nom)}</b> : ${ms.length ? `${ms.length} mesure${ms.length > 1 ? "s" : ""} sur ce thème` : "aucune mesure phare sur ce thème"}.
-        ${s != null ? `Effet de tout le programme sur le solde public en 2032 : ${s >= 0 ? "+" : ""}${nf(s, 0)} Md€ selon le candidat, ${v >= 0 ? "+" : ""}${nf(v, 0)} Md€ après vérification (positif : le déficit baisse).` : ""}</p>` +
+        ${s != null ? `Effet de tout le programme sur le solde public en 2032 : ${s >= 0 ? "+" : ""}${nf(s, 0)} Md€ selon le candidat, ${v >= 0 ? "+" : ""}${nf(v, 0)} Md€ en ne comptant que les mesures détaillées et solides (positif : le déficit baisse ; une économie sans levier précis compte zéro dans cette lecture).` : ""}</p>` +
         (ms.length ? `<ul class="hyp">${ms.map((m) => `<li>${esc(m.intitule)} : <b>${montant(m)}</b>${m.horizon ? ` <span class="hint">(${esc(m.horizon)})</span>` : ""}${m.origine && m.origine !== "candidat" && m.cout != null ? ` <span class="hint">chiffrage : ${esc(m.origine)}</span>` : ""}${m.sources.map((u, i) => ` <a href="${esc(u)}" rel="noopener" target="_blank" class="hint">[${i + 1}]</a>`).join("")}</li>`).join("")}</ul>` : "") +
         `<p class="hint">Montants annoncés par le candidat, sauf mention. Source : chiffrage2027.fr (site indépendant, non officiel, CC BY 4.0), données au ${esc(d.date)}. <a href="programmes.html?programme=${c.id}">Voir le programme en entier</a>.</p>`;
     }
