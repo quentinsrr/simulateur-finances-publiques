@@ -196,6 +196,10 @@ class TransfertsSource(_Strict):
     depuis: int = Field(2013, ge=1995)
 
 
+class ProgrammesSource(_Strict):
+    index_url: str = "https://chiffrage2027.fr/donnees/index.json"
+
+
 class OperateursSource(_Strict):
     base_url: str = "https://data.economie.gouv.fr/api/explore/v2.1"
     plf: int = Field(ge=2025)  # millésime du jaune ; budgets initiaux de l'année plf - 1
@@ -231,6 +235,7 @@ class Sources(_Strict):
     budget_ue: BudgetUeSource | None = None
     dette_detenteurs: DetteDetenteursSource | None = None
     operateurs: OperateursSource | None = None
+    programmes: ProgrammesSource | None = None
 
 
 class SourcesConfig(_Strict):

@@ -31,6 +31,7 @@ from finsim.insee import exporter_insee, ingerer_insee
 from finsim.log import get_logger, log_event
 from finsim.operateurs import exporter_operateurs, ingerer_operateurs
 from finsim.pensions import exporter_pensions, ingerer_pensions
+from finsim.programmes import exporter_programmes, ingerer_programmes
 from finsim.storage import lake
 from finsim.transferts import exporter_transferts, ingerer_transferts
 from finsim.ue import (
@@ -131,6 +132,11 @@ JEUX: tuple[Jeu, ...] = (
         lambda con, _c: _un("operateurs.json", exporter_operateurs(con)), ("operateurs",),
         "Direction du Budget, jaune « Opérateurs de l'État » (PLF)", "API Opendatasoft",
         "Licence Ouverte 2.0", "annuelle (PLF)", 500, ("operateurs.html",)),
+    Jeu("programmes", ingerer_programmes,
+        lambda con, _c: _un("programmes.json", exporter_programmes(con)), ("programmes",),
+        "chiffrage2027.fr (chiffrage indépendant des programmes présidentiels, non officiel)",
+        "CSV et JSON publiés (empreintes sha256 vérifiées)", "CC BY 4.0", "hebdomadaire", 14,
+        ("programmes.html",)),
     Jeu("budget_ue", ingerer_budget_ue,
         lambda con, _c: _un("budget_ue.json", exporter_budget_ue(con)), ("budget_ue",),
         "Commission européenne, DG Budget (dépenses et recettes de l'UE par État membre)",

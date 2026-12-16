@@ -29,6 +29,7 @@
       { href: "operateurs.html", lib: "Opérateurs de l'État", mots: "agences france travail universités cnrs établissements publics emplois etpt" },
       { href: "dette.html", lib: "Dette et déficits", mots: "maastricht intérêts taux" },
       { href: "dette-simulateur.html", lib: "Simuler la dette", mots: "projection scénario soutenabilité" },
+      { href: "programmes.html", lib: "Programmes 2027 : maintenant ou demain", mots: "présidentielle candidats élection programme chiffrage le pen mélenchon philippe retailleau attal glucksmann zemmour lisnard" },
     ]],
     ["Territoires et Europe", [
       { href: "carte.html", lib: "Carte des collectivités", mots: "départements régions carte" },
@@ -426,6 +427,12 @@
   navigation();
   boutonLien();
   boutonsCsv();
+  // Encart « programmes 2027 » : chargé à part, seulement sur les pages thématiques qui le listent
+  if (!document.querySelector('script[src$="encart-programme.js"]')) {
+    const sc = document.createElement("script");
+    sc.src = (document.querySelector('script[src*="commun.js"]')?.getAttribute("src") ?? "js/commun.js").replace("commun.js", "encart-programme.js");
+    document.body.append(sc);
+  }
   // ?audit : les tests de pages lisent la largeur du document (débordement horizontal sur mobile)
   if (new URLSearchParams(location.search).has("audit")) {
     setTimeout(() => { const d = document.documentElement; d.dataset.largeur = `${d.scrollWidth}/${d.clientWidth}`; }, 3000);

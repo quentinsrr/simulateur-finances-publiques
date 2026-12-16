@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Présidentielle 2027 : ce que changeraient les programmes des candidats pour le déficit et la dette, comparés à la politique actuelle, mesure par mesure">
+  <meta property="og:title" content="Programmes 2027 : maintenant ou demain">
+  <meta property="og:description" content="Déficit, dette et mesures : la politique actuelle face aux programmes 2027">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/programmes.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/programmes.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Programmes 2027 : maintenant ou demain</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Programmes 2027 : maintenant ou demain</h1>
+      <p class="sub">Les finances publiques aujourd'hui, et ce qu'elles deviendraient en 2032 avec le programme de chaque candidat</p>
+    </div>
+    <div class="legend-nature"><span class="badge proj">Projection</span> chiffrage indépendant, non officiel</div>
+  </header>
+
+  <main class="page">
+    <p class="hint" id="avert"></p>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2>Comparer tous les candidats</h2>
+      <p class="hint">Effet de tout le programme sur le solde public en 2032, en milliards d'euros par an, comparé à 2026. Positif : le déficit baisse. « Annoncé » additionne les chiffres du candidat ; « vérifié » retire les économies non détaillées et les mesures juridiquement fragiles, corrige les chiffres contredits par une source officielle et compte les mesures que le candidat ne chiffre pas.</p>
+      <div class="table-wrap"><table id="table"></table></div>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-sim">Simulation : maintenant ou demain</h2>
+      <div class="toolbar"><label>Programme <select id="cand"></select></label>
+        <label>Chiffres <select id="lecture"><option value="verifie">vérifiés</option><option value="annonce">annoncés par le candidat</option></select></label></div>
+      <section class="kpis" id="kpis-sim"></section>
+      <div class="chart-box" id="dette"></div>
+      <p class="hint" id="hyp-sim"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-mesures">Mesures phares</h2>
+      <div id="mesures"></div>
+    </section>
+
+    <section class="card">
+      <h2>Ce qu'il faut savoir</h2>
+      <ul class="hyp">
+        <li>Les chiffres viennent de <a href="https://chiffrage2027.fr/">chiffrage2027.fr</a>, un site indépendant, sans lien avec les candidats ni avec l'État. Son auteur publie sa méthode, ses sources et ses corrections. Aucun organisme public n'a chiffré les programmes ; l'Institut Montaigne annonce un chiffrage pour le premier trimestre 2027.</li>
+        <li>Les programmes changent : plusieurs ne sont pas encore complets. La date du programme lu est indiquée pour chaque candidat.</li>
+        <li>La simulation est <b>statique</b> : elle ne tient pas compte de l'effet des mesures sur la croissance, l'emploi ou les taux d'intérêt, que chaque camp juge favorable au sien.</li>
+        <li>Ordre d'affichage : celui du jeu de données publié, sans valeur de classement. Cette page ne recommande aucun vote.</li>
+        <li>Sur les autres pages du site (impôts, retraites, protection sociale, budget de l'État…), le choix « Politique affichée » en haut montre les mesures de ce thème pour le candidat choisi.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Source : chiffrage2027.fr, Nicolas Langlois d'Estaintot, CC BY 4.0 ; situation de départ : Insee, PLF 2027 et HCFP repris par ce site. Calcul de la trajectoire : ce site.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-programmes.js"></script>
+</body>
+</html>
