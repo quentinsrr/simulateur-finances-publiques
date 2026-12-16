@@ -144,11 +144,11 @@
    * Barres horizontales groupées (une ligne par poste, une barre par série).
    * @param {{libelles:string[], series:{nom:string, cls:string, valeurs:number[]}[]}} opts
    */
-  function barChart(container, { libelles, series, fmt = formatEuros, accent = null, couleurs = null }) {
+  function barChart(container, { libelles, series, fmt = formatEuros, accent = null, couleurs = null, marge = null }) {
     container.querySelector("svg")?.remove();
     const W = container.clientWidth || 520;
     const bar = 9, gap = 2, groupe = series.length * (bar + gap) + 14;
-    const m = { t: 6, r: W < 500 ? 64 : 80, b: 6, l: Math.min(220, Math.round(W * 0.38)) };
+    const m = { t: 6, r: W < 500 ? 64 : 80, b: 6, l: Math.min(marge ?? 220, Math.round(W * (marge ? 0.5 : 0.38))) };
     const H = m.t + m.b + libelles.length * groupe;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "chart" });
     container.prepend(svg);
@@ -163,7 +163,7 @@
       const gy = m.t + i * groupe;
       const t = el("text", { x: m.l - 8, y: gy + groupe / 2, class: "tick cat", "text-anchor": "end" }, svg);
       // coupe le libellé à la largeur de la marge (environ 6 px par caractère à cette taille)
-      const nMax = Math.max(10, Math.min(34, Math.floor((m.l - 10) / 6)));
+      const nMax = Math.max(10, Math.min(marge ? 80 : 34, Math.floor((m.l - 10) / 6)));
       t.textContent = lib.length > nMax ? `${lib.slice(0, nMax - 1)}…` : lib;
       if (lib.length > nMax) el("title", {}, t).textContent = lib;
       if (accent !== null && i === accent) t.setAttribute("font-weight", "700");

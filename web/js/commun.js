@@ -13,6 +13,7 @@
     ["Recettes", [
       { href: "impots.html", lib: "Impôts : qui perçoit ?", mots: "tva csg impôt sur le revenu cotisations prélèvements" },
       { href: "index-impots.html", lib: "Index des impôts et taxes", mots: "taxes redevances niches fiscales copie privée liste" },
+      { href: "niches.html", lib: "Niches fiscales", mots: "dépenses fiscales crédit d impôt réduction exonération taux réduit cir emploi à domicile" },
       { href: "succession.html", lib: "Droits de succession", mots: "héritage succession donation simulateur assurance-vie abattement" },
       { href: "cotisations.html", lib: "Cotisations et superbrut", mots: "salaire brut net urssaf employeur statut" },
       { href: "simplifier.html", lib: "Nombre et poids des prélèvements", mots: "complexité petites taxes niches taxes affectées hors statistiques" },

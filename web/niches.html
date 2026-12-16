@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les 457 niches fiscales du budget de l'État : coût de chacune, par impôt et par politique, évolution, recherche">
+  <meta property="og:title" content="Niches fiscales : ce qu'elles coûtent">
+  <meta property="og:description" content="Les niches fiscales : coût de chacune, par impôt et par politique">
+  <meta name="color-scheme" content="light dark">
+  <title>Niches fiscales : ce qu'elles coûtent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Niches fiscales : ce qu'elles coûtent</h1>
+      <p class="sub">Réductions, crédits, exonérations et taux réduits d'impôt (« dépenses fiscales ») : coût estimé de chacune · <a href="index-impots.html">Index des impôts</a></p>
+    </div>
+    <div class="legend-nature"><span class="badge estim">Estimation officielle</span> PLF, annexe Voies et moyens, tome II</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar"><label>Année <select id="annee"></select></label></div>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2 id="titre-top">Les 20 niches les plus coûteuses</h2>
+      <p class="hint" id="note-top"></p>
+      <div class="chart-box" id="top"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Par impôt concerné</h2>
+        <div class="chart-box" id="par-impot"></div>
+      </section>
+      <section class="card">
+        <h2>Par politique publique (mission du budget)</h2>
+        <div class="chart-box" id="par-mission"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head"><h2 id="titre-liste">Toutes les niches</h2>
+        <label>Rechercher <input id="filtre" type="search" placeholder="ex. emploi à domicile, outre-mer, TVA" aria-label="Rechercher une niche"></label></div>
+      <p class="hint" id="note-liste"></p>
+      <div class="table-wrap" style="max-height: 36rem"><table id="liste"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Ce qu'il faut savoir</h2>
+      <ul class="hyp">
+        <li>Une <b>dépense fiscale</b> est une disposition qui fait payer moins d'impôt que la règle générale à certains contribuables ou pour certaines activités. Son coût est le <b>manque à gagner</b> estimé pour l'État, à comportement inchangé : supprimer une niche ne rapporterait pas forcément ce montant.</li>
+        <li>Les montants s'additionnent mal : deux niches portant sur le même revenu interagissent. Le total est donc un <b>ordre de grandeur</b>, comme le précise le PLF.</li>
+        <li>Une partie des niches <b>n'est pas chiffrée</b> (coût inconnu, ou inférieur à 0,5 M€) : elles comptent dans le nombre, pas dans le total.</li>
+        <li>Les années : la plus ancienne est une estimation d'exécution, les deux suivantes des prévisions du projet de loi de finances.</li>
+        <li>Les allégements de cotisations sociales (réduction générale, heures supplémentaires…) et les niches des impôts locaux décidées par les collectivités ne sont pas ici : ils relèvent d'autres annexes.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Source : projet de loi de finances, annexe « Évaluation des voies et moyens », tome II (dépenses fiscales), via data.economie.gouv.fr.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-niches.js"></script>
+</body>
+</html>
