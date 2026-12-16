@@ -71,7 +71,7 @@ def test_page_sans_erreur(serveur, page):
 def test_graphiques_et_chiffres_presents(serveur):
     dom = _dom(f"{serveur}/index.html")
     assert dom.count('class="kpi kpi-lien"') >= 6
-    assert '<svg' in dom and 'aria-label="Barres' in dom
+    assert dom.count('class="cent-row"') >= 8 and 'Mon salaire brut' in dom
 
 
 @pytest.mark.parametrize("page", PAGES)
