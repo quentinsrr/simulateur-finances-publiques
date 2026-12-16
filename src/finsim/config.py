@@ -161,6 +161,13 @@ class ImpotsSource(_Strict):
     depenses_fiscales_note: str | None = None
 
 
+class CroisementsSource(_Strict):
+    drees_base_url: str
+    drees_isd: str
+    cnaf_base_url: str
+    cnaf_ben_dep: str
+
+
 class Sources(_Strict):
     ofgl: OfglSource
     economie: EconomieSource
@@ -171,6 +178,7 @@ class Sources(_Strict):
     insee: InseeSource | None = None
     carte: CarteSource | None = None
     impots: ImpotsSource | None = None
+    croisements: CroisementsSource | None = None
 
 
 class SourcesConfig(_Strict):

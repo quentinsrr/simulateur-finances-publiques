@@ -158,3 +158,10 @@ sources:
   # Référentiel géographique (communes, EPCI, départements, régions)
   geo:
     base_url: https://geo.api.gouv.fr
+  # Recoupement de la carte des départements : DREES (indicateurs sociaux départementaux, enquête
+  # Aide sociale) et CNAF (foyers et montants RSA versés par département, mensuel).
+  croisements:
+    drees_base_url: https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1
+    drees_isd: 619_indicateurs-financiers
+    cnaf_base_url: https://data.caf.fr/api/explore/v2.1
+    cnaf_ben_dep: s_ben_dep

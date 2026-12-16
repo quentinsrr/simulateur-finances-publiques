@@ -24,6 +24,7 @@ from finsim.apu import exporter_apu, exporter_europe, ingerer_apu, ingerer_europ
 from finsim.carte import exporter_carte, ingerer_carte
 from finsim.complements import exporter_complements, ingerer_complements
 from finsim.config import load_hors_po
+from finsim.croisements import exporter_croisements, ingerer_croisements
 from finsim.impots import exporter_impots, ingerer_impots
 from finsim.insee import exporter_insee, ingerer_insee
 from finsim.log import get_logger, log_event
@@ -95,6 +96,11 @@ JEUX: tuple[Jeu, ...] = (
         "DREES (protection sociale, santé), direction du Budget et DGFiP (budget de l'État)",
         "API Opendatasoft", "Licence Ouverte 2.0", "annuelle ; exécution mensuelle", 60,
         ("protection-sociale.html", "sante.html", "budget-etat.html", "controles.html")),
+    Jeu("croisements", ingerer_croisements,
+        lambda con, _c: _un("croisements.json", exporter_croisements(con)), ("croisements",),
+        "DREES (indicateurs sociaux départementaux) et CNAF (allocataires par département)",
+        "API Opendatasoft", "Licence Ouverte 2.0", "annuelle (DREES) ; mensuelle (CNAF)", 400,
+        ("carte.html",)),
 )
 
 

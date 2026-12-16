@@ -143,6 +143,15 @@ trouvent sur insee.fr (page de la série) ou en listant un flux, par exemple
   et la Guyane sont absentes.
 - Régions : bloc `carte.regions` (`ofgl-base-regions-consolidee`, champs `reg_code` / `reg_name`,
   contours `regions-1000m.geojson`). Mayotte n'a pas de ligne région (collectivité unique).
+- Recoupements (bloc `croisements`, module `finsim.croisements`) :
+  - DREES `619_indicateurs-financiers` (enquête Aide sociale) : `value` est du texte ; codes
+    `6AE` = Alsace (67A), `69M` = métropole (691), `69D` = Rhône hors métropole, `69` = les deux
+    (écarté). Concordance 2024 avec l'OFGL : médiane DREES/OFGL 1,12 (RSA brut), 1,02 (APA), 1,01 (PCH).
+  - CNAF `s_ben_dep` (data.caf.fr) : une ligne par mois et département, `indfoy_rsa`,
+    `indmtt_rsa` (euros du mois) ; certains mois publiés en double (ancien et nouveau nom de
+    région) : dédoublonner sur (département, mois). Montant annuel = somme des 12 mois ;
+    concordance 2024 avec l'OFGL : médiane 0,98. Donne le RSA payé par l'État là où il est
+    recentralisé (93, 66, 09, outre-mer), que l'OFGL affiche à zéro.
 
 ## Effectifs de la fonction publique
 

@@ -9,6 +9,16 @@
   const OPAC = [0.14, 0.32, 0.52, 0.74, 1];
   let prix = null; // indice de prix du PIB (Insee), pour lire une évolution en euros courants
   let dep, carte, choisi = params.get("dep");
+  let croise = null; // recoupements DREES et CNAF (data/croisements.json), facultatif
+  const ECART_FORT = 0.3; // écart OFGL / DREES au-delà duquel la ligne est signalée
+
+  // RSA versé par les CAF (CNAF) : ce que l'État paie à la place du département recentralisé
+  function rsaCnaf(c, a) {
+    const m = croise?.valeurs.cnaf_rsa_montant?.[a]?.[c], f = croise?.valeurs.cnaf_rsa_foyers?.[a]?.[c];
+    return m == null ? "" : `${nf(m / 1e6, 0)} M€ de RSA versés par les CAF en ${a}${f ? ` à ${nf(f, 0)} foyers` : ""} (CNAF)`;
+  }
+  // Indicateur DREES comparable au poste OFGL affiché, pour l'année affichée
+  const drees = (ag, a) => niveau === "departements" ? croise?.valeurs[croise.correspondances[ag]]?.[a] ?? null : null;
 
   // Montant résiduel : la collectivité n'exerce plus (ou pas) la compétence. Cas du RSA, versé par
   // l'État en Seine-Saint-Denis (depuis 2022), dans les Pyrénées-Orientales, l'Ariège et en outre-mer
@@ -51,7 +61,8 @@
       evol
         ? (() => { const t0 = codes.reduce((t, c) => t + (base[c]?.[1] ?? 0), 0); return [`Total des ${NIVEAUX[niveau].lib}`, eur((tot / t0 - 1) * 100), `de ${nf(t0 / 1e9, 1)} à ${nf(tot / 1e9, 1)} Md€ (euros courants)`]; })()
         : ["Total", `${nf(tot / 1e9, 1)} Md€`, pop ? `soit ${nf(tot / pop, 0)} € par habitant en moyenne` : ""],
-    ].concat(choisi && v[choisi] ? [[dep.noms[choisi], eur(v[choisi][0]) + (evol ? "" : " /hab"), `rang ${tri.length - tri.indexOf(v[choisi][0])} sur ${tri.length} · ${nf(v[choisi][1] / 1e6, 0)} M€`]] : [])
+    ].concat(choisi && !v[choisi] && exclus.has(choisi) && /RSA/.test(ag) && rsaCnaf(choisi, a) ? [[dep.noms[choisi], `${nf(croise.valeurs.cnaf_rsa_montant[a][choisi] / 1e6, 0)} M€`, `versés par l'État via les CAF (CNAF), hors classement`]] : [])
+      .concat(choisi && v[choisi] ? [[dep.noms[choisi], eur(v[choisi][0]) + (evol ? "" : " /hab"), `rang ${tri.length - tri.indexOf(v[choisi][0])} sur ${tri.length} · ${nf(v[choisi][1] / 1e6, 0)} M€`]] : [])
       .map(([t, x, n]) => `<div class="kpi"><div class="kpi-t">${t} · ${a}</div><div class="kpi-v">${x}</div><div class="kpi-n">${n}</div></div>`).join("");
 
     $("titre-carte").textContent = evol ? `${ag} : évolution par habitant de ${a0} à ${a}` : `${ag}, ${a}, en euros par habitant`;
@@ -82,8 +93,25 @@
     $("exclus").hidden = !ecartes.length;
     $("exclus").textContent = ecartes.length ? `Hachurés et hors classement : ${ecartes.map((c) => `${dep.noms[c]} (${c})`).join(", ")}, ${motifExclusion(ag)}. Leur montant est nul ou résiduel (moins de 5 % de la médiane par habitant) : le compter fausserait médiane, classement et comparaison.` : "";
     $("titre-table").textContent = `Classement, ${a}`;
-    $("table").innerHTML = `<thead><tr><th>Rang</th><th>${niveau === "regions" ? "Région" : "Département"}</th><th>${evol ? `Évolution depuis ${a0}` : "€ / hab"}</th><th>Montant (M€)</th></tr></thead><tbody>` +
-      codes.sort((x, y) => v[y][0] - v[x][0]).map((c, i) => `<tr${c === choisi ? ' class="accent"' : ""}><td>${i + 1}</td><th scope="row">${dep.noms[c]} (${c})</th><td>${evol ? eur(v[c][0]) : nf(v[c][0], 0)}</td><td>${nf(v[c][1] / 1e6, 0)}</td></tr>`).join("") + "</tbody>";
+    const dr = evol ? null : drees(ag, a);
+    const celluleDrees = (c) => {
+      if (!dr) return "";
+      const y = dr[c];
+      if (y == null) return "<td>—</td>";
+      const ecart = v[c][0] ? y / v[c][0] - 1 : null;
+      const fort = ecart != null && Math.abs(ecart) > ECART_FORT;
+      return `<td${fort ? ` class="ecart" title="Écart de ${nf(ecart * 100, 0)} % avec l'OFGL"` : ""}>${nf(y, 0)}${fort ? " ⚠" : ""}</td>`;
+    };
+    const horsClassement = ecartes.map((c) => {
+      const info = /RSA/.test(ag) ? rsaCnaf(c, a) : "";
+      return `<tr class="hors"><td>—</td><th scope="row">${dep.noms[c]} (${c})</th><td colspan="${dr ? 3 : 2}">${motifExclusion(ag)}${info ? ` : ${info}` : ""}</td></tr>`;
+    }).join("");
+    $("table").innerHTML = `<thead><tr><th>Rang</th><th>${niveau === "regions" ? "Région" : "Département"}</th><th>${evol ? `Évolution depuis ${a0}` : "€ / hab"}</th><th>Montant (M€)</th>${dr ? `<th title="${croise.indicateurs[croise.correspondances[ag]].lib}, DREES">DREES € / hab</th>` : ""}</tr></thead><tbody>` +
+      codes.sort((x, y) => v[y][0] - v[x][0]).map((c, i) => `<tr${c === choisi ? ' class="accent"' : ""}><td>${i + 1}</td><th scope="row">${dep.noms[c]} (${c})</th><td>${evol ? eur(v[c][0]) : nf(v[c][0], 0)}</td><td>${nf(v[c][1] / 1e6, 0)}</td>${celluleDrees(c)}</tr>`).join("") + horsClassement + "</tbody>";
+    $("note-croise").hidden = !dr && !(/RSA/.test(ag) && ecartes.length);
+    $("note-croise").textContent = dr
+      ? `Recoupement : la colonne DREES reprend l'enquête Aide sociale (${croise.indicateurs[croise.correspondances[ag]].lib}), indépendante des comptes OFGL. Les deux sources concordent d'habitude à quelques pour cent près (dépenses brutes un peu plus larges pour le RSA) ; ⚠ signale un écart de plus de ${ECART_FORT * 100} %.`
+      : /RSA/.test(ag) ? "Montants versés par l'État : CNAF, allocataires par prestation et par département (data.caf.fr), somme des 12 mois de l'année." : "";
     params.set("agregat", ag); params.set("annee", a); params.set("mode", $("mode").value);
     if (choisi) params.set("dep", choisi); else params.delete("dep");
     history.replaceState(null, "", `?${params}`);
@@ -116,8 +144,9 @@
   }
 
   Promise.all([getJSON("data/departements.json"), getJSON("data/carte_departements.json"), getJSON("data/macro.json").catch(() => null),
-    getJSON("data/regions.json").catch(() => null), getJSON("data/carte_regions.json").catch(() => null)]).then(([d, c, m, r, cr]) => {
+    getJSON("data/regions.json").catch(() => null), getJSON("data/carte_regions.json").catch(() => null), getJSON("data/croisements.json").catch(() => null)]).then(([d, c, m, r, cr, x]) => {
     prix = m?.prix_pib ?? null;
+    croise = x;
     jeux = { departements: { dep: d, carte: c } };
     if (r && cr) jeux.regions = { dep: r, carte: cr };
     else { $("niveau").closest("label").hidden = true; niveau = "departements"; }
