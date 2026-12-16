@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from finsim.apu import exporter_apu, exporter_europe, ingerer_apu, ingerer_europe
+from finsim.baremes import exporter_baremes, ingerer_baremes
 from finsim.carte import exporter_carte, ingerer_carte
 from finsim.collectivites import exporter_collectivites, ingerer_collectivites
 from finsim.complements import exporter_complements, ingerer_complements
@@ -160,6 +161,10 @@ JEUX: tuple[Jeu, ...] = (
         ("faits_publics",),
         "DGFiP (balance des comptes de l'État) ; rapports annuels de performance",
         "API Opendatasoft", "Licence Ouverte 2.0", "annuelle", 400, ("execution.html",)),
+    Jeu("baremes", ingerer_baremes, lambda con, _c: exporter_baremes(con), ("faits_publics",),
+        "OpenFisca France (paramètres législatifs, d'après les barèmes IPP)", "YAML sur GitHub",
+        "AGPL-3.0 (paramètres : textes de loi)", "à chaque loi de finances", 120,
+        ("baremes.html",)),
     Jeu("webstat", ingerer_webstat, lambda con, _c: exporter_webstat(con), ("faits_publics",),
         "Banque de France (Webstat), si BDF_API_KEY", "API Opendatasoft (clé)",
         "Licence Ouverte 2.0", "quotidienne", 7, ("dette.html",)),

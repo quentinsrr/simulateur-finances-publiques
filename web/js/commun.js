@@ -14,6 +14,7 @@
       { href: "impots.html", lib: "Impôts : qui perçoit ?", mots: "tva csg impôt sur le revenu cotisations prélèvements" },
       { href: "index-impots.html", lib: "Index des impôts et taxes", mots: "taxes redevances niches fiscales copie privée liste" },
       { href: "fraude.html", lib: "Fraude sociale et fiscale", mots: "fraude sociale fiscale travail dissimulé rsa contrôle fiscal tva recouvrement" },
+      { href: "baremes.html", lib: "Barèmes d'hier et d'aujourd'hui", mots: "barème impôt sur le revenu historique 1945 tranches taux marginal tva impôt sur les sociétés" },
       { href: "niches.html", lib: "Niches fiscales", mots: "dépenses fiscales crédit d impôt réduction exonération taux réduit cir emploi à domicile" },
       { href: "succession.html", lib: "Droits de succession", mots: "héritage succession donation simulateur assurance-vie abattement" },
       { href: "cotisations.html", lib: "Cotisations et superbrut", mots: "salaire brut net urssaf employeur statut" },

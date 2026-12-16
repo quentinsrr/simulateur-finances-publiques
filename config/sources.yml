@@ -210,6 +210,13 @@ sources:
   # Impôt sur le revenu par commune (DGFiP, IRCOM, zips annuels sur data.gouv.fr)
   ircom:
     ecart_annees: 3
+  # Barèmes historiques (paramètres d'OpenFisca France, issus des barèmes IPP)
+  baremes:
+    taux:
+      tva_normal: ["TVA, taux normal", taxation_indirecte/tva/taux_normal.yaml]
+      tva_intermediaire: ["TVA, taux intermédiaire", taxation_indirecte/tva/taux_intermediaire.yaml]
+      tva_reduit: ["TVA, taux réduit", taxation_indirecte/tva/taux_reduit.yaml]
+      is_normal: ["Impôt sur les sociétés, taux normal", taxation_societes/impot_societe/taux_normal.yaml]
   # Banque de France (Webstat) : seulement si BDF_API_KEY est défini (clé gratuite, compte Webstat)
   webstat:
     series:

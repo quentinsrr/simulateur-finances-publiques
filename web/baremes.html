@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Barèmes de l'impôt sur le revenu depuis 1945, taux de TVA et d'impôt sur les sociétés : ce qu'aurait payé le même revenu à chaque époque">
+  <meta property="og:title" content="Barèmes d'hier et d'aujourd'hui">
+  <meta property="og:description" content="L'impôt sur le revenu depuis 1945 : ce qu'aurait payé le même revenu">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/baremes.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/baremes.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Barèmes d'hier et d'aujourd'hui</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Barèmes d'hier et d'aujourd'hui</h1>
+      <p class="sub">L'impôt sur le revenu depuis 1945, la TVA et l'impôt sur les sociétés : ce qu'aurait payé le même revenu à chaque époque</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> Lois de finances (barèmes IPP)</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2>Le même revenu, imposé selon le barème de chaque année</h2>
+      <div class="toolbar">
+        <label>Revenu imposable par part, en euros de <span id="an-ref"></span> <input id="revenu" type="number" min="0" step="1000" value="30000" style="width:8em"></label>
+      </div>
+      <div id="graphe-moyen" class="chart"></div>
+      <p class="hint">Taux moyen d'impôt (impôt ÷ revenu) d'un revenu fixe en pouvoir d'achat : on le ramène aux prix de chaque année (déflateur du PIB, Insee), puis on applique le barème de l'année. Barème seul, par part de quotient familial : sans décote, plafonnement du quotient, abattements ni réductions d'impôt, qui ont beaucoup varié. Avant 1959, la surtaxe progressive s'ajoutait à d'autres impôts sur le revenu. La chute de 2006 est en bonne partie comptable : l'abattement de 20 % sur les salaires, appliqué avant le barème jusque-là, est intégré au barème cette année-là ; avant 2006, la courbe surestime donc l'impôt d'un salarié d'environ un cinquième.</p>
+    </section>
+
+    <section class="card">
+      <h2>Taux marginal supérieur, TVA et impôt sur les sociétés</h2>
+      <div id="graphe-taux" class="chart"></div>
+      <p class="hint">Taux légaux en vigueur au 31 décembre. Le taux marginal supérieur de l'impôt sur le revenu ne compte pas la contribution exceptionnelle sur les hauts revenus (3 à 4 % depuis 2012) ni les prélèvements sociaux.</p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-bareme">Barème</h2>
+      <div class="toolbar"><label>Revenus de l'année <select id="annee"></select></label></div>
+      <div class="table-wrap"><table id="bareme"></table></div>
+      <p class="hint" id="note-bareme"></p>
+    </section>
+  </main>
+
+  <footer>Sources : paramètres législatifs d'OpenFisca France (github.com/openfisca/openfisca-france), repris des barèmes de l'Institut des politiques publiques (IPP) ; T. Piketty, <i>Les hauts revenus en France au XXe siècle</i> (2001) pour les barèmes anciens ; Insee, déflateur du PIB.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/baremes-calc.js"></script>
+  <script src="js/page-baremes.js"></script>
+</body>
+</html>

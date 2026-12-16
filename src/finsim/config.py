@@ -257,6 +257,13 @@ class IrcomSource(_Strict):
     ecart_annees: int = 3
 
 
+class BaremesSource(_Strict):
+    base_url: str = ("https://raw.githubusercontent.com/openfisca/openfisca-france/master/"
+                     "openfisca_france/parameters")
+    ir: str = "impot_revenu/bareme_ir_depuis_1945/bareme.yaml"
+    taux: dict[str, tuple[str, str]] = {}  # code -> (libellé, chemin du YAML)
+
+
 class WebstatSerie(_Strict):
     serie: str
     libelle: str
@@ -313,6 +320,7 @@ class Sources(_Strict):
     execution: ExecutionSource | None = None
     webstat: WebstatSource | None = None
     ircom: IrcomSource | None = None
+    baremes: BaremesSource | None = None
 
 
 class SourcesConfig(_Strict):
