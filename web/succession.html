@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculez les droits de succession de chaque héritier : abattements, barème, donations passées, assurance-vie">
+  <meta property="og:title" content="Droits de succession : simulateur">
+  <meta property="og:description" content="Calculez les droits de succession de chaque héritier : abattements, barème, donations passées, assurance-vie">
+  <meta name="color-scheme" content="light dark">
+  <title>Droits de succession : simulateur</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Droits de succession : simulateur</h1>
+      <p class="sub">Ce que chaque héritier paie, selon son lien avec le défunt, au barème en vigueur · <a href="index-impots.html?q=mutation">Dans l'index des impôts</a></p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Barème officiel</span> CGI art. 777 et 779</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2>Le patrimoine</h2>
+      <div class="toolbar">
+        <label>Patrimoine total du défunt (€) <input id="patrimoine" type="number" min="0" step="1000" value="400000"></label>
+        <label>dont résidence principale (€) <input id="residence" type="number" min="0" step="1000" value="250000"></label>
+        <label class="case"><input id="rp" type="checkbox" checked> occupée par le conjoint ou un enfant (abattement de 20 %)</label>
+        <label>Dettes déductibles (€) <input id="dettes" type="number" min="0" step="1000" value="0"></label>
+      </div>
+      <p class="hint">Patrimoine propre du défunt : pour un couple marié en communauté, seule sa moitié des biens communs. L'assurance-vie est hors succession : elle se saisit par bénéficiaire ci-dessous.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Les héritiers</h2>
+        <span class="toolbar">
+          <button type="button" data-preset="enfants">Deux enfants</button>
+          <button type="button" data-preset="conjoint">Conjoint et deux enfants</button>
+          <button type="button" data-preset="fratrie">Frère et neveu</button>
+          <button type="button" id="ajouter">Ajouter un héritier</button>
+        </span>
+      </div>
+      <div class="table-wrap"><table id="heritiers"></table></div>
+      <p class="hint" id="total-parts" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>Résultat</h2>
+      <div class="table-wrap"><table id="resultat"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Ce que paie un enfant unique selon ce qu'il reçoit</h2>
+      <div class="table-wrap"><table id="echelle"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Comment c'est calculé</h2>
+      <ul class="hyp">
+        <li><b>Actif net</b> : patrimoine moins dettes et forfait de frais funéraires de 1 500 € ; la résidence principale compte pour 80 % si le conjoint ou un enfant l'occupe.</li>
+        <li><b>Abattement</b> par héritier : 100 000 € pour un enfant ou un parent, 15 932 € pour un frère ou une sœur, 7 967 € pour un neveu ou une nièce, 1 594 € sinon ; 159 325 € de plus pour une personne handicapée. Le conjoint marié et le partenaire de PACS sont exonérés.</li>
+        <li><b>Barème</b> en ligne directe de 5 % à 45 % ; frères et sœurs 35 % puis 45 % au-delà de 24 430 € ; 55 % jusqu'au 4e degré ; 60 % au-delà et entre personnes sans lien.</li>
+        <li><b>Donations</b> reçues du défunt depuis moins de 15 ans : elles ont déjà consommé l'abattement, puis les premières tranches du barème.</li>
+        <li><b>Assurance-vie</b> (primes versées avant 70 ans) : 152 500 € exonérés par bénéficiaire, puis 20 % jusqu'à 700 000 € et 31,25 % au-delà. Primes versées après 70 ans, exonérations particulières (frère ou sœur vivant avec le défunt, dons familiaux de sommes d'argent, démembrement…) : non simulées.</li>
+        <li>Le partage est celui que vous saisissez : la loi réserve une part aux enfants (réserve héréditaire) et fixe les droits du conjoint ; un notaire établit le partage réel.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Sources : Code général des impôts, art. 775, 777, 779, 784, 990 I ; impots.gouv.fr, « Calcul et paiement des droits » ; Insee, tableau 3.217 pour les recettes.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/succession.js"></script>
+  <script src="js/page-succession.js"></script>
+</body>
+</html>
