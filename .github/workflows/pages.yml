@@ -21,14 +21,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     # La mise à jour des données peut finir en échec partiel après avoir commité ce qui a réussi :
     # on redéploie aussi dans ce cas (seule une annulation ne redéploie pas).
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,5 +41,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: web
+
+  # Job séparé (modèle officiel) : l'archive est enregistrée quand il démarre. Dans le même job,
+  # deploy-pages échouait par moments avec « No artifacts named github-pages were found ».
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
+    steps:
       - id: deployment
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # Seconde tentative après une pause si l'API des artefacts n'a pas encore répondu
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - id: deployment2
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
