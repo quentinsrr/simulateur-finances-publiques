@@ -87,8 +87,12 @@
       });
     }
 
+    // Sous-postes à zéro : l'Insee ne les ventile pas (la dépense est comptée dans un autre sous-poste)
+    const lignes = subsDe().map((s) => [s, h.dep("S13", s, a)]).sort((x, y) => y[1] - x[1]);
+    const nuls = lignes.filter(([, v]) => !(v > 0)).map(([s]) => COFOG[s]);
+    $("table-note").textContent = nuls.length ? `Non ventilés par l'Insee (montant compté dans les autres sous-postes) : ${nuls.join(", ")}.` : "";
     $("table").innerHTML = `<thead><tr><th>Sous-poste</th><th>${a}</th><th>Part</th><th>% PIB</th><th>Depuis ${debut}</th></tr></thead><tbody>` +
-      subsDe().map((s) => [s, h.dep("S13", s, a)]).sort((x, y) => y[1] - x[1]).map(([s, v]) => {
+      lignes.filter(([, v]) => v > 0).map(([s, v]) => {
         const d = pib(v, a) - pib(h.dep("S13", s, debut), debut);
         return `<tr><th scope="row" title="${apu.libelles[s] ?? ""}">${COFOG[s]}</th><td>${fmt(v)}</td><td>${nf((v / total) * 100, 1)} %</td>` +
           `<td>${nf(pib(v, a), 2)} %</td><td>${d >= 0 ? "+" : ""}${nf(d, 2)} pt</td></tr>`;
