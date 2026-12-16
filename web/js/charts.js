@@ -58,7 +58,7 @@
    * @param {HTMLElement} container
    * @param {{annees:number[], nReel:number, series:{nom:string, cls:string, valeurs:(number|null)[]}[], zero?:boolean}} opts
    */
-  function lineChart(container, { annees, nReel, series, zero = true, fmt = formatEuros, height = 240, refs = [] }) {
+  function lineChart(container, { annees, nReel = annees.length, series, zero = true, fmt = formatEuros, height = 240, refs = [] }) {
     container.querySelector("svg")?.remove();
     const W = container.clientWidth || 520, H = height;
     const m = { t: 14, r: 16, b: 28, l: 72 };

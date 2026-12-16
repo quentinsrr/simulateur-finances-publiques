@@ -179,3 +179,9 @@ sources:
     melodi_url: https://api.insee.fr/melodi
     salaires_series: DS_DERA_PUBLIC_SERIES_LONGUES
     salaires_metiers: DS_DERA_PUBLIC_ANNUEL
+  # Argent envoyé à l'étranger et reçu : envois de fonds des travailleurs et rémunération des
+  # frontaliers (Eurostat bop_rem6, par pays) ; aide publique au développement (OCDE, CAD).
+  transferts:
+    dataset_bop: bop_rem6
+    ocde_apd_url: https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,/FRA......
+    depuis: 2013

@@ -181,6 +181,12 @@ class FonctionPubliqueSource(_Strict):
     salaires_metiers: str
 
 
+class TransfertsSource(_Strict):
+    dataset_bop: str = "bop_rem6"
+    ocde_apd_url: str
+    depuis: int = Field(2013, ge=1995)
+
+
 class Sources(_Strict):
     ofgl: OfglSource
     economie: EconomieSource
@@ -194,6 +200,7 @@ class Sources(_Strict):
     croisements: CroisementsSource | None = None
     pensions: PensionsSource | None = None
     fonction_publique: FonctionPubliqueSource | None = None
+    transferts: TransfertsSource | None = None
 
 
 class SourcesConfig(_Strict):

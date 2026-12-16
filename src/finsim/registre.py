@@ -31,6 +31,7 @@ from finsim.insee import exporter_insee, ingerer_insee
 from finsim.log import get_logger, log_event
 from finsim.pensions import exporter_pensions, ingerer_pensions
 from finsim.storage import lake
+from finsim.transferts import exporter_transferts, ingerer_transferts
 
 if TYPE_CHECKING:
     import duckdb
@@ -114,6 +115,11 @@ JEUX: tuple[Jeu, ...] = (
         "Insee (SIASP : effectifs et salaires de la fonction publique ; indice de traitement)",
         "API SDMX (BDM) et fichiers Melodi", "Licence Ouverte 2.0", "annuelle ; indice trimestriel",
         500, ("fonctionnaires.html",)),
+    Jeu("transferts", ingerer_transferts,
+        lambda con, _c: _un("transferts.json", exporter_transferts(con)), ("transferts",),
+        "Eurostat (balance des paiements, Banque de France) et OCDE (CAD, aide au développement)",
+        "API JSON-stat (Eurostat) et SDMX (OCDE)", "réutilisation libre (Eurostat, OCDE)",
+        "annuelle", 500, ("etranger.html",)),
 )
 
 

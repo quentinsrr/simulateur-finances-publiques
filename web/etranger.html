@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Envois de fonds des ménages vers l'étranger (Western Union, virements…), par pays, aide publique au développement et salaires des frontaliers : les montants officiels">
+  <meta property="og:title" content="Argent envoyé à l'étranger">
+  <meta property="og:description" content="Envois de fonds des ménages vers l'étranger, par pays, aide publique au développement et salaires des frontaliers : les montants officiels">
+  <meta name="color-scheme" content="light dark">
+  <title>Argent envoyé à l'étranger</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Argent envoyé à l'étranger, et reçu</h1>
+      <p class="sub">Envois de fonds des ménages (Western Union, virements, mandats…), aide publique au développement, salaires des frontaliers</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> Banque de France via Eurostat, OCDE</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar"><label>Année <select id="annee"></select></label></div>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2>Évolution, en milliards d'euros</h2>
+      <p class="hint">Envois de fonds : argent privé des ménages. Aide publique au développement : argent public (mesurée en équivalent-don depuis 2018).</p>
+      <div class="chart-box" id="evol"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-pays">Envois de fonds depuis la France, par pays de destination</h2>
+      <p class="hint" id="note-pays"></p>
+      <div class="chart-box" id="pays"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-regions">Par région du monde</h2>
+        <div class="table-wrap"><table id="regions"></table></div>
+      </section>
+      <section class="card">
+        <h2 id="titre-apd">Aide publique au développement</h2>
+        <div class="chart-box" id="apd"></div>
+        <p class="hint">Les lignes « dont » sont comprises dans l'aide bilatérale (réfugiés, étudiants) ou multilatérale (institutions de l'UE).</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Ce qu'il faut savoir</h2>
+      <ul class="hyp">
+        <li><b>Envois de fonds des travailleurs</b> : transferts courants des ménages résidant en France vers des ménages à l'étranger, quel que soit le canal (sociétés de transfert comme Western Union ou MoneyGram, banques, mandats). C'est de l'argent privé, déjà gagné et imposé en France : ce n'est pas une dépense publique.</li>
+        <li>Ce sont des <b>estimations</b> de la balance des paiements (Banque de France). L'argent transporté en espèces hors des circuits déclarés échappe en partie à la mesure.</li>
+        <li><b>Pays non détaillés</b> : la Banque de France ne publie pas tous les pays (secret statistique ou fiabilité) ; leurs montants restent dans les totaux régionaux. L'écart entre la région et la somme de ses pays publiés est indiqué dans le tableau.</li>
+        <li><b>Salaires des frontaliers</b> : rémunérations versées par des employeurs étrangers (Suisse, Luxembourg, Allemagne…) à des résidents de France, et inversement.</li>
+        <li><b>Aide publique au développement (APD)</b> : dons et prêts aidés de l'État et de l'AFD aux pays en développement, contributions aux organisations multilatérales ; elle compte aussi, selon les règles de l'OCDE, une part de l'accueil des réfugiés et des frais des étudiants étrangers en France.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Sources : Eurostat, bop_rem6 (balance des paiements de la France, Banque de France), millions d'euros ; OCDE, statistiques du Comité d'aide au développement (DAC1), équivalent-don en euros courants.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-etranger.js"></script>
+</body>
+</html>
