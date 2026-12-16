@@ -32,12 +32,24 @@
   }
 
   function tooltip(container) {
-    let tip = container.querySelector(".tip");
+    let tip = container.__tip;
     if (!tip) {
       tip = document.createElement("div");
       tip.className = "tip";
       tip.hidden = true;
-      container.appendChild(tip);
+      // Infobulle au premier plan, hors du cadre du graphique : elle peut déborder sans créer
+      // de barre de défilement (qui faisait sauter le graphique sous le curseur)
+      tip.classList.add("tip-flottante");
+      document.body.appendChild(tip);
+      container.__tip = tip;
+      // Placement final (après celui des gestionnaires des marques, qui écoutent avant en bulle)
+      container.addEventListener("mousemove", (ev) => {
+        if (tip.hidden) return;
+        const x = ev.clientX + 14, y = ev.clientY + 14;
+        tip.style.left = `${Math.max(4, Math.min(x, innerWidth - tip.offsetWidth - 4))}px`;
+        tip.style.top = `${y + tip.offsetHeight > innerHeight - 4 ? ev.clientY - tip.offsetHeight - 10 : y}px`;
+      });
+      container.addEventListener("mouseleave", () => { tip.hidden = true; });
     }
     return tip;
   }
