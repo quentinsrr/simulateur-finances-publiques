@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fraude sociale et fiscale : estimations officielles, montants détectés et recouvrés, sources">
+  <meta property="og:title" content="Fraude sociale et fiscale : ce qu'on en sait">
+  <meta property="og:description" content="Fraude sociale et fiscale : estimé, détecté, recouvré">
+  <meta name="color-scheme" content="light dark">
+  <title>Fraude sociale et fiscale : ce qu'on en sait</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Fraude sociale et fiscale : ce qu'on en sait</h1>
+      <p class="sub">Ce qui est estimé, ce qui est détecté, ce qui est réellement recouvré, d'après les publications officielles</p>
+    </div>
+    <div class="legend-nature"><span class="badge estim">Estimations officielles</span> HCFiPS, DGFiP, Commission européenne</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2>De l'estimation au recouvrement</h2>
+      <p class="hint">Chaque barre est un ordre de grandeur publié par l'organisme indiqué. Les périmètres diffèrent : les barres d'un même groupe (social, fiscal) ne se soustraient pas exactement. Côté fiscal, le montant notifié dépasse l'écart de TVA car il couvre tous les impôts et plusieurs années de contrôle.</p>
+      <div class="chart-box" id="entonnoir"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Fraude sociale estimée, par nature (2023)</h2>
+        <div class="chart-box" id="sociale"></div>
+        <p class="hint">Haut Conseil du financement de la protection sociale (HCFiPS), rapport de septembre 2024. Une note de janvier 2026 porte l'estimation à 14 Md€ pour 2024, dont 7,3 Md€ de cotisations.</p>
+      </section>
+      <section class="card">
+        <h2>Contrôle fiscal : droits et pénalités notifiés (2024)</h2>
+        <div class="chart-box" id="fiscal"></div>
+        <p class="hint">DGFiP, bilan 2024 : 16,7 Md€ notifiés, dont les impôts principaux ci-dessus. Notifié ne veut pas dire encaissé : 11,4 Md€ l'ont été en 2024 (sur des contrôles de cette année et des précédentes).</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Ce qu'il faut savoir</h2>
+      <ul class="hyp">
+        <li><b>Fraude sociale</b> : le HCFiPS rassemble les évaluations des caisses (Urssaf, CAF, Assurance maladie, retraite) : environ <b>13 Md€</b> en 2023, dont 7,25 Md€ de cotisations non payées (surtout le travail dissimulé) et 5,7 Md€ de prestations indûment perçues (CAF 3,9 Md€ : RSA 1,5, prime d'activité 1,05, aides au logement 0,74 ; Assurance maladie 1,7 Md€ ; retraite 0,04 Md€). Les fraudes des hôpitaux (tarification à l'activité) et des indépendants ne sont pas évaluées.</li>
+        <li><b>Fraude fiscale</b> : <b>il n'existe pas d'estimation officielle de son montant total</b>. Seul l'écart de TVA est mesuré : environ 6 % de la TVA due, soit près de <b>12 Md€</b> en 2023 (estimation de l'administration fiscale reprise par la Commission européenne). Les chiffres de 60 à 100 Md€ qui circulent viennent d'estimations non officielles, aux méthodes discutées.</li>
+        <li><b>Détecté n'est pas recouvré</b> : côté social, environ 2,1 Md€ de fraudes ont été constatées ou évitées en 2023, et 0,68 Md€ effectivement recouvrés en 2024. Côté fiscal, 16,7 Md€ notifiés et 11,4 Md€ encaissés en 2024.</li>
+        <li>Fraude, erreur, optimisation : la fraude suppose une intention. Les erreurs de bonne foi (indus de prestations, erreurs de déclaration) et l'optimisation fiscale légale ne sont pas comptées ici.</li>
+      </ul>
+      <p class="hint" id="sources-fraude"></p>
+    </section>
+  </main>
+
+  <footer>Sources : HCFiPS (rapport sur la fraude sociale, septembre 2024 ; note de janvier 2026) ; DGFiP, bilan du contrôle fiscal 2024 ; Commission européenne, document de travail sur les écarts fiscaux (2026). Chiffres saisis à la main depuis ces publications : à mettre à jour à chaque nouveau rapport.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-fraude.js"></script>
+</body>
+</html>
