@@ -430,3 +430,4 @@ ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tab
 .tip.tip-flottante { position: fixed; z-index: 50; }
 tr.famille th, tr.famille td { font-weight: 600; background: var(--surface-0); }
 .retrait { padding-left: 1rem; display: inline-block; font-weight: 400; }
+input[readonly] { background: var(--surface-0); color: var(--text-secondary); }

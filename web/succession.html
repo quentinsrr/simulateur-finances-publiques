@@ -40,9 +40,11 @@
           <button type="button" data-preset="conjoint">Conjoint et deux enfants</button>
           <button type="button" data-preset="fratrie">Frère et neveu</button>
           <button type="button" id="ajouter">Ajouter un héritier</button>
+          <label class="case"><input id="legal" type="checkbox" checked> Parts selon la loi (pas de testament)</label>
         </span>
       </div>
       <div class="table-wrap"><table id="heritiers"></table></div>
+      <p class="hint">Case cochée : parts calculées selon le Code civil (conjoint 1/4 et enfants 3/4 à parts égales ; sans conjoint ni enfant, frères, sœurs et neveux, puis les autres parents ; une personne sans lien de parenté n'hérite que par testament). Décochez pour saisir les parts d'un testament ou un autre choix du conjoint (usufruit).</p>
       <p class="hint" id="total-parts" aria-live="polite"></p>
     </section>
 
