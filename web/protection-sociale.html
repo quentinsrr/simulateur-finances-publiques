@@ -53,12 +53,11 @@
         <label>Ma pension (€ par mois) <input type="number" min="0" step="50" data-p="ma" placeholder="ex. 1 250"></label>
       </div>
       <div class="kpis"></div>
-      <div class="seuil-pension">
-        <label for="seuil-pension">Retraités touchant plus de <b data-seuil-val></b> par mois</label>
-        <input id="seuil-pension" aria-label="Seuil de pension mensuelle" type="range" min="0" max="4500" step="100" value="2000" data-p="seuil">
-        <p class="part-titre" data-seuil-res aria-live="polite"></p>
+      <p class="part-titre seuil-res" aria-live="polite"><span data-seuil-res></span></p>
+      <div class="graphe-curseur">
+        <div class="chart-box" data-graphe></div>
+        <div class="curseur-vertical"><input id="seuil-pension" aria-label="Seuil de pension mensuelle, glisser vers le bas pour l'augmenter" type="range" min="0" max="4500" step="100" value="2000" data-p="seuil"><span class="hint">Seuil : <b data-seuil-val></b></span></div>
       </div>
-      <div class="chart-box" data-graphe></div>
       <p class="hint" data-note></p>
     </section>
 

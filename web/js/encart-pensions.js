@@ -37,8 +37,12 @@
     const fh = q("sexe").value === "FH", ma = +q("ma").value || 0;
     const libs = s.bas.map((b, i) => (s.bas[i + 1] == null ? `${nf(b, 0)} € et plus` : `${nf(b, 0)} à ${nf(s.bas[i + 1], 0)} €`));
     const accent = ma ? Math.max(0, s.bas.findLastIndex((b) => ma >= b)) : null;
-    barChart(box.querySelector("[data-graphe]"), {
-      libelles: libs, accent, fmt: (v) => `${nf(v, 1)} %`,
+    // Rouge pour les plus petites pensions, vert à partir de la médiane, linéaire entre les deux
+    const mediane = quantile(s, "Ensemble", 50) ?? 1500;
+    const teinte = (i) => { const milieu = s.bas[i + 1] == null ? s.bas[i] : (s.bas[i] + s.bas[i + 1]) / 2; return `hsl(${Math.round(120 * Math.min(1, milieu / mediane))} 62% 44%)`; };
+    const graphe = box.querySelector("[data-graphe]");
+    barChart(graphe, {
+      libelles: libs, accent, fmt: (v) => `${nf(v, 1)} %`, couleurs: teinte,
       series: fh ? [{ nom: "Femmes", cls: "c1", valeurs: s.Femmes }, { nom: "Hommes", cls: "c2", valeurs: s.Hommes }] : [{ nom: "Ensemble", cls: "c1", valeurs: s.Ensemble }],
     });
     const med = (sx) => quantile(s, sx, 50);
@@ -51,6 +55,19 @@
       k.push(["Ma pension", eur(ma), `${nf(p, 1)} % des retraités touchent moins, ${nf(100 - p, 1)} % plus (${libs[accent]} : ${nf(s.Ensemble[accent] ?? 0, 1)} %)`]);
     }
     if (pensionEurostat) k.push([`Pension moyenne · ${pensionEurostat.a}`, `${eur(pensionEurostat.v)} par mois`, "Eurostat, vieillesse et survie, avant prélèvements : repère récent"]);
+    // Curseur vertical aligné sur les barres : de la 1re tranche (en haut) à la dernière (en bas)
+    const g = graphe.__geo, svgEl = graphe.querySelector("svg"), echelle = svgEl ? svgEl.getBoundingClientRect().height / g.H : 1;
+    const curseur = q("seuil"), col = box.querySelector(".curseur-vertical");
+    col.style.paddingTop = `${g.haut * echelle - 8}px`;
+    curseur.style.height = `${(g.n - 1) * g.groupe * echelle + 16}px`;
+    const idx = Math.max(0, s.bas.indexOf(+curseur.value));
+    svgEl?.querySelector(".ligne-seuil")?.remove();
+    if (svgEl) {
+      const y = g.haut + idx * g.groupe, ligne = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      Object.entries({ x1: 0, x2: svgEl.viewBox.baseVal.width, y1: y, y2: y, class: "ligne-seuil" }).forEach(([k, v]) => ligne.setAttribute(k, v));
+      svgEl.append(ligne);
+    }
+
     // Curseur : part des retraités et des montants au-dessus d'un seuil. Masse estimée au milieu de
     // chaque tranche (4 500 € pour la tranche ouverte, donc un minimum), puis rapportée aux pensions
     // effectivement versées l'année de l'édition (Eurostat, vieillesse et survie).

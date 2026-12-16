@@ -418,5 +418,10 @@ ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tab
 .treemap .tm-val { fill: var(--text-primary); opacity: 0.85; font-variant-numeric: tabular-nums; }
 .treemap .tm-val.fort { fill: #fff; opacity: 1; }
 .treemap .tm-case.tm-accent + text, .treemap .tm-lib.fort { fill: #fff; }
-.seuil-pension { margin: 0.6rem 0; }
-.seuil-pension input[type=range] { width: 100%; accent-color: var(--c1); }
+/* Curseur vertical en face de l'histogramme des pensions */
+.graphe-curseur { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; gap: 0.5rem; }
+.curseur-vertical { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.curseur-vertical input[type=range] { writing-mode: vertical-lr; direction: ltr; width: 2rem; margin: 0; accent-color: var(--text-primary); cursor: ns-resize; }
+.curseur-vertical .hint { text-align: center; margin: 0; font-size: 0.75rem; }
+.ligne-seuil { stroke: var(--text-primary); stroke-width: 1.5; stroke-dasharray: 4 3; pointer-events: none; }
+.seuil-res { position: sticky; top: 3.2rem; background: var(--surface-1); z-index: 2; padding: 0.3rem 0; }

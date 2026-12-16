@@ -132,7 +132,7 @@
    * Barres horizontales groupées (une ligne par poste, une barre par série).
    * @param {{libelles:string[], series:{nom:string, cls:string, valeurs:number[]}[]}} opts
    */
-  function barChart(container, { libelles, series, fmt = formatEuros, accent = null }) {
+  function barChart(container, { libelles, series, fmt = formatEuros, accent = null, couleurs = null }) {
     container.querySelector("svg")?.remove();
     const W = container.clientWidth || 520;
     const bar = 9, gap = 2, groupe = series.length * (bar + gap) + 14;
@@ -142,6 +142,7 @@
     container.prepend(svg);
     container.__donnees = { entetes: ["Libellé", ...series.map((s) => s.nom)], lignes: libelles.map((l, i) => [l, ...series.map((s) => s.valeurs[i])]) };
     svg.setAttribute("aria-label", `Barres : ${libelles.slice(0, 5).map((l, i) => `${l} ${fmt(series[0].valeurs[i])}`).join(", ")}${libelles.length > 5 ? `, et ${libelles.length - 5} autres (tableau via le bouton CSV)` : ""}.`);
+    container.__geo = { haut: m.t, groupe, n: libelles.length, H };
     const max = Math.max(...series.flatMap((s) => s.valeurs.map(Math.abs)), 1);
     const w = (v) => (Math.abs(v) * (W - m.l - m.r)) / max;
     const tip = tooltip(container);
@@ -157,7 +158,10 @@
       series.forEach((s, j) => {
         const v = s.valeurs[i];
         const by = gy + 4 + j * (bar + gap);
-        el("rect", { x: m.l, y: by, width: Math.max(w(v), 1), height: bar, rx: 2, class: `bar ${accent !== null && i !== accent && series.length === 1 ? "gris" : s.cls}` }, svg);
+        // couleurs(i) : teinte propre à chaque barre (série unique), estompée hors de la barre accentuée
+        const perso = couleurs && series.length === 1 ? couleurs(i) : null;
+        el("rect", { x: m.l, y: by, width: Math.max(w(v), 1), height: bar, rx: 2, class: `bar ${perso ? "" : accent !== null && i !== accent && series.length === 1 ? "gris" : s.cls}`,
+          ...(perso ? { style: `fill:${perso}${accent !== null && i !== accent ? ";opacity:.45" : ""}` } : {}) }, svg);
         const hit = el("rect", { x: 0, y: by - 1, width: W, height: bar + 2, fill: "transparent" }, svg);
         hit.addEventListener("mousemove", (ev) => {
           const r = svg.getBoundingClientRect();
