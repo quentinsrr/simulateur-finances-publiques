@@ -297,7 +297,10 @@
     zone.innerHTML = `<div class="choix-graphique"><fieldset class="seg"><legend>Lire en</legend>${MESURES.filter(([k]) => pop || k === "cent" || k === "reel")
       .map(([k, l]) => `<label><input type="radio" name="${id}-mesure" value="${k}"${k === mesure ? " checked" : ""}><span>${l}</span></label>`).join("")}</fieldset>` +
       `<div class="saisie curseur" data-pour="salaire"><label for="${id}-curseur">Salaire brut mensuel</label><span class="curseur-ligne"><span>SMIC</span><input type="range" aria-label="Salaire brut mensuel, du SMIC à 10 000 €" id="${id}-curseur" min="${SMIC_BRUT}" max="10000" step="1" data-curseur value="${Math.min(10000, Math.max(SMIC_BRUT, +lire("salaire", "2500")))}"><span>10 000 €</span></span>` +
-      `<label class="au-dela">ou saisis le montant (au-delà de 10 000 € possible) <input type="number" min="0" step="50" inputmode="numeric" data-k="salaire" value="${lire("salaire", "2500")}"> €</label></div>` +
+      `<label class="au-dela">ou saisis le montant (au-delà de 10 000 € possible) <input type="number" min="0" step="50" inputmode="numeric" data-k="salaire" value="${lire("salaire", "2500")}"> €</label>` +
+      `<span class="foyer"><label>Foyer <select data-k="couple"><option value="0"${lire("couple", "0") === "0" ? " selected" : ""}>seul</option><option value="1"${lire("couple", "0") === "1" ? " selected" : ""}>en couple (marié ou pacsé)</option></select></label>` +
+      `<label>Enfants à charge <input type="number" min="0" max="8" step="1" data-k="enfants" value="${lire("enfants", "0")}"></label>` +
+      `<label data-conjoint>Salaire brut mensuel du conjoint (€) <input type="number" min="0" step="50" data-k="conjoint" value="${lire("conjoint", "0")}"></label></span></div>` +
       `<label class="saisie" data-pour="impots">Ce que je paie par an (€) <input type="number" min="0" step="100" inputmode="numeric" data-k="impots" value="${lire("impots", "10000")}"></label></div>` +
       `<p class="part-titre"></p><div class="part-barres"></div><p class="hint part-note"></p>` +
       (pop ? `<div class="invisible"><h3>Ce qu'on ne voit pas</h3><p class="hint">Chaque euro public a d'abord été gagné par quelqu'un, qui ne l'a ni dépensé, ni épargné, ni investi lui-même (Bastiat, « Ce qu'on voit et ce qu'on ne voit pas »). Entre le coût d'une mesure, d'un projet ou d'un poste ci-dessus.</p>` +
@@ -308,12 +311,20 @@
       const salaire = +zone.querySelector('[data-k="salaire"]').value || 0, impots = +zone.querySelector('[data-k="impots"]').value || 0;
       zone.querySelectorAll(".saisie").forEach((l) => { l.hidden = l.dataset.pour !== mesure; });
       const parHab = (v) => (v * 1e6) / pop, jour = (salaire * 12) / 365;
+      const couple = zone.querySelector('[data-k="couple"]').value === "1", enfants = Math.max(0, Math.round(+zone.querySelector('[data-k="enfants"]').value || 0));
+      zone.querySelector("[data-conjoint]").hidden = !couple;
+      const P = globalThis.FinsimPrelevements;
+      const f = P && salaire ? P.foyer({ salaires: [salaire, couple ? +zone.querySelector('[data-k="conjoint"]').value || 0 : 0], couple, enfants }) : null;
+      const personnes = (couple ? 2 : 1) + enfants;
       const M = {
         cent: [(v) => eur((v / total) * 100, 1), `Sur 100 € de dépense publique en ${annee}`, "Pour 100 € ou en % : c'est la même lecture (12 € = 12 %)."],
         reel: [(v) => v >= 1e5 ? `${nf(v / 1e3, 0)} Md€` : `${nf(v / 1e3, 1)} Md€`, `${nf(total / 1e3, 0)} milliards d'euros dépensés en ${annee}`, "Montants consolidés de l'ensemble des administrations publiques (État, collectivités, Sécurité sociale)."],
         hab: [(v) => eur(parHab(v)), `${eur(parHab(total))} par habitant en ${annee}, soit ${eur(parHab(total) / 12)} par mois`, "Par habitant, nourrissons et retraités compris."],
-        salaire: [(v) => salaire ? `${nf(parHab(v) / jour, 0)} j` : "–", salaire ? `La dépense publique par habitant (${eur(parHab(total))}) vaut ${nf(parHab(total) / (salaire * 12), 1)} année(s) de ton salaire brut, soit ${nf(parHab(total) / jour, 0)} jours` : "Saisis ton salaire brut mensuel",
-          `Jours de salaire brut (année de 365 jours) qu'il faudrait pour payer la part d'un habitant : un simple rapport, le même calcul pour tous les salaires. Ce n'est pas ce que tu paies, voir « Mes impôts et cotisations ».${salaire && salaire < SMIC_BRUT * 3 ? ` À ${nf(salaire / SMIC_BRUT, 1)} SMIC, ce que tu paies réellement est réduit : les cotisations patronales sont allégées (presque entièrement au SMIC, puis de moins en moins jusqu'à 3 SMIC), et la prime d'activité peut s'ajouter au salaire.` : ""}${salaire && salaire < SMIC_BRUT ? " Sous le SMIC mensuel : temps partiel." : ""}`],
+        salaire: f ? [(v) => eur((v / total) * f.total), `Ton foyer paie ${eur(f.total)} par an : ${nf(f.tauxReel * 100, 0)} % de ce que coûte son travail. Tu travailles ${nf(f.tauxReel * 365, 0)} jours par an pour les administrations publiques.`,
+          `Détail par an : cotisations salariales ${eur(f.cotisationsSalariales)}, cotisations patronales ${eur(f.cotisationsPatronales)} (après ${eur(f.rgdu)} d'allègement RGDU), CSG et CRDS ${eur(f.csgCrds)}, impôt sur le revenu ${eur(f.impotRevenu)} (${nf(f.parts, 1)} parts), TVA et accises estimées ${eur(f.consommation)}. ` +
+          `Coût employeur ${eur(f.cout)}, net perçu ${eur(f.net)}. En face, la dépense publique moyenne pour ${personnes} personne(s) est de ${eur(parHab(total) * personnes)} par an. ` +
+          `Barèmes 2026 (Urssaf, impots.gouv.fr) : salarié du privé non-cadre, entreprise de 11 à 49 salariés ; hors AT/MP, mutuelle et prévoyance, taxe foncière ; prime d'activité et allocations non déduites. TVA : taux apparent ${nf(P.TAUX_CONSO * 100, 1)} % de la consommation, épargne ${nf(P.TAUX_EPARGNE * 100, 1)} % (Insee), une estimation.`]
+          : [() => "–", "Saisis ton salaire brut mensuel", ""],
         impots: [(v) => eur((v / total) * impots), impots ? `Où vont tes ${eur(impots)} par an` : "Saisis le total que tu paies par an",
           `Additionne cotisations salariales et patronales (fiche de paie), CSG, impôt sur le revenu, TVA estimée, taxe foncière… Ils sont répartis comme la dépense publique.${recettes && total > recettes && impots ? ` Comme ${nf((1 - recettes / total) * 100, 0)} % de la dépense est financée par l'emprunt, ${eur(impots * (total / recettes - 1))} de plus sont empruntés pour chaque contribuable dans ton cas, à rembourser plus tard.` : ""}`],
       }[mesure];

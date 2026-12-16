@@ -398,3 +398,7 @@ ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tab
 .choix-graphique .curseur label { border: 0; padding: 0; background: none; cursor: auto; }
 .choix-graphique .curseur .au-dela { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; text-transform: none; font-weight: 400; }
 .choix-graphique .curseur .au-dela input { position: static; opacity: 1; width: 7rem; height: auto; }
+.choix-graphique .foyer { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.4rem; text-transform: none; font-weight: 400; }
+.choix-graphique .foyer label { display: inline-flex; align-items: center; gap: 0.3rem; border: 0; padding: 0; background: none; margin: 0; white-space: normal; }
+.choix-graphique .foyer label[hidden] { display: none; }
+.choix-graphique .foyer input { position: static; opacity: 1; height: auto; width: 6rem; }
