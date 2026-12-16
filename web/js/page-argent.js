@@ -3,6 +3,7 @@
   const { COFOG, RECETTES, NATURES, DIVISIONS, sousFonctions } = globalThis.FinsimLabels;
   const { getJSON, apuHelpers, formateur, erreur, controles, nf, repartition } = globalThis.FinsimCommun;
   const { sankey } = globalThis.FinsimSankey;
+  const { treemap } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
   const ouvertes = new Set(["GF10", "GF07"]);
   let apu, h, etat = {};
@@ -86,6 +87,16 @@
     $("titre-100").textContent = "Ma part de la dépense publique";
     repartition($("cent"), { annee: a, total, recettes: h.compte("TR", a) || null, pop: h.pop(a),
       postes: DIVISIONS.map((d) => ({ lib: COFOG[d], v: h.dep("S13", d, a), href: `fonction.html?f=${d}&annee=${a}&unite=${unite}` })) });
+
+    // Rectangles proportionnels : 6 premières politiques en couleur, les autres en gris
+    const COUL = ["c1", "c2", "c3", "c4", "c5", "c6"];
+    const divs = DIVISIONS.map((d) => ({ d, v: h.dep("S13", d, a) })).sort((x, y) => y.v - x.v);
+    const RETRAITES = new Set(["GF1002", "GF1003"]);
+    treemap($("carte-dep"), { total, fmt: (v) => `${nf(v / 1e3, v >= 1e4 ? 0 : 1)} Md€`, accent: RETRAITES,
+      groupes: divs.map(({ d, v }, i) => ({ lib: COFOG[d], v, cls: COUL[i] ?? "gris", href: `fonction.html?f=${d}&annee=${a}&unite=${unite}`,
+        enfants: sousFonctions(d).map((c) => ({ lib: COFOG[c], v: h.dep("S13", c, a), cle: c })) })) });
+    const ret = h.dep("S13", "GF1002", a) + h.dep("S13", "GF1003", a);
+    $("retraites-resume").textContent = `Retraites (vieillesse et réversion) : ${nf(ret / 1e3, 0)} Md€ en ${a}, soit ${nf((ret / total) * 100, 1)} % de toute la dépense publique et ${nf((ret / h.dep("S13", "GF10", a)) * 100, 0)} % de la protection sociale.`;
 
     const dette = h.dep("S13", "GF0107", a);
     $("lecture").innerHTML = [

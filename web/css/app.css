@@ -402,3 +402,19 @@ ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tab
 .choix-graphique .foyer label { display: inline-flex; align-items: center; gap: 0.3rem; border: 0; padding: 0; background: none; margin: 0; white-space: normal; }
 .choix-graphique .foyer label[hidden] { display: none; }
 .choix-graphique .foyer input { position: static; opacity: 1; height: auto; width: 6rem; }
+/* Rectangles proportionnels (treemap) */
+.treemap .tm-groupe { fill: var(--surface-1); }
+.treemap .tm-groupe.c1 { fill: color-mix(in srgb, var(--c1) 12%, var(--surface-1)); } .treemap .tm-groupe.c2 { fill: color-mix(in srgb, var(--c2) 12%, var(--surface-1)); }
+.treemap .tm-groupe.c3 { fill: color-mix(in srgb, var(--c3) 12%, var(--surface-1)); } .treemap .tm-groupe.c4 { fill: color-mix(in srgb, var(--c4) 12%, var(--surface-1)); }
+.treemap .tm-groupe.c5 { fill: color-mix(in srgb, var(--c5) 12%, var(--surface-1)); } .treemap .tm-groupe.c6 { fill: color-mix(in srgb, var(--c6) 12%, var(--surface-1)); }
+.treemap .tm-case.c1 { fill: var(--c1); } .treemap .tm-case.c2 { fill: var(--c2); } .treemap .tm-case.c3 { fill: var(--c3); }
+.treemap .tm-case.c4 { fill: var(--c4); } .treemap .tm-case.c5 { fill: var(--c5); } .treemap .tm-case.c6 { fill: var(--c6); }
+.treemap .tm-case.gris { fill: var(--text-secondary); }
+.treemap .tm-case.tm-accent { stroke: var(--text-primary); stroke-width: 2.5; }
+.treemap .tm-bord { fill: none; stroke: var(--surface-1); stroke-width: 3; pointer-events: none; }
+.treemap text { pointer-events: none; font-size: 11px; fill: var(--text-primary); }
+.treemap .tm-titre { font-weight: 700; font-size: 11.5px; }
+.treemap .tm-lib.fort { font-weight: 700; }
+.treemap .tm-val { fill: var(--text-primary); opacity: 0.85; font-variant-numeric: tabular-nums; }
+.treemap .tm-val.fort { fill: #fff; opacity: 1; }
+.treemap .tm-case.tm-accent + text, .treemap .tm-lib.fort { fill: #fff; }

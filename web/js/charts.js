@@ -285,5 +285,79 @@
     });
   }
 
-  globalThis.FinsimCharts = { formatEuros, lineChart, barChart, pieChart, graphique };
+  // Rectangles proportionnels (« treemap », découpage squarified de Bruls et al.) sur deux niveaux :
+  // groupes colorés, sous-postes en nuances de la couleur du groupe. accent : clés mises en avant.
+  function squarify(items, x, y, w, h) {
+    const out = [], reste = items.filter((d) => d.v > 0).sort((a, b) => b.v - a.v);
+    let total = reste.reduce((t, d) => t + d.v, 0);
+    while (reste.length) {
+      const court = Math.min(w, h), rangee = [];
+      let somme = 0, pire = Infinity;
+      while (reste.length) {
+        const d = reste[0], s2 = somme + d.v;
+        const aire = (s2 / total) * w * h, cote = aire / court;
+        const vals = [...rangee, d].map((r) => ((r.v / total) * w * h) / cote);
+        const ratio = Math.max(...vals.map((l) => Math.max(l / cote, cote / l)));
+        if (ratio > pire) break;
+        pire = ratio; rangee.push(reste.shift()); somme = s2;
+      }
+      const epaisseur = ((somme / total) * w * h) / court;
+      let pos = 0;
+      for (const d of rangee) {
+        const l = ((d.v / somme) * court);
+        out.push(w >= h ? { d, x, y: y + pos, w: epaisseur, h: l } : { d, x: x + pos, y, w: l, h: epaisseur });
+        pos += l;
+      }
+      if (w >= h) { x += epaisseur; w -= epaisseur; } else { y += epaisseur; h -= epaisseur; }
+      total -= somme;
+    }
+    return out;
+  }
+
+  function treemap(container, { groupes, fmt = formatEuros, total, accent = new Set(), height }) {
+    container.querySelector("svg")?.remove();
+    const W = container.clientWidth || 640, H = height ?? Math.round(Math.min(560, Math.max(360, W * 0.62)));
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "chart treemap" });
+    container.prepend(svg);
+    const tot = total ?? groupes.reduce((t, g) => t + g.v, 0);
+    const pct = (v) => `${nf1((v / tot) * 100)} %`;
+    container.__donnees = { entetes: ["Groupe", "Poste", "Montant", "Part"], lignes: groupes.flatMap((g) => (g.enfants?.length ? g.enfants : [g]).map((e) => [g.lib, e.lib, e.v, (e.v / tot) * 100])) };
+    svg.setAttribute("aria-label", `Rectangles proportionnels : ${groupes.slice(0, 5).map((g) => `${g.lib} ${pct(g.v)}`).join(", ")}${groupes.length > 5 ? "…" : ""} (tableau via le bouton CSV).`);
+    const tip = tooltip(container);
+    const montrer = (ev, html) => {
+      const r = svg.getBoundingClientRect();
+      tip.hidden = false; tip.innerHTML = html;
+      tip.style.left = `${Math.max(4, Math.min(ev.clientX - r.left + 12, r.width - tip.offsetWidth - 4))}px`;
+      tip.style.top = `${ev.clientY - r.top + 12}px`;
+    };
+    const texte = (x, y, txt, cls, max) => {
+      const t = el("text", { x, y, class: cls }, svg);
+      const n = Math.max(3, Math.floor(max / 6.2));
+      t.textContent = txt.length > n ? `${txt.slice(0, n - 1)}…` : txt;
+      return t;
+    };
+    for (const g of squarify(groupes, 0, 0, W, H)) {
+      const G = g.d, enfants = (G.enfants ?? []).filter((e) => e.v > 0);
+      const somme = enfants.reduce((t, e) => t + e.v, 0);
+      if (G.v - somme > G.v * 0.005) enfants.push({ lib: `${G.lib} : autres`, v: G.v - somme, cle: `${G.lib}-autres` });
+      const cases = enfants.length ? squarify(enfants, g.x, g.y + 18, g.w, Math.max(0, g.h - 18)) : [];
+      el("rect", { x: g.x, y: g.y, width: g.w, height: g.h, class: `tm-groupe ${G.cls}` }, svg);
+      cases.forEach((c, i) => {
+        const fort = accent.has(c.d.cle);
+        const r = el("rect", { x: c.x + 1, y: c.y + 1, width: Math.max(0, c.w - 2), height: Math.max(0, c.h - 2), rx: 2,
+          class: `tm-case ${G.cls}${fort ? " tm-accent" : ""}`, style: `fill-opacity:${fort ? 1 : 0.35 + 0.45 * (1 - i / Math.max(1, cases.length))}` }, svg);
+        r.addEventListener("mousemove", (ev) => montrer(ev, `<strong>${c.d.lib}</strong><div>${G.lib}</div><div><b>${fmt(c.d.v)}</b> · ${pct(c.d.v)} de la dépense</div>`));
+        r.addEventListener("mouseleave", () => { tip.hidden = true; });
+        if (G.href) { r.style.cursor = "pointer"; r.addEventListener("click", () => { location.href = G.href; }); }
+        if (c.w > 70 && c.h > 30) {
+          texte(c.x + 6, c.y + 16, c.d.lib, `tm-lib${fort ? " fort" : ""}`, c.w - 10);
+          texte(c.x + 6, c.y + 30, `${fmt(c.d.v)} · ${pct(c.d.v)}`, `tm-val${fort ? " fort" : ""}`, c.w - 10);
+        }
+      });
+      if (g.w > 60) texte(g.x + 6, g.y + 13, `${G.lib} · ${pct(G.v)}`, "tm-titre", g.w - 10);
+      el("rect", { x: g.x, y: g.y, width: g.w, height: g.h, class: "tm-bord" }, svg);
+    }
+  }
+
+  globalThis.FinsimCharts = { formatEuros, lineChart, barChart, pieChart, graphique, treemap };
 })();
