@@ -170,7 +170,7 @@
     if (!macro) $("unite-histo").querySelectorAll("option:not([value=courants])").forEach((o) => { o.disabled = true; });
     if (macro && ["courants", "pib", "constants"].includes(params.get("histo"))) $("unite-histo").value = params.get("histo");
     $("unite-histo").addEventListener("change", historique);
-    const choix = [["E11-2", "Retraites"], ["E11-1", "Santé"], ["E11-3", "Famille"], ["E11-4", "Chômage"], ["E11-5", "Logement"], ["E11-6", "Pauvreté"], ["tout", "Vue d'ensemble"]];
+    const choix = [["tout", "Vue d'ensemble"], ["E11-2", "Retraites"], ["E11-1", "Santé"], ["E11-3", "Famille"], ["E11-4", "Chômage"], ["E11-5", "Logement"], ["E11-6", "Pauvreté"]];
     $("vues").insertAdjacentHTML("beforeend", choix.map(([v, l]) => `<label><input type="radio" name="vue" value="${v}"> ${l}</label>`).join(""));
     majBoutons();
     // Années : celles du détail par régime (2020+), et PIB/population disponibles

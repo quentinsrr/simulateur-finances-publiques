@@ -95,7 +95,10 @@
       const anchor = first ? "end" : "start";
       if (h >= 9 || last) {
         const t = el("text", { x: tx, y: (n.y0 + n.y1) / 2 + 4, "text-anchor": anchor, class: `node-label ${h < 9 ? "small" : ""} ${last || first ? "" : "inner"}` }, gNodes);
-        const name = el("tspan", {}, t); name.textContent = n.label;
+        // Colonne de gauche : nom raccourci à la marge disponible (valeur comprise), nom complet au survol
+        const place = first ? Math.floor((m.l - 70) / 6.3) : Infinity;
+        const nom = n.label.length > place ? `${n.label.slice(0, Math.max(8, place - 1))}…` : n.label;
+        const name = el("tspan", {}, t); name.textContent = nom;
         if (h >= 9) { const v = el("tspan", { class: "node-value", dx: 6 }, t); v.textContent = format(n.value); }
         if (h < 9) t.classList.add("tiny");
         etiquettes.push({ t, v: n.value });
