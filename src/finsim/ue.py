@@ -38,6 +38,7 @@ RESSOURCES = [
     ("vat-based own resource", "tva"),
     ("own resources based on gni", "rnb"),
     ("gni-based own resource", "rnb"),
+    ("gnp-based own resource", "rnb"),
     ("gross reduction", "reduction"),
     ("lump sum reduction", "reduction"),
     ("own resources based on plastic", "plastique"),
@@ -72,9 +73,9 @@ def parse_budget(contenu: bytes) -> list[dict[str, Any]]:
                 continue
             if not colonnes or len(cel) < 3:
                 continue
-            # Code puis libellé, dans la première cellule remplie (colonne A en 2021+, B ou C
+            # Code puis libellé, dans la première cellule remplie (colonne A en 2021+, B à D
             # dans les feuilles plus anciennes)
-            k = next((i for i in range(3) if cel[i]), 0)
+            k = next((i for i in range(min(6, len(cel))) if cel[i]), 0)
             if k + 1 >= len(cel):
                 continue
             code, lib = cel[k], cel[k + 1]

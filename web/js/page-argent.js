@@ -97,6 +97,10 @@
         enfants: sousFonctions(d).map((c) => ({ lib: COFOG[c], v: h.dep("S13", c, a), cle: c })) })) });
     const ret = h.dep("S13", "GF1002", a) + h.dep("S13", "GF1003", a);
     $("retraites-resume").textContent = `Retraites (vieillesse et réversion) : ${nf(ret / 1e3, 0)} Md€ en ${a}, soit ${nf((ret / total) * 100, 1)} % de toute la dépense publique et ${nf((ret / h.dep("S13", "GF10", a)) * 100, 0)} % de la protection sociale.`;
+    // Cotisations retraite « imputées » des fonctionnaires : comptées dans la rémunération des
+    // agents, donc dans le poste où ils travaillent (enseignement, défense, police…), pas ici.
+    const imp = apu.impots?.S13?.D612?.[a];
+    $("retraites-imputees").innerHTML = imp ? `À savoir : chaque poste inclut aussi la cotisation retraite employeur de ses agents publics (cotisations dites « imputées » : <b>${nf(imp / 1e3, 0)} Md€</b> en ${a}, surtout pour les pensions des fonctionnaires de l'État). L'enseignement, par exemple, en porte une part importante. Ce n'est pas un décaissement : la même somme est inscrite en dépense dans le poste et en recette (cotisation imputée), alors que les pensions réellement versées sont dans le cadre encadré.` : "";
 
     const dette = h.dep("S13", "GF0107", a);
     $("lecture").innerHTML = [

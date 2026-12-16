@@ -77,7 +77,10 @@
         .filter(([, x]) => x > 0.5);
       const cap = (s) => s.charAt(0) + s.slice(1).toLowerCase();
       $("titre-recu").textContent = `Ce que l'UE dépense en France (${a}) : ${md(r)}`;
-      graphique($("recu"), { libelles: rub.map(([l]) => RUBRIQUES[l] ?? (l === l.toUpperCase() ? cap(l) : l)), fmt: md, total: r,
+      if (!rub.length) {
+        $("recu").replaceChildren(Object.assign(document.createElement("p"), { className: "hint", textContent: "Pas de détail par rubrique dans le fichier de la Commission pour les années 2000 à 2006 : seul le total est publié." }));
+        $("recu").previousElementSibling?.classList.contains("choix-graphique") && $("recu").previousElementSibling.replaceChildren();
+      } else graphique($("recu"), { libelles: rub.map(([l]) => RUBRIQUES[l] ?? (l === l.toUpperCase() ? cap(l) : l)), fmt: md, total: r,
         series: [{ nom: `Reçu ${a}`, cls: "c1", valeurs: rub.map(([, x]) => x) }] });
 
       // Tous les pays, solde en % du RNB
