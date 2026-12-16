@@ -1,0 +1,4099 @@
+{
+ "unite": "millions d'euros",
+ "bilan": {
+  "Actif": {
+   "Charges constatées d'avance": {
+    "2016": 9333.9,
+    "2017": 10669.2,
+    "2018": 9249.3,
+    "2019": 8152.3,
+    "2020": 7337.9,
+    "2021": 8968.5,
+    "2022": 27133.8,
+    "2023": 63041.9,
+    "2024": 59114.3,
+    "2025": 69022.4
+   },
+   "Comptes de régularisation - Actif": {
+    "2016": 220.3,
+    "2017": 1322.3,
+    "2018": 164.1,
+    "2019": 177.0,
+    "2020": 859.2,
+    "2021": 1033.0,
+    "2022": 892.7,
+    "2023": 824.5,
+    "2024": 402.2,
+    "2025": 418.6
+   },
+   "Créances": {
+    "2016": 84815.4,
+    "2017": 85154.2,
+    "2018": 88106.2,
+    "2019": 93077.3,
+    "2020": 97733.9,
+    "2021": 107914.0,
+    "2022": 114777.2,
+    "2023": 113354.5,
+    "2024": 115656.4,
+    "2025": 116158.8
+   },
+   "Immobilisations corporelles": {
+    "2016": 462054.2,
+    "2017": 476073.9,
+    "2018": 496861.4,
+    "2019": 510335.0,
+    "2020": 508127.2,
+    "2021": 532481.6,
+    "2022": 585102.2,
+    "2023": 593139.2,
+    "2024": 595545.8,
+    "2025": 604588.1
+   },
+   "Immobilisations financières": {
+    "2016": 339969.5,
+    "2017": 347660.4,
+    "2018": 353272.6,
+    "2019": 358539.4,
+    "2020": 379206.7,
+    "2021": 391267.3,
+    "2022": 409020.1,
+    "2023": 421973.5,
+    "2024": 437755.5,
+    "2025": 436744.3
+   },
+   "Immobilisations incorporelles": {
+    "2016": 28221.4,
+    "2017": 28532.9,
+    "2018": 28778.5,
+    "2019": 29858.9,
+    "2020": 33043.4,
+    "2021": 34569.9,
+    "2022": 36331.4,
+    "2023": 39397.7,
+    "2024": 42736.6,
+    "2025": 45904.4
+   },
+   "Stocks": {
+    "2016": 30087.7,
+    "2017": 29225.3,
+    "2018": 29483.3,
+    "2019": 28303.2,
+    "2020": 29491.4,
+    "2021": 29939.7,
+    "2022": 29342.4,
+    "2023": 27872.9,
+    "2024": 28700.5,
+    "2025": 30383.1
+   },
+   "Trésorerie active": {
+    "2016": 23247.8,
+    "2017": 32579.1,
+    "2018": 45970.6,
+    "2019": 51035.0,
+    "2020": 113185.3,
+    "2021": 117617.1,
+    "2022": 81587.2,
+    "2023": 34874.1,
+    "2024": 37974.2,
+    "2025": 22906.1
+   }
+  },
+  "Charges": {
+   "Charges d'intervention": {
+    "2016": 191559.5,
+    "2017": 190955.2,
+    "2018": 193064.0,
+    "2019": 205338.7,
+    "2020": 273409.0,
+    "2021": 269750.8,
+    "2022": 258630.8,
+    "2023": 270923.1,
+    "2024": 259834.6,
+    "2025": 250628.9
+   },
+   "Charges de fonctionnement direct": {
+    "2016": 224068.1,
+    "2017": 241606.9,
+    "2018": 232274.8,
+    "2019": 237360.3,
+    "2020": 238250.0,
+    "2021": 246574.5,
+    "2022": 267741.6,
+    "2023": 268729.3,
+    "2024": 285022.5,
+    "2025": 299165.3
+   },
+   "Charges de fonctionnement indirect": {
+    "2016": 31343.3,
+    "2017": 32426.5,
+    "2018": 33684.8,
+    "2019": 34301.0,
+    "2020": 31923.0,
+    "2021": 36164.6,
+    "2022": 37416.9,
+    "2023": 36702.4,
+    "2024": 37257.3,
+    "2025": 36770.8
+   },
+   "Charges financières": {
+    "2016": 50536.6,
+    "2017": 53686.7,
+    "2018": 57308.1,
+    "2019": 49679.7,
+    "2020": 71221.4,
+    "2021": 50066.2,
+    "2022": 77540.2,
+    "2023": 60357.6,
+    "2024": 62869.8,
+    "2025": 68720.3
+   }
+  },
+  "Passif": {
+   "Autres passifs (hors trésorerie)": {
+    "2016": 40870.2,
+    "2017": 39493.4,
+    "2018": 36218.4,
+    "2019": 35415.4,
+    "2020": 33833.0,
+    "2021": 34191.5,
+    "2022": 38035.9,
+    "2023": 38058.4,
+    "2024": 39289.1,
+    "2025": 36138.7
+   },
+   "Comptes de régularisation - Passif": {
+    "2016": 23222.9,
+    "2017": 22157.1,
+    "2018": 22477.2,
+    "2019": 23725.5,
+    "2020": 25615.9,
+    "2021": 25538.3,
+    "2022": 25545.1,
+    "2023": 22068.1,
+    "2024": 22119.5,
+    "2025": 22168.5
+   },
+   "Dettes financières": {
+    "2016": 1646760.4,
+    "2017": 1710670.1,
+    "2018": 1780660.4,
+    "2019": 1846184.3,
+    "2020": 2047157.0,
+    "2021": 2189437.6,
+    "2022": 2327805.4,
+    "2023": 2476836.3,
+    "2024": 2648396.1,
+    "2025": 2787026.4
+   },
+   "Dettes non financières": {
+    "2016": 224879.3,
+    "2017": 244122.3,
+    "2018": 245234.5,
+    "2019": 269684.8,
+    "2020": 281382.0,
+    "2021": 297697.7,
+    "2022": 298324.6,
+    "2023": 283199.8,
+    "2024": 275196.5,
+    "2025": 278623.4
+   },
+   "Provisions": {
+    "2016": 142821.1,
+    "2017": 148147.3,
+    "2018": 146008.1,
+    "2019": 147559.7,
+    "2020": 160977.4,
+    "2021": 159690.2,
+    "2022": 176337.9,
+    "2023": 184849.5,
+    "2024": 161456.5,
+    "2025": 167880.2
+   },
+   "Trésorerie passive": {
+    "2016": 102338.2,
+    "2017": 107093.2,
+    "2018": 116915.1,
+    "2019": 126822.9,
+    "2020": 156230.7,
+    "2021": 174861.8,
+    "2022": 176069.2,
+    "2023": 164566.0,
+    "2024": 158620.1,
+    "2025": 150178.0
+   }
+  },
+  "Produits": {
+   "Produits d'intervention": {
+    "2016": 36195.5,
+    "2017": 38645.9,
+    "2018": 38353.4,
+    "2019": 42964.4,
+    "2020": 50055.8,
+    "2021": 68170.9,
+    "2022": 58513.5,
+    "2023": 77429.8,
+    "2024": 88735.7,
+    "2025": 65592.7
+   },
+   "Produits de fonctionnement": {
+    "2016": 67208.8,
+    "2017": 76521.9,
+    "2018": 77072.0,
+    "2019": 77052.3,
+    "2020": 78508.3,
+    "2021": 77751.4,
+    "2022": 79540.6,
+    "2023": 87704.2,
+    "2024": 85468.0,
+    "2025": 93572.5
+   },
+   "Produits financiers": {
+    "2016": 26425.4,
+    "2017": 38560.0,
+    "2018": 34766.0,
+    "2019": 27165.3,
+    "2020": 29523.8,
+    "2021": 24147.6,
+    "2022": 26339.1,
+    "2023": 30763.4,
+    "2024": 23706.7,
+    "2025": 26010.9
+   },
+   "Produits régaliens nets": {
+    "2016": 292075.2,
+    "2017": 303989.5,
+    "2018": 314267.1,
+    "2019": 294860.0,
+    "2020": 291114.1,
+    "2021": 290397.9,
+    "2022": 316908.7,
+    "2023": 315885.0,
+    "2024": 323369.8,
+    "2025": 340642.0
+   }
+  },
+  "Situation nette": {
+   "Ecarts de réévaluation et d'intégration": {
+    "2016": 346921.3,
+    "2017": 350807.7,
+    "2018": 367754.2,
+    "2019": 378331.4,
+    "2020": 377776.4,
+    "2021": 400750.2,
+    "2022": 460693.3,
+    "2023": 468380.9,
+    "2024": 487623.7,
+    "2025": 488361.1
+   },
+   "Report des exercices antérieurs": {
+    "2016": -1474260.7,
+    "2017": -1550315.9,
+    "2018": -1611508.6,
+    "2019": -1663608.1,
+    "2020": -1748385.9,
+    "2021": -1916287.9,
+    "2022": -1916508.9,
+    "2023": -1916435.1,
+    "2024": -1924066.3,
+    "2025": -1924033.9
+   },
+   "Solde des opérations de l'exercice": {
+    "2016": -0.0,
+    "2017": -0.0,
+    "2018": -0.0,
+    "2019": 0.0,
+    "2020": -0.0,
+    "2021": -0.0,
+    "2022": -0.0,
+    "2023": -0.0,
+    "2024": -0.0,
+    "2025": 0.0
+   },
+   "Solde des opérations d'exercices antérieurs en attente d'affectation": {
+    "2022": -142088.2,
+    "2023": -302115.7,
+    "2024": -427045.6,
+    "2025": -550749.6
+   }
+  }
+ },
+ "missions": {
+  "2016": {
+   "Action extérieure de l'État": {
+    "Charges d'intervention": 1493.0,
+    "Charges de fonctionnement direct": 1349.9,
+    "Charges de fonctionnement indirect": 450.5,
+    "Charges financières": 2.7,
+    "produit:Produits d'intervention": 661.7,
+    "produit:Produits de fonctionnement": 13.6
+   },
+   "Administration générale et territoriale de l'État": {
+    "Charges d'intervention": 113.8,
+    "Charges de fonctionnement direct": 2572.2,
+    "Charges de fonctionnement indirect": 17.7,
+    "Charges financières": 20.6,
+    "produit:Produits d'intervention": 31.7,
+    "produit:Produits de fonctionnement": 88.8,
+    "produit:Produits régaliens nets": 59.6
+   },
+   "Agriculture, alimentation, forêt et affaires rurales": {
+    "Charges d'intervention": 1386.4,
+    "Charges de fonctionnement direct": 2616.0,
+    "Charges de fonctionnement indirect": 508.1,
+    "Charges financières": 81.0,
+    "produit:Produits d'intervention": 68.5,
+    "produit:Produits de fonctionnement": 513.6,
+    "produit:Produits financiers": 0.1,
+    "produit:Produits régaliens nets": 1.0
+   },
+   "Aide publique au développement": {
+    "Charges d'intervention": 3640.4,
+    "Charges de fonctionnement direct": 213.0,
+    "Charges de fonctionnement indirect": 23.9,
+    "produit:Produits d'intervention": 2382.2,
+    "produit:Produits de fonctionnement": 0.1,
+    "produit:Produits régaliens nets": 470.0
+   },
+   "Aides à l'acquisition de véhicules propres": {
+    "Charges d'intervention": 237.0,
+    "Charges de fonctionnement direct": 0.9,
+    "produit:Produits régaliens nets": 265.6
+   },
+   "Anciens combattants, mémoire et liens avec la nation": {
+    "Charges d'intervention": 1732.6,
+    "Charges de fonctionnement direct": 1980.8,
+    "Charges de fonctionnement indirect": 69.2,
+    "produit:Produits d'intervention": 343.2,
+    "produit:Produits de fonctionnement": 0.3
+   },
+   "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution": {
+    "Charges d'intervention": 4955.9,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 4768.4
+   },
+   "Cantine et travail des détenus dans le cadre pénitentiaire": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 165.5,
+    "produit:Produits de fonctionnement": 161.8
+   },
+   "Cohésion des territoires": {
+    "Charges d'intervention": 21659.2,
+    "Charges de fonctionnement direct": 189.9,
+    "Charges de fonctionnement indirect": 40.8,
+    "Charges financières": 7.9,
+    "produit:Produits d'intervention": 421.1,
+    "produit:Produits de fonctionnement": 61.0,
+    "produit:Produits régaliens nets": 137.8
+   },
+   "Conseil et contrôle de l'État": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 626.9,
+    "produit:Produits d'intervention": 0.8,
+    "produit:Produits de fonctionnement": 9.8
+   },
+   "Contrôle de la circulation et du stationnement routiers": {
+    "Charges d'intervention": 1241.2,
+    "Charges de fonctionnement direct": 871.4,
+    "Charges de fonctionnement indirect": 108.9,
+    "produit:Produits d'intervention": 577.0,
+    "produit:Produits de fonctionnement": 4.9,
+    "produit:Produits régaliens nets": 2372.4
+   },
+   "Culture": {
+    "Charges d'intervention": 835.3,
+    "Charges de fonctionnement direct": 856.3,
+    "Charges de fonctionnement indirect": 833.4,
+    "Charges financières": 0.9,
+    "produit:Produits d'intervention": 17.0,
+    "produit:Produits de fonctionnement": 16.7,
+    "produit:Produits régaliens nets": 24.0
+   },
+   "Direction de l'action du Gouvernement": {
+    "Charges d'intervention": 75.1,
+    "Charges de fonctionnement direct": 1121.8,
+    "Charges de fonctionnement indirect": 41.9,
+    "Charges financières": 8.7,
+    "produit:Produits d'intervention": 0.4,
+    "produit:Produits de fonctionnement": 25.3,
+    "produit:Produits régaliens nets": 0.2
+   },
+   "Défense": {
+    "Charges d'intervention": 356.7,
+    "Charges de fonctionnement direct": 48990.9,
+    "Charges de fonctionnement indirect": 1651.6,
+    "Charges financières": 60.1,
+    "produit:Produits d'intervention": 85.9,
+    "produit:Produits de fonctionnement": 12107.5,
+    "produit:Produits financiers": 0.4
+   },
+   "Développement agricole et rural": {
+    "Charges d'intervention": 126.9,
+    "Charges de fonctionnement direct": 0.3,
+    "Charges de fonctionnement indirect": 4.0,
+    "produit:Produits d'intervention": 0.0,
+    "produit:Produits de fonctionnement": 1.4,
+    "produit:Produits régaliens nets": 130.8
+   },
+   "Ecologie, développement et mobilité durables": {
+    "Charges d'intervention": 3734.9,
+    "Charges de fonctionnement direct": 4084.6,
+    "Charges de fonctionnement indirect": 3360.4,
+    "Charges financières": 34.3,
+    "produit:Produits d'intervention": 1011.4,
+    "produit:Produits de fonctionnement": 804.2,
+    "produit:Produits financiers": 0.0,
+    "produit:Produits régaliens nets": 33.3
+   },
+   "Economie": {
+    "Charges d'intervention": 284.2,
+    "Charges de fonctionnement direct": 1305.1,
+    "Charges de fonctionnement indirect": 137.4,
+    "produit:Produits d'intervention": 2.4,
+    "produit:Produits de fonctionnement": 1434.7,
+    "produit:Produits financiers": 0.0,
+    "produit:Produits régaliens nets": 382.6
+   },
+   "Engagements financiers de l'État": {
+    "Charges d'intervention": 3097.8,
+    "Charges de fonctionnement direct": 2.3,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 544.2,
+    "produit:Produits financiers": 6.8
+   },
+   "Enseignement scolaire": {
+    "Charges d'intervention": 5550.8,
+    "Charges de fonctionnement direct": 63209.8,
+    "Charges de fonctionnement indirect": 181.1,
+    "Charges financières": 2.3,
+    "produit:Produits d'intervention": 1223.7,
+    "produit:Produits de fonctionnement": 198.7
+   },
+   "Financement des aides aux collectivités pour l'électrification rurale": {
+    "Charges d'intervention": 341.1,
+    "Charges de fonctionnement direct": 0.2,
+    "produit:Produits régaliens nets": 376.8
+   },
+   "Financement national du développement et de la modernisation de l'apprentissage": {
+    "Charges d'intervention": 1501.9,
+    "produit:Produits d'intervention": 0.3,
+    "produit:Produits régaliens nets": 1544.7
+   },
+   "Gestion des finances publiques": {
+    "Charges d'intervention": 168.2,
+    "Charges de fonctionnement direct": 10635.6,
+    "Charges de fonctionnement indirect": 0.5,
+    "Charges financières": 0.2,
+    "produit:Produits d'intervention": 142.0,
+    "produit:Produits de fonctionnement": 3081.7,
+    "produit:Produits financiers": 5131.3,
+    "produit:Produits régaliens nets": 43.5
+   },
+   "Gestion du patrimoine immobilier de l'État": {
+    "Charges d'intervention": 4.1,
+    "Charges de fonctionnement direct": 578.6,
+    "Charges de fonctionnement indirect": 12.7,
+    "produit:Produits d'intervention": 7.8,
+    "produit:Produits de fonctionnement": 630.2
+   },
+   "Immigration, asile et intégration": {
+    "Charges d'intervention": 1036.5,
+    "Charges de fonctionnement direct": 88.7,
+    "Charges de fonctionnement indirect": 77.6,
+    "produit:Produits d'intervention": 414.4,
+    "produit:Produits de fonctionnement": 13.2,
+    "produit:Produits régaliens nets": 8.4
+   },
+   "Justice": {
+    "Charges d'intervention": 568.3,
+    "Charges de fonctionnement direct": 7486.5,
+    "Charges de fonctionnement indirect": 106.4,
+    "Charges financières": 59.3,
+    "produit:Produits d'intervention": 82.1,
+    "produit:Produits de fonctionnement": 385.6
+   },
+   "Lancement de certains matériels de guerre et matériels assimilés": {
+    "Charges d'intervention": 1.7,
+    "produit:Produits de fonctionnement": 0.4,
+    "produit:Produits financiers": 5.0
+   },
+   "Médias, livre et industries culturelles": {
+    "Charges d'intervention": 286.2,
+    "Charges de fonctionnement direct": 27.2,
+    "Charges de fonctionnement indirect": 183.5,
+    "produit:Produits de fonctionnement": 4.3
+   },
+   "Outre-mer": {
+    "Charges d'intervention": 1663.9,
+    "Charges de fonctionnement direct": 244.0,
+    "Charges de fonctionnement indirect": 9.3,
+    "produit:Produits d'intervention": 17.1,
+    "produit:Produits de fonctionnement": 21.0
+   },
+   "Pensions": {
+    "Charges d'intervention": 2360.8,
+    "Charges de fonctionnement direct": 55424.1,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 2.3,
+    "produit:Produits de fonctionnement": 14671.8,
+    "produit:Produits financiers": 0.6
+   },
+   "Recherche et enseignement supérieur": {
+    "Charges d'intervention": 5990.4,
+    "Charges de fonctionnement direct": 1533.4,
+    "Charges de fonctionnement indirect": 19982.3,
+    "Charges financières": 219.1,
+    "produit:Produits d'intervention": 1229.0,
+    "produit:Produits de fonctionnement": 466.2,
+    "produit:Produits financiers": 10.2
+   },
+   "Relations avec les collectivités territoriales": {
+    "Charges d'intervention": 2791.8,
+    "Charges de fonctionnement direct": 4.3,
+    "Charges de fonctionnement indirect": 0.2,
+    "produit:Produits d'intervention": 1.6,
+    "produit:Produits de fonctionnement": -11.5
+   },
+   "Remboursements et dégrèvements": {
+    "Charges d'intervention": 14424.6,
+    "Charges de fonctionnement direct": 35872.4,
+    "Charges financières": 0.1,
+    "produit:Produits d'intervention": 1475.9,
+    "produit:Produits de fonctionnement": 25330.3,
+    "produit:Produits financiers": -0.5,
+    "produit:Produits régaliens nets": -90559.3
+   },
+   "Régimes sociaux et de retraite": {
+    "Charges d'intervention": 6424.7,
+    "Charges de fonctionnement direct": 0.1,
+    "Charges de fonctionnement indirect": 9.9,
+    "produit:Produits de fonctionnement": 0.0
+   },
+   "Santé": {
+    "Charges d'intervention": 1016.0,
+    "Charges de fonctionnement direct": 16.0,
+    "Charges de fonctionnement indirect": 292.4,
+    "produit:Produits d'intervention": 18.6,
+    "produit:Produits de fonctionnement": 10.6
+   },
+   "Services nationaux de transport conventionnés de voyageurs": {
+    "Charges d'intervention": 119.0,
+    "Charges de fonctionnement direct": 0.2,
+    "Charges de fonctionnement indirect": 300.0,
+    "produit:Produits régaliens nets": 84.0
+   },
+   "Solidarité, insertion et égalité des chances": {
+    "Charges d'intervention": 18619.8,
+    "Charges de fonctionnement direct": 1007.5,
+    "Charges de fonctionnement indirect": 594.2,
+    "Charges financières": 0.1,
+    "produit:Produits d'intervention": 180.4,
+    "produit:Produits de fonctionnement": 233.2,
+    "produit:Produits régaliens nets": 4.4
+   },
+   "Sport, jeunesse et vie associative": {
+    "Charges d'intervention": 264.4,
+    "Charges de fonctionnement direct": 19.4,
+    "Charges de fonctionnement indirect": 367.2,
+    "Charges financières": 3.0,
+    "produit:Produits d'intervention": 19.9
+   },
+   "Sécurités": {
+    "Charges d'intervention": 162.4,
+    "Charges de fonctionnement direct": 18500.8,
+    "Charges de fonctionnement indirect": 20.1,
+    "Charges financières": 25.4,
+    "produit:Produits d'intervention": 45.0,
+    "produit:Produits de fonctionnement": 327.7,
+    "produit:Produits financiers": -0.0,
+    "produit:Produits régaliens nets": 7.1
+   },
+   "Transformation et fonction publiques": {
+    "Charges d'intervention": 8.9,
+    "Charges de fonctionnement direct": 112.7,
+    "Charges de fonctionnement indirect": 70.0,
+    "produit:Produits d'intervention": 2.9,
+    "produit:Produits de fonctionnement": 0.1
+   },
+   "Transition énergétique": {
+    "Charges d'intervention": 4860.2,
+    "Charges de fonctionnement direct": 0.0,
+    "produit:Produits régaliens nets": 4236.3
+   },
+   "Travail, emploi et administration des ministères sociaux": {
+    "Charges d'intervention": 11118.3,
+    "Charges de fonctionnement direct": 752.4,
+    "Charges de fonctionnement indirect": 1787.6,
+    "produit:Produits d'intervention": 74.3,
+    "produit:Produits de fonctionnement": 27.7,
+    "produit:Produits régaliens nets": 3.5
+   },
+   "Approvisionnement de l'État et des forces armées en produits pétroliers et énergies alternatives, biens et services complémentaires": {
+    "Charges de fonctionnement direct": 523.4,
+    "produit:Produits de fonctionnement": 72.4
+   },
+   "Exploitations industrielles des ateliers aéronautiques de l'État": {
+    "Charges de fonctionnement direct": 944.7,
+    "produit:Produits d'intervention": 0.2,
+    "produit:Produits de fonctionnement": 758.3
+   },
+   "Gestion de la dette et de la trésorerie de l'État": {
+    "Charges de fonctionnement direct": 0.1,
+    "Charges financières": 43382.4,
+    "produit:Produits financiers": 925.9
+   },
+   "Opérations commerciales des domaines": {
+    "Charges de fonctionnement direct": 43.3,
+    "produit:Produits de fonctionnement": 13.2,
+    "produit:Produits régaliens nets": 23.9
+   },
+   "Participations financières de l'État": {
+    "Charges de fonctionnement direct": 2.5,
+    "produit:Produits de fonctionnement": 3.8,
+    "produit:Produits financiers": 2710.9
+   },
+   "Pertes et bénéfices de change": {
+    "Charges de fonctionnement direct": 3.0,
+    "Charges financières": 20.5,
+    "produit:Produits de fonctionnement": 11.2,
+    "produit:Produits financiers": 13.2
+   },
+   "Pouvoirs publics": {
+    "Charges de fonctionnement direct": 1240.5,
+    "Charges financières": 168.1,
+    "produit:Produits de fonctionnement": 193.5,
+    "produit:Produits financiers": 155.6
+   },
+   "Prêts et avances à des particuliers ou à des organismes privés": {
+    "Charges de fonctionnement direct": 1.9,
+    "Charges financières": 18.9,
+    "produit:Produits de fonctionnement": 0.3,
+    "produit:Produits financiers": 40.2
+   },
+   "Prêts à des États étrangers": {
+    "Charges de fonctionnement direct": 73.6,
+    "Charges financières": 1107.1,
+    "produit:Produits de fonctionnement": 46.4,
+    "produit:Produits financiers": 2032.0
+   },
+   "Renouvellement des concessions hydroélectriques": {
+    "Charges de fonctionnement direct": -0.7
+   },
+   "Régie industrielle des établissements pénitentiaires": {
+    "Charges de fonctionnement direct": 24.1,
+    "produit:Produits de fonctionnement": 27.5
+   },
+   "Émission des monnaies métalliques": {
+    "Charges de fonctionnement direct": 87.3,
+    "produit:Produits de fonctionnement": 6.6
+   },
+   "Participation de la France au désendettement de la Grèce": {
+    "produit:Produits de fonctionnement": 233.0
+   },
+   "Prêts et avances à divers services de l'État ou organismes gérant des services publics": {
+    "produit:Produits financiers": 24.1
+   }
+  },
+  "2017": {
+   "Action extérieure de l'État": {
+    "Charges d'intervention": 1869.0,
+    "Charges de fonctionnement direct": 1345.2,
+    "Charges de fonctionnement indirect": 416.3,
+    "Charges financières": 2.6,
+    "produit:Produits d'intervention": 437.0,
+    "produit:Produits de fonctionnement": 12.1
+   },
+   "Administration générale et territoriale de l'État": {
+    "Charges d'intervention": 207.3,
+    "Charges de fonctionnement direct": 2777.6,
+    "Charges de fonctionnement indirect": 18.1,
+    "Charges financières": 9.5,
+    "produit:Produits d'intervention": 30.8,
+    "produit:Produits de fonctionnement": 85.7,
+    "produit:Produits régaliens nets": 51.4
+   },
+   "Agriculture, alimentation, forêt et affaires rurales": {
+    "Charges d'intervention": 2106.6,
+    "Charges de fonctionnement direct": 2100.8,
+    "Charges de fonctionnement indirect": 523.1,
+    "produit:Produits d'intervention": 56.0,
+    "produit:Produits de fonctionnement": 1347.5,
+    "produit:Produits financiers": 0.6,
+    "produit:Produits régaliens nets": 5.6
+   },
+   "Aide publique au développement": {
+    "Charges d'intervention": 2420.7,
+    "Charges de fonctionnement direct": 215.4,
+    "Charges de fonctionnement indirect": 4.5,
+    "Charges financières": 562.1,
+    "produit:Produits d'intervention": 1157.7,
+    "produit:Produits de fonctionnement": 0.4
+   },
+   "Aides à l'acquisition de véhicules propres": {
+    "Charges d'intervention": 278.0,
+    "Charges de fonctionnement direct": 1.2,
+    "produit:Produits d'intervention": 0.8,
+    "produit:Produits régaliens nets": 351.8
+   },
+   "Anciens combattants, mémoire et liens avec la nation": {
+    "Charges d'intervention": 2046.3,
+    "Charges de fonctionnement direct": 1915.5,
+    "Charges de fonctionnement indirect": 69.7,
+    "produit:Produits d'intervention": 339.3,
+    "produit:Produits de fonctionnement": 0.6
+   },
+   "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution": {
+    "Charges d'intervention": 4690.0,
+    "produit:Produits d'intervention": 4997.4
+   },
+   "Cantine et travail des détenus dans le cadre pénitentiaire": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 165.4,
+    "produit:Produits de fonctionnement": 170.5
+   },
+   "Cohésion des territoires": {
+    "Charges d'intervention": 21629.0,
+    "Charges de fonctionnement direct": -134.4,
+    "Charges de fonctionnement indirect": 35.0,
+    "produit:Produits d'intervention": 385.6,
+    "produit:Produits de fonctionnement": 18494.5,
+    "produit:Produits financiers": 11.5,
+    "produit:Produits régaliens nets": 288.7
+   },
+   "Conseil et contrôle de l'État": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 646.6,
+    "produit:Produits d'intervention": 1.3,
+    "produit:Produits de fonctionnement": 10.6
+   },
+   "Contrôle de la circulation et du stationnement routiers": {
+    "Charges d'intervention": 1272.5,
+    "Charges de fonctionnement direct": 883.9,
+    "Charges de fonctionnement indirect": 96.2,
+    "produit:Produits d'intervention": 602.8,
+    "produit:Produits de fonctionnement": 0.2,
+    "produit:Produits régaliens nets": 2599.8
+   },
+   "Culture": {
+    "Charges d'intervention": 868.3,
+    "Charges de fonctionnement direct": 871.9,
+    "Charges de fonctionnement indirect": 826.8,
+    "Charges financières": 0.9,
+    "produit:Produits d'intervention": 18.5,
+    "produit:Produits de fonctionnement": 37.0,
+    "produit:Produits régaliens nets": 18.2
+   },
+   "Direction de l'action du Gouvernement": {
+    "Charges d'intervention": 77.1,
+    "Charges de fonctionnement direct": 1233.9,
+    "Charges de fonctionnement indirect": 41.1,
+    "Charges financières": 8.1,
+    "produit:Produits d'intervention": 13.2,
+    "produit:Produits de fonctionnement": 17.4,
+    "produit:Produits régaliens nets": 0.5
+   },
+   "Défense": {
+    "Charges d'intervention": 310.5,
+    "Charges de fonctionnement direct": 48805.8,
+    "Charges de fonctionnement indirect": 1794.9,
+    "Charges financières": 63.8,
+    "produit:Produits d'intervention": 144.1,
+    "produit:Produits de fonctionnement": 12059.9,
+    "produit:Produits financiers": 15.5
+   },
+   "Développement agricole et rural": {
+    "Charges d'intervention": 125.5,
+    "Charges de fonctionnement direct": 0.3,
+    "Charges de fonctionnement indirect": 5.1,
+    "produit:Produits de fonctionnement": 0.2,
+    "produit:Produits régaliens nets": 132.3
+   },
+   "Ecologie, développement et mobilité durables": {
+    "Charges d'intervention": 3702.3,
+    "Charges de fonctionnement direct": 4469.3,
+    "Charges de fonctionnement indirect": 3656.2,
+    "Charges financières": 37.7,
+    "produit:Produits d'intervention": 2192.9,
+    "produit:Produits de fonctionnement": 171.8,
+    "produit:Produits régaliens nets": 18.4
+   },
+   "Economie": {
+    "Charges d'intervention": 505.6,
+    "Charges de fonctionnement direct": 1364.6,
+    "Charges de fonctionnement indirect": 132.7,
+    "produit:Produits d'intervention": 15.8,
+    "produit:Produits de fonctionnement": 712.9,
+    "produit:Produits régaliens nets": 487.6
+   },
+   "Engagements financiers de l'État": {
+    "Charges d'intervention": 1121.8,
+    "Charges de fonctionnement direct": 2.1,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 2114.4,
+    "produit:Produits financiers": 6.2
+   },
+   "Enseignement scolaire": {
+    "Charges d'intervention": 5322.7,
+    "Charges de fonctionnement direct": 65906.2,
+    "Charges de fonctionnement indirect": 190.1,
+    "Charges financières": 2.4,
+    "produit:Produits d'intervention": 1262.9,
+    "produit:Produits de fonctionnement": 306.1
+   },
+   "Financement des aides aux collectivités pour l'électrification rurale": {
+    "Charges d'intervention": 323.1,
+    "Charges de fonctionnement direct": 0.9,
+    "produit:Produits régaliens nets": 378.5
+   },
+   "Financement national du développement et de la modernisation de l'apprentissage": {
+    "Charges d'intervention": 1633.4,
+    "produit:Produits régaliens nets": 1594.4
+   },
+   "Gestion des finances publiques": {
+    "Charges d'intervention": 102.4,
+    "Charges de fonctionnement direct": 10659.6,
+    "Charges de fonctionnement indirect": 0.5,
+    "Charges financières": 0.1,
+    "produit:Produits d'intervention": 118.5,
+    "produit:Produits de fonctionnement": 954.4,
+    "produit:Produits financiers": 6406.1,
+    "produit:Produits régaliens nets": 101.4
+   },
+   "Gestion du patrimoine immobilier de l'État": {
+    "Charges d'intervention": 10.8,
+    "Charges de fonctionnement direct": 510.3,
+    "Charges de fonctionnement indirect": 11.6,
+    "produit:Produits d'intervention": 5.2,
+    "produit:Produits de fonctionnement": 506.8
+   },
+   "Immigration, asile et intégration": {
+    "Charges d'intervention": 1018.4,
+    "Charges de fonctionnement direct": 116.4,
+    "Charges de fonctionnement indirect": 178.8,
+    "produit:Produits d'intervention": 45.2,
+    "produit:Produits de fonctionnement": 9.5,
+    "produit:Produits régaliens nets": 48.1
+   },
+   "Justice": {
+    "Charges d'intervention": 838.9,
+    "Charges de fonctionnement direct": 8799.9,
+    "Charges de fonctionnement indirect": 75.2,
+    "Charges financières": 66.6,
+    "produit:Produits d'intervention": 98.7,
+    "produit:Produits de fonctionnement": 308.3,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Lancement de certains matériels de guerre et matériels assimilés": {
+    "Charges d'intervention": 7.1,
+    "produit:Produits de fonctionnement": 0.4,
+    "produit:Produits financiers": 4.7
+   },
+   "Médias, livre et industries culturelles": {
+    "Charges d'intervention": 295.6,
+    "Charges de fonctionnement direct": 37.5,
+    "Charges de fonctionnement indirect": 188.0,
+    "produit:Produits d'intervention": 0.5,
+    "produit:Produits de fonctionnement": 3.8,
+    "produit:Produits régaliens nets": 0.2
+   },
+   "Outre-mer": {
+    "Charges d'intervention": 1834.1,
+    "Charges de fonctionnement direct": 210.6,
+    "Charges de fonctionnement indirect": 12.7,
+    "produit:Produits d'intervention": 34.5,
+    "produit:Produits de fonctionnement": 40.8
+   },
+   "Pensions": {
+    "Charges d'intervention": 1909.5,
+    "Charges de fonctionnement direct": 55746.0,
+    "Charges financières": 0.7,
+    "produit:Produits d'intervention": 1279.4,
+    "produit:Produits de fonctionnement": 15075.0,
+    "produit:Produits financiers": 0.2
+   },
+   "Recherche et enseignement supérieur": {
+    "Charges d'intervention": 6472.6,
+    "Charges de fonctionnement direct": 3517.3,
+    "Charges de fonctionnement indirect": 20445.1,
+    "Charges financières": 108.7,
+    "produit:Produits d'intervention": 1504.7,
+    "produit:Produits de fonctionnement": 31.0,
+    "produit:Produits financiers": 556.3
+   },
+   "Relations avec les collectivités territoriales": {
+    "Charges d'intervention": 3411.7,
+    "Charges de fonctionnement direct": 2.6,
+    "produit:Produits d'intervention": 1.6,
+    "produit:Produits de fonctionnement": 2.6
+   },
+   "Remboursements et dégrèvements": {
+    "Charges d'intervention": 14734.8,
+    "Charges de fonctionnement direct": 43270.5,
+    "produit:Produits d'intervention": 2046.0,
+    "produit:Produits de fonctionnement": 35799.5,
+    "produit:Produits financiers": -0.3,
+    "produit:Produits régaliens nets": -102735.0
+   },
+   "Régimes sociaux et de retraite": {
+    "Charges d'intervention": 6426.5,
+    "Charges de fonctionnement direct": 0.0,
+    "Charges de fonctionnement indirect": 10.8,
+    "produit:Produits d'intervention": 99.3
+   },
+   "Santé": {
+    "Charges d'intervention": 911.4,
+    "Charges de fonctionnement direct": 25.2,
+    "Charges de fonctionnement indirect": 369.9,
+    "produit:Produits d'intervention": 18.0,
+    "produit:Produits de fonctionnement": 2.4,
+    "produit:Produits régaliens nets": 0.2
+   },
+   "Services nationaux de transport conventionnés de voyageurs": {
+    "Charges d'intervention": 100.0,
+    "Charges de fonctionnement direct": 0.8,
+    "Charges de fonctionnement indirect": 251.0,
+    "produit:Produits régaliens nets": 408.0
+   },
+   "Solidarité, insertion et égalité des chances": {
+    "Charges d'intervention": 17668.0,
+    "Charges de fonctionnement direct": 953.3,
+    "Charges de fonctionnement indirect": 591.7,
+    "Charges financières": 0.1,
+    "produit:Produits d'intervention": 156.8,
+    "produit:Produits de fonctionnement": 19.7,
+    "produit:Produits régaliens nets": 0.9
+   },
+   "Sport, jeunesse et vie associative": {
+    "Charges d'intervention": 261.7,
+    "Charges de fonctionnement direct": 17.6,
+    "Charges de fonctionnement indirect": 485.8,
+    "Charges financières": 2.9,
+    "produit:Produits d'intervention": 22.5,
+    "produit:Produits de fonctionnement": 0.1
+   },
+   "Sécurités": {
+    "Charges d'intervention": 161.5,
+    "Charges de fonctionnement direct": 19272.0,
+    "Charges de fonctionnement indirect": 30.4,
+    "Charges financières": 24.7,
+    "produit:Produits d'intervention": 46.0,
+    "produit:Produits de fonctionnement": 214.7,
+    "produit:Produits régaliens nets": 9.3
+   },
+   "Transformation et fonction publiques": {
+    "Charges d'intervention": 9.6,
+    "Charges de fonctionnement direct": 113.7,
+    "Charges de fonctionnement indirect": 71.5,
+    "produit:Produits d'intervention": 2.9,
+    "produit:Produits de fonctionnement": 1.3
+   },
+   "Transition énergétique": {
+    "Charges d'intervention": 4549.1,
+    "Charges de fonctionnement direct": 0.1,
+    "produit:Produits d'intervention": 316.7,
+    "produit:Produits régaliens nets": 6118.6
+   },
+   "Travail, emploi et administration des ministères sociaux": {
+    "Charges d'intervention": 13277.0,
+    "Charges de fonctionnement direct": 735.6,
+    "Charges de fonctionnement indirect": 1799.0,
+    "produit:Produits d'intervention": 364.6,
+    "produit:Produits de fonctionnement": 13.0,
+    "produit:Produits régaliens nets": 9.4
+   },
+   "Approvisionnement de l'État et des forces armées en produits pétroliers et énergies alternatives, biens et services complémentaires": {
+    "Charges de fonctionnement direct": 637.1,
+    "produit:Produits de fonctionnement": 112.3
+   },
+   "Exploitations industrielles des ateliers aéronautiques de l'État": {
+    "Charges de fonctionnement direct": 872.9,
+    "produit:Produits de fonctionnement": 816.8
+   },
+   "Gestion de la dette et de la trésorerie de l'État": {
+    "Charges de fonctionnement direct": 0.3,
+    "Charges financières": 43780.8,
+    "produit:Produits financiers": 904.3
+   },
+   "Opérations commerciales des domaines": {
+    "Charges de fonctionnement direct": 44.4,
+    "produit:Produits de fonctionnement": 13.9,
+    "produit:Produits régaliens nets": 26.4
+   },
+   "Participations financières de l'État": {
+    "Charges de fonctionnement direct": 25.5,
+    "Charges financières": 241.8,
+    "produit:Produits financiers": 8596.1
+   },
+   "Pertes et bénéfices de change": {
+    "Charges de fonctionnement direct": 4.0,
+    "Charges financières": 64.5,
+    "produit:Produits de fonctionnement": 21.6,
+    "produit:Produits financiers": 13.3
+   },
+   "Pouvoirs publics": {
+    "Charges de fonctionnement direct": 1310.2,
+    "Charges financières": 375.4,
+    "produit:Produits de fonctionnement": 240.3,
+    "produit:Produits financiers": 465.0
+   },
+   "Prêts et avances à des particuliers ou à des organismes privés": {
+    "Charges de fonctionnement direct": 0.1,
+    "Charges financières": 0.9,
+    "produit:Produits de fonctionnement": 0.0,
+    "produit:Produits financiers": 21.0
+   },
+   "Prêts à des États étrangers": {
+    "Charges de fonctionnement direct": 25.6,
+    "Charges financières": 326.0,
+    "produit:Produits de fonctionnement": 2.6,
+    "produit:Produits financiers": 522.5
+   },
+   "Renouvellement des concessions hydroélectriques": {
+    "Charges de fonctionnement direct": 0.7
+   },
+   "Régie industrielle des établissements pénitentiaires": {
+    "Charges de fonctionnement direct": 24.0,
+    "produit:Produits de fonctionnement": 26.6
+   },
+   "Émission des monnaies métalliques": {
+    "Charges de fonctionnement direct": 73.4,
+    "produit:Produits de fonctionnement": 2.5
+   },
+   "Participation de la France au désendettement de la Grèce": {
+    "produit:Produits de fonctionnement": 183.0
+   },
+   "Prêts et avances à divers services de l'État ou organismes gérant des services publics": {
+    "produit:Produits financiers": 20.9
+   },
+   "Soutien financier au commerce extérieur": {
+    "produit:Produits financiers": 4067.6
+   }
+  },
+  "2018": {
+   "Action extérieure de l'État": {
+    "Charges d'intervention": 1444.2,
+    "Charges de fonctionnement direct": 1379.3,
+    "Charges de fonctionnement indirect": 460.5,
+    "Charges financières": 2.6,
+    "produit:Produits d'intervention": 687.0,
+    "produit:Produits de fonctionnement": 17.1
+   },
+   "Administration générale et territoriale de l'État": {
+    "Charges d'intervention": 148.9,
+    "Charges de fonctionnement direct": 2609.3,
+    "Charges de fonctionnement indirect": 18.9,
+    "Charges financières": 9.5,
+    "produit:Produits d'intervention": 24.5,
+    "produit:Produits de fonctionnement": 137.5,
+    "produit:Produits financiers": -0.0,
+    "produit:Produits régaliens nets": 38.8
+   },
+   "Agriculture, alimentation, forêt et affaires rurales": {
+    "Charges d'intervention": 1556.1,
+    "Charges de fonctionnement direct": 1389.3,
+    "Charges de fonctionnement indirect": 526.8,
+    "Charges financières": 0.8,
+    "produit:Produits d'intervention": 52.8,
+    "produit:Produits de fonctionnement": 531.7,
+    "produit:Produits financiers": 0.5,
+    "produit:Produits régaliens nets": 0.6
+   },
+   "Aide publique au développement": {
+    "Charges d'intervention": 4735.5,
+    "Charges de fonctionnement direct": 182.6,
+    "Charges de fonctionnement indirect": 3.9,
+    "Charges financières": 567.3,
+    "produit:Produits d'intervention": 1510.1,
+    "produit:Produits de fonctionnement": 0.2
+   },
+   "Aides à l'acquisition de véhicules propres": {
+    "Charges d'intervention": 694.9,
+    "Charges de fonctionnement direct": -28.2,
+    "produit:Produits d'intervention": 4.8,
+    "produit:Produits de fonctionnement": 38.0,
+    "produit:Produits régaliens nets": 558.9
+   },
+   "Anciens combattants, mémoire et liens avec la nation": {
+    "Charges d'intervention": 631.8,
+    "Charges de fonctionnement direct": 1847.1,
+    "Charges de fonctionnement indirect": 71.8,
+    "produit:Produits d'intervention": 362.8,
+    "produit:Produits de fonctionnement": 0.2
+   },
+   "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution": {
+    "Charges d'intervention": 5103.9,
+    "produit:Produits d'intervention": 4688.1
+   },
+   "Cohésion des territoires": {
+    "Charges d'intervention": 20583.9,
+    "Charges de fonctionnement direct": -37.7,
+    "Charges de fonctionnement indirect": 37.3,
+    "produit:Produits d'intervention": 452.9,
+    "produit:Produits de fonctionnement": 17323.1,
+    "produit:Produits financiers": 7.6,
+    "produit:Produits régaliens nets": 304.5
+   },
+   "Conseil et contrôle de l'État": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 666.4,
+    "produit:Produits d'intervention": 0.4,
+    "produit:Produits de fonctionnement": 10.8
+   },
+   "Contrôle de la circulation et du stationnement routiers": {
+    "Charges d'intervention": 1116.9,
+    "Charges de fonctionnement direct": 1021.9,
+    "Charges de fonctionnement indirect": 86.2,
+    "produit:Produits d'intervention": 600.8,
+    "produit:Produits de fonctionnement": 5.5,
+    "produit:Produits régaliens nets": 3057.6
+   },
+   "Culture": {
+    "Charges d'intervention": 901.7,
+    "Charges de fonctionnement direct": 883.9,
+    "Charges de fonctionnement indirect": 824.7,
+    "Charges financières": 0.9,
+    "produit:Produits d'intervention": 9.4,
+    "produit:Produits de fonctionnement": -3.0,
+    "produit:Produits régaliens nets": 15.9
+   },
+   "Direction de l'action du Gouvernement": {
+    "Charges d'intervention": 81.6,
+    "Charges de fonctionnement direct": 1231.7,
+    "Charges de fonctionnement indirect": 41.3,
+    "Charges financières": 8.0,
+    "produit:Produits d'intervention": 5.7,
+    "produit:Produits de fonctionnement": 21.9,
+    "produit:Produits régaliens nets": 1.1
+   },
+   "Défense": {
+    "Charges d'intervention": 378.3,
+    "Charges de fonctionnement direct": 48938.3,
+    "Charges de fonctionnement indirect": 1878.2,
+    "Charges financières": 56.5,
+    "produit:Produits d'intervention": 96.3,
+    "produit:Produits de fonctionnement": 10903.3,
+    "produit:Produits financiers": 8.2
+   },
+   "Développement agricole et rural": {
+    "Charges d'intervention": 133.0,
+    "Charges de fonctionnement direct": 0.3,
+    "Charges de fonctionnement indirect": 6.2,
+    "produit:Produits de fonctionnement": 0.4,
+    "produit:Produits régaliens nets": 136.6
+   },
+   "Ecologie, développement et mobilité durables": {
+    "Charges d'intervention": 4171.1,
+    "Charges de fonctionnement direct": 5150.4,
+    "Charges de fonctionnement indirect": 4174.0,
+    "Charges financières": 38.3,
+    "produit:Produits d'intervention": 2381.1,
+    "produit:Produits de fonctionnement": 487.0,
+    "produit:Produits régaliens nets": 22.9
+   },
+   "Economie": {
+    "Charges d'intervention": 355.9,
+    "Charges de fonctionnement direct": 1350.5,
+    "Charges de fonctionnement indirect": 144.7,
+    "produit:Produits d'intervention": 10.8,
+    "produit:Produits de fonctionnement": 713.1,
+    "produit:Produits régaliens nets": 259.7
+   },
+   "Engagements financiers de l'État": {
+    "Charges d'intervention": 616.2,
+    "Charges de fonctionnement direct": 2.2,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 510.2,
+    "produit:Produits de fonctionnement": 13.0,
+    "produit:Produits financiers": 5.7
+   },
+   "Enseignement scolaire": {
+    "Charges d'intervention": 5170.0,
+    "Charges de fonctionnement direct": 67368.2,
+    "Charges de fonctionnement indirect": 189.9,
+    "Charges financières": 2.3,
+    "produit:Produits d'intervention": 1056.8,
+    "produit:Produits de fonctionnement": 281.6,
+    "produit:Produits régaliens nets": -0.0
+   },
+   "Financement des aides aux collectivités pour l'électrification rurale": {
+    "Charges d'intervention": 346.2,
+    "Charges de fonctionnement direct": 0.3,
+    "produit:Produits de fonctionnement": 0.4,
+    "produit:Produits régaliens nets": 376.8
+   },
+   "Financement national du développement et de la modernisation de l'apprentissage": {
+    "Charges d'intervention": 1689.7,
+    "produit:Produits de fonctionnement": 0.1,
+    "produit:Produits régaliens nets": 1703.6
+   },
+   "Gestion des finances publiques": {
+    "Charges d'intervention": 88.0,
+    "Charges de fonctionnement direct": 10656.0,
+    "Charges de fonctionnement indirect": 0.5,
+    "Charges financières": 0.1,
+    "produit:Produits d'intervention": 88.7,
+    "produit:Produits de fonctionnement": 1158.9,
+    "produit:Produits financiers": 6447.6,
+    "produit:Produits régaliens nets": 62.4
+   },
+   "Gestion du patrimoine immobilier de l'État": {
+    "Charges d'intervention": 5.8,
+    "Charges de fonctionnement direct": 436.0,
+    "Charges de fonctionnement indirect": 2.5,
+    "produit:Produits d'intervention": 14.1,
+    "produit:Produits de fonctionnement": 589.2
+   },
+   "Immigration, asile et intégration": {
+    "Charges d'intervention": 1218.1,
+    "Charges de fonctionnement direct": 133.8,
+    "Charges de fonctionnement indirect": 250.4,
+    "produit:Produits d'intervention": 94.9,
+    "produit:Produits de fonctionnement": 13.3,
+    "produit:Produits régaliens nets": 46.7
+   },
+   "Justice": {
+    "Charges d'intervention": 648.6,
+    "Charges de fonctionnement direct": 7639.4,
+    "Charges de fonctionnement indirect": 74.4,
+    "Charges financières": 96.2,
+    "produit:Produits d'intervention": 87.4,
+    "produit:Produits de fonctionnement": 844.5
+   },
+   "Médias, livre et industries culturelles": {
+    "Charges d'intervention": 276.5,
+    "Charges de fonctionnement direct": 52.4,
+    "Charges de fonctionnement indirect": 186.2,
+    "produit:Produits d'intervention": 0.3,
+    "produit:Produits de fonctionnement": 0.0,
+    "produit:Produits régaliens nets": 1.0
+   },
+   "Outre-mer": {
+    "Charges d'intervention": 1780.9,
+    "Charges de fonctionnement direct": 247.7,
+    "Charges de fonctionnement indirect": 8.0,
+    "produit:Produits d'intervention": 94.0,
+    "produit:Produits de fonctionnement": 2.2,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Pensions": {
+    "Charges d'intervention": 1831.4,
+    "Charges de fonctionnement direct": 56618.1,
+    "Charges financières": 1.4,
+    "produit:Produits d'intervention": 583.9,
+    "produit:Produits de fonctionnement": 15162.8,
+    "produit:Produits financiers": 0.0
+   },
+   "Recherche et enseignement supérieur": {
+    "Charges d'intervention": 7128.7,
+    "Charges de fonctionnement direct": 904.7,
+    "Charges de fonctionnement indirect": 20827.8,
+    "Charges financières": 375.2,
+    "produit:Produits d'intervention": 1373.8,
+    "produit:Produits de fonctionnement": 131.9,
+    "produit:Produits financiers": 2.4
+   },
+   "Relations avec les collectivités territoriales": {
+    "Charges d'intervention": 3530.4,
+    "Charges de fonctionnement direct": 2.9,
+    "Charges de fonctionnement indirect": 0.3,
+    "produit:Produits d'intervention": 1.4,
+    "produit:Produits de fonctionnement": 5.3
+   },
+   "Remboursements et dégrèvements": {
+    "Charges d'intervention": 18983.8,
+    "Charges de fonctionnement direct": 38473.0,
+    "Charges financières": 0.1,
+    "produit:Produits d'intervention": 2292.9,
+    "produit:Produits de fonctionnement": 35118.0,
+    "produit:Produits financiers": -0.5,
+    "produit:Produits régaliens nets": -107255.9
+   },
+   "Régimes sociaux et de retraite": {
+    "Charges d'intervention": 6335.9,
+    "Charges de fonctionnement direct": 0.0,
+    "Charges de fonctionnement indirect": 11.1
+   },
+   "Santé": {
+    "Charges d'intervention": 948.3,
+    "Charges de fonctionnement direct": 9.8,
+    "Charges de fonctionnement indirect": 372.5,
+    "produit:Produits d'intervention": 8.1,
+    "produit:Produits de fonctionnement": 3.0,
+    "produit:Produits régaliens nets": 0.4
+   },
+   "Services nationaux de transport conventionnés de voyageurs": {
+    "Charges d'intervention": 135.8,
+    "Charges de fonctionnement direct": 0.1,
+    "Charges de fonctionnement indirect": 221.1,
+    "produit:Produits régaliens nets": 649.3
+   },
+   "Solidarité, insertion et égalité des chances": {
+    "Charges d'intervention": 18603.2,
+    "Charges de fonctionnement direct": 931.7,
+    "Charges de fonctionnement indirect": 618.2,
+    "produit:Produits d'intervention": 32.3,
+    "produit:Produits de fonctionnement": 23.7
+   },
+   "Soutien financier au commerce extérieur": {
+    "Charges d'intervention": 146.7,
+    "Charges de fonctionnement direct": 329.5,
+    "Charges financières": 3088.4,
+    "produit:Produits d'intervention": 0.3,
+    "produit:Produits de fonctionnement": 104.2,
+    "produit:Produits financiers": 3468.9
+   },
+   "Sport, jeunesse et vie associative": {
+    "Charges d'intervention": 356.0,
+    "Charges de fonctionnement direct": 20.6,
+    "Charges de fonctionnement indirect": 489.3,
+    "Charges financières": 2.9,
+    "produit:Produits d'intervention": 0.0,
+    "produit:Produits de fonctionnement": 0.1
+   },
+   "Sécurités": {
+    "Charges d'intervention": 171.1,
+    "Charges de fonctionnement direct": 19681.5,
+    "Charges de fonctionnement indirect": 36.0,
+    "Charges financières": 24.6,
+    "produit:Produits d'intervention": 64.9,
+    "produit:Produits de fonctionnement": 264.4,
+    "produit:Produits régaliens nets": 0.6
+   },
+   "Transformation et fonction publiques": {
+    "Charges d'intervention": 10.5,
+    "Charges de fonctionnement direct": 115.6,
+    "Charges de fonctionnement indirect": 76.2,
+    "produit:Produits d'intervention": 3.4,
+    "produit:Produits de fonctionnement": 0.4
+   },
+   "Transition énergétique": {
+    "Charges d'intervention": 4897.9,
+    "Charges de fonctionnement direct": 0.6,
+    "produit:Produits régaliens nets": 6589.5
+   },
+   "Travail, emploi et administration des ministères sociaux": {
+    "Charges d'intervention": 12727.5,
+    "Charges de fonctionnement direct": 681.8,
+    "Charges de fonctionnement indirect": 1873.5,
+    "produit:Produits d'intervention": 544.0,
+    "produit:Produits de fonctionnement": 21.8,
+    "produit:Produits régaliens nets": 10.6
+   },
+   "Approvisionnement de l'État et des forces armées en produits pétroliers et énergies alternatives, biens et services complémentaires": {
+    "Charges de fonctionnement direct": 665.8,
+    "produit:Produits de fonctionnement": 103.5
+   },
+   "Cantine et travail des détenus dans le cadre pénitentiaire": {
+    "Charges de fonctionnement direct": 172.6,
+    "produit:Produits de fonctionnement": 168.3
+   },
+   "Exploitations industrielles des ateliers aéronautiques de l'État": {
+    "Charges de fonctionnement direct": 1031.0,
+    "produit:Produits de fonctionnement": 700.5
+   },
+   "Gestion de la dette et de la trésorerie de l'État": {
+    "Charges de fonctionnement direct": 0.1,
+    "Charges financières": 43298.2,
+    "produit:Produits financiers": 770.3
+   },
+   "Opérations commerciales des domaines": {
+    "Charges de fonctionnement direct": 45.1,
+    "produit:Produits de fonctionnement": 12.4,
+    "produit:Produits régaliens nets": 27.2
+   },
+   "Participations financières de l'État": {
+    "Charges de fonctionnement direct": 3.4,
+    "Charges financières": 1400.3,
+    "produit:Produits financiers": 1542.4
+   },
+   "Pertes et bénéfices de change": {
+    "Charges de fonctionnement direct": 9.4,
+    "Charges financières": 15.7,
+    "produit:Produits de fonctionnement": 6.7,
+    "produit:Produits financiers": 13.8
+   },
+   "Pouvoirs publics": {
+    "Charges de fonctionnement direct": 1281.9,
+    "Charges financières": 132.5,
+    "produit:Produits de fonctionnement": 236.9,
+    "produit:Produits financiers": 170.5
+   },
+   "Prêts et avances à des particuliers ou à des organismes privés": {
+    "Charges de fonctionnement direct": 0.4,
+    "Charges financières": 18.8,
+    "produit:Produits de fonctionnement": 0.0,
+    "produit:Produits financiers": 2.0
+   },
+   "Prêts à des États étrangers": {
+    "Charges de fonctionnement direct": 22.0,
+    "Charges financières": 124.6,
+    "produit:Produits de fonctionnement": 1.4,
+    "produit:Produits financiers": 346.4
+   },
+   "Publications officielles et information administrative": {
+    "Charges de fonctionnement direct": 157.1,
+    "Charges de fonctionnement indirect": 0.0,
+    "Charges financières": 0.0,
+    "produit:Produits de fonctionnement": 194.4,
+    "produit:Produits financiers": 0.0
+   },
+   "Renouvellement des concessions hydroélectriques": {
+    "Charges de fonctionnement direct": 0.3,
+    "produit:Produits de fonctionnement": 0.3
+   },
+   "Régie industrielle des établissements pénitentiaires": {
+    "Charges de fonctionnement direct": 27.5,
+    "produit:Produits de fonctionnement": 29.8
+   },
+   "Émission des monnaies métalliques": {
+    "Charges de fonctionnement direct": 80.0,
+    "produit:Produits de fonctionnement": 2.0
+   },
+   "Lancement de certains matériels de guerre et matériels assimilés": {
+    "produit:Produits de fonctionnement": 0.7,
+    "produit:Produits financiers": 4.4
+   },
+   "Participation de la France au désendettement de la Grèce": {
+    "produit:Produits de fonctionnement": 148.0
+   },
+   "Prêts et avances à divers services de l'État ou organismes gérant des services publics": {
+    "produit:Produits financiers": 3.5
+   }
+  },
+  "2019": {
+   "Action extérieure de l'État": {
+    "Charges d'intervention": 1580.7,
+    "Charges de fonctionnement direct": 1347.6,
+    "Charges de fonctionnement indirect": 448.6,
+    "Charges financières": 2.5,
+    "produit:Produits d'intervention": 752.5,
+    "produit:Produits de fonctionnement": 24.4
+   },
+   "Administration générale et territoriale de l'État": {
+    "Charges d'intervention": 162.7,
+    "Charges de fonctionnement direct": 2685.0,
+    "Charges de fonctionnement indirect": 18.3,
+    "Charges financières": 9.1,
+    "produit:Produits d'intervention": 24.2,
+    "produit:Produits de fonctionnement": 129.8,
+    "produit:Produits régaliens nets": 25.3
+   },
+   "Agriculture, alimentation, forêt et affaires rurales": {
+    "Charges d'intervention": 1168.9,
+    "Charges de fonctionnement direct": 1463.1,
+    "Charges de fonctionnement indirect": 520.2,
+    "produit:Produits d'intervention": 49.3,
+    "produit:Produits de fonctionnement": 304.5,
+    "produit:Produits financiers": 0.6,
+    "produit:Produits régaliens nets": 0.4
+   },
+   "Aide publique au développement": {
+    "Charges d'intervention": 4573.3,
+    "Charges de fonctionnement direct": 173.4,
+    "Charges de fonctionnement indirect": 95.4,
+    "Charges financières": 566.7,
+    "produit:Produits d'intervention": 1705.3,
+    "produit:Produits de fonctionnement": 0.7
+   },
+   "Aides à l'acquisition de véhicules propres": {
+    "Charges d'intervention": 211.9,
+    "Charges de fonctionnement direct": 9.6,
+    "produit:Produits régaliens nets": 493.1
+   },
+   "Anciens combattants, mémoire et liens avec la nation": {
+    "Charges d'intervention": 533.6,
+    "Charges de fonctionnement direct": 1728.9,
+    "Charges de fonctionnement indirect": 65.2,
+    "produit:Produits d'intervention": 390.8,
+    "produit:Produits de fonctionnement": 0.1
+   },
+   "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution": {
+    "Charges d'intervention": 5596.3,
+    "produit:Produits d'intervention": 5029.0
+   },
+   "Cohésion des territoires": {
+    "Charges d'intervention": 19954.5,
+    "Charges de fonctionnement direct": 199.3,
+    "Charges de fonctionnement indirect": 40.2,
+    "produit:Produits d'intervention": 570.5,
+    "produit:Produits de fonctionnement": 16940.1,
+    "produit:Produits financiers": 1.6,
+    "produit:Produits régaliens nets": 302.6
+   },
+   "Conseil et contrôle de l'État": {
+    "Charges d'intervention": 0.1,
+    "Charges de fonctionnement direct": 694.1,
+    "produit:Produits d'intervention": 0.1,
+    "produit:Produits de fonctionnement": 12.3
+   },
+   "Contrôle de la circulation et du stationnement routiers": {
+    "Charges d'intervention": 999.4,
+    "Charges de fonctionnement direct": 1180.2,
+    "Charges de fonctionnement indirect": 92.2,
+    "produit:Produits d'intervention": 426.6,
+    "produit:Produits de fonctionnement": 5.7,
+    "produit:Produits régaliens nets": 2555.5
+   },
+   "Culture": {
+    "Charges d'intervention": 935.3,
+    "Charges de fonctionnement direct": 880.3,
+    "Charges de fonctionnement indirect": 847.2,
+    "Charges financières": 0.9,
+    "produit:Produits d'intervention": 95.7,
+    "produit:Produits de fonctionnement": 7.2,
+    "produit:Produits régaliens nets": 14.0
+   },
+   "Direction de l'action du Gouvernement": {
+    "Charges d'intervention": 86.2,
+    "Charges de fonctionnement direct": 1070.5,
+    "Charges de fonctionnement indirect": 41.7,
+    "Charges financières": 7.7,
+    "produit:Produits d'intervention": 12.1,
+    "produit:Produits de fonctionnement": 31.6,
+    "produit:Produits régaliens nets": 51.4
+   },
+   "Défense": {
+    "Charges d'intervention": 371.8,
+    "Charges de fonctionnement direct": 51082.6,
+    "Charges de fonctionnement indirect": 2050.6,
+    "Charges financières": 52.4,
+    "produit:Produits d'intervention": 115.9,
+    "produit:Produits de fonctionnement": 10848.9,
+    "produit:Produits financiers": 5.1
+   },
+   "Développement agricole et rural": {
+    "Charges d'intervention": 120.5,
+    "Charges de fonctionnement direct": 0.2,
+    "Charges de fonctionnement indirect": 3.8,
+    "produit:Produits d'intervention": 0.4,
+    "produit:Produits de fonctionnement": 0.1,
+    "produit:Produits régaliens nets": 142.7
+   },
+   "Ecologie, développement et mobilité durables": {
+    "Charges d'intervention": 5508.8,
+    "Charges de fonctionnement direct": 4752.3,
+    "Charges de fonctionnement indirect": 4479.5,
+    "Charges financières": 36.2,
+    "produit:Produits d'intervention": 2271.6,
+    "produit:Produits de fonctionnement": 593.6,
+    "produit:Produits régaliens nets": 23.5
+   },
+   "Economie": {
+    "Charges d'intervention": 347.1,
+    "Charges de fonctionnement direct": 1313.0,
+    "Charges de fonctionnement indirect": 140.0,
+    "produit:Produits d'intervention": 16.1,
+    "produit:Produits de fonctionnement": 688.0,
+    "produit:Produits régaliens nets": 538.8
+   },
+   "Engagements financiers de l'État": {
+    "Charges d'intervention": 927.8,
+    "Charges de fonctionnement direct": 30.2,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 352.4,
+    "produit:Produits financiers": 5.1
+   },
+   "Enseignement scolaire": {
+    "Charges d'intervention": 5216.1,
+    "Charges de fonctionnement direct": 68447.8,
+    "Charges de fonctionnement indirect": 203.3,
+    "Charges financières": 2.2,
+    "produit:Produits d'intervention": 969.8,
+    "produit:Produits de fonctionnement": 547.0
+   },
+   "Financement des aides aux collectivités pour l'électrification rurale": {
+    "Charges d'intervention": 376.4,
+    "Charges de fonctionnement direct": 0.3,
+    "produit:Produits de fonctionnement": 0.1,
+    "produit:Produits régaliens nets": 378.0
+   },
+   "Financement national du développement et de la modernisation de l'apprentissage": {
+    "Charges d'intervention": 1709.4,
+    "produit:Produits régaliens nets": 1732.2
+   },
+   "Gestion des finances publiques": {
+    "Charges d'intervention": 85.1,
+    "Charges de fonctionnement direct": 10277.3,
+    "Charges de fonctionnement indirect": 0.6,
+    "Charges financières": 1.6,
+    "produit:Produits d'intervention": 145.0,
+    "produit:Produits de fonctionnement": 1431.0,
+    "produit:Produits financiers": 6609.3,
+    "produit:Produits régaliens nets": 135.3
+   },
+   "Gestion du patrimoine immobilier de l'État": {
+    "Charges d'intervention": 12.1,
+    "Charges de fonctionnement direct": 531.1,
+    "Charges de fonctionnement indirect": 8.2,
+    "produit:Produits d'intervention": 4.9,
+    "produit:Produits de fonctionnement": 1897.0
+   },
+   "Immigration, asile et intégration": {
+    "Charges d'intervention": 1921.4,
+    "Charges de fonctionnement direct": 149.6,
+    "Charges de fonctionnement indirect": 273.4,
+    "produit:Produits d'intervention": 336.6,
+    "produit:Produits de fonctionnement": 15.7,
+    "produit:Produits régaliens nets": 44.7
+   },
+   "Justice": {
+    "Charges d'intervention": 731.8,
+    "Charges de fonctionnement direct": 7896.7,
+    "Charges de fonctionnement indirect": 77.7,
+    "Charges financières": 93.1,
+    "produit:Produits d'intervention": 6.8,
+    "produit:Produits de fonctionnement": 261.4,
+    "produit:Produits régaliens nets": -0.0
+   },
+   "Lancement de certains matériels de guerre et matériels assimilés": {
+    "Charges d'intervention": 11.0,
+    "Charges financières": 0.5,
+    "produit:Produits de fonctionnement": 0.2,
+    "produit:Produits financiers": 3.9
+   },
+   "Médias, livre et industries culturelles": {
+    "Charges d'intervention": 293.9,
+    "Charges de fonctionnement direct": 42.5,
+    "Charges de fonctionnement indirect": 213.0,
+    "produit:Produits de fonctionnement": 13.0
+   },
+   "Outre-mer": {
+    "Charges d'intervention": 2173.3,
+    "Charges de fonctionnement direct": 238.8,
+    "Charges de fonctionnement indirect": 8.1,
+    "produit:Produits d'intervention": 21.5,
+    "produit:Produits de fonctionnement": 11.7
+   },
+   "Participation de la France au désendettement de la Grèce": {
+    "Charges d'intervention": 211.9,
+    "produit:Produits de fonctionnement": 116.9
+   },
+   "Pensions": {
+    "Charges d'intervention": 1732.4,
+    "Charges de fonctionnement direct": 57175.5,
+    "Charges financières": 0.5,
+    "produit:Produits d'intervention": 1967.0,
+    "produit:Produits de fonctionnement": 14892.6,
+    "produit:Produits financiers": 0.6
+   },
+   "Recherche et enseignement supérieur": {
+    "Charges d'intervention": 7036.5,
+    "Charges de fonctionnement direct": 964.2,
+    "Charges de fonctionnement indirect": 20897.3,
+    "Charges financières": 43.2,
+    "produit:Produits d'intervention": 1823.1,
+    "produit:Produits de fonctionnement": 39.4,
+    "produit:Produits financiers": 0.3
+   },
+   "Relations avec les collectivités territoriales": {
+    "Charges d'intervention": 3406.1,
+    "Charges de fonctionnement direct": 5.3,
+    "produit:Produits d'intervention": 0.6,
+    "produit:Produits de fonctionnement": 4.7
+   },
+   "Remboursements et dégrèvements": {
+    "Charges d'intervention": 22303.9,
+    "Charges de fonctionnement direct": 39018.3,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 2513.2,
+    "produit:Produits de fonctionnement": 34938.7,
+    "produit:Produits financiers": -0.4,
+    "produit:Produits régaliens nets": -116039.4
+   },
+   "Régimes sociaux et de retraite": {
+    "Charges d'intervention": 6144.9,
+    "Charges de fonctionnement direct": 0.3,
+    "Charges de fonctionnement indirect": 10.7
+   },
+   "Santé": {
+    "Charges d'intervention": 960.6,
+    "Charges de fonctionnement direct": 50.9,
+    "Charges de fonctionnement indirect": 366.5,
+    "produit:Produits d'intervention": 0.2,
+    "produit:Produits de fonctionnement": 17.1,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Services nationaux de transport conventionnés de voyageurs": {
+    "Charges d'intervention": 161.2,
+    "Charges de fonctionnement direct": 0.7,
+    "Charges de fonctionnement indirect": 176.9,
+    "produit:Produits régaliens nets": 359.3
+   },
+   "Solidarité, insertion et égalité des chances": {
+    "Charges d'intervention": 23829.4,
+    "Charges de fonctionnement direct": 1057.1,
+    "Charges de fonctionnement indirect": 590.1,
+    "produit:Produits d'intervention": 53.8,
+    "produit:Produits de fonctionnement": 24.8
+   },
+   "Soutien financier au commerce extérieur": {
+    "Charges d'intervention": 68.3,
+    "Charges de fonctionnement direct": 0.2,
+    "Charges financières": 4082.6,
+    "produit:Produits d'intervention": 0.0,
+    "produit:Produits de fonctionnement": 462.5,
+    "produit:Produits financiers": 4288.2
+   },
+   "Sport, jeunesse et vie associative": {
+    "Charges d'intervention": 402.7,
+    "Charges de fonctionnement direct": 16.6,
+    "Charges de fonctionnement indirect": 564.7,
+    "Charges financières": 2.8,
+    "produit:Produits d'intervention": 0.1,
+    "produit:Produits de fonctionnement": 0.1
+   },
+   "Sécurités": {
+    "Charges d'intervention": 181.1,
+    "Charges de fonctionnement direct": 20352.4,
+    "Charges de fonctionnement indirect": 38.6,
+    "Charges financières": 23.8,
+    "produit:Produits d'intervention": 61.2,
+    "produit:Produits de fonctionnement": 353.1,
+    "produit:Produits régaliens nets": 1.1
+   },
+   "Transformation et fonction publiques": {
+    "Charges d'intervention": 37.3,
+    "Charges de fonctionnement direct": 145.4,
+    "Charges de fonctionnement indirect": 75.5,
+    "produit:Produits d'intervention": 5.9,
+    "produit:Produits de fonctionnement": 1.4
+   },
+   "Transition énergétique": {
+    "Charges d'intervention": 4873.6,
+    "Charges de fonctionnement direct": 4.4,
+    "produit:Produits d'intervention": 19.1,
+    "produit:Produits de fonctionnement": 4.8,
+    "produit:Produits régaliens nets": 6717.8
+   },
+   "Travail, emploi et administration des ministères sociaux": {
+    "Charges d'intervention": 11488.2,
+    "Charges de fonctionnement direct": 700.8,
+    "Charges de fonctionnement indirect": 1837.5,
+    "produit:Produits d'intervention": 2101.5,
+    "produit:Produits de fonctionnement": 27.1,
+    "produit:Produits régaliens nets": 12.7
+   },
+   "Approvisionnement de l'État et des forces armées en produits pétroliers et énergies alternatives, biens et services complémentaires": {
+    "Charges de fonctionnement direct": 763.6,
+    "produit:Produits de fonctionnement": 167.1
+   },
+   "Cantine et travail des détenus dans le cadre pénitentiaire": {
+    "Charges de fonctionnement direct": 176.2,
+    "produit:Produits de fonctionnement": 173.0
+   },
+   "Exploitations industrielles des ateliers aéronautiques de l'État": {
+    "Charges de fonctionnement direct": 890.7,
+    "produit:Produits de fonctionnement": 881.9
+   },
+   "Gestion de la dette et de la trésorerie de l'État": {
+    "Charges de fonctionnement direct": 0.2,
+    "Charges financières": 42022.8,
+    "produit:Produits financiers": 713.6
+   },
+   "Opérations commerciales des domaines": {
+    "Charges de fonctionnement direct": 45.9,
+    "produit:Produits de fonctionnement": 79.7,
+    "produit:Produits régaliens nets": 34.3
+   },
+   "Participations financières de l'État": {
+    "Charges de fonctionnement direct": 14.9,
+    "Charges financières": 371.2,
+    "produit:Produits de fonctionnement": 10.2,
+    "produit:Produits financiers": 3517.6
+   },
+   "Pertes et bénéfices de change": {
+    "Charges de fonctionnement direct": 8.0,
+    "Charges financières": 9.1,
+    "produit:Produits de fonctionnement": 2.3,
+    "produit:Produits financiers": 7.3
+   },
+   "Pouvoirs publics": {
+    "Charges de fonctionnement direct": 1263.3,
+    "Charges financières": 152.0,
+    "produit:Produits de fonctionnement": 228.6,
+    "produit:Produits financiers": 181.7
+   },
+   "Prêts et avances à des particuliers ou à des organismes privés": {
+    "Charges de fonctionnement direct": 0.0,
+    "Charges financières": 0.1,
+    "produit:Produits de fonctionnement": 0.1,
+    "produit:Produits financiers": 5.3
+   },
+   "Prêts à des États étrangers": {
+    "Charges de fonctionnement direct": 19.4,
+    "Charges financières": 169.7,
+    "produit:Produits de fonctionnement": 3.9,
+    "produit:Produits financiers": 248.6
+   },
+   "Publications officielles et information administrative": {
+    "Charges de fonctionnement direct": 138.2,
+    "Charges de fonctionnement indirect": 0.0,
+    "Charges financières": 0.0,
+    "produit:Produits de fonctionnement": 204.1
+   },
+   "Renouvellement des concessions hydroélectriques": {
+    "Charges de fonctionnement direct": 0.2,
+    "produit:Produits de fonctionnement": 0.0
+   },
+   "Régie industrielle des établissements pénitentiaires": {
+    "Charges de fonctionnement direct": 26.3,
+    "produit:Produits de fonctionnement": 30.4
+   },
+   "Émission des monnaies métalliques": {
+    "Charges de fonctionnement direct": 52.0,
+    "produit:Produits de fonctionnement": 12.8
+   },
+   "Prêts et avances à divers services de l'État ou organismes gérant des services publics": {
+    "produit:Produits financiers": 4.8
+   }
+  },
+  "2020": {
+   "Action extérieure de l'État": {
+    "Charges d'intervention": 1118.9,
+    "Charges de fonctionnement direct": 1338.4,
+    "Charges de fonctionnement indirect": 519.3,
+    "Charges financières": 2.4,
+    "produit:Produits d'intervention": 394.1,
+    "produit:Produits de fonctionnement": 16.9
+   },
+   "Administration générale et territoriale de l'État": {
+    "Charges d'intervention": 171.1,
+    "Charges de fonctionnement direct": 3729.0,
+    "Charges de fonctionnement indirect": 17.8,
+    "Charges financières": 17.2,
+    "produit:Produits d'intervention": 42.7,
+    "produit:Produits de fonctionnement": 215.9,
+    "produit:Produits régaliens nets": 27.9
+   },
+   "Agriculture, alimentation, forêt et affaires rurales": {
+    "Charges d'intervention": 1144.6,
+    "Charges de fonctionnement direct": 1303.8,
+    "Charges de fonctionnement indirect": 520.0,
+    "produit:Produits d'intervention": 44.2,
+    "produit:Produits de fonctionnement": 305.3,
+    "produit:Produits financiers": 1.5,
+    "produit:Produits régaliens nets": 0.1
+   },
+   "Aide publique au développement": {
+    "Charges d'intervention": 4124.6,
+    "Charges de fonctionnement direct": 174.2,
+    "Charges de fonctionnement indirect": 72.2,
+    "Charges financières": 595.3,
+    "produit:Produits d'intervention": 1965.1,
+    "produit:Produits de fonctionnement": 1.4
+   },
+   "Anciens combattants, mémoire et liens avec la nation": {
+    "Charges d'intervention": 543.3,
+    "Charges de fonctionnement direct": 1634.1,
+    "Charges de fonctionnement indirect": 59.0,
+    "produit:Produits d'intervention": 482.5,
+    "produit:Produits de fonctionnement": 0.0
+   },
+   "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution": {
+    "Charges d'intervention": 5172.9,
+    "produit:Produits d'intervention": 5467.4
+   },
+   "Cantine et travail des détenus dans le cadre pénitentiaire": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 169.9,
+    "produit:Produits de fonctionnement": 165.1
+   },
+   "Cohésion des territoires": {
+    "Charges d'intervention": 21054.2,
+    "Charges de fonctionnement direct": -275.2,
+    "Charges de fonctionnement indirect": 98.2,
+    "produit:Produits d'intervention": 1015.2,
+    "produit:Produits de fonctionnement": 16368.6,
+    "produit:Produits financiers": 5.9,
+    "produit:Produits régaliens nets": 300.0
+   },
+   "Conseil et contrôle de l'État": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 686.2,
+    "produit:Produits de fonctionnement": 10.1
+   },
+   "Contrôle de la circulation et du stationnement routiers": {
+    "Charges d'intervention": 1000.2,
+    "Charges de fonctionnement direct": 1184.4,
+    "Charges de fonctionnement indirect": 78.1,
+    "produit:Produits d'intervention": 424.4,
+    "produit:Produits de fonctionnement": 5.9,
+    "produit:Produits régaliens nets": 1986.1
+   },
+   "Culture": {
+    "Charges d'intervention": 1102.1,
+    "Charges de fonctionnement direct": 803.0,
+    "Charges de fonctionnement indirect": 960.6,
+    "Charges financières": 0.9,
+    "produit:Produits d'intervention": 72.5,
+    "produit:Produits de fonctionnement": 3.7,
+    "produit:Produits régaliens nets": 17.0
+   },
+   "Direction de l'action du Gouvernement": {
+    "Charges d'intervention": 84.9,
+    "Charges de fonctionnement direct": 584.8,
+    "Charges de fonctionnement indirect": 37.9,
+    "produit:Produits d'intervention": 5.8,
+    "produit:Produits de fonctionnement": 23.2,
+    "produit:Produits régaliens nets": 164.3
+   },
+   "Défense": {
+    "Charges d'intervention": 402.2,
+    "Charges de fonctionnement direct": 50958.9,
+    "Charges de fonctionnement indirect": 2407.5,
+    "Charges financières": 49.2,
+    "produit:Produits d'intervention": 152.6,
+    "produit:Produits de fonctionnement": 11447.5,
+    "produit:Produits financiers": 12.7
+   },
+   "Développement agricole et rural": {
+    "Charges d'intervention": 128.8,
+    "Charges de fonctionnement direct": 0.2,
+    "Charges de fonctionnement indirect": 0.6,
+    "produit:Produits de fonctionnement": 3.7,
+    "produit:Produits régaliens nets": 139.4
+   },
+   "Ecologie, développement et mobilité durables": {
+    "Charges d'intervention": 13849.2,
+    "Charges de fonctionnement direct": 5127.0,
+    "Charges de fonctionnement indirect": 1633.9,
+    "Charges financières": 34.8,
+    "produit:Produits d'intervention": 6963.9,
+    "produit:Produits de fonctionnement": 951.6,
+    "produit:Produits régaliens nets": 24.8
+   },
+   "Economie": {
+    "Charges d'intervention": 802.3,
+    "Charges de fonctionnement direct": 1711.1,
+    "Charges de fonctionnement indirect": 133.4,
+    "produit:Produits d'intervention": 49.4,
+    "produit:Produits de fonctionnement": 821.0,
+    "produit:Produits régaliens nets": 1829.9
+   },
+   "Engagements financiers de l'État": {
+    "Charges d'intervention": 7498.5,
+    "Charges de fonctionnement direct": 1.7,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 308.0,
+    "produit:Produits financiers": 86.9
+   },
+   "Enseignement scolaire": {
+    "Charges d'intervention": 5563.1,
+    "Charges de fonctionnement direct": 69278.4,
+    "Charges de fonctionnement indirect": 173.5,
+    "Charges financières": 2.1,
+    "produit:Produits d'intervention": 872.4,
+    "produit:Produits de fonctionnement": 426.4
+   },
+   "Financement des aides aux collectivités pour l'électrification rurale": {
+    "Charges d'intervention": 298.1,
+    "Charges de fonctionnement direct": 0.3,
+    "produit:Produits de fonctionnement": 0.0,
+    "produit:Produits régaliens nets": 375.5
+   },
+   "Gestion des finances publiques": {
+    "Charges d'intervention": 87.9,
+    "Charges de fonctionnement direct": 10158.5,
+    "Charges de fonctionnement indirect": 0.6,
+    "Charges financières": 11.6,
+    "produit:Produits d'intervention": 253.3,
+    "produit:Produits de fonctionnement": 1101.9,
+    "produit:Produits financiers": 5154.1,
+    "produit:Produits régaliens nets": 53.4
+   },
+   "Gestion du patrimoine immobilier de l'État": {
+    "Charges d'intervention": 8.3,
+    "Charges de fonctionnement direct": 562.5,
+    "Charges de fonctionnement indirect": 2.0,
+    "produit:Produits d'intervention": 4.2,
+    "produit:Produits de fonctionnement": 633.4,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Immigration, asile et intégration": {
+    "Charges d'intervention": 2024.7,
+    "Charges de fonctionnement direct": 117.3,
+    "Charges de fonctionnement indirect": 258.2,
+    "produit:Produits d'intervention": 452.7,
+    "produit:Produits de fonctionnement": 1.3,
+    "produit:Produits régaliens nets": 32.2
+   },
+   "Justice": {
+    "Charges d'intervention": 690.5,
+    "Charges de fonctionnement direct": 8086.0,
+    "Charges de fonctionnement indirect": 76.7,
+    "Charges financières": 85.7,
+    "produit:Produits d'intervention": 6.2,
+    "produit:Produits de fonctionnement": 201.0
+   },
+   "Lancement de certains matériels de guerre et matériels assimilés": {
+    "Charges d'intervention": 2.9,
+    "Charges financières": 0.1,
+    "produit:Produits de fonctionnement": 1.0,
+    "produit:Produits financiers": 3.5
+   },
+   "Médias, livre et industries culturelles": {
+    "Charges d'intervention": 740.8,
+    "Charges de fonctionnement direct": 44.5,
+    "Charges de fonctionnement indirect": 309.4,
+    "produit:Produits d'intervention": 6.9,
+    "produit:Produits de fonctionnement": 10.0
+   },
+   "Outre-mer": {
+    "Charges d'intervention": 2017.5,
+    "Charges de fonctionnement direct": 237.5,
+    "Charges de fonctionnement indirect": 8.6,
+    "produit:Produits d'intervention": 49.1,
+    "produit:Produits de fonctionnement": 10.2,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Participation de la France au désendettement de la Grèce": {
+    "Charges d'intervention": 157.8,
+    "produit:Produits de fonctionnement": 84.1
+   },
+   "Pensions": {
+    "Charges d'intervention": 1614.9,
+    "Charges de fonctionnement direct": 58271.9,
+    "Charges financières": 1.4,
+    "produit:Produits d'intervention": 1470.6,
+    "produit:Produits de fonctionnement": 15160.6,
+    "produit:Produits financiers": 1.2
+   },
+   "Plan d'urgence face à la crise sanitaire": {
+    "Charges d'intervention": 38560.3,
+    "produit:Produits d'intervention": 689.5
+   },
+   "Recherche et enseignement supérieur": {
+    "Charges d'intervention": 7676.3,
+    "Charges de fonctionnement direct": 882.7,
+    "Charges de fonctionnement indirect": 21213.0,
+    "Charges financières": 10.8,
+    "produit:Produits d'intervention": 1950.4,
+    "produit:Produits de fonctionnement": 191.3,
+    "produit:Produits financiers": 0.1
+   },
+   "Relations avec les collectivités territoriales": {
+    "Charges d'intervention": 3634.3,
+    "Charges de fonctionnement direct": 1.7,
+    "produit:Produits d'intervention": 1.7,
+    "produit:Produits de fonctionnement": 4.9
+   },
+   "Remboursements et dégrèvements": {
+    "Charges d'intervention": 27643.8,
+    "Charges de fonctionnement direct": 37036.4,
+    "produit:Produits d'intervention": 2720.0,
+    "produit:Produits de fonctionnement": 38792.3,
+    "produit:Produits financiers": -86.0,
+    "produit:Produits régaliens nets": -114128.0
+   },
+   "Régimes sociaux et de retraite": {
+    "Charges d'intervention": 6276.9,
+    "Charges de fonctionnement direct": -0.2,
+    "Charges de fonctionnement indirect": 10.2
+   },
+   "Santé": {
+    "Charges d'intervention": 1090.7,
+    "Charges de fonctionnement direct": 481.5,
+    "Charges de fonctionnement indirect": 111.6,
+    "produit:Produits d'intervention": 729.3,
+    "produit:Produits de fonctionnement": 1.3,
+    "produit:Produits régaliens nets": 1.1
+   },
+   "Services nationaux de transport conventionnés de voyageurs": {
+    "Charges d'intervention": 274.9,
+    "Charges de fonctionnement direct": 1.4,
+    "produit:Produits régaliens nets": 312.8
+   },
+   "Solidarité, insertion et égalité des chances": {
+    "Charges d'intervention": 27817.2,
+    "Charges de fonctionnement direct": 780.5,
+    "Charges de fonctionnement indirect": 598.7,
+    "produit:Produits d'intervention": 368.3,
+    "produit:Produits de fonctionnement": 20.6
+   },
+   "Soutien financier au commerce extérieur": {
+    "Charges d'intervention": 163.7,
+    "Charges de fonctionnement direct": 712.8,
+    "Charges financières": 125.7,
+    "produit:Produits d'intervention": 0.0,
+    "produit:Produits de fonctionnement": 64.4,
+    "produit:Produits financiers": 334.0
+   },
+   "Sport, jeunesse et vie associative": {
+    "Charges d'intervention": 535.0,
+    "Charges de fonctionnement direct": 140.8,
+    "Charges de fonctionnement indirect": 559.6,
+    "Charges financières": 2.7,
+    "produit:Produits d'intervention": 0.0,
+    "produit:Produits de fonctionnement": 0.8
+   },
+   "Sécurités": {
+    "Charges d'intervention": 205.2,
+    "Charges de fonctionnement direct": 20135.9,
+    "Charges de fonctionnement indirect": 41.1,
+    "Charges financières": 21.6,
+    "produit:Produits d'intervention": 44.1,
+    "produit:Produits de fonctionnement": 1013.5,
+    "produit:Produits régaliens nets": -0.1
+   },
+   "Transformation et fonction publiques": {
+    "Charges d'intervention": 12.8,
+    "Charges de fonctionnement direct": 163.0,
+    "Charges de fonctionnement indirect": 79.9,
+    "produit:Produits d'intervention": 7.6,
+    "produit:Produits de fonctionnement": 0.8,
+    "produit:Produits régaliens nets": 0.7
+   },
+   "Transition énergétique": {
+    "Charges d'intervention": 6510.3,
+    "Charges de fonctionnement direct": 5.5,
+    "produit:Produits de fonctionnement": 2.6,
+    "produit:Produits régaliens nets": 6754.7
+   },
+   "Travail, emploi et administration des ministères sociaux": {
+    "Charges d'intervention": 11686.5,
+    "Charges de fonctionnement direct": 702.2,
+    "Charges de fonctionnement indirect": 1835.4,
+    "produit:Produits d'intervention": 1781.4,
+    "produit:Produits de fonctionnement": 29.2,
+    "produit:Produits régaliens nets": 9.6
+   },
+   "Approvisionnement de l'État et des forces armées en produits pétroliers et énergies alternatives, biens et services complémentaires": {
+    "Charges de fonctionnement direct": 581.8,
+    "produit:Produits de fonctionnement": 94.5
+   },
+   "Exploitations industrielles des ateliers aéronautiques de l'État": {
+    "Charges de fonctionnement direct": 925.2,
+    "produit:Produits de fonctionnement": 507.1
+   },
+   "Opérations commerciales des domaines": {
+    "Charges de fonctionnement direct": 42.6,
+    "produit:Produits de fonctionnement": 15.2,
+    "produit:Produits régaliens nets": 31.4
+   },
+   "Participations financières de l'État": {
+    "Charges de fonctionnement direct": 0.2,
+    "Charges financières": 2613.6,
+    "produit:Produits de fonctionnement": 1.1,
+    "produit:Produits financiers": 1514.0
+   },
+   "Pertes et bénéfices de change": {
+    "Charges de fonctionnement direct": 3.8,
+    "Charges financières": 14.2,
+    "produit:Produits de fonctionnement": 11.5,
+    "produit:Produits financiers": 11.3
+   },
+   "Pouvoirs publics": {
+    "Charges de fonctionnement direct": 1085.8,
+    "Charges financières": 63.4,
+    "produit:Produits de fonctionnement": 72.5,
+    "produit:Produits financiers": 83.4
+   },
+   "Prêts et avances à des particuliers ou à des organismes privés": {
+    "Charges de fonctionnement direct": 5.7,
+    "Charges financières": 208.0,
+    "produit:Produits de fonctionnement": 0.1,
+    "produit:Produits financiers": 20.1
+   },
+   "Prêts à des États étrangers": {
+    "Charges de fonctionnement direct": 18.1,
+    "Charges financières": 109.8,
+    "produit:Produits de fonctionnement": 6.1,
+    "produit:Produits financiers": 185.8
+   },
+   "Publications officielles et information administrative": {
+    "Charges de fonctionnement direct": 132.7,
+    "Charges de fonctionnement indirect": 0.0,
+    "produit:Produits de fonctionnement": 181.8,
+    "produit:Produits financiers": 0.0
+   },
+   "Régie industrielle des établissements pénitentiaires": {
+    "Charges de fonctionnement direct": 23.8,
+    "produit:Produits d'intervention": 0.0,
+    "produit:Produits de fonctionnement": 21.0
+   },
+   "Émission des monnaies métalliques": {
+    "Charges de fonctionnement direct": 68.5,
+    "produit:Produits de fonctionnement": 9.4
+   },
+   "Gestion de la dette et de la trésorerie de l'État": {
+    "Charges financières": 38120.9,
+    "produit:Produits financiers": 1006.6
+   },
+   "Prêts et avances à divers services de l'État ou organismes gérant des services publics": {
+    "produit:Produits financiers": 28.4
+   }
+  },
+  "2021": {
+   "Action extérieure de l'État": {
+    "Charges d'intervention": 1504.1,
+    "Charges de fonctionnement direct": 1340.8,
+    "Charges de fonctionnement indirect": 481.5,
+    "Charges financières": 2.3,
+    "produit:Produits d'intervention": 386.4,
+    "produit:Produits de fonctionnement": 11.8
+   },
+   "Administration générale et territoriale de l'État": {
+    "Charges d'intervention": 174.5,
+    "Charges de fonctionnement direct": 3990.2,
+    "Charges de fonctionnement indirect": 48.5,
+    "Charges financières": 16.8,
+    "produit:Produits d'intervention": 46.9,
+    "produit:Produits de fonctionnement": 146.3,
+    "produit:Produits régaliens nets": 8.7
+   },
+   "Agriculture, alimentation, forêt et affaires rurales": {
+    "Charges d'intervention": 1270.4,
+    "Charges de fonctionnement direct": 1389.3,
+    "Charges de fonctionnement indirect": 524.4,
+    "produit:Produits d'intervention": 147.7,
+    "produit:Produits de fonctionnement": 398.4,
+    "produit:Produits financiers": 0.7,
+    "produit:Produits régaliens nets": 0.3
+   },
+   "Aide publique au développement": {
+    "Charges d'intervention": 4830.3,
+    "Charges de fonctionnement direct": 181.2,
+    "Charges de fonctionnement indirect": 6.1,
+    "Charges financières": 718.6,
+    "produit:Produits d'intervention": 2238.1,
+    "produit:Produits de fonctionnement": 1.2
+   },
+   "Anciens combattants, mémoire et liens avec la nation": {
+    "Charges d'intervention": 606.7,
+    "Charges de fonctionnement direct": 1529.7,
+    "Charges de fonctionnement indirect": 69.9,
+    "produit:Produits d'intervention": 318.2,
+    "produit:Produits de fonctionnement": 0.2
+   },
+   "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution": {
+    "Charges d'intervention": 6284.3,
+    "produit:Produits d'intervention": 5397.0
+   },
+   "Cantine et travail des détenus dans le cadre pénitentiaire": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 184.5,
+    "produit:Produits de fonctionnement": 191.4
+   },
+   "Cohésion des territoires": {
+    "Charges d'intervention": 20410.5,
+    "Charges de fonctionnement direct": 6.7,
+    "Charges de fonctionnement indirect": 147.6,
+    "Charges financières": 1.6,
+    "produit:Produits d'intervention": 1776.7,
+    "produit:Produits de fonctionnement": 15134.6,
+    "produit:Produits régaliens nets": 235.7
+   },
+   "Conseil et contrôle de l'État": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 732.5,
+    "produit:Produits de fonctionnement": 12.5
+   },
+   "Contrôle de la circulation et du stationnement routiers": {
+    "Charges d'intervention": 930.3,
+    "Charges de fonctionnement direct": 1219.5,
+    "Charges de fonctionnement indirect": 83.8,
+    "produit:Produits d'intervention": 340.4,
+    "produit:Produits de fonctionnement": 5.8,
+    "produit:Produits régaliens nets": 3293.3
+   },
+   "Crédits non répartis": {
+    "Charges d'intervention": 49.6
+   },
+   "Culture": {
+    "Charges d'intervention": 1260.1,
+    "Charges de fonctionnement direct": 844.7,
+    "Charges de fonctionnement indirect": 1226.4,
+    "Charges financières": 0.9,
+    "produit:Produits d'intervention": 54.6,
+    "produit:Produits de fonctionnement": 5.8,
+    "produit:Produits régaliens nets": 19.3
+   },
+   "Direction de l'action du Gouvernement": {
+    "Charges d'intervention": 91.7,
+    "Charges de fonctionnement direct": 650.5,
+    "Charges de fonctionnement indirect": 34.4,
+    "produit:Produits d'intervention": 6.8,
+    "produit:Produits de fonctionnement": 55.5,
+    "produit:Produits régaliens nets": 186.5
+   },
+   "Défense": {
+    "Charges d'intervention": 457.7,
+    "Charges de fonctionnement direct": 51771.3,
+    "Charges de fonctionnement indirect": 2350.1,
+    "Charges financières": 48.0,
+    "produit:Produits d'intervention": 214.9,
+    "produit:Produits de fonctionnement": 13238.0,
+    "produit:Produits financiers": 16.7
+   },
+   "Développement agricole et rural": {
+    "Charges d'intervention": 111.1,
+    "Charges de fonctionnement direct": 0.3,
+    "Charges de fonctionnement indirect": 2.8,
+    "produit:Produits de fonctionnement": -2.9,
+    "produit:Produits régaliens nets": 138.4
+   },
+   "Ecologie, développement et mobilité durables": {
+    "Charges d'intervention": 18371.2,
+    "Charges de fonctionnement direct": 5730.4,
+    "Charges de fonctionnement indirect": 1671.7,
+    "Charges financières": 33.0,
+    "produit:Produits d'intervention": 4619.8,
+    "produit:Produits de fonctionnement": 1201.6,
+    "produit:Produits financiers": 22.1,
+    "produit:Produits régaliens nets": 12.2
+   },
+   "Economie": {
+    "Charges d'intervention": 1133.8,
+    "Charges de fonctionnement direct": 1227.4,
+    "Charges de fonctionnement indirect": 129.3,
+    "produit:Produits d'intervention": 10.0,
+    "produit:Produits de fonctionnement": 924.3,
+    "produit:Produits régaliens nets": 949.6
+   },
+   "Engagements financiers de l'État": {
+    "Charges d'intervention": 1440.2,
+    "Charges de fonctionnement direct": 1.8,
+    "Charges financières": -0.0,
+    "produit:Produits d'intervention": 3242.0,
+    "produit:Produits financiers": -78.3
+   },
+   "Enseignement scolaire": {
+    "Charges d'intervention": 5802.6,
+    "Charges de fonctionnement direct": 71073.2,
+    "Charges de fonctionnement indirect": 166.2,
+    "Charges financières": 2.0,
+    "produit:Produits d'intervention": 1197.3,
+    "produit:Produits de fonctionnement": 382.3,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Financement des aides aux collectivités pour l'électrification rurale": {
+    "Charges d'intervention": 334.8,
+    "Charges de fonctionnement direct": 0.3,
+    "produit:Produits de fonctionnement": 0.5,
+    "produit:Produits régaliens nets": 376.8
+   },
+   "Gestion des finances publiques": {
+    "Charges d'intervention": 174.4,
+    "Charges de fonctionnement direct": 10193.8,
+    "Charges de fonctionnement indirect": 0.4,
+    "Charges financières": 5.1,
+    "produit:Produits d'intervention": 145.4,
+    "produit:Produits de fonctionnement": 760.5,
+    "produit:Produits financiers": 5318.7,
+    "produit:Produits régaliens nets": 183.4
+   },
+   "Gestion du patrimoine immobilier de l'État": {
+    "Charges d'intervention": 6.9,
+    "Charges de fonctionnement direct": 446.8,
+    "Charges de fonctionnement indirect": 2.1,
+    "produit:Produits d'intervention": 10.2,
+    "produit:Produits de fonctionnement": 491.2,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Immigration, asile et intégration": {
+    "Charges d'intervention": 1699.7,
+    "Charges de fonctionnement direct": 124.0,
+    "Charges de fonctionnement indirect": 322.3,
+    "produit:Produits d'intervention": 671.9,
+    "produit:Produits de fonctionnement": 12.0,
+    "produit:Produits régaliens nets": 39.1
+   },
+   "Justice": {
+    "Charges d'intervention": 875.8,
+    "Charges de fonctionnement direct": 8520.4,
+    "Charges de fonctionnement indirect": 76.9,
+    "Charges financières": 83.7,
+    "produit:Produits d'intervention": 8.2,
+    "produit:Produits de fonctionnement": 362.9,
+    "produit:Produits régaliens nets": 0.2
+   },
+   "Lancement de certains matériels de guerre et matériels assimilés": {
+    "Charges d'intervention": 13.5,
+    "produit:Produits de fonctionnement": 1.2,
+    "produit:Produits financiers": 3.2
+   },
+   "Médias, livre et industries culturelles": {
+    "Charges d'intervention": 440.8,
+    "Charges de fonctionnement direct": 32.4,
+    "Charges de fonctionnement indirect": 240.1,
+    "produit:Produits d'intervention": 1.5,
+    "produit:Produits de fonctionnement": 7.6
+   },
+   "Outre-mer": {
+    "Charges d'intervention": 2216.3,
+    "Charges de fonctionnement direct": 245.9,
+    "Charges de fonctionnement indirect": 12.0,
+    "produit:Produits d'intervention": 48.9,
+    "produit:Produits de fonctionnement": -5.0,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Participation de la France au désendettement de la Grèce": {
+    "Charges d'intervention": 209.3,
+    "produit:Produits de fonctionnement": 132.8
+   },
+   "Pensions": {
+    "Charges d'intervention": 1934.7,
+    "Charges de fonctionnement direct": 58531.5,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 633.5,
+    "produit:Produits de fonctionnement": 15300.7
+   },
+   "Plan d'urgence face à la crise sanitaire": {
+    "Charges d'intervention": 33562.3,
+    "Charges de fonctionnement direct": 330.0,
+    "produit:Produits d'intervention": 3729.7,
+    "produit:Produits de fonctionnement": 1.4
+   },
+   "Plan de relance": {
+    "Charges d'intervention": 17807.6,
+    "Charges de fonctionnement direct": 252.2,
+    "Charges de fonctionnement indirect": 1818.5,
+    "Charges financières": 8.5,
+    "produit:Produits d'intervention": 1021.2,
+    "produit:Produits de fonctionnement": 0.1
+   },
+   "Recherche et enseignement supérieur": {
+    "Charges d'intervention": 7693.2,
+    "Charges de fonctionnement direct": 2754.4,
+    "Charges de fonctionnement indirect": 21751.0,
+    "Charges financières": 10.1,
+    "produit:Produits d'intervention": 1687.7,
+    "produit:Produits de fonctionnement": 21.8
+   },
+   "Relations avec les collectivités territoriales": {
+    "Charges d'intervention": 4095.9,
+    "Charges de fonctionnement direct": 2.1,
+    "produit:Produits d'intervention": 60.2,
+    "produit:Produits de fonctionnement": 7.6
+   },
+   "Remboursements et dégrèvements": {
+    "Charges d'intervention": 10932.9,
+    "Charges de fonctionnement direct": 39278.8,
+    "produit:Produits d'intervention": 3146.1,
+    "produit:Produits de fonctionnement": 34184.9,
+    "produit:Produits financiers": -0.1,
+    "produit:Produits régaliens nets": -110439.0
+   },
+   "Régimes sociaux et de retraite": {
+    "Charges d'intervention": 6123.2,
+    "Charges de fonctionnement direct": 0.0,
+    "Charges de fonctionnement indirect": 10.2
+   },
+   "Santé": {
+    "Charges d'intervention": 1083.4,
+    "Charges de fonctionnement direct": 307.8,
+    "Charges de fonctionnement indirect": 126.9,
+    "produit:Produits d'intervention": 282.6,
+    "produit:Produits de fonctionnement": 3.4,
+    "produit:Produits régaliens nets": 0.6
+   },
+   "Solidarité, insertion et égalité des chances": {
+    "Charges d'intervention": 28171.3,
+    "Charges de fonctionnement direct": 604.5,
+    "Charges de fonctionnement indirect": 617.5,
+    "produit:Produits d'intervention": 75.3,
+    "produit:Produits de fonctionnement": 27.4
+   },
+   "Soutien financier au commerce extérieur": {
+    "Charges d'intervention": 174.9,
+    "Charges de fonctionnement direct": 194.0,
+    "Charges financières": 32.4,
+    "produit:Produits de fonctionnement": 57.7,
+    "produit:Produits financiers": 646.1
+   },
+   "Sport, jeunesse et vie associative": {
+    "Charges d'intervention": 914.6,
+    "Charges de fonctionnement direct": 174.7,
+    "Charges de fonctionnement indirect": 435.2,
+    "Charges financières": 2.6,
+    "produit:Produits d'intervention": 38.4,
+    "produit:Produits de fonctionnement": 2.3
+   },
+   "Sécurités": {
+    "Charges d'intervention": 282.6,
+    "Charges de fonctionnement direct": 20547.3,
+    "Charges de fonctionnement indirect": 35.3,
+    "Charges financières": 12.0,
+    "produit:Produits d'intervention": 210.4,
+    "produit:Produits de fonctionnement": 334.9,
+    "produit:Produits régaliens nets": -0.0
+   },
+   "Transformation et fonction publiques": {
+    "Charges d'intervention": 51.8,
+    "Charges de fonctionnement direct": 226.8,
+    "Charges de fonctionnement indirect": 73.1,
+    "produit:Produits d'intervention": 12.3,
+    "produit:Produits de fonctionnement": 3.1,
+    "produit:Produits régaliens nets": -0.7
+   },
+   "Travail, emploi et administration des ministères sociaux": {
+    "Charges d'intervention": 14350.2,
+    "Charges de fonctionnement direct": 703.9,
+    "Charges de fonctionnement indirect": 3601.4,
+    "produit:Produits d'intervention": 1745.8,
+    "produit:Produits de fonctionnement": 16.7,
+    "produit:Produits régaliens nets": 13.4
+   },
+   "Approvisionnement de l'État et des forces armées en produits pétroliers et énergies alternatives, biens et services complémentaires": {
+    "Charges de fonctionnement direct": 651.4,
+    "produit:Produits de fonctionnement": 83.1
+   },
+   "Exploitations industrielles des ateliers aéronautiques de l'État": {
+    "Charges de fonctionnement direct": 1054.3,
+    "produit:Produits de fonctionnement": 455.6
+   },
+   "Gestion de la dette et de la trésorerie de l'État": {
+    "Charges de fonctionnement direct": 0.0,
+    "Charges financières": 40180.5,
+    "produit:Produits financiers": 1070.6
+   },
+   "Opérations commerciales des domaines": {
+    "Charges de fonctionnement direct": 44.0,
+    "produit:Produits de fonctionnement": 11.7,
+    "produit:Produits régaliens nets": 41.6
+   },
+   "Pertes et bénéfices de change": {
+    "Charges de fonctionnement direct": 9.2,
+    "Charges financières": 19.8,
+    "produit:Produits de fonctionnement": 1.8,
+    "produit:Produits financiers": 13.1
+   },
+   "Pouvoirs publics": {
+    "Charges de fonctionnement direct": 1254.7,
+    "Charges financières": 97.0,
+    "produit:Produits d'intervention": 0.0,
+    "produit:Produits de fonctionnement": 203.6,
+    "produit:Produits financiers": 145.2
+   },
+   "Prêts et avances à des particuliers ou à des organismes privés": {
+    "Charges de fonctionnement direct": 0.3,
+    "Charges financières": 218.0,
+    "produit:Produits de fonctionnement": 1.9,
+    "produit:Produits financiers": 29.7
+   },
+   "Prêts à des États étrangers": {
+    "Charges de fonctionnement direct": 1.3,
+    "Charges financières": 938.6,
+    "produit:Produits de fonctionnement": 100.9,
+    "produit:Produits financiers": 1015.8
+   },
+   "Publications officielles et information administrative": {
+    "Charges de fonctionnement direct": 134.2,
+    "Charges de fonctionnement indirect": 0.0,
+    "produit:Produits de fonctionnement": 213.5,
+    "produit:Produits financiers": 0.0
+   },
+   "Renouvellement des concessions hydroélectriques": {
+    "Charges de fonctionnement direct": -0.0
+   },
+   "Régie industrielle des établissements pénitentiaires": {
+    "Charges de fonctionnement direct": 25.9,
+    "produit:Produits de fonctionnement": 32.5
+   },
+   "Émission des monnaies métalliques": {
+    "Charges de fonctionnement direct": 82.8,
+    "produit:Produits de fonctionnement": 2.4
+   },
+   "Participations financières de l'État": {
+    "Charges financières": 309.6,
+    "produit:Produits de fonctionnement": 20.0,
+    "produit:Produits financiers": 478.8
+   },
+   "Prêts et avances à divers services de l'État ou organismes gérant des services publics": {
+    "Charges financières": 120.6,
+    "produit:Produits financiers": 0.2
+   }
+  },
+  "2022": {
+   "Action extérieure de l'État": {
+    "Charges d'intervention": 1455.0,
+    "Charges de fonctionnement direct": 1430.6,
+    "Charges de fonctionnement indirect": 479.0,
+    "Charges financières": 2.2,
+    "produit:Produits d'intervention": 440.0,
+    "produit:Produits de fonctionnement": 22.1
+   },
+   "Administration générale et territoriale de l'État": {
+    "Charges d'intervention": 204.0,
+    "Charges de fonctionnement direct": 4413.9,
+    "Charges de fonctionnement indirect": 18.4,
+    "Charges financières": 14.2,
+    "produit:Produits d'intervention": 24.3,
+    "produit:Produits de fonctionnement": 127.5,
+    "produit:Produits financiers": -0.0,
+    "produit:Produits régaliens nets": 10.0
+   },
+   "Agriculture, alimentation, forêt et affaires rurales": {
+    "Charges d'intervention": 2348.4,
+    "Charges de fonctionnement direct": 1455.6,
+    "Charges de fonctionnement indirect": 517.2,
+    "Charges financières": 147.3,
+    "produit:Produits d'intervention": 61.8,
+    "produit:Produits de fonctionnement": 245.8,
+    "produit:Produits financiers": 3.6,
+    "produit:Produits régaliens nets": 0.3
+   },
+   "Aide publique au développement": {
+    "Charges d'intervention": 7176.3,
+    "Charges de fonctionnement direct": 182.3,
+    "Charges de fonctionnement indirect": 98.2,
+    "Charges financières": 758.5,
+    "produit:Produits d'intervention": 2837.1,
+    "produit:Produits de fonctionnement": 1.9
+   },
+   "Anciens combattants, mémoire et liens avec la nation": {
+    "Charges d'intervention": 565.8,
+    "Charges de fonctionnement direct": 1447.6,
+    "Charges de fonctionnement indirect": 71.8,
+    "produit:Produits d'intervention": 328.6,
+    "produit:Produits de fonctionnement": 0.3
+   },
+   "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution": {
+    "Charges d'intervention": 5573.0,
+    "produit:Produits d'intervention": 5542.9
+   },
+   "Cantine et travail des détenus dans le cadre pénitentiaire": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 192.3,
+    "produit:Produits de fonctionnement": 191.8
+   },
+   "Cohésion des territoires": {
+    "Charges d'intervention": 20131.8,
+    "Charges de fonctionnement direct": -145.2,
+    "Charges de fonctionnement indirect": 248.8,
+    "produit:Produits d'intervention": 646.2,
+    "produit:Produits de fonctionnement": 15859.2,
+    "produit:Produits financiers": 28.0,
+    "produit:Produits régaliens nets": 204.0
+   },
+   "Conseil et contrôle de l'État": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 709.8,
+    "produit:Produits d'intervention": 0.6,
+    "produit:Produits de fonctionnement": 12.9
+   },
+   "Contrôle de la circulation et du stationnement routiers": {
+    "Charges d'intervention": 1163.5,
+    "Charges de fonctionnement direct": 1376.6,
+    "Charges de fonctionnement indirect": 93.0,
+    "produit:Produits d'intervention": 514.4,
+    "produit:Produits de fonctionnement": 5.9,
+    "produit:Produits régaliens nets": 3006.8
+   },
+   "Crédits non répartis": {
+    "Charges d'intervention": -49.6
+   },
+   "Culture": {
+    "Charges d'intervention": 1372.4,
+    "Charges de fonctionnement direct": 883.4,
+    "Charges de fonctionnement indirect": 1051.1,
+    "Charges financières": 0.9,
+    "produit:Produits d'intervention": 106.1,
+    "produit:Produits de fonctionnement": 18.8,
+    "produit:Produits régaliens nets": 21.6
+   },
+   "Direction de l'action du Gouvernement": {
+    "Charges d'intervention": 108.0,
+    "Charges de fonctionnement direct": 735.5,
+    "Charges de fonctionnement indirect": 35.8,
+    "produit:Produits d'intervention": 4.0,
+    "produit:Produits de fonctionnement": 48.4,
+    "produit:Produits régaliens nets": 87.0
+   },
+   "Défense": {
+    "Charges d'intervention": 1049.7,
+    "Charges de fonctionnement direct": 55641.0,
+    "Charges de fonctionnement indirect": 2527.1,
+    "Charges financières": 40.2,
+    "produit:Produits d'intervention": 234.9,
+    "produit:Produits de fonctionnement": 11860.8,
+    "produit:Produits financiers": 28.9,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Développement agricole et rural": {
+    "Charges d'intervention": 138.6,
+    "Charges de fonctionnement direct": 0.3,
+    "Charges de fonctionnement indirect": 2.2,
+    "produit:Produits de fonctionnement": 0.0,
+    "produit:Produits régaliens nets": 144.9
+   },
+   "Ecologie, développement et mobilité durables": {
+    "Charges d'intervention": 37206.7,
+    "Charges de fonctionnement direct": 13894.9,
+    "Charges de fonctionnement indirect": 1736.5,
+    "Charges financières": 31.0,
+    "produit:Produits d'intervention": 6107.5,
+    "produit:Produits de fonctionnement": 1837.4,
+    "produit:Produits financiers": 31.6,
+    "produit:Produits régaliens nets": 12.2
+   },
+   "Economie": {
+    "Charges d'intervention": 3029.6,
+    "Charges de fonctionnement direct": 1370.5,
+    "Charges de fonctionnement indirect": 128.5,
+    "produit:Produits d'intervention": 19.5,
+    "produit:Produits de fonctionnement": 929.1,
+    "produit:Produits régaliens nets": 384.6
+   },
+   "Engagements financiers de l'État": {
+    "Charges d'intervention": 2916.3,
+    "Charges de fonctionnement direct": 1.2,
+    "produit:Produits d'intervention": 1709.7,
+    "produit:Produits financiers": 3.5
+   },
+   "Enseignement scolaire": {
+    "Charges d'intervention": 6240.2,
+    "Charges de fonctionnement direct": 73217.5,
+    "Charges de fonctionnement indirect": 163.5,
+    "Charges financières": 1.9,
+    "produit:Produits d'intervention": 938.6,
+    "produit:Produits de fonctionnement": 368.2
+   },
+   "Exploitations industrielles des ateliers aéronautiques de l'État": {
+    "Charges d'intervention": 0.4,
+    "Charges de fonctionnement direct": 961.8,
+    "produit:Produits de fonctionnement": 337.0
+   },
+   "Financement des aides aux collectivités pour l'électrification rurale": {
+    "Charges d'intervention": 393.9,
+    "Charges de fonctionnement direct": 0.5,
+    "produit:Produits de fonctionnement": 0.1,
+    "produit:Produits régaliens nets": 377.9
+   },
+   "Gestion des finances publiques": {
+    "Charges d'intervention": 103.3,
+    "Charges de fonctionnement direct": 10215.4,
+    "Charges de fonctionnement indirect": 1.0,
+    "Charges financières": 4.8,
+    "produit:Produits d'intervention": 237.2,
+    "produit:Produits de fonctionnement": 1042.8,
+    "produit:Produits financiers": 6573.1,
+    "produit:Produits régaliens nets": 172.2
+   },
+   "Gestion du patrimoine immobilier de l'État": {
+    "Charges d'intervention": 0.1,
+    "Charges de fonctionnement direct": 308.2,
+    "Charges de fonctionnement indirect": 5.8,
+    "produit:Produits d'intervention": 2.4,
+    "produit:Produits de fonctionnement": 536.0,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Immigration, asile et intégration": {
+    "Charges d'intervention": 2513.3,
+    "Charges de fonctionnement direct": 157.1,
+    "Charges de fonctionnement indirect": 335.4,
+    "produit:Produits d'intervention": 415.5,
+    "produit:Produits de fonctionnement": 0.6,
+    "produit:Produits régaliens nets": 36.6
+   },
+   "Investir pour la France de 2030": {
+    "Charges d'intervention": 75.0
+   },
+   "Justice": {
+    "Charges d'intervention": 1046.8,
+    "Charges de fonctionnement direct": 9341.4,
+    "Charges de fonctionnement indirect": 89.4,
+    "Charges financières": 81.7,
+    "produit:Produits d'intervention": 6.7,
+    "produit:Produits de fonctionnement": 222.8,
+    "produit:Produits régaliens nets": 0.1
+   },
+   "Lancement de certains matériels de guerre et matériels assimilés": {
+    "Charges d'intervention": 4.5,
+    "produit:Produits de fonctionnement": 0.5,
+    "produit:Produits financiers": 2.4
+   },
+   "Médias, livre et industries culturelles": {
+    "Charges d'intervention": 286.1,
+    "Charges de fonctionnement direct": 32.4,
+    "Charges de fonctionnement indirect": 259.7,
+    "produit:Produits de fonctionnement": -0.3
+   },
+   "Outre-mer": {
+    "Charges d'intervention": 2470.7,
+    "Charges de fonctionnement direct": 262.0,
+    "Charges de fonctionnement indirect": 11.5,
+    "produit:Produits d'intervention": 60.4,
+    "produit:Produits de fonctionnement": 1.9,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Participation de la France au désendettement de la Grèce": {
+    "Charges d'intervention": 132.8
+   },
+   "Pensions": {
+    "Charges d'intervention": 1493.8,
+    "Charges de fonctionnement direct": 60819.5,
+    "Charges financières": 0.8,
+    "produit:Produits d'intervention": 1322.3,
+    "produit:Produits de fonctionnement": 15160.3,
+    "produit:Produits financiers": 0.5
+   },
+   "Plan d'urgence face à la crise sanitaire": {
+    "Charges d'intervention": 2087.3,
+    "Charges de fonctionnement direct": 58.0,
+    "produit:Produits d'intervention": 1019.9,
+    "produit:Produits de fonctionnement": 0.1
+   },
+   "Plan de relance": {
+    "Charges d'intervention": 10522.9,
+    "Charges de fonctionnement direct": 241.0,
+    "Charges de fonctionnement indirect": 282.3,
+    "Charges financières": 0.2,
+    "produit:Produits d'intervention": 860.9,
+    "produit:Produits de fonctionnement": 7.8
+   },
+   "Pouvoirs publics": {
+    "Charges d'intervention": 0.2,
+    "Charges de fonctionnement direct": 1338.1,
+    "Charges financières": 271.2,
+    "produit:Produits de fonctionnement": 249.0,
+    "produit:Produits financiers": 376.6
+   },
+   "Recherche et enseignement supérieur": {
+    "Charges d'intervention": 8047.3,
+    "Charges de fonctionnement direct": 1279.5,
+    "Charges de fonctionnement indirect": 22226.9,
+    "Charges financières": 64.8,
+    "produit:Produits d'intervention": 1793.2,
+    "produit:Produits de fonctionnement": 34.8
+   },
+   "Relations avec les collectivités territoriales": {
+    "Charges d'intervention": 4280.2,
+    "Charges de fonctionnement direct": 3.3,
+    "produit:Produits d'intervention": 5.1,
+    "produit:Produits de fonctionnement": 5.4
+   },
+   "Remboursements et dégrèvements": {
+    "Charges d'intervention": 10459.8,
+    "Charges de fonctionnement direct": 43729.2,
+    "Charges financières": 0.1,
+    "produit:Produits d'intervention": 2572.8,
+    "produit:Produits de fonctionnement": 35697.7,
+    "produit:Produits financiers": -0.2,
+    "produit:Produits régaliens nets": -117121.9
+   },
+   "Régimes sociaux et de retraite": {
+    "Charges d'intervention": 6072.5,
+    "Charges de fonctionnement direct": 0.0,
+    "Charges de fonctionnement indirect": 10.2,
+    "produit:Produits d'intervention": 44.3
+   },
+   "Santé": {
+    "Charges d'intervention": 2463.4,
+    "Charges de fonctionnement direct": 227.3,
+    "Charges de fonctionnement indirect": 118.4,
+    "produit:Produits d'intervention": 201.3,
+    "produit:Produits de fonctionnement": 45.7,
+    "produit:Produits régaliens nets": 0.6
+   },
+   "Solidarité, insertion et égalité des chances": {
+    "Charges d'intervention": 28793.0,
+    "Charges de fonctionnement direct": 630.1,
+    "Charges de fonctionnement indirect": 608.0,
+    "produit:Produits d'intervention": 27.6,
+    "produit:Produits de fonctionnement": 3.3
+   },
+   "Soutien financier au commerce extérieur": {
+    "Charges d'intervention": 116.1,
+    "Charges de fonctionnement direct": 209.9,
+    "Charges financières": 61.2,
+    "produit:Produits de fonctionnement": 134.4,
+    "produit:Produits financiers": 432.3
+   },
+   "Sport, jeunesse et vie associative": {
+    "Charges d'intervention": 1058.6,
+    "Charges de fonctionnement direct": 211.0,
+    "Charges de fonctionnement indirect": 459.6,
+    "Charges financières": 2.5,
+    "produit:Produits d'intervention": 36.6,
+    "produit:Produits de fonctionnement": 22.0
+   },
+   "Sécurités": {
+    "Charges d'intervention": 236.1,
+    "Charges de fonctionnement direct": 21769.3,
+    "Charges de fonctionnement indirect": 35.3,
+    "Charges financières": 20.1,
+    "produit:Produits d'intervention": 63.2,
+    "produit:Produits de fonctionnement": 437.0,
+    "produit:Produits régaliens nets": -0.0
+   },
+   "Transformation et fonction publiques": {
+    "Charges d'intervention": 45.0,
+    "Charges de fonctionnement direct": 338.8,
+    "Charges de fonctionnement indirect": 81.0,
+    "produit:Produits d'intervention": 7.6,
+    "produit:Produits de fonctionnement": 4.1
+   },
+   "Travail, emploi et administration des ministères sociaux": {
+    "Charges d'intervention": 14029.8,
+    "Charges de fonctionnement direct": 720.5,
+    "Charges de fonctionnement indirect": 5622.1,
+    "produit:Produits d'intervention": 1783.2,
+    "produit:Produits de fonctionnement": 29.5,
+    "produit:Produits régaliens nets": 13.8
+   },
+   "Approvisionnement de l'État et des forces armées en produits pétroliers et énergies alternatives, biens et services complémentaires": {
+    "Charges de fonctionnement direct": 930.4,
+    "produit:Produits de fonctionnement": 207.2
+   },
+   "Gestion de la dette et de la trésorerie de l'État": {
+    "Charges de fonctionnement direct": 0.0,
+    "Charges financières": 53195.0,
+    "produit:Produits financiers": 557.8
+   },
+   "Opérations commerciales des domaines": {
+    "Charges de fonctionnement direct": 53.0,
+    "produit:Produits de fonctionnement": 18.7,
+    "produit:Produits régaliens nets": 51.1
+   },
+   "Participations financières de l'État": {
+    "Charges de fonctionnement direct": 7.8,
+    "Charges financières": 499.2,
+    "produit:Produits de fonctionnement": 0.0,
+    "produit:Produits financiers": 1899.7
+   },
+   "Pertes et bénéfices de change": {
+    "Charges de fonctionnement direct": 11.5,
+    "Charges financières": 104.7,
+    "produit:Produits de fonctionnement": 2.2,
+    "produit:Produits financiers": 25.7
+   },
+   "Prêts et avances à des particuliers ou à des organismes privés": {
+    "Charges de fonctionnement direct": 1.7,
+    "Charges financières": 221.9,
+    "produit:Produits de fonctionnement": 4.6,
+    "produit:Produits financiers": 170.1
+   },
+   "Prêts à des États étrangers": {
+    "Charges de fonctionnement direct": 1.0,
+    "Charges financières": 88.2,
+    "produit:Produits financiers": 248.7
+   },
+   "Publications officielles et information administrative": {
+    "Charges de fonctionnement direct": 140.3,
+    "Charges de fonctionnement indirect": 0.0,
+    "Charges financières": 0.0,
+    "produit:Produits de fonctionnement": 200.1,
+    "produit:Produits financiers": 0.0
+   },
+   "Régie industrielle des établissements pénitentiaires": {
+    "Charges de fonctionnement direct": 36.6,
+    "produit:Produits de fonctionnement": 32.4
+   },
+   "Émission des monnaies métalliques": {
+    "Charges de fonctionnement direct": 76.3,
+    "produit:Produits de fonctionnement": 2.8
+   },
+   "Prêts et avances à divers services de l'État ou organismes gérant des services publics": {
+    "produit:Produits financiers": 45.3
+   }
+  },
+  "2023": {
+   "Action extérieure de l'État": {
+    "Charges d'intervention": 1654.3,
+    "Charges de fonctionnement direct": 1527.8,
+    "Charges de fonctionnement indirect": 469.7,
+    "Charges financières": 2.1,
+    "produit:Produits d'intervention": 455.5,
+    "produit:Produits de fonctionnement": 21.6
+   },
+   "Administration générale et territoriale de l'État": {
+    "Charges d'intervention": 178.6,
+    "Charges de fonctionnement direct": 4205.5,
+    "Charges de fonctionnement indirect": 55.0,
+    "Charges financières": 14.1,
+    "produit:Produits d'intervention": 21.5,
+    "produit:Produits de fonctionnement": 157.8,
+    "produit:Produits financiers": 0.0,
+    "produit:Produits régaliens nets": 10.9
+   },
+   "Agriculture, alimentation, forêt et affaires rurales": {
+    "Charges d'intervention": 2403.1,
+    "Charges de fonctionnement direct": 1410.3,
+    "Charges de fonctionnement indirect": 525.0,
+    "produit:Produits d'intervention": 38.2,
+    "produit:Produits de fonctionnement": 145.4,
+    "produit:Produits financiers": 4.1,
+    "produit:Produits régaliens nets": 1.8
+   },
+   "Aide publique au développement": {
+    "Charges d'intervention": 6616.3,
+    "Charges de fonctionnement direct": 188.3,
+    "Charges de fonctionnement indirect": 94.1,
+    "Charges financières": 1260.2,
+    "produit:Produits d'intervention": 2903.1,
+    "produit:Produits de fonctionnement": 1.3,
+    "produit:Produits financiers": 0.0
+   },
+   "Anciens combattants, mémoire et liens avec la nation": {
+    "Charges d'intervention": 553.9,
+    "Charges de fonctionnement direct": 1328.1,
+    "Charges de fonctionnement indirect": 74.6,
+    "produit:Produits d'intervention": 318.1,
+    "produit:Produits de fonctionnement": 0.1
+   },
+   "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution": {
+    "Charges d'intervention": 5910.8,
+    "produit:Produits d'intervention": 5725.4
+   },
+   "Cantine et travail des détenus dans le cadre pénitentiaire": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 199.5,
+    "Charges financières": 0.1,
+    "produit:Produits de fonctionnement": 184.4
+   },
+   "Cohésion des territoires": {
+    "Charges d'intervention": 20562.9,
+    "Charges de fonctionnement direct": -118.7,
+    "Charges de fonctionnement indirect": 251.7,
+    "produit:Produits d'intervention": 520.9,
+    "produit:Produits de fonctionnement": 16121.7,
+    "produit:Produits financiers": 2.3,
+    "produit:Produits régaliens nets": 204.6
+   },
+   "Conseil et contrôle de l'État": {
+    "Charges d'intervention": 0.1,
+    "Charges de fonctionnement direct": 781.4,
+    "produit:Produits d'intervention": 0.5,
+    "produit:Produits de fonctionnement": 18.4
+   },
+   "Contrôle de la circulation et du stationnement routiers": {
+    "Charges d'intervention": 1327.1,
+    "Charges de fonctionnement direct": 1399.6,
+    "Charges de fonctionnement indirect": 100.0,
+    "produit:Produits d'intervention": 604.4,
+    "produit:Produits de fonctionnement": 6.6,
+    "produit:Produits régaliens nets": 3647.0
+   },
+   "Culture": {
+    "Charges d'intervention": 1468.7,
+    "Charges de fonctionnement direct": 914.4,
+    "Charges de fonctionnement indirect": 1066.8,
+    "Charges financières": 0.9,
+    "produit:Produits d'intervention": 169.1,
+    "produit:Produits de fonctionnement": 9.1,
+    "produit:Produits régaliens nets": 26.3
+   },
+   "Direction de l'action du Gouvernement": {
+    "Charges d'intervention": 103.6,
+    "Charges de fonctionnement direct": 745.9,
+    "Charges de fonctionnement indirect": 37.2,
+    "produit:Produits d'intervention": 4.7,
+    "produit:Produits de fonctionnement": 54.8,
+    "produit:Produits régaliens nets": 104.6
+   },
+   "Défense": {
+    "Charges d'intervention": 1113.0,
+    "Charges de fonctionnement direct": 58970.6,
+    "Charges de fonctionnement indirect": 2460.2,
+    "Charges financières": 41.2,
+    "produit:Produits d'intervention": 514.5,
+    "produit:Produits de fonctionnement": 12904.3,
+    "produit:Produits financiers": 3.2
+   },
+   "Développement agricole et rural": {
+    "Charges d'intervention": 131.7,
+    "Charges de fonctionnement direct": 0.1,
+    "Charges de fonctionnement indirect": 2.5,
+    "produit:Produits d'intervention": 0.3,
+    "produit:Produits régaliens nets": 155.1
+   },
+   "Ecologie, développement et mobilité durables": {
+    "Charges d'intervention": 50912.4,
+    "Charges de fonctionnement direct": 4675.4,
+    "Charges de fonctionnement indirect": 1891.3,
+    "Charges financières": 27.7,
+    "produit:Produits d'intervention": 17204.0,
+    "produit:Produits de fonctionnement": 1644.2,
+    "produit:Produits financiers": 48.6,
+    "produit:Produits régaliens nets": 26.2
+   },
+   "Economie": {
+    "Charges d'intervention": 4961.6,
+    "Charges de fonctionnement direct": 1307.5,
+    "Charges de fonctionnement indirect": 169.8,
+    "produit:Produits d'intervention": 831.6,
+    "produit:Produits de fonctionnement": 877.7,
+    "produit:Produits régaliens nets": 181.2
+   },
+   "Engagements financiers de l'État": {
+    "Charges d'intervention": 2778.6,
+    "Charges de fonctionnement direct": 0.8,
+    "produit:Produits d'intervention": 2159.7,
+    "produit:Produits financiers": 2.9
+   },
+   "Enseignement scolaire": {
+    "Charges d'intervention": 6289.2,
+    "Charges de fonctionnement direct": 76699.9,
+    "Charges de fonctionnement indirect": 168.9,
+    "Charges financières": 1.7,
+    "produit:Produits d'intervention": 932.8,
+    "produit:Produits de fonctionnement": 371.0,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Financement des aides aux collectivités pour l'électrification rurale": {
+    "Charges d'intervention": 347.2,
+    "Charges de fonctionnement direct": 0.9,
+    "produit:Produits de fonctionnement": 0.3,
+    "produit:Produits régaliens nets": 377.9
+   },
+   "Gestion des finances publiques": {
+    "Charges d'intervention": 71.7,
+    "Charges de fonctionnement direct": 10628.8,
+    "Charges de fonctionnement indirect": 1.0,
+    "Charges financières": 2.7,
+    "produit:Produits d'intervention": 59.6,
+    "produit:Produits de fonctionnement": 1280.1,
+    "produit:Produits financiers": 5846.8,
+    "produit:Produits régaliens nets": 104.6
+   },
+   "Gestion du patrimoine immobilier de l'État": {
+    "Charges d'intervention": 0.6,
+    "Charges de fonctionnement direct": 465.0,
+    "Charges de fonctionnement indirect": 13.4,
+    "produit:Produits d'intervention": 4.9,
+    "produit:Produits de fonctionnement": 618.6,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Immigration, asile et intégration": {
+    "Charges d'intervention": 2578.0,
+    "Charges de fonctionnement direct": 197.8,
+    "Charges de fonctionnement indirect": 368.4,
+    "produit:Produits d'intervention": 924.1,
+    "produit:Produits de fonctionnement": 6.3,
+    "produit:Produits régaliens nets": 46.8
+   },
+   "Investir pour la France de 2030": {
+    "Charges d'intervention": 88.8,
+    "Charges de fonctionnement direct": 23.5
+   },
+   "Justice": {
+    "Charges d'intervention": 1039.5,
+    "Charges de fonctionnement direct": 9858.8,
+    "Charges de fonctionnement indirect": 99.4,
+    "Charges financières": 77.2,
+    "produit:Produits d'intervention": 9.5,
+    "produit:Produits de fonctionnement": 234.7,
+    "produit:Produits régaliens nets": 0.1
+   },
+   "Lancement de certains matériels de guerre et matériels assimilés": {
+    "Charges d'intervention": 2.4,
+    "produit:Produits financiers": 2.1
+   },
+   "Médias, livre et industries culturelles": {
+    "Charges d'intervention": 383.6,
+    "Charges de fonctionnement direct": 33.3,
+    "Charges de fonctionnement indirect": 271.6,
+    "produit:Produits de fonctionnement": 0.8
+   },
+   "Outre-mer": {
+    "Charges d'intervention": 2733.9,
+    "Charges de fonctionnement direct": 293.3,
+    "Charges de fonctionnement indirect": 9.8,
+    "produit:Produits d'intervention": 92.6,
+    "produit:Produits de fonctionnement": 6.0
+   },
+   "Pensions": {
+    "Charges d'intervention": 1426.7,
+    "Charges de fonctionnement direct": 62968.5,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 611.1,
+    "produit:Produits de fonctionnement": 15492.6,
+    "produit:Produits financiers": 9.5
+   },
+   "Plan de relance": {
+    "Charges d'intervention": 3349.6,
+    "Charges de fonctionnement direct": 200.7,
+    "Charges de fonctionnement indirect": 24.8,
+    "produit:Produits d'intervention": 459.9,
+    "produit:Produits de fonctionnement": 29.9,
+    "produit:Produits financiers": 0.0
+   },
+   "Pouvoirs publics": {
+    "Charges d'intervention": 0.2,
+    "Charges de fonctionnement direct": 1318.9,
+    "Charges financières": 286.9,
+    "produit:Produits de fonctionnement": 198.4,
+    "produit:Produits financiers": 370.4
+   },
+   "Publications officielles et information administrative": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 140.2,
+    "Charges financières": 0.0,
+    "produit:Produits de fonctionnement": 193.8,
+    "produit:Produits financiers": 0.0
+   },
+   "Recherche et enseignement supérieur": {
+    "Charges d'intervention": 8225.0,
+    "Charges de fonctionnement direct": 1577.4,
+    "Charges de fonctionnement indirect": 23510.0,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 1719.1,
+    "produit:Produits de fonctionnement": 49.8,
+    "produit:Produits financiers": 2.3
+   },
+   "Relations avec les collectivités territoriales": {
+    "Charges d'intervention": 4435.3,
+    "Charges de fonctionnement direct": 3.1,
+    "produit:Produits d'intervention": 1.4,
+    "produit:Produits de fonctionnement": 5.2
+   },
+   "Remboursements et dégrèvements": {
+    "Charges d'intervention": 10661.1,
+    "Charges de fonctionnement direct": 43249.5,
+    "Charges financières": 0.1,
+    "produit:Produits d'intervention": 2362.9,
+    "produit:Produits de fonctionnement": 41229.2,
+    "produit:Produits financiers": -0.1,
+    "produit:Produits régaliens nets": -130817.2
+   },
+   "Régimes sociaux et de retraite": {
+    "Charges d'intervention": 5921.2,
+    "Charges de fonctionnement direct": 0.0,
+    "Charges de fonctionnement indirect": 10.2
+   },
+   "Santé": {
+    "Charges d'intervention": 3548.6,
+    "Charges de fonctionnement direct": 103.3,
+    "Charges de fonctionnement indirect": 122.7,
+    "produit:Produits d'intervention": 120.7,
+    "produit:Produits de fonctionnement": 4.2,
+    "produit:Produits régaliens nets": 0.2
+   },
+   "Solidarité, insertion et égalité des chances": {
+    "Charges d'intervention": 28627.1,
+    "Charges de fonctionnement direct": 676.0,
+    "Charges de fonctionnement indirect": 662.4,
+    "produit:Produits d'intervention": 31.6,
+    "produit:Produits de fonctionnement": 11.3
+   },
+   "Soutien financier au commerce extérieur": {
+    "Charges d'intervention": 327.1,
+    "Charges de fonctionnement direct": 1.2,
+    "Charges financières": 289.5,
+    "produit:Produits d'intervention": 0.5,
+    "produit:Produits de fonctionnement": 465.6,
+    "produit:Produits financiers": 581.4
+   },
+   "Sport, jeunesse et vie associative": {
+    "Charges d'intervention": 1169.9,
+    "Charges de fonctionnement direct": 250.9,
+    "Charges de fonctionnement indirect": 542.4,
+    "Charges financières": 2.5,
+    "produit:Produits d'intervention": 36.5,
+    "produit:Produits de fonctionnement": 6.5,
+    "produit:Produits régaliens nets": 0.2
+   },
+   "Sécurités": {
+    "Charges d'intervention": 246.9,
+    "Charges de fonctionnement direct": 22583.2,
+    "Charges de fonctionnement indirect": 43.2,
+    "Charges financières": 19.2,
+    "produit:Produits d'intervention": 129.2,
+    "produit:Produits de fonctionnement": 524.0,
+    "produit:Produits financiers": 0.0,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Transformation et fonction publiques": {
+    "Charges d'intervention": 129.2,
+    "Charges de fonctionnement direct": 293.9,
+    "Charges de fonctionnement indirect": 100.8,
+    "produit:Produits d'intervention": 31.1,
+    "produit:Produits de fonctionnement": 7.3,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Travail, emploi et administration des ministères sociaux": {
+    "Charges d'intervention": 17279.9,
+    "Charges de fonctionnement direct": 739.8,
+    "Charges de fonctionnement indirect": 3457.7,
+    "produit:Produits d'intervention": 945.5,
+    "produit:Produits de fonctionnement": 66.5,
+    "produit:Produits régaliens nets": 16.9
+   },
+   "Approvisionnement de l'État et des forces armées en produits pétroliers et énergies alternatives, biens et services complémentaires": {
+    "Charges de fonctionnement direct": 987.4,
+    "produit:Produits de fonctionnement": 159.5
+   },
+   "Exploitations industrielles des ateliers aéronautiques de l'État": {
+    "Charges de fonctionnement direct": 1037.4,
+    "Charges de fonctionnement indirect": 0.0,
+    "produit:Produits de fonctionnement": 433.5
+   },
+   "Gestion de la dette et de la trésorerie de l'État": {
+    "Charges de fonctionnement direct": 0.1,
+    "Charges financières": 59576.1,
+    "produit:Produits financiers": 1822.2
+   },
+   "Opérations commerciales des domaines": {
+    "Charges de fonctionnement direct": 65.6,
+    "produit:Produits de fonctionnement": 17.1,
+    "produit:Produits régaliens nets": 52.3
+   },
+   "Participations financières de l'État": {
+    "Charges de fonctionnement direct": 16.2,
+    "produit:Produits financiers": 2243.7
+   },
+   "Pertes et bénéfices de change": {
+    "Charges de fonctionnement direct": 3.3,
+    "Charges financières": 43.7,
+    "produit:Produits de fonctionnement": 4.7,
+    "produit:Produits financiers": 11.6
+   },
+   "Prêts et avances à des particuliers ou à des organismes privés": {
+    "Charges de fonctionnement direct": 0.5,
+    "Charges financières": 214.0,
+    "produit:Produits de fonctionnement": 0.4,
+    "produit:Produits financiers": 112.3
+   },
+   "Régie industrielle des établissements pénitentiaires": {
+    "Charges de fonctionnement direct": 35.5,
+    "produit:Produits de fonctionnement": 39.5
+   },
+   "Émission des monnaies métalliques": {
+    "Charges de fonctionnement direct": 74.2,
+    "produit:Produits de fonctionnement": 3.5
+   },
+   "Prêts à des États étrangers": {
+    "Charges financières": 18.8,
+    "produit:Produits de fonctionnement": 1.1,
+    "produit:Produits financiers": 165.9
+   },
+   "Prêts et avances à divers services de l'État ou organismes gérant des services publics": {
+    "produit:Produits financiers": 100.3
+   }
+  },
+  "2024": {
+   "Action extérieure de l'État": {
+    "Charges d'intervention": 1468.8,
+    "Charges de fonctionnement direct": 1594.1,
+    "Charges de fonctionnement indirect": 473.9,
+    "Charges financières": 2.0,
+    "produit:Produits d'intervention": 549.0,
+    "produit:Produits de fonctionnement": 15.0
+   },
+   "Administration générale et territoriale de l'État": {
+    "Charges d'intervention": 182.7,
+    "Charges de fonctionnement direct": 4391.4,
+    "Charges de fonctionnement indirect": 37.3,
+    "Charges financières": 12.7,
+    "produit:Produits d'intervention": 18.7,
+    "produit:Produits de fonctionnement": 229.9,
+    "produit:Produits régaliens nets": 13.9
+   },
+   "Agriculture, alimentation, forêt et affaires rurales": {
+    "Charges d'intervention": 2359.7,
+    "Charges de fonctionnement direct": 1577.1,
+    "Charges de fonctionnement indirect": 548.8,
+    "Charges financières": 186.8,
+    "produit:Produits d'intervention": 63.8,
+    "produit:Produits de fonctionnement": 82.0,
+    "produit:Produits financiers": 2.7,
+    "produit:Produits régaliens nets": 0.4
+   },
+   "Aide publique au développement": {
+    "Charges d'intervention": 5760.8,
+    "Charges de fonctionnement direct": 197.7,
+    "Charges de fonctionnement indirect": 85.9,
+    "Charges financières": 816.7,
+    "produit:Produits d'intervention": 2246.5,
+    "produit:Produits de fonctionnement": 1.4
+   },
+   "Anciens combattants, mémoire et liens avec la nation": {
+    "Charges d'intervention": 1055.2,
+    "Charges de fonctionnement direct": 1308.1,
+    "Charges de fonctionnement indirect": 78.5,
+    "produit:Produits d'intervention": 306.1,
+    "produit:Produits de fonctionnement": -0.2
+   },
+   "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution": {
+    "Charges d'intervention": 7174.2,
+    "produit:Produits d'intervention": 7055.2
+   },
+   "Cohésion des territoires": {
+    "Charges d'intervention": 21050.5,
+    "Charges de fonctionnement direct": -117.5,
+    "Charges de fonctionnement indirect": 292.4,
+    "produit:Produits d'intervention": 574.3,
+    "produit:Produits de fonctionnement": 16043.3,
+    "produit:Produits financiers": 6.5,
+    "produit:Produits régaliens nets": 81.6
+   },
+   "Conseil et contrôle de l'État": {
+    "Charges d'intervention": 0.1,
+    "Charges de fonctionnement direct": 821.5,
+    "Charges de fonctionnement indirect": 0.0,
+    "produit:Produits d'intervention": 0.1,
+    "produit:Produits de fonctionnement": 16.4
+   },
+   "Contrôle de la circulation et du stationnement routiers": {
+    "Charges d'intervention": 1493.8,
+    "Charges de fonctionnement direct": 1608.9,
+    "Charges de fonctionnement indirect": 99.7,
+    "produit:Produits d'intervention": 679.4,
+    "produit:Produits de fonctionnement": 7.4,
+    "produit:Produits régaliens nets": 3503.7
+   },
+   "Culture": {
+    "Charges d'intervention": 1434.7,
+    "Charges de fonctionnement direct": 947.7,
+    "Charges de fonctionnement indirect": 1112.1,
+    "Charges financières": 0.9,
+    "produit:Produits d'intervention": 114.5,
+    "produit:Produits de fonctionnement": 3.0,
+    "produit:Produits régaliens nets": 18.0
+   },
+   "Direction de l'action du Gouvernement": {
+    "Charges d'intervention": 122.8,
+    "Charges de fonctionnement direct": 815.0,
+    "Charges de fonctionnement indirect": 77.4,
+    "produit:Produits d'intervention": 3.5,
+    "produit:Produits de fonctionnement": 58.4,
+    "produit:Produits régaliens nets": 55.1
+   },
+   "Défense": {
+    "Charges d'intervention": 1043.9,
+    "Charges de fonctionnement direct": 59440.6,
+    "Charges de fonctionnement indirect": 2533.3,
+    "Charges financières": 39.4,
+    "produit:Produits d'intervention": 981.3,
+    "produit:Produits de fonctionnement": 13819.6,
+    "produit:Produits financiers": 6.8
+   },
+   "Développement agricole et rural": {
+    "Charges d'intervention": 146.8,
+    "Charges de fonctionnement direct": 0.2,
+    "Charges de fonctionnement indirect": 0.5,
+    "produit:Produits de fonctionnement": 0.1,
+    "produit:Produits régaliens nets": 152.2
+   },
+   "Ecologie, développement et mobilité durables": {
+    "Charges d'intervention": 40649.9,
+    "Charges de fonctionnement direct": 5148.2,
+    "Charges de fonctionnement indirect": 2084.4,
+    "Charges financières": 27.1,
+    "produit:Produits d'intervention": 35579.7,
+    "produit:Produits de fonctionnement": 340.0,
+    "produit:Produits financiers": 48.6,
+    "produit:Produits régaliens nets": 64.6
+   },
+   "Economie": {
+    "Charges d'intervention": 3808.5,
+    "Charges de fonctionnement direct": 1426.0,
+    "Charges de fonctionnement indirect": 185.6,
+    "produit:Produits d'intervention": 1080.3,
+    "produit:Produits de fonctionnement": 901.7,
+    "produit:Produits régaliens nets": 1446.1
+   },
+   "Engagements financiers de l'État": {
+    "Charges d'intervention": 2258.0,
+    "Charges de fonctionnement direct": 3.1,
+    "produit:Produits d'intervention": 1527.9,
+    "produit:Produits financiers": 2.4
+   },
+   "Enseignement scolaire": {
+    "Charges d'intervention": 5806.1,
+    "Charges de fonctionnement direct": 81534.2,
+    "Charges de fonctionnement indirect": 159.6,
+    "Charges financières": 1.6,
+    "produit:Produits d'intervention": 965.3,
+    "produit:Produits de fonctionnement": 378.7
+   },
+   "Financement des aides aux collectivités pour l'électrification rurale": {
+    "Charges d'intervention": 354.3,
+    "Charges de fonctionnement direct": 0.5,
+    "produit:Produits de fonctionnement": 0.4,
+    "produit:Produits régaliens nets": 377.9
+   },
+   "Gestion des finances publiques": {
+    "Charges d'intervention": 50.1,
+    "Charges de fonctionnement direct": 10770.6,
+    "Charges de fonctionnement indirect": 1.0,
+    "Charges financières": 1.1,
+    "produit:Produits d'intervention": 63.6,
+    "produit:Produits de fonctionnement": 2543.9,
+    "produit:Produits financiers": 6706.8,
+    "produit:Produits régaliens nets": 137.6
+   },
+   "Gestion du patrimoine immobilier de l'État": {
+    "Charges d'intervention": 0.7,
+    "Charges de fonctionnement direct": 299.4,
+    "Charges de fonctionnement indirect": 13.2,
+    "produit:Produits d'intervention": 18.4,
+    "produit:Produits de fonctionnement": 445.1
+   },
+   "Immigration, asile et intégration": {
+    "Charges d'intervention": 2222.8,
+    "Charges de fonctionnement direct": 280.5,
+    "Charges de fonctionnement indirect": 328.8,
+    "produit:Produits d'intervention": 895.4,
+    "produit:Produits de fonctionnement": 4.7,
+    "produit:Produits régaliens nets": 36.1
+   },
+   "Investir pour la France de 2030": {
+    "Charges d'intervention": 395.4,
+    "Charges de fonctionnement direct": 9.7,
+    "produit:Produits de fonctionnement": 15.1,
+    "produit:Produits financiers": 0.0
+   },
+   "Justice": {
+    "Charges d'intervention": 1074.0,
+    "Charges de fonctionnement direct": 10400.9,
+    "Charges de fonctionnement indirect": 112.4,
+    "Charges financières": 73.1,
+    "produit:Produits d'intervention": 16.4,
+    "produit:Produits de fonctionnement": 425.2,
+    "produit:Produits financiers": 0.1,
+    "produit:Produits régaliens nets": 1.4
+   },
+   "Lancement de certains matériels de guerre et matériels assimilés": {
+    "Charges d'intervention": 2.0,
+    "Charges financières": 0.6,
+    "produit:Produits financiers": 2.2
+   },
+   "Médias, livre et industries culturelles": {
+    "Charges d'intervention": 368.3,
+    "Charges de fonctionnement direct": 37.0,
+    "Charges de fonctionnement indirect": 275.5,
+    "produit:Produits de fonctionnement": 0.7
+   },
+   "Outre-mer": {
+    "Charges d'intervention": 2702.4,
+    "Charges de fonctionnement direct": 320.8,
+    "Charges de fonctionnement indirect": 15.3,
+    "produit:Produits d'intervention": 112.1,
+    "produit:Produits de fonctionnement": 29.7
+   },
+   "Pensions": {
+    "Charges d'intervention": 1786.6,
+    "Charges de fonctionnement direct": 66562.5,
+    "produit:Produits d'intervention": 1017.5,
+    "produit:Produits de fonctionnement": 15799.4,
+    "produit:Produits financiers": 19.6
+   },
+   "Plan de relance": {
+    "Charges d'intervention": 2207.2,
+    "Charges de fonctionnement direct": 84.0,
+    "Charges de fonctionnement indirect": 2.6,
+    "Charges financières": 1.4,
+    "produit:Produits d'intervention": 483.3,
+    "produit:Produits de fonctionnement": 11.8
+   },
+   "Pouvoirs publics": {
+    "Charges d'intervention": 0.0,
+    "Charges de fonctionnement direct": 1400.1,
+    "Charges financières": 165.4,
+    "produit:Produits de fonctionnement": 227.7,
+    "produit:Produits financiers": 264.1
+   },
+   "Recherche et enseignement supérieur": {
+    "Charges d'intervention": 7832.0,
+    "Charges de fonctionnement direct": 3166.7,
+    "Charges de fonctionnement indirect": 23893.7,
+    "Charges financières": 2.1,
+    "produit:Produits d'intervention": 1670.2,
+    "produit:Produits de fonctionnement": 77.3
+   },
+   "Relations avec les collectivités territoriales": {
+    "Charges d'intervention": 3962.3,
+    "Charges de fonctionnement direct": 3.1,
+    "produit:Produits d'intervention": 13.5,
+    "produit:Produits de fonctionnement": 6.6
+   },
+   "Remboursements et dégrèvements": {
+    "Charges d'intervention": 8528.2,
+    "Charges de fonctionnement direct": 45748.4,
+    "Charges financières": 0.1,
+    "produit:Produits d'intervention": 2580.4,
+    "produit:Produits de fonctionnement": 38944.3,
+    "produit:Produits financiers": -0.8,
+    "produit:Produits régaliens nets": -133312.2
+   },
+   "Régimes sociaux et de retraite": {
+    "Charges d'intervention": 6073.9,
+    "Charges de fonctionnement direct": 0.0,
+    "Charges de fonctionnement indirect": 13.0
+   },
+   "Santé": {
+    "Charges d'intervention": 2849.1,
+    "Charges de fonctionnement direct": 113.4,
+    "Charges de fonctionnement indirect": 198.4,
+    "produit:Produits d'intervention": 177.0,
+    "produit:Produits de fonctionnement": 7.8,
+    "produit:Produits régaliens nets": 0.7
+   },
+   "Solidarité, insertion et égalité des chances": {
+    "Charges d'intervention": 30076.7,
+    "Charges de fonctionnement direct": 758.7,
+    "Charges de fonctionnement indirect": 662.7,
+    "produit:Produits d'intervention": 25.3,
+    "produit:Produits de fonctionnement": 12.4
+   },
+   "Soutien financier au commerce extérieur": {
+    "Charges d'intervention": -127.4,
+    "Charges de fonctionnement direct": -1.5,
+    "Charges financières": 825.8,
+    "produit:Produits d'intervention": 0.2,
+    "produit:Produits de fonctionnement": 120.8,
+    "produit:Produits financiers": 1100.2
+   },
+   "Sport, jeunesse et vie associative": {
+    "Charges d'intervention": 691.0,
+    "Charges de fonctionnement direct": 301.7,
+    "Charges de fonctionnement indirect": 485.4,
+    "Charges financières": 2.3,
+    "produit:Produits d'intervention": 50.5,
+    "produit:Produits de fonctionnement": 4.9,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Sécurités": {
+    "Charges d'intervention": 314.3,
+    "Charges de fonctionnement direct": 25097.8,
+    "Charges de fonctionnement indirect": 55.6,
+    "Charges financières": 18.5,
+    "produit:Produits d'intervention": 294.6,
+    "produit:Produits de fonctionnement": 364.2,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Transformation et fonction publiques": {
+    "Charges d'intervention": 82.5,
+    "Charges de fonctionnement direct": 410.7,
+    "Charges de fonctionnement indirect": 70.0,
+    "produit:Produits d'intervention": 17.7,
+    "produit:Produits de fonctionnement": 22.5
+   },
+   "Travail, emploi et administration des ministères sociaux": {
+    "Charges d'intervention": 17941.6,
+    "Charges de fonctionnement direct": 760.9,
+    "Charges de fonctionnement indirect": 3258.2,
+    "produit:Produits d'intervention": 681.7,
+    "produit:Produits de fonctionnement": 129.2,
+    "produit:Produits régaliens nets": 16.8
+   },
+   "Approvisionnement de l'État et des forces armées en produits pétroliers et énergies alternatives, biens et services complémentaires": {
+    "Charges de fonctionnement direct": 904.7,
+    "produit:Produits de fonctionnement": 113.1
+   },
+   "Cantine et travail des détenus dans le cadre pénitentiaire": {
+    "Charges de fonctionnement direct": 213.6,
+    "produit:Produits de fonctionnement": 215.2
+   },
+   "Exploitations industrielles des ateliers aéronautiques de l'État": {
+    "Charges de fonctionnement direct": 1060.3,
+    "produit:Produits de fonctionnement": 438.8
+   },
+   "Gestion de la dette et de la trésorerie de l'État": {
+    "Charges de fonctionnement direct": 0.1,
+    "Charges financières": 55802.0,
+    "produit:Produits financiers": 1643.2
+   },
+   "Opérations commerciales des domaines": {
+    "Charges de fonctionnement direct": 59.5,
+    "produit:Produits de fonctionnement": 17.6,
+    "produit:Produits régaliens nets": 55.2
+   },
+   "Participations financières de l'État": {
+    "Charges de fonctionnement direct": 1.3,
+    "Charges financières": 681.0,
+    "produit:Produits financiers": 118.9
+   },
+   "Pertes et bénéfices de change": {
+    "Charges de fonctionnement direct": 4.6,
+    "Charges financières": 21.2,
+    "produit:Produits de fonctionnement": 5.4,
+    "produit:Produits financiers": 12.3
+   },
+   "Prêts et avances à des particuliers ou à des organismes privés": {
+    "Charges de fonctionnement direct": 1.4,
+    "Charges financières": 333.9,
+    "produit:Produits de fonctionnement": 0.3,
+    "produit:Produits financiers": 133.6
+   },
+   "Prêts à des États étrangers": {
+    "Charges de fonctionnement direct": 2.1,
+    "Charges financières": 157.2,
+    "produit:Produits financiers": 97.4
+   },
+   "Publications officielles et information administrative": {
+    "Charges de fonctionnement direct": 144.3,
+    "Charges de fonctionnement indirect": 0.0,
+    "produit:Produits de fonctionnement": 199.2
+   },
+   "Régie industrielle des établissements pénitentiaires": {
+    "Charges de fonctionnement direct": 36.3,
+    "produit:Produits de fonctionnement": 40.3
+   },
+   "Émission des monnaies métalliques": {
+    "Charges de fonctionnement direct": 90.9,
+    "produit:Produits de fonctionnement": 8.3
+   },
+   "Prêts et avances à divers services de l'État ou organismes gérant des services publics": {
+    "produit:Produits financiers": -5.4
+   }
+  },
+  "2025": {
+   "Action extérieure de l'État": {
+    "Charges d'intervention": 1599.1,
+    "Charges de fonctionnement direct": 2771.4,
+    "Charges de fonctionnement indirect": 439.9,
+    "Charges financières": 1.9,
+    "produit:Produits d'intervention": 524.6,
+    "produit:Produits de fonctionnement": 25.0
+   },
+   "Administration générale et territoriale de l'État": {
+    "Charges d'intervention": 168.2,
+    "Charges de fonctionnement direct": 4430.4,
+    "Charges de fonctionnement indirect": 36.0,
+    "Charges financières": 9.3,
+    "produit:Produits d'intervention": 27.3,
+    "produit:Produits de fonctionnement": 158.2,
+    "produit:Produits régaliens nets": 19.3
+   },
+   "Agriculture, alimentation, forêt et affaires rurales": {
+    "Charges d'intervention": 2119.4,
+    "Charges de fonctionnement direct": 1597.5,
+    "Charges de fonctionnement indirect": 554.4,
+    "Charges financières": 213.9,
+    "produit:Produits d'intervention": 32.9,
+    "produit:Produits de fonctionnement": 137.7,
+    "produit:Produits financiers": 1.9,
+    "produit:Produits régaliens nets": 0.6
+   },
+   "Aide publique au développement": {
+    "Charges d'intervention": 5942.1,
+    "Charges de fonctionnement direct": 36.9,
+    "Charges de fonctionnement indirect": 73.6,
+    "Charges financières": 608.9,
+    "produit:Produits d'intervention": 3129.2,
+    "produit:Produits de fonctionnement": 2.7,
+    "produit:Produits financiers": 2.4
+   },
+   "Anciens combattants, mémoire et liens avec la nation": {
+    "Charges d'intervention": 937.4,
+    "Charges de fonctionnement direct": 1229.9,
+    "Charges de fonctionnement indirect": 84.7,
+    "produit:Produits d'intervention": 294.2,
+    "produit:Produits de fonctionnement": 0.1
+   },
+   "Cohésion des territoires": {
+    "Charges d'intervention": 23300.7,
+    "Charges de fonctionnement direct": -165.0,
+    "Charges de fonctionnement indirect": 408.8,
+    "produit:Produits d'intervention": 382.5,
+    "produit:Produits de fonctionnement": 16738.0,
+    "produit:Produits financiers": 9.6,
+    "produit:Produits régaliens nets": 2715.8
+   },
+   "Conseil et contrôle de l'État": {
+    "Charges d'intervention": 0.1,
+    "Charges de fonctionnement direct": 839.1,
+    "produit:Produits de fonctionnement": 16.4
+   },
+   "Contrôle de la circulation et du stationnement routiers": {
+    "Charges d'intervention": 1540.5,
+    "Charges de fonctionnement direct": 1585.1,
+    "Charges de fonctionnement indirect": 108.6,
+    "produit:Produits d'intervention": 754.3,
+    "produit:Produits de fonctionnement": 7.2,
+    "produit:Produits régaliens nets": 3099.0
+   },
+   "Culture": {
+    "Charges d'intervention": 1339.6,
+    "Charges de fonctionnement direct": 976.5,
+    "Charges de fonctionnement indirect": 1122.7,
+    "Charges financières": 0.9,
+    "produit:Produits d'intervention": 60.2,
+    "produit:Produits de fonctionnement": 10.9,
+    "produit:Produits régaliens nets": 14.7
+   },
+   "Direction de l'action du Gouvernement": {
+    "Charges d'intervention": 119.2,
+    "Charges de fonctionnement direct": 943.0,
+    "Charges de fonctionnement indirect": 76.5,
+    "produit:Produits d'intervention": 14.2,
+    "produit:Produits de fonctionnement": 54.9,
+    "produit:Produits régaliens nets": 484.0
+   },
+   "Défense": {
+    "Charges d'intervention": 2443.5,
+    "Charges de fonctionnement direct": 62364.6,
+    "Charges de fonctionnement indirect": 2640.7,
+    "Charges financières": 41.1,
+    "produit:Produits d'intervention": 777.3,
+    "produit:Produits de fonctionnement": 14915.3,
+    "produit:Produits financiers": 10.1
+   },
+   "Développement agricole et rural": {
+    "Charges d'intervention": 133.9,
+    "Charges de fonctionnement direct": 0.3,
+    "Charges de fonctionnement indirect": 3.2,
+    "produit:Produits de fonctionnement": 0.0,
+    "produit:Produits régaliens nets": 149.9
+   },
+   "Ecologie, développement et mobilité durables": {
+    "Charges d'intervention": 27984.7,
+    "Charges de fonctionnement direct": 5525.6,
+    "Charges de fonctionnement indirect": 2252.3,
+    "Charges financières": 56.9,
+    "produit:Produits d'intervention": 13137.8,
+    "produit:Produits de fonctionnement": 1222.1,
+    "produit:Produits financiers": 64.0,
+    "produit:Produits régaliens nets": 779.5
+   },
+   "Economie": {
+    "Charges d'intervention": 2718.3,
+    "Charges de fonctionnement direct": 1518.4,
+    "Charges de fonctionnement indirect": 153.6,
+    "produit:Produits d'intervention": 723.5,
+    "produit:Produits de fonctionnement": 914.5,
+    "produit:Produits régaliens nets": 847.4
+   },
+   "Engagements financiers de l'État": {
+    "Charges d'intervention": 1847.9,
+    "Charges de fonctionnement direct": 1.0,
+    "produit:Produits d'intervention": 1373.2,
+    "produit:Produits financiers": 1.8
+   },
+   "Enseignement scolaire": {
+    "Charges d'intervention": 5615.5,
+    "Charges de fonctionnement direct": 83606.3,
+    "Charges de fonctionnement indirect": 150.3,
+    "Charges financières": 1.5,
+    "produit:Produits d'intervention": 1280.7,
+    "produit:Produits de fonctionnement": 305.6
+   },
+   "Financement des aides aux collectivités pour l'électrification rurale": {
+    "Charges d'intervention": 365.5,
+    "Charges de fonctionnement direct": 0.5,
+    "produit:Produits de fonctionnement": -0.0,
+    "produit:Produits régaliens nets": 377.0
+   },
+   "Gestion des finances publiques": {
+    "Charges d'intervention": 71.0,
+    "Charges de fonctionnement direct": 10951.3,
+    "Charges de fonctionnement indirect": 1.0,
+    "Charges financières": 3.3,
+    "produit:Produits d'intervention": 92.7,
+    "produit:Produits de fonctionnement": 2519.4,
+    "produit:Produits financiers": 8017.6,
+    "produit:Produits régaliens nets": 115.0
+   },
+   "Gestion du patrimoine immobilier de l'État": {
+    "Charges d'intervention": 0.1,
+    "Charges de fonctionnement direct": 380.5,
+    "Charges de fonctionnement indirect": 5.2,
+    "produit:Produits d'intervention": 3.6,
+    "produit:Produits de fonctionnement": 1350.6,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Immigration, asile et intégration": {
+    "Charges d'intervention": 1957.3,
+    "Charges de fonctionnement direct": 301.3,
+    "Charges de fonctionnement indirect": 324.0,
+    "produit:Produits d'intervention": 873.1,
+    "produit:Produits de fonctionnement": 2.4,
+    "produit:Produits régaliens nets": 83.8
+   },
+   "Investir pour la France de 2030": {
+    "Charges d'intervention": -7.6,
+    "Charges de fonctionnement direct": 29.6,
+    "produit:Produits financiers": 0.1
+   },
+   "Justice": {
+    "Charges d'intervention": 1176.7,
+    "Charges de fonctionnement direct": 15476.6,
+    "Charges de fonctionnement indirect": 105.8,
+    "Charges financières": 70.9,
+    "produit:Produits d'intervention": 9.2,
+    "produit:Produits de fonctionnement": 5288.6,
+    "produit:Produits régaliens nets": 2.8
+   },
+   "Lancement de certains matériels de guerre et matériels assimilés": {
+    "Charges d'intervention": 3.4,
+    "produit:Produits de fonctionnement": 0.2,
+    "produit:Produits financiers": 2.0
+   },
+   "Médias, livre et industries culturelles": {
+    "Charges d'intervention": 351.1,
+    "Charges de fonctionnement direct": 42.1,
+    "Charges de fonctionnement indirect": 269.7,
+    "produit:Produits de fonctionnement": 0.1
+   },
+   "Outre-mer": {
+    "Charges d'intervention": 2889.7,
+    "Charges de fonctionnement direct": 319.4,
+    "Charges de fonctionnement indirect": 11.4,
+    "produit:Produits d'intervention": 131.2,
+    "produit:Produits de fonctionnement": -1.4
+   },
+   "Pensions": {
+    "Charges d'intervention": 1248.0,
+    "Charges de fonctionnement direct": 68190.5,
+    "Charges financières": 0.0,
+    "produit:Produits d'intervention": 675.5,
+    "produit:Produits de fonctionnement": 16191.5,
+    "produit:Produits financiers": 13.6
+   },
+   "Plan de relance": {
+    "Charges d'intervention": 1582.6,
+    "Charges de fonctionnement direct": 38.4,
+    "Charges de fonctionnement indirect": 3.8,
+    "produit:Produits d'intervention": 743.8,
+    "produit:Produits de fonctionnement": 10.4
+   },
+   "Pouvoirs publics": {
+    "Charges d'intervention": 0.2,
+    "Charges de fonctionnement direct": 1399.8,
+    "Charges financières": 443.9,
+    "produit:Produits de fonctionnement": 229.5,
+    "produit:Produits financiers": 555.2
+   },
+   "Recherche et enseignement supérieur": {
+    "Charges d'intervention": 7741.5,
+    "Charges de fonctionnement direct": 1616.6,
+    "Charges de fonctionnement indirect": 23769.7,
+    "produit:Produits d'intervention": 1682.1,
+    "produit:Produits de fonctionnement": 67.2,
+    "produit:Produits financiers": 0.7,
+    "produit:Produits régaliens nets": 0.2
+   },
+   "Relations avec les collectivités territoriales": {
+    "Charges d'intervention": 3958.4,
+    "Charges de fonctionnement direct": 4.2,
+    "Charges de fonctionnement indirect": 0.0,
+    "produit:Produits d'intervention": 41.5,
+    "produit:Produits de fonctionnement": 6.9
+   },
+   "Remboursements et dégrèvements": {
+    "Charges d'intervention": 8039.6,
+    "Charges de fonctionnement direct": 48481.5,
+    "produit:Produits d'intervention": 2569.1,
+    "produit:Produits de fonctionnement": 41229.6,
+    "produit:Produits financiers": -13.2,
+    "produit:Produits régaliens nets": -131064.5
+   },
+   "Régimes sociaux et de retraite": {
+    "Charges d'intervention": 6034.1,
+    "Charges de fonctionnement direct": 0.0,
+    "Charges de fonctionnement indirect": 12.9
+   },
+   "Santé": {
+    "Charges d'intervention": 1935.6,
+    "Charges de fonctionnement direct": 105.5,
+    "Charges de fonctionnement indirect": 119.8,
+    "produit:Produits d'intervention": -57.2,
+    "produit:Produits de fonctionnement": 1.3
+   },
+   "Solidarité, insertion et égalité des chances": {
+    "Charges d'intervention": 31092.1,
+    "Charges de fonctionnement direct": 22.7,
+    "Charges de fonctionnement indirect": 39.8,
+    "produit:Produits d'intervention": 44.2,
+    "produit:Produits de fonctionnement": 22.6
+   },
+   "Soutien financier au commerce extérieur": {
+    "Charges d'intervention": 27.7,
+    "Charges de fonctionnement direct": 1001.6,
+    "Charges financières": 572.1,
+    "produit:Produits d'intervention": 0.3,
+    "produit:Produits de fonctionnement": 411.6,
+    "produit:Produits financiers": 1647.9
+   },
+   "Sport, jeunesse et vie associative": {
+    "Charges d'intervention": 609.9,
+    "Charges de fonctionnement direct": 223.8,
+    "Charges de fonctionnement indirect": 605.6,
+    "Charges financières": 2.2,
+    "produit:Produits d'intervention": 106.9,
+    "produit:Produits de fonctionnement": 9.9,
+    "produit:Produits régaliens nets": -0.0
+   },
+   "Sécurités": {
+    "Charges d'intervention": 291.1,
+    "Charges de fonctionnement direct": 25329.4,
+    "Charges de fonctionnement indirect": 43.4,
+    "Charges financières": 14.8,
+    "produit:Produits d'intervention": 327.5,
+    "produit:Produits de fonctionnement": 422.8,
+    "produit:Produits régaliens nets": 0.0
+   },
+   "Transformation et fonction publiques": {
+    "Charges d'intervention": 62.8,
+    "Charges de fonctionnement direct": 260.9,
+    "Charges de fonctionnement indirect": 61.4,
+    "produit:Produits d'intervention": 10.5,
+    "produit:Produits de fonctionnement": 6.5,
+    "produit:Produits régaliens nets": 0.1
+   },
+   "Travail, emploi et administration des ministères sociaux": {
+    "Charges d'intervention": 16774.5,
+    "Charges de fonctionnement direct": 1376.1,
+    "Charges de fonctionnement indirect": 3184.0,
+    "produit:Produits d'intervention": 540.8,
+    "produit:Produits de fonctionnement": 221.6,
+    "produit:Produits régaliens nets": 20.1
+   },
+   "Approvisionnement de l'État et des forces armées en produits pétroliers et énergies alternatives, biens et services complémentaires": {
+    "Charges de fonctionnement direct": 876.7,
+    "produit:Produits de fonctionnement": 205.2
+   },
+   "Cantine et travail des détenus dans le cadre pénitentiaire": {
+    "Charges de fonctionnement direct": 222.9,
+    "produit:Produits de fonctionnement": 217.1
+   },
+   "Exploitations industrielles des ateliers aéronautiques de l'État": {
+    "Charges de fonctionnement direct": 1100.0,
+    "produit:Produits de fonctionnement": 317.7
+   },
+   "Gestion de la dette et de la trésorerie de l'État": {
+    "Charges de fonctionnement direct": 0.1,
+    "Charges financières": 57933.2,
+    "produit:Produits financiers": 1111.4
+   },
+   "Opérations commerciales des domaines": {
+    "Charges de fonctionnement direct": 50.0,
+    "produit:Produits de fonctionnement": 14.3,
+    "produit:Produits régaliens nets": 54.4
+   },
+   "Participations financières de l'État": {
+    "Charges de fonctionnement direct": 1.0,
+    "Charges financières": 492.4,
+    "produit:Produits financiers": 1891.4
+   },
+   "Pertes et bénéfices de change": {
+    "Charges de fonctionnement direct": 4.0,
+    "Charges financières": 32.2,
+    "produit:Produits de fonctionnement": 0.9,
+    "produit:Produits financiers": 12.5
+   },
+   "Prêts et avances à des particuliers ou à des organismes privés": {
+    "Charges de fonctionnement direct": 2.5,
+    "Charges financières": 176.3,
+    "produit:Produits de fonctionnement": 1.0,
+    "produit:Produits financiers": 85.3
+   },
+   "Prêts à des États étrangers": {
+    "Charges de fonctionnement direct": 1.1,
+    "Charges financières": 21.2,
+    "produit:Produits de fonctionnement": 1.2,
+    "produit:Produits financiers": 353.7
+   },
+   "Publications officielles et information administrative": {
+    "Charges de fonctionnement direct": 143.4,
+    "Charges de fonctionnement indirect": 0.0,
+    "produit:Produits de fonctionnement": 200.8,
+    "produit:Produits financiers": 0.0
+   },
+   "Régie industrielle des établissements pénitentiaires": {
+    "Charges de fonctionnement direct": 29.8,
+    "produit:Produits de fonctionnement": 30.3
+   },
+   "Émission des monnaies métalliques": {
+    "Charges de fonctionnement direct": 86.5,
+    "produit:Produits de fonctionnement": 2.4
+   },
+   "Prêts et avances à divers services de l'État ou organismes gérant des services publics": {
+    "produit:Produits financiers": -5.5
+   }
+  }
+ }
+}

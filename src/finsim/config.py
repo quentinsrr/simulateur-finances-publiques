@@ -244,6 +244,14 @@ class FiscaliteLocaleSource(_Strict):
     dataset_particuliers: str = "fiscalite-locale-des-particuliers"
 
 
+class ExecutionSource(_Strict):
+    dataset_balance: str = "balances_des_comptes_etat"
+    dataset_performance: str = (
+        "performance-execution-et-atteinte-de-la-cible-du-budget-de-l-etat-jusqu-au-niveau-"
+        "sous-indicateur")
+    premiere_annee: int = 2016
+
+
 class ProgrammesSource(_Strict):
     index_url: str = "https://chiffrage2027.fr/donnees/index.json"
 
@@ -286,6 +294,7 @@ class Sources(_Strict):
     programmes: ProgrammesSource | None = None
     collectivites: CollectivitesSource | None = None
     fiscalite_locale: FiscaliteLocaleSource | None = None
+    execution: ExecutionSource | None = None
 
 
 class SourcesConfig(_Strict):

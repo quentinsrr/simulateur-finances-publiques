@@ -204,6 +204,9 @@ sources:
   fiscalite_locale:
     dataset_entreprises: fiscalite-locale-des-entreprises
     dataset_particuliers: fiscalite-locale-des-particuliers
+  # Exécution de l'État en comptabilité générale (balance des comptes) et performance (RAP)
+  execution:
+    premiere_annee: 2016
   # Présidentielle 2027 : chiffrage indépendant des programmes (chiffrage2027.fr, CC BY 4.0)
   programmes:
     index_url: https://chiffrage2027.fr/donnees/index.json

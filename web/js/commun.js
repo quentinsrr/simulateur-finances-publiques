@@ -26,6 +26,7 @@
     ]],
     ["État et dette", [
       { href: "budget-etat.html", lib: "Budget de l'État", mots: "missions programmes plf ministères" },
+      { href: "execution.html", lib: "Comptes et performance de l'État", mots: "bilan charges produits comptabilité générale cge balance performance indicateurs objectifs rap" },
       { href: "operateurs.html", lib: "Opérateurs de l'État", mots: "agences france travail universités cnrs établissements publics emplois etpt" },
       { href: "dette.html", lib: "Dette et déficits", mots: "maastricht intérêts taux" },
       { href: "dette-simulateur.html", lib: "Simuler la dette", mots: "projection scénario soutenabilité" },

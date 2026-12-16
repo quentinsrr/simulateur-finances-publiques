@@ -26,6 +26,7 @@ from finsim.collectivites import exporter_collectivites, ingerer_collectivites
 from finsim.complements import exporter_complements, ingerer_complements
 from finsim.config import load_estimations, load_hors_po
 from finsim.croisements import exporter_croisements, ingerer_croisements
+from finsim.execution import exporter_execution, ingerer_execution
 from finsim.fiscalite_locale import ingerer_fiscalite_locale
 from finsim.fonctionnaires import exporter_fonctionnaires, ingerer_fonctionnaires
 from finsim.impots import exporter_impots, ingerer_impots
@@ -149,6 +150,9 @@ JEUX: tuple[Jeu, ...] = (
     Jeu("collectivites", ingerer_collectivites, lambda con, _c: exporter_collectivites(con),
         ("faits_publics",), "OFGL (comptes consolidés des communes et intercommunalités)",
         "API Opendatasoft", "Licence Ouverte 2.0", "annuelle", 400, ("communes.html",)),
+    Jeu("execution", ingerer_execution, lambda con, _c: exporter_execution(con),
+        ("faits_publics",), "DGFiP (balance des comptes de l'État) ; rapports annuels de performance",
+        "API Opendatasoft", "Licence Ouverte 2.0", "annuelle", 400, ("execution.html",)),
     Jeu("programmes", ingerer_programmes,
         lambda con, _c: _programmes(con), ("programmes",),
         "chiffrage2027.fr (chiffrage indépendant des programmes présidentiels, non officiel)",

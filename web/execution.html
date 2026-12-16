@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les comptes de l'État en droits constatés : charges et produits par mission, bilan (actif, dettes), et objectifs de performance atteints ou non">
+  <meta property="og:title" content="Comptes et performance de l'État">
+  <meta property="og:description" content="Charges, produits, bilan de l'État et objectifs atteints par mission">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/execution.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/execution.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Comptes et performance de l'État</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Comptes et performance de l'État</h1>
+      <p class="sub">Ce que l'État a réellement dépensé et perçu, ce qu'il possède et doit, et si ses objectifs sont atteints</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> DGFiP, rapports de performance</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar"><label>Année <select id="annee"></select></label></div>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-cr">Charges et produits</h2>
+        <div class="table-wrap"><table id="cr"></table></div>
+        <p class="hint">Comptabilité générale (droits constatés) : une charge compte l'année où elle est due, même payée plus tard. Les totaux diffèrent donc du budget voté et exécuté en caisse (page « Budget de l'État ») ; les deux ne s'additionnent pas.</p>
+      </section>
+      <section class="card">
+        <h2 id="titre-bilan">Bilan : ce que l'État possède et doit</h2>
+        <div class="table-wrap"><table id="bilan"></table></div>
+        <p class="hint">Les dettes financières sont surtout les titres de dette négociable (OAT). La situation nette (actif moins passif) est négative : l'État doit plus qu'il ne possède au bilan, sans compter son pouvoir de lever l'impôt.</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 id="titre-missions">Charges par mission</h2>
+      <p class="hint">Cliquez sur une mission pour voir la répartition de ses charges. Une partie des charges n'est rattachée à aucune mission (amortissements, provisions…).</p>
+      <div class="table-wrap" style="max-height:640px"><table id="missions"></table></div>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-perf">Objectifs atteints, par mission</h2>
+      <p class="hint">Chaque mission se fixe des indicateurs chiffrés (délais, taux de réussite, coûts…) avec une cible. Part des indicateurs dont la cible est atteinte, en progrès, ou sans progrès ; le reste n'est pas renseigné ou pas retenu. Cliquez sur une mission pour lister ses indicateurs.</p>
+      <div class="legend" id="legende-perf"></div>
+      <div class="table-wrap" style="max-height:640px"><table id="perf"></table></div>
+    </section>
+
+    <section class="card" id="carte-indic" hidden>
+      <h2 id="titre-indic">Indicateurs</h2>
+      <div class="table-wrap" style="max-height:600px"><table id="indic"></table></div>
+    </section>
+  </main>
+
+  <footer>Sources : DGFiP, balance des comptes de l'État (data.economie.gouv.fr) ; rapports annuels de performance annexés aux lois de règlement (execution et atteinte de la cible, jusqu'au sous-indicateur). Licence Ouverte.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/page-execution.js"></script>
+</body>
+</html>
