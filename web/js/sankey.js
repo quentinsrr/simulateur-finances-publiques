@@ -60,13 +60,14 @@
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart sankey", role: "img",
       "aria-label": `Diagramme de flux, ${nodes.length} postes. Principaux flux : ${container.__donnees.lignes.slice().sort((a, b) => b[2] - a[2]).slice(0, 4).map(([a, b, v]) => `${a} vers ${b}, ${format ? format(v) : v}`).join(" ; ")}. Détail via le bouton CSV.` });
     container.prepend(svg);
-    let tip = container.querySelector(".tip");
-    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; container.append(tip); }
+    // Infobulle au premier plan (hors du cadre défilant du graphique) : elle peut déborder
+    let tip = container.__tip;
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip tip-flottante"; tip.hidden = true; document.body.append(tip); container.__tip = tip; }
     const montrer = (ev, html) => {
-      const r = svg.getBoundingClientRect();
       tip.hidden = false; tip.innerHTML = html;
-      tip.style.left = `${Math.min(ev.clientX - r.left + 14, r.width - tip.offsetWidth - 4)}px`;
-      tip.style.top = `${ev.clientY - r.top + 14}px`;
+      const x = ev.clientX + 14, y = ev.clientY + 14;
+      tip.style.left = `${Math.max(4, Math.min(x, innerWidth - tip.offsetWidth - 4))}px`;
+      tip.style.top = `${y + tip.offsetHeight > innerHeight - 4 ? ev.clientY - tip.offsetHeight - 10 : y}px`;
     };
     const cacher = () => { tip.hidden = true; svg.classList.remove("focus"); svg.querySelectorAll(".on").forEach((e) => e.classList.remove("on")); };
 
