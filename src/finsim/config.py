@@ -123,6 +123,14 @@ class CarteNiveau(_Strict):
     agregats: list[str]
 
 
+class CarteVilles(_Strict):
+    """Grandes villes (communes, sans contours) : tableau de la dette sous la carte."""
+
+    dataset_id: str
+    agregats: list[str]
+    population_min: int = 100_000
+
+
 class CarteSource(_Strict):
     """Carte des départements (et des régions) : contours Etalab + agrégats consolidés de l'OFGL."""
 
@@ -131,6 +139,7 @@ class CarteSource(_Strict):
     annees: int = Field(3, ge=1, le=10)  # nombre d'exercices récents exportés
     agregats: list[str]
     regions: CarteNiveau | None = None
+    villes: CarteVilles | None = None
 
 
 class GeoSource(_Strict):

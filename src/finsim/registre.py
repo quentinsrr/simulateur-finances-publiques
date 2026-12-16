@@ -93,7 +93,7 @@ JEUX: tuple[Jeu, ...] = (
         "trimestrielle et annuelle", 200, ("protection-sociale.html", "dette.html", "carte.html")),
     Jeu("carte", ingerer_carte,
         lambda con, c: exporter_carte(con, c.cache_dir, c.sources.sources.carte),
-        ("departements", "regions"),
+        ("departements", "regions", "villes"),
         "OFGL (comptes consolidés) et Etalab (contours)", "API Opendatasoft, GeoJSON",
         "Licence Ouverte 2.0", "annuelle", 400, ("carte.html",)),
     Jeu("impots", ingerer_impots, _impots, ("impots_insee", "taxes_affectees", "depenses_fiscales"),

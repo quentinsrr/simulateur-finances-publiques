@@ -136,6 +136,10 @@ sources:
       agregats: ["Dépenses totales hors remb", "Dépenses de fonctionnement", "Frais de personnel",
                  "Dépenses d'intervention", "Dépenses d'équipement", "Subventions d'équipement versées",
                  "Encours de dette", "Epargne brute", "TVA", "TICPE", "Cartes grises"]
+    # Communes de 100 000 habitants et plus (pas de contours : tableau sous la carte)
+    villes:
+      dataset_id: ofgl-base-communes-consolidee
+      agregats: ["Encours de dette", "Epargne brute", "Dépenses totales hors remb"]
 
   # Index des impôts et taxes. Trois listes officielles, qui ne s'additionnent pas entre elles
   # (une taxe affectée est souvent une fraction d'un grand impôt de la liste Insee).

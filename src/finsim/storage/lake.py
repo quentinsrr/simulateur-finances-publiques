@@ -20,7 +20,7 @@ log = get_logger(__name__)
 TABLES = (
     "perimetres", "faits", "commande_publique", "apu", "protection_sociale", "sante", "budget_etat",
     "execution_etat", "europe", "budget_pensions", "insee", "taux_mensuel", "departements",
-    "regions", "impots_insee", "taxes_affectees", "depenses_fiscales", "journal",
+    "regions", "villes", "impots_insee", "taxes_affectees", "depenses_fiscales", "journal",
     "croisements", "pensions_distrib", "fp_bdm", "fp_salaires", "fp_metiers", "transferts",
     "budget_ue", "dette_detenteurs",
 )

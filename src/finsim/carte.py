@@ -50,16 +50,17 @@ def ingerer_carte(ctx: Context) -> bool:
     ok = True
     ods = OdsClient(ctx.http, ctx.sources.sources.ofgl.base_url)
     depuis = date.today().year - src.annees
-    for table, url, dataset, agregats, pre in _niveaux(src):
+    for _table, url, _, _, _ in _niveaux(src):
         try:
             ctx.http.download(url, _contours(ctx, url))
         except Exception as exc:
-            log_event(log, "carte.contours.failed", logging.ERROR, niveau=table,
+            log_event(log, "carte.contours.failed", logging.ERROR, niveau=_table,
                       error=str(exc)[:300])
             ok = False
+    for table, dataset, agregats, pre, plus in _niveaux_tables(src):
         try:
             # exer est une date côté OFGL : on filtre avec year(), pas exer="2024" (HTTP 400)
-            where = f"{odsql_any('agregat', agregats)} and year(exer) >= {depuis}"
+            where = f"{odsql_any('agregat', agregats)} and year(exer) >= {depuis}{plus}"
             # colonne « dep » : code de la collectivité, quel que soit le niveau
             rows = [
                 {"annee": int(str(r["exer"])[:4]), "dep": r[f"{pre}_code"], "nom": r[f"{pre}_name"],
@@ -75,6 +76,15 @@ def ingerer_carte(ctx: Context) -> bool:
             log_event(log, "carte.ofgl.failed", logging.ERROR, niveau=table, error=str(exc)[:300])
             ok = False
     return ok
+
+
+def _niveaux_tables(src: Any) -> list[tuple[str, str, list[str], str, str]]:
+    """(table, jeu OFGL, agrégats, préfixe des champs, filtre en plus) par niveau ingéré."""
+    out = [(t, d, a, p, "") for t, _, d, a, p in _niveaux(src)]
+    if getattr(src, "villes", None) is not None:
+        v = src.villes
+        out.append(("villes", v.dataset_id, v.agregats, "com", f" and ptot >= {v.population_min}"))
+    return out
 
 
 def _contours(ctx: Context, url: str) -> Path:
@@ -138,6 +148,21 @@ def exporter_carte(con: duckdb.DuckDBPyConnection, cache_dir: Path,
     vues = {r[0] for r in con.execute("SELECT view_name FROM duckdb_views()").fetchall()}
     niveaux = _niveaux(src) if src is not None else [
         ("departements", "departements-1000m.geojson", "", [], "dep")]
+    if "villes" in vues:
+        valeurs_v: dict = {}
+        noms_v: dict[str, str] = {}
+        for annee, code, nom, agr, montant, ph, pop in con.execute(
+            "SELECT annee, dep, nom, agregat, montant, par_habitant, population FROM villes"
+        ).fetchall():
+            noms_v[code] = nom
+            valeurs_v.setdefault(agr, {}).setdefault(str(annee), {})[code] = [
+                round(ph, 1), montant, pop]
+        out["villes.json"] = {
+            "source": "OFGL, comptes consolidés des communes (budget principal + annexes), "
+                      "communes de 100 000 habitants et plus",
+            "colonnes": ["euros_par_habitant", "montant", "population"],
+            "noms": noms_v, "valeurs": valeurs_v,
+        }
     for table, url, _, _, _ in niveaux:
         libelle = "départements" if table == "departements" else "régions"
         if table in vues:
