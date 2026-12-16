@@ -21,7 +21,7 @@ TABLES = (
     "perimetres", "faits", "commande_publique", "apu", "protection_sociale", "sante", "budget_etat",
     "execution_etat", "europe", "budget_pensions", "insee", "taux_mensuel", "departements",
     "regions", "villes", "impots_insee", "taxes_affectees", "depenses_fiscales", "journal",
-    "croisements", "pensions_distrib", "fp_bdm", "fp_salaires", "fp_metiers", "transferts",
+    "croisements", "pensions_distrib", "fp_bdm", "fp_salaires", "fp_metiers", "transferts", "operateurs",
     "budget_ue", "dette_detenteurs",
 )
 

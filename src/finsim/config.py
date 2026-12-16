@@ -196,6 +196,13 @@ class TransfertsSource(_Strict):
     depuis: int = Field(2013, ge=1995)
 
 
+class OperateursSource(_Strict):
+    base_url: str = "https://data.economie.gouv.fr/api/explore/v2.1"
+    plf: int = Field(ge=2025)  # millésime du jaune ; budgets initiaux de l'année plf - 1
+    dataset_cr: str = "plf-{plf}-operateurs-budgets-initiaux-compte-resultat"
+    dataset_emplois: str = "plf-{plf}-operateurs-emplois-des-operateurs"
+
+
 class BudgetUeSource(_Strict):
     page_url: str
     xlsx_url: str
@@ -223,6 +230,7 @@ class Sources(_Strict):
     transferts: TransfertsSource | None = None
     budget_ue: BudgetUeSource | None = None
     dette_detenteurs: DetteDetenteursSource | None = None
+    operateurs: OperateursSource | None = None
 
 
 class SourcesConfig(_Strict):

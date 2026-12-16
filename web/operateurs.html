@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les 425 opérateurs de l'État (France Travail, universités, CNRS, agences…) : budgets, emplois et financement public, d'après le jaune budgétaire">
+  <meta property="og:title" content="Opérateurs de l'État">
+  <meta property="og:description" content="Budgets, emplois et financement public des 425 opérateurs de l'État">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/operateurs.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/operateurs.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Opérateurs de l'État</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Opérateurs de l'État</h1>
+      <p class="sub">Agences, établissements publics, universités : ce qu'ils dépensent, qui les finance, combien de personnes y travaillent</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> budgets initiaux, jaune budgétaire</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2 id="titre-missions">Dépenses par politique publique</h2>
+      <p class="hint">Charges du budget initial, regroupées selon la mission budgétaire du programme chef de file. Seconde barre : la part financée par l'État (subventions et impôts affectés).</p>
+      <div class="chart-box" id="missions"></div>
+    </section>
+
+    <section class="card">
+      <h2>Tous les opérateurs</h2>
+      <div class="toolbar">
+        <label>Rechercher <input id="cherche" placeholder="Nom, sigle ou politique"></label>
+        <label>Politique <select id="mission"><option value="">Toutes</option></select></label>
+      </div>
+      <p id="resume"></p>
+      <div class="table-wrap" style="max-height:700px"><table id="table"></table></div>
+      <p class="hint">Cliquer sur un titre de colonne pour trier. Certaines lignes regroupent plusieurs établissements (universités, agences de l'eau, écoles…) : la colonne « Nb » l'indique. Emplois : équivalents temps plein travaillé rémunérés par l'opérateur (loi de finances initiale) ; un astérisque signale des agents payés directement par l'État en plus (survoler pour le nombre).</p>
+    </section>
+
+    <section class="card">
+      <h2>Ce qu'il faut savoir</h2>
+      <ul class="hyp">
+        <li>Un <b>opérateur de l'État</b> est un organisme distinct de l'État (établissement public, GIP, association…) qui mène une mission de service public sous son contrôle et qu'il finance en majorité. La liste est fixée chaque année dans le « jaune » annexé au projet de loi de finances.</li>
+        <li><b>Financé par l'État</b> : subventions pour charges de service public, transferts et impôts affectés (taxes dont le produit lui revient directement, comme la contribution à la formation professionnelle pour France Compétences). Le reste vient des ventes, des contrats de recherche, des droits d'inscription, des collectivités ou de l'Union européenne.</li>
+        <li>Les montants sont ceux du <b>budget initial</b> voté par chaque organisme, pas de l'exécution. Une partie des subventions de l'État figure aussi dans le budget de l'État : on ne peut pas additionner les deux.</li>
+        <li>La liste change chaque année : un projet de loi de finances peut créer, fusionner ou retirer des opérateurs. Les comparaisons d'une année sur l'autre se font donc à périmètre variable.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Source : direction du Budget, jaune « Opérateurs de l'État » du PLF, jeux « budgets initiaux, compte de résultat » et « emplois des opérateurs » (data.economie.gouv.fr, Licence Ouverte).</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-operateurs.js"></script>
+</body>
+</html>

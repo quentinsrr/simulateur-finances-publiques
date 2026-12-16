@@ -31,6 +31,7 @@ from finsim.insee import exporter_insee, ingerer_insee
 from finsim.log import get_logger, log_event
 from finsim.pensions import exporter_pensions, ingerer_pensions
 from finsim.storage import lake
+from finsim.operateurs import exporter_operateurs, ingerer_operateurs
 from finsim.transferts import exporter_transferts, ingerer_transferts
 from finsim.ue import (
     exporter_budget_ue,
@@ -126,6 +127,10 @@ JEUX: tuple[Jeu, ...] = (
         "Eurostat (balance des paiements, Banque de France) et OCDE (CAD, aide au développement)",
         "API JSON-stat (Eurostat) et SDMX (OCDE)", "réutilisation libre (Eurostat, OCDE)",
         "annuelle", 500, ("etranger.html",)),
+    Jeu("operateurs", ingerer_operateurs,
+        lambda con, _c: _un("operateurs.json", exporter_operateurs(con)), ("operateurs",),
+        "Direction du Budget, jaune « Opérateurs de l'État » (PLF)", "API Opendatasoft",
+        "Licence Ouverte 2.0", "annuelle (PLF)", 500, ("operateurs.html",)),
     Jeu("budget_ue", ingerer_budget_ue,
         lambda con, _c: _un("budget_ue.json", exporter_budget_ue(con)), ("budget_ue",),
         "Commission européenne, DG Budget (dépenses et recettes de l'UE par État membre)",
