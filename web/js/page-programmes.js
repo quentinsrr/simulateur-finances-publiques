@@ -11,7 +11,7 @@
   const sg = (x, d = 0) => (x >= 0 ? "+" : "−") + nf(Math.abs(x), d);
   const kpis = (el, k) => { el.innerHTML = k.map(([t, v, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${v}</div><div class="kpi-n">${n}</div></div>`).join(""); };
 
-  getJSON("data/programmes.json").then((d) => {
+  Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_avis.json").catch(() => null)]).then(([d, av]) => {
     const dep = d.depart, pt = d.pib_point_md;
     const def0 = dep.deficit_2026_prevision_pct_pib ?? dep.deficit_pct_pib, dette0 = dep.dette_pct_pib;
     const cands = d.candidats.filter((c) => c.statut === "grille");
@@ -68,7 +68,8 @@
       const parT = {};
       for (const m of c.mesures) (parT[m.theme] ??= []).push(m);
       $("titre-mesures").textContent = `Mesures phares : ${c.nom} (programme lu : ${c.programme_date ?? "date inconnue"})`;
-      $("mesures").innerHTML = (c.resume ? `<p>${esc(c.resume)}</p>` : "") + Object.entries(parT).map(([t, ms]) => `<h3>${esc(t)}</h3><ul class="hyp">${ms.map((m) => `<li>${esc(m.intitule)} : <b>${montant(m)}</b>${m.horizon ? ` <span class="hint">(${esc(m.horizon)})</span>` : ""}${m.origine && m.origine !== "candidat" && m.cout != null ? ` <span class="hint">chiffrage : ${esc(m.origine)}</span>` : ""}${m.sources.map((u, i) => ` <a href="${esc(u)}" rel="noopener" target="_blank" class="hint">[${i + 1}]</a>`).join("")}</li>`).join("")}</ul>`).join("");
+      const avis = av?.avis?.[c.id] ?? [];
+      $("mesures").innerHTML = `<h3>Avis extérieurs</h3>` + (avis.length ? `<ul class="hyp">${avis.map(([qui, quoi, url]) => `<li><b>${esc(qui)}</b> : ${esc(quoi)} <a href="${esc(url)}" rel="noopener" target="_blank" class="hint">[source]</a></li>`).join("")}</ul><p class="hint">${esc(av.source)}</p>` : `<p class="hint">Aucune évaluation extérieure trouvée à ce jour.</p>`) + (c.resume ? `<p>${esc(c.resume)}</p>` : "") + Object.entries(parT).map(([t, ms]) => `<h3>${esc(t)}</h3><ul class="hyp">${ms.map((m) => `<li>${esc(m.intitule)} : <b>${montant(m)}</b>${m.horizon ? ` <span class="hint">(${esc(m.horizon)})</span>` : ""}${m.origine && m.origine !== "candidat" && m.cout != null ? ` <span class="hint">chiffrage : ${esc(m.origine)}</span>` : ""}${m.sources.map((u, i) => ` <a href="${esc(u)}" rel="noopener" target="_blank" class="hint">[${i + 1}]</a>`).join("")}</li>`).join("")}</ul>`).join("");
     }
     sel.addEventListener("change", rendre);
     $("lecture").addEventListener("change", rendre);
