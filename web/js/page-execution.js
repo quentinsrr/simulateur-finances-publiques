@@ -34,6 +34,13 @@
       $("titre-bilan").textContent = `Bilan au 31 décembre ${a}`;
       $("bilan").innerHTML = `<thead><tr><th style="text-align:left">Poste</th><th>${a0}</th><th>${a}</th><th>Évolution</th></tr></thead><tbody>${bloc("Actif", "Actif : ce que l'État possède")}${bloc("Passif", "Passif : ce que l'État doit")}</tbody>`;
 
+      const D = Object.entries(ex.dette ?? {}).filter(([, v]) => (v[a] ?? 0) > 500).sort((p, q) => q[1][a] - p[1][a]);
+      const totD = D.reduce((t, [, v]) => t + v[a], 0);
+      $("titre-dette").textContent = `De quoi est faite la dette de l'État, fin ${a}`;
+      $("dette").innerHTML = `<thead><tr><th style="text-align:left">Instrument</th><th>${a0}</th><th>${a}</th><th>Part</th><th style="width:35%"></th></tr></thead><tbody>` +
+        D.map(([k, v]) => `<tr><td style="text-align:left">${esc(k)}</td><td class="num">${md(v[a0])}</td><td class="num">${md(v[a])}</td><td class="num">${nf((v[a] / totD) * 100, 1)} %</td><td title="${esc(k)} : ${md(v[a])}">${barre(v[a], D[0][1][a])}</td></tr>`).join("") +
+        `<tr><th style="text-align:left">Total</th><td></td><th class="num" style="text-align:right">${md(totD)}</th><td></td><td></td></tr></tbody>`;
+
       const ms = Object.entries(ex.missions[a] ?? {}).map(([m, ps]) => [m, Object.entries(ps).filter(([p]) => !p.startsWith("produit:")).reduce((s, [, v]) => s + v, 0), ps]).filter(([, t]) => t > 0).sort((p, q) => q[1] - p[1]);
       const max = ms[0]?.[1] ?? 1;
       $("titre-missions").textContent = `Charges par mission, ${a}`;

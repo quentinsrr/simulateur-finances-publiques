@@ -46,6 +46,21 @@ def faits_balance(an: int, rows: list[dict[str, Any]]) -> list[Fait]:
     return out
 
 
+def faits_dette(an: int, rows: list[dict[str, Any]]) -> list[Fait]:
+    """Dette financière de l'État par instrument (OAT, BTF, indexation…), en positif."""
+    out = []
+    for r in rows:
+        det, m = r.get("indicateurs_de_detail") or "", r.get("m")
+        if not m or abs(m) < 1e8:  # moins de 100 M€ : lignes résiduelles
+            continue
+        code, _, lib = det.partition("_")
+        out.append(Fait(annee=an, source="DGFiP (balance des comptes de l'État)",
+                        referentiel="general", perimetre="etat", nomenclature="cge_dette",
+                        code=code or "?", libelle=lib or det, flux="encours",
+                        montant=-float(m), unite="EUR", dims={}))
+    return out
+
+
 def faits_performance(rows: list[dict[str, Any]]) -> list[Fait]:
     out = []
     for r in rows:
@@ -79,6 +94,10 @@ def ingerer_execution(ctx: Context) -> bool:
                                     where=f"year(annee) = {an}",
                                     group_by="categorie,postes,libellemission"))
             faits += faits_balance(an, rows)
+            faits += faits_dette(an, list(ods.records(
+                src.dataset_balance, select="indicateurs_de_detail,sum(balance_sortie) as m",
+                where=f'year(annee) = {an} and postes = "Dettes financières"',
+                group_by="indicateurs_de_detail")))
         except Exception as exc:
             log_event(log, "execution.balance_failed", logging.WARNING, annee=an,
                       error=str(exc)[:300])
@@ -96,16 +115,19 @@ def ingerer_execution(ctx: Context) -> bool:
 def exporter_execution(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
     try:
         rows = con.execute(
-            "SELECT annee, nomenclature, code, montant, dims FROM faits_publics "
+            "SELECT annee, nomenclature, code, montant, dims, libelle FROM faits_publics "
             "WHERE jeu = 'execution'").fetchall()
     except Exception:
         return {}
     bilan: dict[str, dict[str, dict[str, float]]] = {}  # categorie -> poste -> annee -> €
     missions: dict[str, dict[str, dict[str, float]]] = {}  # annee -> mission -> poste -> €
     indic: list[dict[str, Any]] = []
-    for an, nom, code, montant, dims in rows:
+    dette: dict[str, dict[str, float]] = {}  # instrument -> annee -> €
+    for an, nom, code, montant, dims, lib in rows:
         d = json.loads(dims)
-        if nom == "cge_poste":
+        if nom == "cge_dette":
+            dette.setdefault(lib, {})[str(an)] = montant
+        elif nom == "cge_poste":
             p = bilan.setdefault(d["categorie"], {}).setdefault(code, {})
             p[str(an)] = p.get(str(an), 0.0) + montant
             if d["categorie"] in ("Charges", "Produits") and d.get("mission"):
@@ -130,7 +152,9 @@ def exporter_execution(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
             (*VERDICTS, "autre"), 0))
         s[i["v"] if i["v"] in VERDICTS else "autre"] += 1
     return {
-        "execution.json": {"unite": "millions d'euros", "bilan": bilan_m, "missions": missions_m},
+        "execution.json": {"unite": "millions d'euros", "bilan": bilan_m, "missions": missions_m,
+                           "dette": {i: {a: arrondi(v) for a, v in sorted(ans.items())}
+                                     for i, ans in dette.items()}},
         "performance.json": {"annees": annees_perf, "synthese": synthese,
                              "indicateurs": [i for i in indic if i["an"] == annees_perf[-1]]
                              if annees_perf else []},
