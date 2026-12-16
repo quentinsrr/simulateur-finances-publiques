@@ -39,6 +39,8 @@ jobs:
       - name: Ingestion et export
         id: finsim
         continue-on-error: true
+        env:
+          BDF_API_KEY: ${{ secrets.BDF_API_KEY }}  # facultatif : sans lui, Webstat est sauté
         run: finsim all ${{ inputs.sans_decp && '--sans-decp' || '' }}
       - name: Commit des JSON s'ils ont changé
         run: |

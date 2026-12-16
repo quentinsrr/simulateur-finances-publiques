@@ -207,6 +207,13 @@ sources:
   # Exécution de l'État en comptabilité générale (balance des comptes) et performance (RAP)
   execution:
     premiere_annee: 2016
+  # Banque de France (Webstat) : seulement si BDF_API_KEY est défini (clé gratuite, compte Webstat)
+  webstat:
+    series:
+      - serie: ecofi-inr-fr-figb_pa-_z-d
+        libelle: Emprunt phare à 10 ans (France), quotidien
+      - serie: fm-m-de-eur-fr2-bb-de10yt_rr-yld
+        libelle: Emprunt phare à 10 ans (Allemagne), mensuel
   # Présidentielle 2027 : chiffrage indépendant des programmes (chiffrage2027.fr, CC BY 4.0)
   programmes:
     index_url: https://chiffrage2027.fr/donnees/index.json

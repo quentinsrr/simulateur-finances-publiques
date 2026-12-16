@@ -63,8 +63,9 @@ class HttpClient:
 
     # -- API publique -------------------------------------------------------------------
 
-    def get_json(self, url: str, params: dict[str, Any] | None = None) -> Any:
-        response = self._request("GET", url, params=params)
+    def get_json(self, url: str, params: dict[str, Any] | None = None,
+                 headers: dict[str, str] | None = None) -> Any:
+        response = self._request("GET", url, params=params, headers=headers)
         try:
             return response.json()
         except json.JSONDecodeError as exc:

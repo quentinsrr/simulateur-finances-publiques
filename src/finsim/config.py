@@ -252,6 +252,17 @@ class ExecutionSource(_Strict):
     premiere_annee: int = 2016
 
 
+class WebstatSerie(_Strict):
+    serie: str
+    libelle: str
+    unite: Literal["PCT", "EUR"] = "PCT"
+
+
+class WebstatSource(_Strict):
+    base_url: str = "https://webstat.banque-france.fr/api/explore/v2.1"
+    series: list[WebstatSerie] = []
+
+
 class ProgrammesSource(_Strict):
     index_url: str = "https://chiffrage2027.fr/donnees/index.json"
 
@@ -295,6 +306,7 @@ class Sources(_Strict):
     collectivites: CollectivitesSource | None = None
     fiscalite_locale: FiscaliteLocaleSource | None = None
     execution: ExecutionSource | None = None
+    webstat: WebstatSource | None = None
 
 
 class SourcesConfig(_Strict):

@@ -43,6 +43,7 @@ from finsim.ue import (
     ingerer_budget_ue,
     ingerer_dette_detenteurs,
 )
+from finsim.webstat import exporter_webstat, ingerer_webstat
 
 if TYPE_CHECKING:
     import duckdb
@@ -154,6 +155,9 @@ JEUX: tuple[Jeu, ...] = (
         ("faits_publics",),
         "DGFiP (balance des comptes de l'État) ; rapports annuels de performance",
         "API Opendatasoft", "Licence Ouverte 2.0", "annuelle", 400, ("execution.html",)),
+    Jeu("webstat", ingerer_webstat, lambda con, _c: exporter_webstat(con), ("faits_publics",),
+        "Banque de France (Webstat), si BDF_API_KEY", "API Opendatasoft (clé)",
+        "Licence Ouverte 2.0", "quotidienne", 7, ("dette.html",)),
     Jeu("programmes", ingerer_programmes,
         lambda con, _c: _programmes(con), ("programmes",),
         "chiffrage2027.fr (chiffrage indépendant des programmes présidentiels, non officiel)",
