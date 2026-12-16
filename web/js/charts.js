@@ -248,9 +248,9 @@
     const id = container.id || (container.id = `g${Math.random().toString(36).slice(2, 8)}`);
     const radio = (nom, val, lib) => `<label><input type="radio" name="${nom}-${id}" value="${val}"${etat[nom] === val ? " checked" : ""}> ${lib}</label>`;
     barre.innerHTML =
-      (permisCamembert ? `<fieldset class="seg"><legend>Type</legend>${radio("type", "barres", "Barres")}${radio("type", "camembert", "Camembert")}</fieldset>` : "") +
-      `<fieldset class="seg"><legend>Valeurs</legend>${radio("mesure", "montant", "Montant")}${radio("mesure", "part", "Part du total")}</fieldset>` +
-      (etat.type === "barres" ? `<fieldset class="seg"><legend>Ordre</legend>${radio("tri", "valeur", "Décroissant")}${radio("tri", "origine", "D'origine")}${radio("tri", "nom", "Alphabétique")}</fieldset>` : "");
+      (permisCamembert ? `<fieldset class="seg"><legend>Diagramme</legend>${radio("type", "barres", "Barres")}${radio("type", "camembert", "Camembert")}</fieldset>` : "") +
+      `<fieldset class="seg"><legend>Valeurs</legend>${radio("mesure", "montant", "Montant")}${radio("mesure", "part", "% du total")}</fieldset>` +
+      (etat.type === "barres" ? `<fieldset class="seg"><legend>Ordre</legend>${radio("tri", "valeur", "Décroissant")}${radio("tri", "origine", "D'origine")}${radio("tri", "nom", "A → Z")}</fieldset>` : "");
 
     const { libelles, series, fmt = formatEuros } = opts;
     container.querySelectorAll(".camembert, .camemberts").forEach((n) => n.remove());

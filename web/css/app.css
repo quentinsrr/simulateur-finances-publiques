@@ -366,3 +366,14 @@ ul.legende-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 
 ul.legende-parts li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.5rem; align-items: center; }
 ul.legende-parts b { font-variant-numeric: tabular-nums; text-align: right; }
 ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; min-width: 4.5rem; }
+/* Sélecteurs de graphique : boutons segmentés bien visibles (radios natifs, accessibles au clavier) */
+.choix-graphique { gap: 0.75rem 1.25rem; align-items: end; padding: 0.5rem 0.6rem; background: var(--surface-0); border: 1px solid var(--border); border-radius: 8px; }
+.choix-graphique fieldset.seg { border: 0; padding: 0; display: inline-flex; gap: 0; align-items: center; }
+.choix-graphique fieldset.seg legend { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-secondary); padding: 0 0 0.25rem; float: left; width: 100%; }
+.choix-graphique label { position: relative; margin: 0; padding: 0.3rem 0.75rem; border: 1px solid var(--border); background: var(--surface-1); cursor: pointer; font-size: 0.85rem; white-space: nowrap; }
+.choix-graphique label + label { margin-left: -1px; }
+.choix-graphique label:first-of-type { border-radius: 6px 0 0 6px; }
+.choix-graphique label:last-of-type { border-radius: 0 6px 6px 0; }
+.choix-graphique input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choix-graphique label:has(input:checked) { background: var(--c1); border-color: var(--c1); color: #fff; font-weight: 600; z-index: 1; }
+.choix-graphique label:has(input:focus-visible) { outline: 2px solid var(--c1); outline-offset: 2px; z-index: 2; }
