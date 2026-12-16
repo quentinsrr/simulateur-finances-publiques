@@ -18,7 +18,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${PORT}`, "--no-sandbox", "--hide-scrollbars",
   `--user-data-dir=${mkdtempSync(join(tmpdir(), "og-"))}`, "about:blank"], { stdio: "ignore" });
 let cibles;
-for (let i = 0; i < 50 && !cibles; i++) {
+for (let i = 0; i < 150 && !cibles; i++) {
   await sleep(200);
   cibles = await fetch(`http://127.0.0.1:${PORT}/json`).then((r) => r.json()).catch(() => null);
 }
