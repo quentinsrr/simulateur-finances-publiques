@@ -296,7 +296,7 @@
     const id = zone.id || "part";
     zone.innerHTML = `<div class="choix-graphique"><fieldset class="seg"><legend>Lire en</legend>${MESURES.filter(([k]) => pop || k === "cent" || k === "reel")
       .map(([k, l]) => `<label><input type="radio" name="${id}-mesure" value="${k}"${k === mesure ? " checked" : ""}><span>${l}</span></label>`).join("")}</fieldset>` +
-      `<div class="saisie curseur" data-pour="salaire"><label for="${id}-curseur">Salaire brut mensuel</label><span class="curseur-ligne"><span>SMIC</span><input type="range" aria-label="Salaire brut mensuel, du SMIC à 10 000 €" id="${id}-curseur" min="${SMIC_BRUT}" max="10000" step="50" data-curseur value="${Math.min(10000, Math.max(SMIC_BRUT, +lire("salaire", "2500")))}"><span>10 000 €</span></span>` +
+      `<div class="saisie curseur" data-pour="salaire"><label for="${id}-curseur">Salaire brut mensuel</label><span class="curseur-ligne"><span>SMIC</span><input type="range" aria-label="Salaire brut mensuel, du SMIC à 10 000 €" id="${id}-curseur" min="${SMIC_BRUT}" max="10000" step="1" data-curseur value="${Math.min(10000, Math.max(SMIC_BRUT, +lire("salaire", "2500")))}"><span>10 000 €</span></span>` +
       `<label class="au-dela">ou saisis le montant (au-delà de 10 000 € possible) <input type="number" min="0" step="50" inputmode="numeric" data-k="salaire" value="${lire("salaire", "2500")}"> €</label></div>` +
       `<label class="saisie" data-pour="impots">Ce que je paie par an (€) <input type="number" min="0" step="100" inputmode="numeric" data-k="impots" value="${lire("impots", "10000")}"></label></div>` +
       `<p class="part-titre"></p><div class="part-barres"></div><p class="hint part-note"></p>` +
@@ -313,7 +313,7 @@
         reel: [(v) => v >= 1e5 ? `${nf(v / 1e3, 0)} Md€` : `${nf(v / 1e3, 1)} Md€`, `${nf(total / 1e3, 0)} milliards d'euros dépensés en ${annee}`, "Montants consolidés de l'ensemble des administrations publiques (État, collectivités, Sécurité sociale)."],
         hab: [(v) => eur(parHab(v)), `${eur(parHab(total))} par habitant en ${annee}, soit ${eur(parHab(total) / 12)} par mois`, "Par habitant, nourrissons et retraités compris."],
         salaire: [(v) => salaire ? `${nf(parHab(v) / jour, 0)} j` : "–", salaire ? `La dépense publique par habitant (${eur(parHab(total))}) vaut ${nf(parHab(total) / (salaire * 12), 1)} année(s) de ton salaire brut, soit ${nf(parHab(total) / jour, 0)} jours` : "Saisis ton salaire brut mensuel",
-          "Jours de salaire brut (année de 365 jours) qu'il faudrait pour payer la part d'un habitant. Ce n'est pas ce que tu paies : cela dépend de ta situation, voir « Mes impôts et cotisations »."],
+          `Jours de salaire brut (année de 365 jours) qu'il faudrait pour payer la part d'un habitant : un simple rapport, le même calcul pour tous les salaires. Ce n'est pas ce que tu paies, voir « Mes impôts et cotisations ».${salaire && salaire < SMIC_BRUT * 3 ? ` À ${nf(salaire / SMIC_BRUT, 1)} SMIC, ce que tu paies réellement est réduit : les cotisations patronales sont allégées (presque entièrement au SMIC, puis de moins en moins jusqu'à 3 SMIC), et la prime d'activité peut s'ajouter au salaire.` : ""}${salaire && salaire < SMIC_BRUT ? " Sous le SMIC mensuel : temps partiel." : ""}`],
         impots: [(v) => eur((v / total) * impots), impots ? `Où vont tes ${eur(impots)} par an` : "Saisis le total que tu paies par an",
           `Additionne cotisations salariales et patronales (fiche de paie), CSG, impôt sur le revenu, TVA estimée, taxe foncière… Ils sont répartis comme la dépense publique.${recettes && total > recettes && impots ? ` Comme ${nf((1 - recettes / total) * 100, 0)} % de la dépense est financée par l'emprunt, ${eur(impots * (total / recettes - 1))} de plus sont empruntés pour chaque contribuable dans ton cas, à rembourser plus tard.` : ""}`],
       }[mesure];
@@ -338,7 +338,11 @@
     zone.addEventListener("change", (e) => { if (e.target.name === `${id}-mesure`) { mesure = e.target.value; ecrire("mesure", mesure); } dessiner(); }, { signal });
     zone.addEventListener("input", (e) => {
       const champ = zone.querySelector('[data-k="salaire"]'), curseur = zone.querySelector("[data-curseur]");
-      if (e.target === curseur) { champ.value = curseur.value; ecrire("salaire", curseur.value); dessiner(); return; }
+      if (e.target === curseur) {
+        // Pas de 50 € arrondis sur des montants ronds ; collé au SMIC exact près de la borne basse
+        const x = +curseur.value, v = x < SMIC_BRUT + 25 ? SMIC_BRUT : Math.min(10000, Math.round(x / 50) * 50);
+        champ.value = v; ecrire("salaire", v); dessiner(); return;
+      }
       if (e.target === champ) curseur.value = Math.min(10000, Math.max(SMIC_BRUT, +champ.value || 0));
       if (e.target.dataset.k) { ecrire(e.target.dataset.k, e.target.value); dessiner(); } }, { signal });
     dessiner();
