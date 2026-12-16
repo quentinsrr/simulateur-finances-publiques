@@ -42,6 +42,21 @@
       <p class="hint">Pension moyenne : pensions de vieillesse et de survie versées (Eurostat spr_exp_pens), divisées par le nombre de bénéficiaires (spr_pns_ben), avant impôts et prélèvements. Comparaison par pays : page <a href="europe.html?indic=PENSION_MOY">Comparaison européenne</a>.</p>
     </section>
 
+    <section class="card" id="pensions">
+      <div class="card-head"><h2>Combien touchent les retraités ?</h2><span class="badge reel">DREES, EIR</span></div>
+      <div class="toolbar">
+        <label>Édition <select data-p="annee"></select></label>
+        <label>Pension <select data-p="pension"><option value="totale">totale (avec réversion)</option><option value="droit_direct">de droit direct</option></select></label>
+        <label>Montant <select data-p="mesure"><option value="nette">net</option><option value="brute">brut</option></select></label>
+        <label>Retraités <select data-p="champ"><option value="tous">tous</option><option value="complete">carrière complète</option></select></label>
+        <label>Afficher <select data-p="sexe"><option value="Ensemble">ensemble</option><option value="FH">femmes et hommes</option></select></label>
+        <label>Ma pension (€ par mois) <input type="number" min="0" step="50" data-p="ma" placeholder="ex. 1 250"></label>
+      </div>
+      <div class="kpis"></div>
+      <div class="chart-box" data-graphe></div>
+      <p class="hint" data-note></p>
+    </section>
+
     <section class="card">
       <div class="card-head">
         <h2 id="titre-sankey"></h2>
@@ -90,5 +105,6 @@
   <script src="js/charts.js"></script>
   <script src="js/page-protection-sociale.js"></script>
   <script src="js/encart-retraites.js"></script>
+  <script src="js/encart-pensions.js"></script>
 </body>
 </html>

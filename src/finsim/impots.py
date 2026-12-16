@@ -33,14 +33,31 @@ log = get_logger(__name__)
 _NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
-def lire_xlsx(contenu: bytes) -> list[list[str | None]]:
-    """Première feuille d'un classeur xlsx, en lignes de textes (bibliothèque standard seule)."""
+def feuilles_xlsx(contenu: bytes) -> dict[str, str]:
+    """Nom de feuille -> fichier XML dans l'archive, dans l'ordre du classeur."""
+    z = zipfile.ZipFile(io.BytesIO(contenu))
+    rel = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+    cibles = {
+        r.get("Id"): r.get("Target", "")
+        for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+    }
+    out = {}
+    for sh in ET.fromstring(z.read("xl/workbook.xml")).iter(f"{_NS}sheet"):
+        cible = cibles.get(sh.get(rel), "").lstrip("/")
+        out[sh.get("name", "")] = cible if cible.startswith("xl/") else f"xl/{cible}"
+    return out
+
+
+def lire_xlsx(contenu: bytes, feuille_nom: str | None = None) -> list[list[str | None]]:
+    """Une feuille d'un classeur xlsx (la première par défaut), en lignes de textes
+    (bibliothèque standard seule)."""
     z = zipfile.ZipFile(io.BytesIO(contenu))
     partages = []
     if "xl/sharedStrings.xml" in z.namelist():
         for si in ET.fromstring(z.read("xl/sharedStrings.xml")).iter(f"{_NS}si"):
             partages.append("".join(t.text or "" for t in si.iter(f"{_NS}t")))
-    feuille = sorted(n for n in z.namelist() if n.startswith("xl/worksheets/sheet"))[0]
+    feuille = (feuilles_xlsx(contenu)[feuille_nom] if feuille_nom is not None
+               else sorted(n for n in z.namelist() if n.startswith("xl/worksheets/sheet"))[0])
     lignes: list[list[str | None]] = []
     for row in ET.fromstring(z.read(feuille)).iter(f"{_NS}row"):
         cellules: dict[int, str | None] = {}

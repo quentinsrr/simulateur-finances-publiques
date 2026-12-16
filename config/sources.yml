@@ -165,3 +165,8 @@ sources:
     drees_isd: 619_indicateurs-financiers
     cnaf_base_url: https://data.caf.fr/api/explore/v2.1
     cnaf_ben_dep: s_ben_dep
+  # Répartition des pensions par tranche de 100 € : un classeur par vague de l'échantillon
+  # interrégimes de retraités (EIR, tous les quatre ans), en pièces jointes du jeu DREES.
+  pensions:
+    base_url: https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1
+    distribution: 4178_distribution-des-pensions-mensuelles

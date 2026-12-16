@@ -168,6 +168,11 @@ class CroisementsSource(_Strict):
     cnaf_ben_dep: str
 
 
+class PensionsSource(_Strict):
+    base_url: str
+    distribution: str
+
+
 class Sources(_Strict):
     ofgl: OfglSource
     economie: EconomieSource
@@ -179,6 +184,7 @@ class Sources(_Strict):
     carte: CarteSource | None = None
     impots: ImpotsSource | None = None
     croisements: CroisementsSource | None = None
+    pensions: PensionsSource | None = None
 
 
 class SourcesConfig(_Strict):

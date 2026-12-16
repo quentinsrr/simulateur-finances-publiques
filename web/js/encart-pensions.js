@@ -1,0 +1,77 @@
+// Encadré « Combien touchent les retraités ? » : répartition des pensions par tranche de 100 €
+// (DREES, échantillon interrégimes de retraités), page Retraites et prestations sociales.
+(() => {
+  const { getJSON, nf, surLargeur } = globalThis.FinsimCommun;
+  const { barChart } = globalThis.FinsimCharts;
+  const box = document.getElementById("pensions");
+  if (!box) return;
+  const q = (k) => box.querySelector(`[data-p="${k}"]`);
+  const eur = (x) => `${nf(x, 0)} €`;
+  let data, pensionEurostat = null;
+
+  // Part des retraités sous un montant, en supposant une répartition uniforme dans la tranche
+  function sous(s, montant, sexe) {
+    let t = 0;
+    s.bas.forEach((b, i) => {
+      const p = s[sexe][i] ?? 0, h = s.bas[i + 1];
+      if (h == null) return; // tranche ouverte : pas d'interpolation possible
+      t += montant >= h ? p : montant > b ? (p * (montant - b)) / (h - b) : 0;
+    });
+    return t;
+  }
+  function quantile(s, sexe, cible) {
+    let t = 0;
+    for (let i = 0; i < s.bas.length; i++) {
+      const p = s[sexe][i] ?? 0, b = s.bas[i], h = s.bas[i + 1];
+      if (h == null) return null;
+      if (t + p >= cible) return b + ((cible - t) / p) * (h - b);
+      t += p;
+    }
+    return null;
+  }
+
+  function rendre() {
+    const a = q("annee").value, cle = `${q("mesure").value}_${q("pension").value}_${q("champ").value}`;
+    const s = data.editions[a]?.[cle];
+    if (!s) return;
+    const fh = q("sexe").value === "FH", ma = +q("ma").value || 0;
+    const libs = s.bas.map((b, i) => (s.bas[i + 1] == null ? `${nf(b, 0)} € et plus` : `${nf(b, 0)} à ${nf(s.bas[i + 1], 0)} €`));
+    const accent = ma ? Math.max(0, s.bas.findLastIndex((b) => ma >= b)) : null;
+    barChart(box.querySelector("[data-graphe]"), {
+      libelles: libs, accent, fmt: (v) => `${nf(v, 1)} %`,
+      series: fh ? [{ nom: "Femmes", cls: "c1", valeurs: s.Femmes }, { nom: "Hommes", cls: "c2", valeurs: s.Hommes }] : [{ nom: "Ensemble", cls: "c1", valeurs: s.Ensemble }],
+    });
+    const med = (sx) => quantile(s, sx, 50);
+    const k = [
+      [`Pension médiane · fin ${a}`, med("Ensemble") ? eur(med("Ensemble")) : "–", `femmes ${eur(med("Femmes") ?? 0)}, hommes ${eur(med("Hommes") ?? 0)} ; la moitié touche moins`],
+      [`Moins de 1 000 € · fin ${a}`, `${nf(sous(s, 1000, "Ensemble"), 1)} %`, `femmes ${nf(sous(s, 1000, "Femmes"), 1)} %, hommes ${nf(sous(s, 1000, "Hommes"), 1)} %`],
+    ];
+    if (ma) {
+      const p = sous(s, ma, "Ensemble");
+      k.push(["Ma pension", eur(ma), `${nf(p, 1)} % des retraités touchent moins, ${nf(100 - p, 1)} % plus (${libs[accent]} : ${nf(s.Ensemble[accent] ?? 0, 1)} %)`]);
+    }
+    if (pensionEurostat) k.push([`Pension moyenne · ${pensionEurostat.a}`, `${eur(pensionEurostat.v)} par mois`, "Eurostat, vieillesse et survie, avant prélèvements : repère récent"]);
+    box.querySelector(".kpis").innerHTML = k.map(([t, v, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${v}</div><div class="kpi-n">${n}</div></div>`).join("");
+    box.querySelector("[data-note]").textContent =
+      `Part des retraités par tranche de 100 € par mois, fin ${a}, ${q("mesure").value === "nette" ? "après CSG, CRDS et Casa" : "avant prélèvements"}. ` +
+      `${q("pension").value === "totale" ? "Pension totale : droit direct, réversion et majoration pour enfants" : "Pension de droit direct, majoration pour trois enfants comprise, sans réversion"}, régimes de base et complémentaires. ` +
+      "Les petites pensions sont souvent celles de personnes ayant surtout travaillé hors de France ou peu cotisé : ce n'est pas le revenu du ménage. " +
+      `Source : ${data.source}. Vague la plus récente publiée : l'EIR est refait tous les quatre ans et la DREES l'utilise encore dans son panorama 2025 ; la vague fin 2024 sera reprise automatiquement dès sa mise en ligne.`;
+  }
+
+  Promise.all([getJSON("data/pensions.json"), getJSON("data/europe.json").catch(() => null)]).then(([d, eu]) => {
+    data = d;
+    const annees = Object.keys(d.editions).sort().reverse();
+    q("annee").replaceChildren(...annees.map((a) => new Option(`fin ${a}`, a)));
+    const V = eu?.valeurs;
+    const a = V && Object.keys(V.PENS_BEN?.FR ?? {}).sort().pop();
+    if (a) {
+      const dep = Object.keys(V).filter((k) => k.startsWith("PENS_EXP_")).reduce((t, k) => t + (V[k]?.FR?.[a] ?? 0), 0);
+      if (dep && V.PENS_BEN.FR[a]) pensionEurostat = { a, v: (dep * 1e6) / V.PENS_BEN.FR[a] / 12 };
+    }
+    box.addEventListener("input", rendre);
+    box.addEventListener("change", rendre);
+    surLargeur(rendre);
+    rendre();
+  }).catch(() => { box.hidden = true; });
+})();

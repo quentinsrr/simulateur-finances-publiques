@@ -28,6 +28,7 @@ from finsim.croisements import exporter_croisements, ingerer_croisements
 from finsim.impots import exporter_impots, ingerer_impots
 from finsim.insee import exporter_insee, ingerer_insee
 from finsim.log import get_logger, log_event
+from finsim.pensions import exporter_pensions, ingerer_pensions
 from finsim.storage import lake
 
 if TYPE_CHECKING:
@@ -101,6 +102,11 @@ JEUX: tuple[Jeu, ...] = (
         "DREES (indicateurs sociaux départementaux) et CNAF (allocataires par département)",
         "API Opendatasoft", "Licence Ouverte 2.0", "annuelle (DREES) ; mensuelle (CNAF)", 400,
         ("carte.html",)),
+    Jeu("pensions", ingerer_pensions,
+        lambda con, _c: _un("pensions.json", exporter_pensions(con)), ("pensions_distrib",),
+        "DREES, échantillon interrégimes de retraités (EIR)", "pièces jointes xlsx (Opendatasoft)",
+        "Licence Ouverte 2.0", "tous les quatre ans (vague EIR)", 1900,
+        ("protection-sociale.html",)),
 )
 
 
