@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Retraites demain : projections du Conseil d'orientation des retraites (dépenses, ressources, solde, démographie, variantes)">
+  <meta property="og:title" content="Retraites demain : projections du COR">
+  <meta property="og:description" content="Retraites demain : les projections du COR jusqu'en 2070">
+  <meta name="color-scheme" content="light dark">
+  <title>Retraites demain : projections du COR</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Retraites demain : les projections du COR</h1>
+      <p class="sub">Dépenses, ressources et solde du système de retraite jusqu'en 2070, démographie, et ce qui change selon les hypothèses · <a href="protection-sociale.html">Les retraites aujourd'hui</a></p>
+    </div>
+    <div class="legend-nature"><span class="badge proj">Projection</span> Conseil d'orientation des retraites, rapport annuel de juin 2026</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head"><h2>Dépenses et ressources, en % du PIB</h2>
+          <div class="legend"><span><i class="key c2"></i>Dépenses</span><span><i class="key c1"></i>Ressources (valeur affichée)</span></div></div>
+        <div class="chart-box" id="dep-res"></div>
+        <p class="hint">Scénario de référence, législation actuelle (réforme de 2023 suspendue pour les générations 1964 et début 1965). Seules les années repères publiées par le COR sont montrées.</p>
+      </section>
+      <section class="card">
+        <h2>Solde du système, en % du PIB</h2>
+        <div class="chart-box" id="solde"></div>
+        <p class="hint">Négatif : besoin de financement. En 2025, −0,2 point correspond à −5,1 Md€ ; en 2030, à −6,8 Md€ courants.</p>
+      </section>
+    </div>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Personnes de 20 à 64 ans pour une de 65 ans et plus</h2>
+        <div class="chart-box" id="demo"></div>
+        <p class="hint">Rapport démographique (Insee, projections de population retenues par le COR : 1,45 enfant par femme à partir de 2028, solde migratoire de +150 000 personnes par an). Ce n'est pas exactement le nombre de cotisants par retraité, mais il en suit la tendance.</p>
+      </section>
+      <section class="card">
+        <h2>Solde en 2070 selon les hypothèses</h2>
+        <div class="chart-box" id="variantes"></div>
+        <p class="hint">Fécondité : écart d'environ 1 point de PIB dans un sens ou dans l'autre (valeurs arrondies par le COR). Productivité : gains annuels de productivité horaire du travail, 0,7 % dans le scénario de référence.</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Ce qu'il faut savoir</h2>
+      <ul class="hyp">
+        <li>En 2025, les retraites coûtent <b>422 Md€</b> : 14,1 % du PIB et 24,3 % de toute la dépense publique. Sur les 417 Md€ de ressources du système, 277 Md€ (environ deux tiers) viennent des cotisations sur les revenus d'activité ; le reste vient d'impôts affectés et de transferts de l'État, de la CAF ou de l'Unédic.</li>
+        <li>Les dépenses restent stables en part de PIB jusqu'en 2045 parce que l'<b>âge moyen de départ</b> recule (63,1 ans en 2025, 64,6 ans en 2070) et que la <b>pension moyenne progresse moins vite que les salaires</b> : le niveau de vie des retraités, égal à celui de l'ensemble de la population en 2023 (100,2 %), en représenterait 90,3 % en 2070, tout en continuant d'augmenter en euros constants.</li>
+        <li>Le déficit vient surtout de ressources qui baissent en part de PIB (13,9 % en 2025, 12,9 % en 2070), à règles inchangées : une partie des ressources dépend chaque année de décisions de l'État (subventions d'équilibre, impôts affectés). La présentation du solde est donc une convention comptable, discutée.</li>
+        <li>Ce sont des <b>projections à législation constante</b>, pas des prévisions : elles dépendent fortement de la croissance de la productivité, de la natalité, des migrations et de l'espérance de vie.</li>
+      </ul>
+      <p class="hint">Sources : <a href="https://www.cor-retraites.fr/sites/default/files/2026-06/Synth%C3%A8se_RA_2026.pdf">synthèse du rapport annuel du COR, juin 2026</a> ; <a href="https://www.cor-retraites.fr/sites/default/files/2026-07/RA_2026_def.pdf">rapport complet</a>.</p>
+    </section>
+  </main>
+
+  <footer>Source : Conseil d'orientation des retraites, « Évolutions et perspectives des retraites en France », rapport annuel de juin 2026. Chiffres saisis à la main depuis la synthèse : à mettre à jour à chaque rapport (juin).</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-retraites-demain.js"></script>
+</body>
+</html>

@@ -21,6 +21,7 @@
     ]],
     ["Social et santé", [
       { href: "protection-sociale.html", lib: "Retraites et prestations sociales", mots: "pensions chômage famille drees" },
+      { href: "retraites-demain.html", lib: "Retraites demain (projections)", mots: "cor projection 2070 déficit retraites démographie fécondité" },
       { href: "sante.html", lib: "Santé : qui paie ?", mots: "assurance maladie mutuelle reste à charge" },
     ]],
     ["État et dette", [
