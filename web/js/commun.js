@@ -179,6 +179,42 @@
   const nf = (v, d) => v.toLocaleString("fr-FR", { maximumFractionDigits: d, minimumFractionDigits: d });
 
   /** Formateur selon l'unité choisie : "md" (Md€), "pib" (% du PIB), "hab" (€ par habitant). */
+  // --- Euros constants ------------------------------------------------------------------------
+  // Indice de prix du PIB (Insee, macro.json) : une valeur de l'année a vaut v × prix[base] / prix[a]
+  // en euros de l'année de base (la dernière année de la série qui a un indice).
+  let prixPib;
+  const chargerPrix = () => (prixPib ??= getJSON("data/macro.json").then((m) => m?.prix_pib ?? null).catch(() => null));
+
+  /**
+   * Case « en euros constants » placée juste avant `box`. dessiner(conv, suffixe) est appelé tout de
+   * suite puis à chaque changement : conv(valeurs, annees) renvoie la série convertie (ou telle
+   * quelle si la case est décochée), suffixe le complément de titre (« en euros de 2024 » ou "").
+   */
+  async function eurosConstants(box, dessiner) {
+    const prix = await chargerPrix();
+    box.__dessiner = dessiner;
+    let lab = box.previousElementSibling?.classList.contains("case-constants") ? box.previousElementSibling : null;
+    if (!lab && prix) {
+      lab = document.createElement("label");
+      lab.className = "case case-constants";
+      lab.innerHTML = '<input type="checkbox"> <span>En euros constants (inflation retirée)</span>';
+      box.before(lab);
+      lab.querySelector("input").addEventListener("change", () => box.__trace());
+    }
+    box.__trace = () => {
+      const actif = !!lab?.querySelector("input").checked;
+      let base = null;
+      const conv = (valeurs, annees) => {
+        if (!actif) return valeurs;
+        base = annees.map(String).filter((a) => prix?.[a]).pop();
+        return valeurs.map((v, i) => (v == null || !prix?.[annees[i]] || !base ? null : (v * prix[base]) / prix[annees[i]]));
+      };
+      box.__dessiner(conv, () => (actif && base ? `en euros constants de ${base}` : "en euros courants"));
+      if (lab && base) lab.querySelector("span").textContent = `En euros constants de ${base} (inflation retirée)`;
+    };
+    box.__trace();
+  }
+
   function formateur(unite, annee, h) {
     const pib = h.pib(annee), pop = h.pop(annee);
     if (unite === "pib" && pib) return (v) => `${nf((v / pib) * 100, v / pib < 0.001 ? 2 : 1)} % du PIB`;
@@ -364,7 +400,7 @@
     dessiner();
   }
 
-  globalThis.FinsimCommun = { navigation, surLargeur, getJSON, apuHelpers, formateur, erreur, controles, nf, repartition };
+  globalThis.FinsimCommun = { navigation, surLargeur, getJSON, apuHelpers, formateur, erreur, controles, nf, repartition, eurosConstants };
   // Toute erreur JavaScript est notée sur <html data-erreur-js> : les tests de pages la détectent
   const noter = (msg) => { document.documentElement.dataset.erreurJs = String(msg).slice(0, 300); };
   window.addEventListener("error", (e) => noter(e.message));

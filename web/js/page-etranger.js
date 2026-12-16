@@ -1,7 +1,7 @@
 // Page « Argent envoyé à l'étranger » : envois de fonds des ménages (Eurostat bop_rem6, par pays),
 // salaires des frontaliers, aide publique au développement (OCDE).
 (() => {
-  const { getJSON, apuHelpers, erreur, nf } = globalThis.FinsimCommun;
+  const { getJSON, apuHelpers, erreur, nf, eurosConstants } = globalThis.FinsimCommun;
   const { lineChart, barChart } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
   const md = (v) => `${nf(v / 1000, 1)} Md€`;
@@ -28,13 +28,17 @@
 
     // Évolution (indépendante de l'année choisie)
     const toutes = [...new Set([...annees, ...Object.keys(apd["1010"] ?? {})])].sort();
-    lineChart($("evol"), {
-      annees: toutes.map(Number), zero: true, fmt: md,
-      series: [
-        { nom: "Envois de fonds des ménages (sortants)", cls: "c1", valeurs: toutes.map((a) => sortants[a] ?? null) },
-        { nom: "Aide publique au développement", cls: "c2", valeurs: toutes.map((a) => apd["1010"]?.[a] ?? null) },
-        { nom: "Salaires reçus par les frontaliers", cls: "c3", valeurs: toutes.map((a) => serie("D1", "CRE")[a] ?? null) },
-      ],
+    eurosConstants($("evol"), (conv, unite) => {
+      $("titre-evol").textContent = `Évolution, en milliards d'euros (${unite()})`;
+      lineChart($("evol"), {
+        annees: toutes.map(Number), zero: true, fmt: md,
+        series: [
+          { nom: "Envois de fonds des ménages (sortants)", cls: "c1", valeurs: conv(toutes.map((a) => sortants[a] ?? null), toutes) },
+          { nom: "Aide publique au développement", cls: "c2", valeurs: conv(toutes.map((a) => apd["1010"]?.[a] ?? null), toutes) },
+          { nom: "Salaires reçus par les frontaliers", cls: "c3", valeurs: conv(toutes.map((a) => serie("D1", "CRE")[a] ?? null), toutes) },
+        ],
+      });
+      $("titre-evol").textContent = `Évolution, en milliards d'euros (${unite()})`;
     });
 
     function rendre() {

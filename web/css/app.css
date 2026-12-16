@@ -431,3 +431,4 @@ ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tab
 tr.famille th, tr.famille td { font-weight: 600; background: var(--surface-0); }
 .retrait { padding-left: 1rem; display: inline-block; font-weight: 400; }
 input[readonly] { background: var(--surface-0); color: var(--text-secondary); }
+.case-constants { display: inline-flex; gap: 0.35rem; align-items: center; font-size: 0.85rem; margin: 0 0 0.4rem; }

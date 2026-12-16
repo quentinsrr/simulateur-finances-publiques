@@ -2,7 +2,7 @@
 // masse salariale et départements. Toutes les données viennent de data/fonctionnaires.json (Insee)
 // et data/apu.json (Eurostat).
 (() => {
-  const { getJSON, erreur, nf, surLargeur, apuHelpers } = globalThis.FinsimCommun;
+  const { getJSON, erreur, nf, surLargeur, apuHelpers, eurosConstants } = globalThis.FinsimCommun;
   const { lineChart, graphique } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -109,7 +109,10 @@
     const series = S.some(([, s]) => val(s, annees.at(-1)) != null)
       ? S.map(([nom, s], i) => ({ nom, cls: CLS[i], valeurs: annees.map((a) => (val(s, a) == null ? null : val(s, a) / 1e3)) }))
       : [{ nom: "Ensemble des administrations", cls: "c1", valeurs: annees.map((a) => (tot[a] == null ? null : tot[a] / 1e3)) }];
-    lineChart($("masse"), { annees, fmt: (v) => `${nf(v, 0)} Md€`, series });
+    eurosConstants($("masse"), (conv, unite) => {
+      lineChart($("masse"), { annees, fmt: (v) => `${nf(v, 0)} Md€`, series: series.map((x) => ({ ...x, valeurs: conv(x.valeurs, annees) })) });
+      $("titre-masse").textContent = `Masse salariale, ${annees[0]}-${annees.at(-1)}, ${unite()}`;
+    });
   }
 
   function departements() {

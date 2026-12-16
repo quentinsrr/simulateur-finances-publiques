@@ -1,6 +1,6 @@
 // Page « Budget européen » : versé, reçu et solde de la France (Commission, DG Budget).
 (() => {
-  const { getJSON, erreur, nf } = globalThis.FinsimCommun;
+  const { getJSON, erreur, nf, eurosConstants } = globalThis.FinsimCommun;
   const { lineChart, barChart, graphique } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
   const md = (v) => `${nf(v / 1000, 1)} Md€`;
@@ -49,13 +49,16 @@
         [`Solde cumulé ${annees[0]}–${a}`, `${cumul >= 0 ? "+" : "−"}${md(Math.abs(cumul))}`, "somme des soldes annuels, euros courants"],
       ].map(([t, x, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${x}</div><div class="kpi-n">${n}</div></div>`).join("");
 
-      lineChart($("evol"), {
-        annees: annees.map(Number), zero: true, fmt: md,
-        series: [
-          { nom: "Versé", cls: "c2", valeurs: annees.map((x) => verse("FR", x)) },
-          { nom: avec ? "Reçu (avec plan de relance)" : "Reçu", cls: "c1", valeurs: annees.map((x) => recu("FR", x, avec)) },
-          { nom: "Solde", cls: "c4", valeurs: annees.map((x) => recu("FR", x, avec) - verse("FR", x)) },
-        ],
+      eurosConstants($("evol"), (conv, unite) => {
+        lineChart($("evol"), {
+          annees: annees.map(Number), zero: true, fmt: md,
+          series: [
+            { nom: "Versé", cls: "c2", valeurs: conv(annees.map((x) => verse("FR", x)), annees) },
+            { nom: avec ? "Reçu (avec plan de relance)" : "Reçu", cls: "c1", valeurs: conv(annees.map((x) => recu("FR", x, avec)), annees) },
+            { nom: "Solde", cls: "c4", valeurs: conv(annees.map((x) => recu("FR", x, avec) - verse("FR", x)), annees) },
+          ],
+        });
+        $("titre-evol").textContent = `Versé, reçu et solde, en milliards d'euros (${unite()})`;
       });
 
       // Ce qui est versé, par ressource ; « autres » ferme l'écart avec le total publié
