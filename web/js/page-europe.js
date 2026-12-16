@@ -66,8 +66,39 @@
       refs: enSpa ? [] : ind === "GD" ? [{ v: 60, lib: "Maastricht : 60 %" }] : ind === "B9" ? [{ v: -3, lib: "Maastricht : −3 %" }] : [],
       series: COMPARES.map(([g, cls]) => ({ nom: nom(eu, g), cls, valeurs: annees.map((x) => V[g]?.[x] ?? null) })),
     });
+    rendreEcart();
     params.set("indic", ind); params.set("annee", a); params.set("unite", $("unite").value);
     history.replaceState(null, "", `?${params}`);
+  }
+
+  // Écart France − pays de référence par fonction COFOG (divisions, ou groupes d'une division)
+  function rendreEcart() {
+    const ref = $("ref-ecart").value, div = $("div-ecart").value;
+    // La ventilation par fonction paraît un an après les comptes : dernière année disponible
+    const dispo = Object.keys(eu.valeurs.GF01?.FR ?? {}).filter((x) => eu.valeurs.GF01[ref]?.[x] != null).sort();
+    const a = dispo.includes($("annee").value) ? $("annee").value : dispo.at(-1);
+    const codes = Object.keys(COFOG).filter((c) => (div ? c.length === 6 && c.startsWith(div) : c.length === 4 && c !== "TOTAL"))
+      .filter((c) => eu.valeurs[c]?.FR?.[a] != null && eu.valeurs[c]?.[ref]?.[a] != null);
+    const lignes = codes.map((c) => ({ c, fr: eu.valeurs[c].FR[a], r: eu.valeurs[c][ref][a] })).map((x) => ({ ...x, d: x.fr - x.r })).sort((p, q) => q.d - p.d);
+    $("titre-ecart").textContent = `${div ? `${COFOG[div]} : ` : ""}France comparée à ${nom(eu, ref)}, ${a}, en points de PIB`;
+    const box = $("ecart"); box.querySelector("svg")?.remove();
+    const W = box.clientWidth || 700, rh = 24, m = { t: 6, b: 6, l: Math.min(300, W * 0.42), r: 70 };
+    const H = m.t + m.b + lignes.length * rh, max = Math.max(0.5, ...lignes.map((x) => Math.abs(x.d)));
+    const x0 = m.l + (W - m.l - m.r) / 2, k = (W - m.l - m.r) / 2 / max;
+    const NS = "http://www.w3.org/2000/svg", mk = (n, at, p) => { const e = document.createElementNS(NS, n); for (const [kk, v] of Object.entries(at)) e.setAttribute(kk, v); p?.append(e); return e; };
+    const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": `Écarts France moins ${nom(eu, ref)} : ${lignes.slice(0, 4).map((x) => `${COFOG[x.c]} ${nf(x.d, 1)} point`).join(", ")}` });
+    box.prepend(svg);
+    mk("line", { x1: x0, x2: x0, y1: m.t, y2: H - m.b, class: "axis-zero" }, svg);
+    lignes.forEach((x, i) => {
+      const y = m.t + i * rh, w = Math.abs(x.d) * k, g = mk("g", { style: div ? "" : "cursor:pointer" }, svg);
+      mk("rect", { x: x.d >= 0 ? x0 : x0 - w, y: y + 5, width: Math.max(w, 1), height: rh - 10, rx: 2, fill: x.d >= 0 ? "var(--series-sc)" : "var(--series-ref)" }, g);
+      const lib = COFOG[x.c] ?? x.c, court = lib.length > m.l / 6.2 ? `${lib.slice(0, Math.floor(m.l / 6.2) - 1)}…` : lib;
+      mk("text", { x: m.l - 6, y: y + rh / 2 + 4, class: "tick", "text-anchor": "end" }, g).textContent = court;
+      mk("text", { x: x.d >= 0 ? x0 + w + 4 : x0 - w - 4, y: y + rh / 2 + 4, class: "tick", "text-anchor": x.d >= 0 ? "start" : "end" }, g).textContent = `${x.d >= 0 ? "+" : "−"}${nf(Math.abs(x.d), 1)}`;
+      mk("title", {}, g).textContent = `${lib} : France ${nf(x.fr, 1)} % du PIB, ${nom(eu, ref)} ${nf(x.r, 1)} %`;
+      if (!div) g.addEventListener("click", () => { $("div-ecart").value = x.c; rendreEcart(); });
+    });
+    box.__donnees = { entetes: ["Fonction", "France (% PIB)", `${nom(eu, ref)} (% PIB)`, "Écart (points)"], lignes: lignes.map((x) => [COFOG[x.c] ?? x.c, x.fr, x.r, x.d]) };
   }
 
   getJSON("data/europe.json").then((d) => {
@@ -87,6 +118,9 @@
     $("annee").replaceChildren(...annees.map((x) => new Option(x, x)));
     if (annees.includes(params.get("annee"))) $("annee").value = params.get("annee");
     $("indic").addEventListener("change", rendre); $("annee").addEventListener("change", rendre);
+    $("ref-ecart").replaceChildren(...["EA20", "EU27_2020", "DE", "IT", "ES", "NL", "BE", "AT", "SE", "DK", "FI", "PT"].filter((g) => eu.pays[g]).map((g) => new Option(nom(eu, g), g)));
+    $("div-ecart").append(...Object.keys(COFOG).filter((c) => c.length === 4 && c !== "TOTAL").map((c) => new Option(COFOG[c], c)));
+    $("ref-ecart").addEventListener("change", rendreEcart); $("div-ecart").addEventListener("change", rendreEcart);
     globalThis.FinsimCommun.surLargeur(rendre);
     rendre();
   }).catch(erreur);

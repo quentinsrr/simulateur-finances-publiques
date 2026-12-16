@@ -145,10 +145,11 @@ def ingerer_europe(ctx: Context) -> bool:
     if not src.europe:
         return True
     eu = EurostatConnector(ctx.http, src.base_url)
-    cofog = ["TOTAL", *[f"GF{i:02d}" for i in range(1, 11)]]
     jeux = {
-        "cofog": ("gov_10a_exp", {"unit": "PC_GDP", "sector": "S13", "na_item": "TE",
-                                  "cofog99": cofog}, "cofog99"),
+        # toutes les fonctions COFOG : divisions (GF01…GF10) et groupes (GF0101…), pour comparer
+        # le détail (hôpitaux, vieillesse, enseignement secondaire…) entre pays
+        "cofog": ("gov_10a_exp", {"unit": "PC_GDP", "sector": "S13", "na_item": "TE"},
+                  "cofog99"),
         "comptes": ("gov_10a_main", {"unit": "PC_GDP", "sector": "S13",
                                      "na_item": ["TR", "TE", "B9", "D2REC", "D5REC", "D61REC",
                                                  "D1PAY", "D62PAY", "D41PAY"]}, "na_item"),

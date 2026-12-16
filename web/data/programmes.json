@@ -1,1 +1,2090 @@
-{"source":"chiffrage2027.fr, Nicolas Langlois d'Estaintot, CC BY 4.0 (site indépendant, non officiel)","date":"2026-12-16","pib_point_md":30.2,"depart":{"deficit_pct_pib":5.1,"deficit_2026_prevision_pct_pib":5.4,"deficit_2027_cible_plf_pct_pib":5.0,"deficit_2027_politique_inchangee_hcfp_pct_pib":6.5,"dette_pct_pib":119.0,"dette_mds":3595.5,"dette_2027_prevision_pct_pib":121.7,"charge_dette_mds":79.0,"charge_dette_2027_mds":91.0,"taux_oat10":4.57,"taux_bund10":3.24,"ecart_oat_bund_pb":132.8,"prelevements_obligatoires_pct_pib":43.6,"depense_publique_pct_pib":57.2,"depense_publique_zone_euro_pct_pib":49.8,"deficit_stabilisant_dette_pct_pib":2.2,"inflation_octobre_2026_pct":3.4},"candidats":[{"id":"le-pen","ordre":1,"nom":"Marine Le Pen","formation":"Rassemblement national","statut":"grille","programme_date":"2026-10-06","resume":"Candidate du Rassemblement national. Le 6 octobre 2026, elle a annoncé 140 Md€ d'économies nettes d'ici 2032, au moins 30 Md€ de baisses d'impôts, dont 20 Md€ d'impôts de production, et 15 Md€ de droits nouveaux, avec un déficit sous 3 % en 2030 selon la presse ; le dossier écrit « en 2032 au plus tard ». Mesures pour les ménages : TVA à 5,5 % sur les carburants, part fiscale pleine dès le deuxième enfant, impôt sur le revenu exonéré jusqu'à 30 ans. Retraites (projet du 17 novembre 2026) : départ de 60 à 62 ans selon l'âge du premier emploi, décote renforcée, et un fonds de capitalisation alimenté par 12 Md€ par an de prélèvements réaffectés. Le détail par mesure vient du dossier chiffré du 6 octobre 2026, hébergé par un tiers.","solde_annonce":{"solde_md":105.27,"annonces_chiffrees":123,"mention":null,"ecart_md":193.94,"postes":{"économies et recettes non détaillées ou non créditées":153.53,"mesures juridiquement fragiles":24.32,"chiffres corrigés par un repère":1.14,"mesures que le candidat ne chiffre pas":0.0,"autres lectures de l'auteur":14.95},"dont_credite_au_seul_chiffre_du_candidat":21.54},"solde_verifie":-88.67,"solde_avec_fragiles":-75.55,"trajectoire":[{"annee":2030,"deficit":3.0,"comparateur":"<","dette":null},{"annee":2032,"deficit":2.5,"comparateur":"<","dette":112.0}],"mesures":[{"theme":"Ensemble","intitule":"Économies nettes par rapport à 2026","cout":-140.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net","https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]},{"theme":"Fiscalité des entreprises","intitule":"Baisses d'impôts nettes, dont 20 Md€ d'impôts de production","cout":30.0,"unite":"Md€","horizon":"quinquennat","origine":"candidat","sources":["https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net","https://echosplus.com/2026/10/06/finances-publiques-marine-le-pen-promet-140-milliards-deuros-deconomies-en-2032/"]},{"theme":"Fiscalité des ménages","intitule":"TVA de 20 % à 5,5 % sur les énergies (gaz, électricité, carburants, bois, fioul)","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://adrien-fabre.com/Documents/budget_RN2027.pdf"]},{"theme":"Protection sociale","intitule":"Priorité nationale sur des prestations","cout":-29.0,"unite":"Md€","horizon":"année pleine (15 Md€ la 1re année)","origine":"candidat","sources":["https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net","https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]},{"theme":"Retraites","intitule":"Économies par des corrections du système","cout":-20.0,"unite":"Md€","horizon":"à terme (fourchette annoncée 15 à 20 Md€)","origine":"candidat","sources":["https://www.lalibre.be/dernieres-depeches/2026/10/06/140-milliards-deconomies-ce-quil-faut-retenir-de-lintervention-de-marine-le-pen-ASYLNEWWL5DUJBSY6JRCGB2NQU/","https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]},{"theme":"Retraites","intitule":"Retour de l'âge légal à 62 ans, voire 60 ans pour les carrières longues","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net"]},{"theme":"Dépenses de l'État","intitule":"Au moins 200 000 postes en moins sur 5 ans (collectivités, agences, organismes)","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net"]},{"theme":"Dépenses nouvelles","intitule":"Droits nouveaux provisionnés","cout":15.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net"]},{"theme":"Europe et commerce","intitule":"Baisse de la contribution au budget de l'UE","cout":-9.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.lalibre.be/dernieres-depeches/2026/10/06/140-milliards-deconomies-ce-quil-faut-retenir-de-lintervention-de-marine-le-pen-ASYLNEWWL5DUJBSY6JRCGB2NQU/","https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]},{"theme":"Dette et gouvernance","intitule":"Règle d'or constitutionnelle par référendum","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://echosplus.com/2026/10/06/finances-publiques-marine-le-pen-promet-140-milliards-deuros-deconomies-en-2032/","https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]},{"theme":"Jeunesse","intitule":"Exonération d'impôt sur le revenu jusqu'à 30 ans, dans la limite de quatre fois le SMIC","cout":2.0,"unite":"Md€","horizon":"par an","origine":"candidat","sources":["https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"]},{"theme":"Famille","intitule":"Part fiscale pleine dès le deuxième enfant (au lieu d'une demi-part)","cout":3.5,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"]},{"theme":"Jeunesse","intitule":"Permis de conduire gratuit pour les jeunes au casier judiciaire vierge (demande dans leur dix-huitième année, environ 700 000 jeunes par an)","cout":0.7,"unite":"Md€","horizon":"par an","origine":"candidat","sources":["https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"]},{"theme":"Jeunesse","intitule":"Prime d'activité étudiante","cout":0.6,"unite":"Md€","horizon":"par an","origine":"candidat","sources":["https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"]},{"theme":"Jeunesse","intitule":"Priorité nationale pour le logement étudiant","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"]},{"theme":"Jeunesse","intitule":"Mesures de soutien au travail étudiant","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"]},{"theme":"Jeunesse","intitule":"Suppression de la contribution de vie étudiante et de campus (CVEC, 105 €)","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"]},{"theme":"Successions","intitule":"Relèvement du plafond d'exonération des dons familiaux de sommes d'argent (nouveau plafond non précisé)","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"]},{"theme":"Dépenses de l'État","intitule":"« Justice fiscale et sociale », agrégat du dossier pour 2027 (« réorganisation de l'État » selon la presse)","cout":-20.7,"unite":"Md€","horizon":"dès 2027","origine":"candidat","sources":["https://adrien-fabre.com/Documents/budget_RN2027.pdf","https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]},{"theme":"Collectivités","intitule":"Collectivités locales, dont suppression des EPCI et métropoles (environ 0,25 Md€) et ajustement des effectifs (environ 0,8 Md€)","cout":-8.2,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]},{"theme":"Dépenses de l'État","intitule":"Agences et « organismes parasites » (une commission d'enquête du Sénat estimait le gain à environ 0,5 Md€, hors suppression de politiques publiques)","cout":-3.4,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]},{"theme":"Retraites","intitule":"Pilier de capitalisation","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]},{"theme":"Collectivités","intitule":"Rationalisation des compétences locales, fin du « millefeuille administratif »","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]},{"theme":"Dette et gouvernance","intitule":"Fin de la reconduction automatique des dépenses sans accord du ministre des Comptes publics","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]},{"theme":"Dette et gouvernance","intitule":"Budget « réversible » une fois au pouvoir","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"]}]},{"id":"melenchon","ordre":2,"nom":"Jean-Luc Mélenchon","formation":"La France insoumise","statut":"grille","programme_date":"2026-11-06","resume":"Candidat de La France insoumise. Son budget 2027 prévoit 106,4 Md€ de recettes nouvelles (taxe Zucman, ISF, niches, successions) et 81,7 Md€ de dépenses nouvelles, soit 24,7 Md€ de déficit en moins en 2027, sans cible de déficit ni de dette. L'Avenir en commun ajoute le SMIC à 1 700 € net, la retraite à 60 ans et le remboursement à 100 % des soins, hors de ce budget.","solde_annonce":{"solde_md":16.35,"annonces_chiffrees":34,"mention":null,"ecart_md":234.71,"postes":{"économies et recettes non détaillées ou non créditées":48.5,"mesures juridiquement fragiles":15.0,"chiffres corrigés par un repère":59.36,"mesures que le candidat ne chiffre pas":111.85,"autres lectures de l'auteur":0.0},"dont_credite_au_seul_chiffre_du_candidat":0},"solde_verifie":-218.36,"solde_avec_fragiles":-203.36,"trajectoire":[],"mesures":[{"theme":"Fiscalité du capital","intitule":"Impôt sur la fortune renforcé (ISF climatique dans la presse)","cout":-10.0,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf","https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"]},{"theme":"Fiscalité du capital","intitule":"Suppression du prélèvement forfaitaire unique (flat tax)","cout":-9.0,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"]},{"theme":"Fiscalité du capital","intitule":"Taxe Zucman sur les patrimoines de plus de 100 M€","cout":-15.0,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"]},{"theme":"Successions","intitule":"Hausse de la fiscalité des héritages ; plafond d'héritage de 12 M€","cout":-20.0,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027","https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/"]},{"theme":"Fiscalité des entreprises","intitule":"Réduction de niches, dont pacte Dutreil et crédit d'impôt recherche","cout":-22.0,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"]},{"theme":"Fiscalité des entreprises","intitule":"Renforcement de la taxe sur les géants du numérique","cout":-3.9,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf","https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"]},{"theme":"Fiscalité des entreprises","intitule":"CVAE des grandes entreprises 3 ; impôt sur les sociétés 3 ; taxe sur les multinationales 5 ; superprofits 5 ; transactions financières 5 ; rachats d'actions 2,5","cout":-23.5,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"]},{"theme":"Fiscalité du capital","intitule":"Crypto-actifs 1 ; lutte contre la fraude fiscale 2","cout":-3.0,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"]},{"theme":"Retraites","intitule":"Abrogation de la réforme des retraites à 64 ans","cout":9.0,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf","https://www.moneyvox.fr/votre-argent/actualites/110808/presidentielle-lfi-promet-106-milliards-de-recettes-supplementaires-pour-2027-et-se-dit-raisonnable"]},{"theme":"Retraites","intitule":"Retraite à 60 ans à taux plein après 40 annuités, à terme","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/"]},{"theme":"Protection sociale","intitule":"Garantie d'autonomie des jeunes de 1 337 € par mois","cout":9.5,"unite":"Md€","horizon":"annuel","origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"]},{"theme":"Dépenses de l'État","intitule":"Cantines gratuites","cout":3.6,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"]},{"theme":"Dépenses de l'État","intitule":"10 000 postes d'enseignants","cout":0.5,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"]},{"theme":"Protection sociale","intitule":"Hôpital : +3 Md€ dont 10 000 soignants","cout":3.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"]},{"theme":"Dépenses de l'État","intitule":"Hausse de 10 % de la rémunération des fonctionnaires","cout":17.0,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf","https://www.france-epargne.fr/news/melenchon-presente-un-contre-budget-2027-1064-milliards-de-recettes-25-milliards-pour-la-dette"]},{"theme":"Protection sociale","intitule":"Pensions, allocations familiales et APL indexées et relevées de 10 % (périmètre réel non précisé)","cout":8.0,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"]},{"theme":"Dépenses de l'État","intitule":"Planification écologique 10 (datée dès 2026) ; services publics 7 ; universités 3,5 ; logement d'urgence 3 ; violences sexistes 2,6 ; violences faites aux enfants 2","cout":28.1,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"]},{"theme":"Protection sociale","intitule":"Abrogation des réformes de l'assurance chômage","cout":3.0,"unite":"Md€","horizon":"2027","origine":"candidat","sources":["https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"]},{"theme":"Travail et salaires","intitule":"SMIC à 1 700 € net","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/"]}]},{"id":"glucksmann","ordre":3,"nom":"Raphaël Glucksmann","formation":"Place publique (investi par la primaire du PS)","statut":"grille","programme_date":"2026-11-09","resume":"Candidat de Place publique et du Parti socialiste, candidature annoncée le 23 août 2026. Son livret prévoit 200 Md€ d'investissements publics sur le quinquennat et une contribution exceptionnelle de 50 Md€ sur les patrimoines (5 % au-delà de 100 M€, une année). Il propose aussi de porter le SMIC à 2 040,65 € brut et de baisser la CSG sur les salaires jusqu'à 4 000 € net par mois (simulateur de salaire : 1 700 € net au SMIC ; 1 600 € en deux ans dans ses premières annonces), un chèque énergie, le retour à 62 ans comme base de l'âge de départ, une hausse des salaires des enseignants (au moins 10 %, jusqu'à 25 % selon la carrière ; 6 Md€ selon lui) et un service civique obligatoire de dix mois. Ni total ni cible de déficit ; dette stabilisée à l'horizon 2032, sans niveau.","solde_annonce":{"solde_md":-46.0,"annonces_chiffrees":5,"mention":null,"ecart_md":43.77,"postes":{"économies et recettes non détaillées ou non créditées":0.0,"mesures juridiquement fragiles":0.0,"chiffres corrigés par un repère":0.0,"mesures que le candidat ne chiffre pas":43.77,"autres lectures de l'auteur":0.0},"dont_credite_au_seul_chiffre_du_candidat":0},"solde_verifie":-89.77,"solde_avec_fragiles":-69.77,"trajectoire":[],"mesures":[{"theme":"Transition écologique et énergie","intitule":"Investissements de toutes les administrations publiques","cout":200.0,"unite":"Md€","horizon":"quinquennat","origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"]},{"theme":"Fiscalité du capital","intitule":"CEPIC : 5 % sur les patrimoines de plus de 100 M€, une année","cout":-50.0,"unite":"Md€","horizon":"une fois","origine":"candidat","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"]},{"theme":"Fiscalité du capital","intitule":"Taxe Zucman de 2 % sur les patrimoines de plus de 100 M€","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"]},{"theme":"Successions","intitule":"Successions de plus de 2 M€ (taux marginaux), pacte Dutreil dégressif, plus-values latentes transmises par héritage : financement annoncé de la baisse de CSG et de la hausse du SMIC","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://monsalaire.glucks2027.fr/","https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"]},{"theme":"Transition écologique et énergie","intitule":"Chèque énergie de 500 € (6 M de familles) et 200 € (10 M de familles)","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"]},{"theme":"Transition écologique et énergie","intitule":"Leasing social d'1 million de véhicules, pompes à chaleur, pass mobilité","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"]},{"theme":"Travail et salaires","intitule":"SMIC à 2 040,65 € brut au 1er septembre 2027 (1 700 € net avec la baisse de CSG ; 1 600 € net en deux ans en août 2026) ; baisse de la CSG sur les salaires jusqu'à 4 000 € net par mois","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-pas-candidat-pour-le-moment-raphael-glucksmann-trace-son-chemin-et-defend-sa-vision-pour-le-pays","https://monsalaire.glucks2027.fr/"]},{"theme":"Logement et immobilier","intitule":"Livret unique Livret A + LDDS, plafond doublé, taux 2,5 %","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"]},{"theme":"Retraites","intitule":"Réforme intégrant l'espérance de vie en bonne santé","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"]}]},{"id":"philippe","ordre":4,"nom":"Édouard Philippe","formation":"Horizons","statut":"grille","programme_date":"2026-11-18","resume":"Candidat d'Horizons, déclaré depuis septembre 2024. Depuis le 18 novembre 2026, son site vise un déficit sous 2,5 % de la richesse nationale à la fin du quinquennat, « soit près de 150 milliards d'économies » ; il visait auparavant environ 2 % du PIB, sans total en euros. L'effort est réparti entre dépenses sociales (moitié), État et collectivités (un quart) et croissance (un quart), sans montant par mesure. Mesures : retraite à 65 ans avec 45 annuités (30 Md€ « en moins de dix ans »), 250 000 postes de fonctionnaires en moins, 50 Md€ d'aides aux entreprises en moins contre 50 Md€ d'impôts de production en moins, service national obligatoire et universel, allocation familiale unique de 350 € dès le premier enfant.","solde_annonce":{"solde_md":148.0,"annonces_chiffrees":5,"mention":null,"ecart_md":173.91,"postes":{"économies et recettes non détaillées ou non créditées":170.0,"mesures juridiquement fragiles":0.0,"chiffres corrigés par un repère":12.28,"mesures que le candidat ne chiffre pas":-7.06,"autres lectures de l'auteur":-1.31},"dont_credite_au_seul_chiffre_du_candidat":0},"solde_verifie":-25.91,"solde_avec_fragiles":-25.91,"trajectoire":[{"annee":2032,"deficit":2.0,"comparateur":"=","dette":null}],"mesures":[{"theme":"Retraites","intitule":"65 ans et 45 annuités en moins de 10 ans","cout":-30.0,"unite":"Md€","horizon":"année pleine, moins de 10 ans","origine":"candidat","sources":["https://www.lagazettefrance.fr/article/age-de-depart-a-65-ans-45-annuites-de-cotisation-edouard-philippe-devoile-son-projet-de-reforme-des-retraites","https://lcp.fr/actualites/retraites-edouard-philippe-veut-porter-l-age-de-depart-a-65-ans-et-la-duree-de"]},{"theme":"Retraites","intitule":"Capitalisation collective obligatoire ; PER pour chacun avec 500 € de l'État au premier emploi","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.lagazettefrance.fr/article/age-de-depart-a-65-ans-45-annuites-de-cotisation-edouard-philippe-devoile-son-projet-de-reforme-des-retraites"]},{"theme":"Protection sociale","intitule":"Indemnisation chômage limitée à 12 mois pour les moins de 50 ans","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"]},{"theme":"Travail et salaires","intitule":"Exonération de cotisations pour deux heures supplémentaires par semaine","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"]},{"theme":"Dépenses de l'État","intitule":"Non-remplacement d'un fonctionnaire sur trois","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"]},{"theme":"Fiscalité des entreprises","intitule":"Baisse de 50 Md€ des impôts de production contre 50 Md€ de baisse des aides","cout":0.0,"unite":"Md€","horizon":"5 ans, neutre selon l'équipe","origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/entreprises-un-deal-a-250-milliards-deuros-sur-un-quinquennat-que-represente-la-proposition-dedouard-philippe"]},{"theme":"Transition écologique et énergie","intitule":"Fonds d'adaptation au changement climatique","cout":2.0,"unite":"Md€","horizon":"annuel","origine":"candidat","sources":["https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"]},{"theme":"Dette et gouvernance","intitule":"Règle d'or constitutionnelle ; déficit à 2 % en 2032","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.lagazettefrance.fr/article/edouard-philippe-refute-promettre-aux-francais-du-sang-et-des-larmes"]}]},{"id":"attal","ordre":5,"nom":"Gabriel Attal","formation":"Renaissance","statut":"grille","programme_date":"2026-12-02","resume":"Candidat de Renaissance, déclaré le 22 mai 2026 ; propose une primaire depuis le 28 octobre. Sa brochure du 2 décembre 2026, « Un temps d'avance », détaille « 150 Md€ d'économies sur le quinquennat » en trois étages : 20 Md€ dès l'été 2027, 32 Md€ au budget 2028, puis 98 Md€ de réformes structurelles, « économies cumulées sur la période 2029-2032 ». Il vise un déficit sous 3 % avant 2032 et l'équilibre en 2037, sans hausse d'impôts pendant cinq ans. Mesures : 100 000 postes de fonctionnaires en moins, année blanche en 2028 pour l'État et pour les prestations sociales, réforme de l'assurance chômage, « droit au brut ». Cette dernière mesure a changé trois fois : baisse de cotisations en juillet 2026 ; suppression de la CSG de tous les salariés, « en moyenne 270 euros », le 16 novembre ; puis, dans la brochure, « jusqu'à 270 € d'augmentation nette par mois pour tous les salariés » et une suppression « sur les salaires inférieurs à 3 000 € bruts », chiffrée par lui à « environ 40 Mds€ ». Il propose aussi 1 000 € placés par l'État à la naissance de chaque enfant sur un plan d'épargne retraite.","solde_annonce":{"solde_md":23.34,"annonces_chiffrees":9,"mention":null,"ecart_md":84.28,"postes":{"économies et recettes non détaillées ou non créditées":53.75,"mesures juridiquement fragiles":0.0,"chiffres corrigés par un repère":26.73,"mesures que le candidat ne chiffre pas":3.8,"autres lectures de l'auteur":0.0},"dont_credite_au_seul_chiffre_du_candidat":10.0},"solde_verifie":-60.94,"solde_avec_fragiles":-60.94,"trajectoire":[{"annee":2031,"deficit":3.0,"comparateur":"<","dette":null},{"annee":2037,"deficit":0.0,"comparateur":"=","dette":null}],"mesures":[{"theme":"Ensemble","intitule":"150 Md€ d'économies sur le quinquennat, en 17 lignes","cout":null,"unite":null,"horizon":"20 Md€ dès l'été 2027, 32 Md€ au budget 2028, 98 Md€ cumulés sur 2029-2032","origine":"candidat","sources":["https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"]},{"theme":"Fiscalité des ménages","intitule":"Droit au brut : suppression de la CSG sur les salaires, jusqu'à 270 € nets de plus par mois","cout":40.0,"unite":"Md€","horizon":"« environ 40 Mds€ » pour les salaires inférieurs à 3 000 € bruts","origine":"candidat","sources":["https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"]},{"theme":"Dépenses de l'État","intitule":"Année blanche pour l'État et ses opérateurs, hors école et régalien","cout":-10.0,"unite":"Md€","horizon":"budget 2028","origine":"candidat","sources":["https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"]},{"theme":"Protection sociale","intitule":"Année blanche sur toutes les prestations dès le budget 2028, hors petites retraites","cout":-8.0,"unite":"Md€","horizon":"8 Md€ (tableau) ; « 5 à 10 Mds€ » (p. 17)","origine":"candidat","sources":["https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"]},{"theme":"Protection sociale","intitule":"Réforme de l'assurance chômage","cout":-4.0,"unite":"Md€","horizon":"5 Md€ (p. 17 et site) ; 1 Md€ au budget 2028 puis 12 Md€ cumulés sur 2029-2032 (tableau)","origine":"candidat","sources":["https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"]},{"theme":"Dépenses de l'État","intitule":"Suppression de 100 000 postes de fonctionnaires","cout":-3.0,"unite":"Md€","horizon":"3 Md€ cumulés sur 2029-2032","origine":"candidat","sources":["https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"]},{"theme":"Fiscalité des ménages","intitule":"Aucune hausse d'impôts pendant 5 ans","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://attalpresident.fr/programme/dette-de-letat"]},{"theme":"Dépenses de l'État","intitule":"Investir 200 Md€ dans l'IA et l'innovation d'ici dix ans (moitié publique)","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://attalpresident.fr/programme/dette-de-letat"]},{"theme":"Dette et gouvernance","intitule":"Règle d'or instaurée en sept ans par référendum","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.moneyvox.fr/impot/actualites/109548/attal-veut-100-000-departs-volontaires-de-fonctionnaires-et-impunite-budgetaire-zero"]}]},{"id":"retailleau","ordre":6,"nom":"Bruno Retailleau","formation":"Les Républicains","statut":"grille","programme_date":"2026-10-12","resume":"Candidat des Républicains, désigné le 19 avril 2026 ; accepte le principe d'une primaire de la droite et du centre. Son livret détaille 197 Md€ d'économies par an en 2032 : 146 Md€ pour le déficit, 51 Md€ rendus en baisses d'impôts et de cotisations, 14 Md€ de mesures dites autofinancées. Il vise un déficit de 2,8 % en 2031 et de 2,2 % en 2032, avec une croissance de 0,8 % en 2027 puis 1,0 %. Mesures : 400 000 départs à la retraite non remplacés, revenu familial de 240 € par enfant, revenu d'incitation à l'activité.","solde_annonce":{"solde_md":141.54,"annonces_chiffrees":41,"mention":null,"ecart_md":100.2,"postes":{"économies et recettes non détaillées ou non créditées":65.1,"mesures juridiquement fragiles":4.5,"chiffres corrigés par un repère":17.76,"mesures que le candidat ne chiffre pas":3.84,"autres lectures de l'auteur":9.0},"dont_credite_au_seul_chiffre_du_candidat":67.3},"solde_verifie":41.34,"solde_avec_fragiles":44.94,"trajectoire":[{"annee":2031,"deficit":3.0,"comparateur":"<","dette":null},{"annee":2032,"deficit":2.2,"comparateur":"=","dette":null}],"mesures":[{"theme":"Dépenses de l'État","intitule":"Non-remplacement de 400 000 départs à la retraite","cout":-25.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Dépenses de l'État","intitule":"Opérateurs : départs, non-renouvellements, suppressions","cout":-12.5,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Dépenses de l'État","intitule":"Budget base zéro, externalisation, formation professionnelle aux régions","cout":-22.5,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Dépenses de l'État","intitule":"Enveloppe non détaillée (renouvelables, APD, culture, audiovisuel public, contrats aidés, SNU, MaPrimeRénov')","cout":-23.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Protection sociale","intitule":"Immigration (dont 4,5 Md€ conditionnés à un référendum)","cout":-10.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Protection sociale","intitule":"Lutte contre la fraude fiscale et aux aides publiques (livret, fiche 5 ; fraude sociale, 4 Md€, à part en fiche 10)","cout":-5.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Dépenses de l'État","intitule":"Subventions à certaines associations","cout":-3.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Retraites","intitule":"Décote entre 63 et 65 ans, capitalisation partielle, réserves, Agirc-Arrco, régimes spéciaux","cout":-42.0,"unite":"Md€","horizon":"dont 12 Md€ de décote","origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Protection sociale","intitule":"Assurance chômage et plafond des prestations non contributives à 70 % du SMIC","cout":-30.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Protection sociale","intitule":"Arrêts maladie","cout":-4.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Dépenses de l'État","intitule":"Collectivités de plus de 10 M€ de budget","cout":-10.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Fiscalité des entreprises","intitule":"Baisses d'impôts dont suppression d'impôts de production","cout":30.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]},{"theme":"Fiscalité des ménages","intitule":"Baisses d'impôts dont exonération de cotisations sur les heures supplémentaires","cout":21.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"]}]},{"id":"lisnard","ordre":7,"nom":"David Lisnard","formation":"Nouvelle Énergie","statut":"grille","programme_date":"2026-10-16","resume":"Candidat de Nouvelle Énergie, déclaré le 31 mars 2026 après avoir quitté LR ; demande une primaire ouverte. Annonce 200 Md€ de baisse de la dépense par an en fin de quinquennat (80 Md€ la première année), dont la liste n'est pas publiée : 120 Md€ rendus en salaire net par la baisse des cotisations, 40 Md€ d'impôts de production en moins, 40 Md€ pour la dette. Pas de cible de déficit. Retraite à 65 ans avec une part de capitalisation, désindexation des pensions au-dessus d'environ 2 000 € par mois.","solde_annonce":{"solde_md":4.8,"annonces_chiffrees":14,"mention":null,"ecart_md":247.89,"postes":{"économies et recettes non détaillées ou non créditées":137.0,"mesures juridiquement fragiles":9.0,"chiffres corrigés par un repère":15.93,"mesures que le candidat ne chiffre pas":45.97,"autres lectures de l'auteur":40.0},"dont_credite_au_seul_chiffre_du_candidat":4},"solde_verifie":-243.09,"solde_avec_fragiles":-240.3,"trajectoire":[],"mesures":[{"theme":"Ensemble","intitule":"Baisse de la dépense publique","cout":-200.0,"unite":"Md€","horizon":"quinquennat (80 Md€ la 1re année)","origine":"candidat","sources":["https://www.europe1.fr/politique/aujourdhui-en-france-on-depouille-les-actifs-au-profit-des-inactifs-denonce-david-lisnard-938960","https://www.unenouvelleenergie.fr/app/uploads/2025/08/Tract-Ainsi-va-la-France.pdf"]},{"theme":"Travail et salaires","intitule":"Baisse des cotisations pour augmenter le salaire net","cout":120.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"]},{"theme":"Fiscalité des entreprises","intitule":"Baisse des impôts de production, à commencer par la C3S","cout":40.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"]},{"theme":"Dette et gouvernance","intitule":"Part des économies affectée au désendettement","cout":-40.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"]},{"theme":"Dépenses de l'État","intitule":"Non-remplacement des départs, réduction des agences et opérateurs","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.unenouvelleenergie.fr/questions/quelles-economies-david-lisnard-propose-t-il-et-ou-exactement/"]},{"theme":"Retraites","intitule":"Objectif de 65 ans et étage de capitalisation","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/"]},{"theme":"Successions","intitule":"Suppression des droits de succession en ligne directe","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.unenouvelleenergie.fr/changer-de-logiciel-fiscal/"]}]},{"id":"zemmour","ordre":8,"nom":"Éric Zemmour","formation":"Reconquête","statut":"grille","programme_date":"2026-12","resume":"Candidature officialisée le 10/11/2026. À son premier meeting, à Toulon le 21/11/2026, il a annoncé « un grand plan d'économie de 280 milliards d'euros », dont 140 Md€ pour financer des baisses d'impôts et 140 Md€ pour combler le déficit, avec des comptes à l'équilibre « et même en excédent » à l'horizon 2032. Il y a annoncé la suppression de la CSG pour tous les actifs, celle des droits de succession en ligne directe et la disparition des impôts de production, sans montant. Le 26/11/2026 (CNews et Europe 1), il a chiffré à 30 Md€ une réforme de l'assurance chômage (douze mois d'indemnisation au plus, rien après une rupture conventionnelle) et, selon le seul compte rendu d'Europe 1, la retraite à 64 ans, puis 65 ans à partir de 2032, avec un passage progressif à la capitalisation pour les personnes nées après 1980. Le site de campagne annonce aussi 40 centimes de taxes en moins par litre de carburant et la suppression de l'IFI, sans coût. Le plan de Sarah Knafo, refait sur budget2027.fr (relevé le 12/12/2026), rattache les 280 Md€ à 20 mesures « pour l'année 2032 », qui font 312 Md€ d'économies, et à 32 Md€ de dépenses nouvelles (défense, santé, intérieur et justice, école, petites communes et outre-mer). Plan d'économies de Sarah Knafo (Reconquête), repris à son compte par le candidat à Toulon le 21 novembre 2026 ; aucun programme écrit publié par le candidat.","solde_annonce":{"solde_md":140.0,"annonces_chiffrees":28,"mention":null,"ecart_md":202.38,"postes":{"économies et recettes non détaillées ou non créditées":163.0,"mesures juridiquement fragiles":33.0,"chiffres corrigés par un repère":11.54,"mesures que le candidat ne chiffre pas":-5.16,"autres lectures de l'auteur":0.0},"dont_credite_au_seul_chiffre_du_candidat":36.0},"solde_verifie":-62.38,"solde_avec_fragiles":-36.38,"trajectoire":[],"mesures":[{"theme":"Dépenses de l'État","intitule":"Suppression de 800 000 postes d'agents publics","cout":-43.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Dépenses de l'État","intitule":"Suppression d'agences et d'opérateurs de l'État","cout":-30.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Dépenses de l'État","intitule":"Gains de productivité grâce à l'intelligence artificielle","cout":-5.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Collectivités","intitule":"Recentrage des collectivités locales sur leurs compétences","cout":-22.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Protection sociale","intitule":"Prestations sociales non contributives réservées aux Français","cout":-19.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Dépenses de l'État","intitule":"Autres économies sur l'immigration et l'asile","cout":-9.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Dépenses de l'État","intitule":"Suppression de l'aide publique au développement","cout":-14.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Union européenne","intitule":"Retour au budget de l'Union européenne d'avant le Covid","cout":-18.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Protection sociale","intitule":"Fin de l'assistanat","cout":-37.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Retraites","intitule":"Retraites (sans paramètre)","cout":-13.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Protection sociale","intitule":"Lutte contre les abus du modèle social","cout":-12.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Protection sociale","intitule":"Limitation à trois ans du RSA","cout":-6.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Protection sociale","intitule":"Retrait des aides sociales aux délinquants et criminels","cout":-3.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Fiscalité des ménages","intitule":"Suppression de niches fiscales (non nommées)","cout":-28.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Protection sociale","intitule":"Fin de la politique du chèque","cout":-10.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Transition écologique et énergie","intitule":"Fin du soutien public aux énergies renouvelables","cout":-8.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Dépenses de l'État","intitule":"Fin de la politique de la ville","cout":-7.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Éducation","intitule":"Réforme de l'enseignement supérieur et de la formation professionnelle","cout":-20.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Dépenses de l'État","intitule":"Privatisation de l'audiovisuel public","cout":-4.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Dépenses de l'État","intitule":"Autres économies","cout":-4.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Dépenses nouvelles","intitule":"Défense 16 ; santé 7 ; intérieur et justice 3 ; école 3 ; petites communes et outre-mer 3","cout":32.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.budget2027.fr/"]},{"theme":"Fiscalité des ménages","intitule":"Suppression de la CSG sur les revenus d'activité (livre non lu directement ; montant connu par deux sources, S103 et S354)","cout":87.5,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.economiematin.fr/critique-economique-casse-siecle-jaouad-zemmouri-sarah-knafo-fiche-paie-2","https://sarahknafo.fr/preuves","https://fr.news.yahoo.com/retraite-critique-marine-pen-hommage-040100701.html"]},{"theme":"Fiscalité des entreprises","intitule":"Baisse des impôts de production","cout":16.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.economiematin.fr/critique-economique-casse-siecle-jaouad-zemmouri-sarah-knafo-fiche-paie-2"]},{"theme":"Successions","intitule":"Suppression des droits de succession en ligne directe","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.sudradio.fr/sud-radio/le-casse-du-siecle-lenquete-choc-de-sarah-knafo-sur-le-systeme-francais","https://www.lejdd.fr/politique/eric-zemmour-au-jdd-tout-faire-pour-que-notre-avenir-soit-francais-188724"]},{"theme":"Transition écologique et énergie","intitule":"Baisse d'un tiers des accises sur les carburants (non chiffrée par le plan)","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.economiematin.fr/critique-economique-casse-siecle-jaouad-zemmouri-sarah-knafo-fiche-paie-2","https://www.connaissancedesenergies.org/afp/tva-accise-regle-dor-comment-fonctionne-la-fiscalite-sur-les-carburants-260922"]}]},{"id":"tondelier","ordre":9,"nom":"Marine Tondelier","formation":"Les Écologistes","statut":"retiré","programme_date":"2026-07-13","resume":"Candidature retirée le 13 décembre 2026 : les adhérents des Écologistes ont approuvé l'accord de coalition avec La France insoumise autour de la candidature de Jean-Luc Mélenchon. Le programme de juillet 2026 chiffre deux enveloppes (7 Md€ par an d'ici 2032 pour l'adaptation au climat, 3 Md€ contre les violences sexistes et sexuelles), sans total ni cible de déficit. Mesures : SMIC à 2 000 € brut dès 2027, garantie d'autonomie à 50 % du SMIC net, APL +10 %, taxe Zucman, ISF climatique, suppression de l'abattement de 10 % des retraités.","solde_annonce":null,"solde_verifie":null,"solde_avec_fragiles":null,"trajectoire":[],"mesures":[]},{"id":"ruffin","ordre":10,"nom":"François Ruffin","formation":"Debout !","statut":"retiré","programme_date":"2026-10-21","resume":"Candidature retirée le 21 novembre 2026. A publié un plan de redressement chiffré (21/10/2026) : 48 à 62 Md€ d'économies et de recettes en 2027 par rapport à 2026. Le site met en avant le SMIC à 1 600 € et la retraite à 60 ans, annoncés hors chiffrage. Un SMIC à 1 700 € net, une prime de 1 000 € et l'ISF, cités par la presse, sont absents du site.","solde_annonce":null,"solde_verifie":null,"solde_avec_fragiles":null,"trajectoire":[],"mesures":[{"theme":"Travail et salaires","intitule":"SMIC à 1 600 €","cout":null,"unite":"Md€","horizon":null,"origine":"aucun","sources":["https://nouspresident.fr/statut-travailleurs-essentiels/"]},{"theme":"Retraites","intitule":"Retraite à 60 ans","cout":null,"unite":"Md€","horizon":null,"origine":"aucun","sources":["https://nouspresident.fr/statut-travailleurs-essentiels/"]}]},{"id":"villepin","ordre":11,"nom":"Dominique de Villepin","formation":"La France humaniste","statut":"grille","programme_date":"2026-11-20","resume":"Candidat de La France humaniste, déclaré le 20 novembre 2026. Son programme vise un déficit de 2,9 % du PIB en 2031, avec une croissance de 0,8 % « les premières années », sans chiffrage d'ensemble ni plan de financement. Il propose d'éteindre les niches fiscales et sociales par paliers d'environ 35 Md€ par an sur cinq ans, de rétablir un impôt sur la fortune, de basculer plus de 200 Md€ de cotisations vers la CSG sur dix ans et de verser 15 Md€ par an sur des comptes de retraite par capitalisation. Les chiffres de ses textes d'août 2026 (effort de 125 Md€, impôt unique sur le patrimoine) ne figurent plus dans le programme.","solde_annonce":{"solde_md":9.33,"annonces_chiffrees":8,"mention":null,"ecart_md":21.88,"postes":{"économies et recettes non détaillées ou non créditées":0.0,"mesures juridiquement fragiles":0.0,"chiffres corrigés par un repère":0.0,"mesures que le candidat ne chiffre pas":21.87,"autres lectures de l'auteur":0.0},"dont_credite_au_seul_chiffre_du_candidat":0},"solde_verifie":-12.55,"solde_avec_fragiles":-12.55,"trajectoire":[{"annee":2032,"deficit":3.0,"comparateur":"=","dette":null}],"mesures":[{"theme":"Fiscalité des ménages","intitule":"Loi d'extinction de toutes les niches fiscales et sociales","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://lcp.fr/actualites/presidentielle-2027-dominique-villepin-veut-une-nouvelle-abolition-des-privileges-et-un"]},{"theme":"Fiscalité du capital","intitule":"Impôt unique sur le patrimoine","cout":-8.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://lafrancehumaniste.fr/articles/big-bang-la-regle-republicaine.html"]},{"theme":"Successions","intitule":"Imposition unique renforcée des successions ; donations de son vivant défiscalisées","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://lcp.fr/actualites/presidentielle-2027-dominique-villepin-veut-une-nouvelle-abolition-des-privileges-et-un"]},{"theme":"Protection sociale","intitule":"Refonte de la CSG (bascule de plus de 200 Md€ de cotisations vers une CSG à taux unique)","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"]}]},{"id":"polony","ordre":12,"nom":"Natacha Polony","formation":"Nous sommes la France","statut":"grille","programme_date":"2026-12-11","resume":"Candidate du mouvement « Nous sommes la France », déclarée le 14 octobre 2026. Ses « 15 mesures » du 11 décembre 2026 visent un déficit public sous 3 % du PIB d'ici 2032. Elle propose 250 € nets de plus par mois pour les salaires jusqu'à 4 500 € brut, par un basculement de cotisations vers une CSG à assiette élargie, un fonds souverain d'au moins 400 Md€ alimenté par l'épargne, une hausse de 20 à 30 % de la rémunération des professeurs, 200 000 places d'accueil des jeunes enfants d'ici 2032 et le statut de fonctionnaire pour les AESH. Financements annoncés : 30 Md€ d'économies sur les niches fiscales et 5 Md€ sur les très hauts patrimoines et les héritages. Ces mesures sont dites non exhaustives ; un programme « intégralement chiffré » est annoncé pour janvier 2027.","solde_annonce":{"solde_md":32.51,"annonces_chiffrees":6,"mention":null,"ecart_md":52.44,"postes":{"économies et recettes non détaillées ou non créditées":35.0,"mesures juridiquement fragiles":0.0,"chiffres corrigés par un repère":0.0,"mesures que le candidat ne chiffre pas":17.43,"autres lectures de l'auteur":0.0},"dont_credite_au_seul_chiffre_du_candidat":0},"solde_verifie":-19.93,"solde_avec_fragiles":-19.93,"trajectoire":[{"annee":2032,"deficit":3.0,"comparateur":"<","dette":null}],"mesures":[{"theme":"Travail et salaires","intitule":"Salaires nets : 250 € de plus par mois jusqu'à 4 500 € brut, par un basculement de cotisations vers une CSG à assiette élargie","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.npolony.fr/projet/mesures/programme-mesures.pdf"]},{"theme":"Fiscalité des entreprises","intitule":"Fonds souverain d'au moins 400 Md€, alimenté par l'épargne des Français ; contribution sur les gains de l'intelligence artificielle et de la robotisation","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.npolony.fr/projet/mesures/programme-mesures.pdf"]},{"theme":"Éducation","intitule":"Professeurs : rémunération augmentée de 20 à 30 %, 100 heures de formation par an","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.npolony.fr/projet/mesures/programme-mesures.pdf","https://www.npolony.fr/discours/premier-meeting"]},{"theme":"Protection sociale","intitule":"Médecins : service territorial obligatoire de trois ans, 4 000 places de plus par an en médecine, internes payés de 2 500 à 3 000 € nets par mois","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.npolony.fr/projet/mesures/programme-mesures.pdf"]},{"theme":"Famille","intitule":"Droit à une solution de garde dès six mois : 200 000 places d'accueil d'ici 2032","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.npolony.fr/projet/mesures/programme-mesures.pdf"]},{"theme":"Fiscalité des ménages","intitule":"Économies sur les niches fiscales (non nommées)","cout":-30.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.npolony.fr/projet/mesures/programme-mesures.pdf"]},{"theme":"Fiscalité du capital","intitule":"Fiscalité des très hauts patrimoines et des héritages de plusieurs millions d'euros","cout":-5.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.npolony.fr/projet/mesures/programme-mesures.pdf"]},{"theme":"Retraites","intitule":"Désindexation des pensions de retraite supérieures à 2 500 € par mois","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://www.npolony.fr/projet/mesures/programme-mesures.pdf"]}]},{"id":"cazeneuve","ordre":13,"nom":"Bernard Cazeneuve","formation":"La Convention","statut":"retiré","programme_date":"2026-07-15","resume":"Candidat de La Convention, candidature annoncée mi-juillet 2026. Propose de baisser les impôts de production en réduisant les aides fiscales, de faire contribuer les très grandes fortunes et de rétablir les critères de pénibilité. Aides aux jeunes : au moins 2 000 € de plus par étudiant boursier et une avance jeunesse de 3 000 €. Aucun montant budgétaire, total ni cible de déficit.","solde_annonce":null,"solde_verifie":null,"solde_avec_fragiles":null,"trajectoire":[],"mesures":[{"theme":"Fiscalité des entreprises","intitule":"Baisse des impôts de production financée par la réduction des aides fiscales","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://actu.orange.fr/france/presidentielle-2027-l-ancien-premier-ministre-bernard-cazeneuve-annonce-sa-candidature-magic-CNT000002qxP1P.html","https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"]},{"theme":"Fiscalité du capital","intitule":"Contribution des très grandes fortunes","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://actu.orange.fr/france/presidentielle-2027-l-ancien-premier-ministre-bernard-cazeneuve-annonce-sa-candidature-magic-CNT000002qxP1P.html","https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"]},{"theme":"Retraites","intitule":"Rétablissement de la pénibilité ; durée de cotisation comme levier principal","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://actu.orange.fr/france/presidentielle-2027-l-ancien-premier-ministre-bernard-cazeneuve-annonce-sa-candidature-magic-CNT000002qxP1P.html","https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"]},{"theme":"Jeunesse","intitule":"Aide supplémentaire d'au moins 2 000 € pour chaque étudiant boursier durant ses deux premières années","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"]},{"theme":"Jeunesse","intitule":"Avance jeunesse de 3 000 € sous conditions de ressources (18-24 ans sans diplôme ni emploi)","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"]}]},{"id":"roussel","ordre":15,"nom":"Fabien Roussel","formation":"PCF","statut":"liste à part","programme_date":null,"resume":"Candidature validée par les adhérents du PCF le 06/09/2026. Aucun programme 2027 publié au 28/11/2026 : le site de campagne n'en publie pas. Document de campagne partiel : Plan Jeunesse 2027-2032 (90 000 enseignants ; volet scolaire de 8,5 Md€ par an une fois déployé, financé selon le document par 3,5 Md€ pris au budget de la défense et 5 Md€ repris sur les aides publiques aux entreprises). Le livre-programme de 2022, lu jusqu'au 28/11/2026 avec des résultats indicatifs, n'est plus compté : le programme est sur la liste à part en attendant un programme 2027.","solde_annonce":null,"solde_verifie":null,"solde_avec_fragiles":null,"trajectoire":[],"mesures":[{"theme":"Retraites","intitule":"Retraite à 60 ans avec 40 annuités","cout":null,"unite":null,"horizon":null,"origine":"aucun","sources":["https://assets.nationbuilder.com/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf?1643038967"]}]},{"id":"riner","ordre":16,"nom":"Teddy Riner","formation":"Sans étiquette","statut":"liste à part","programme_date":null,"resume":"Candidature annoncée le 9 novembre 2026. Aucune mesure économique chiffrée publiée au 28 novembre 2026.","solde_annonce":null,"solde_verifie":null,"solde_avec_fragiles":null,"trajectoire":[],"mesures":[]},{"id":"dupont-aignan","ordre":17,"nom":"Nicolas Dupont-Aignan","formation":"Debout la France","statut":"grille","programme_date":"2026-11-16","resume":"Candidat de Debout la France, candidature annoncée le 8 mars 2025. Son plan du 16 novembre 2026 annonce 100 Md€ d'économies et 40 Md€ de recettes par an en 2032, qui financent 90 Md€ de dépenses nouvelles et de baisses d'impôts, soit 50 Md€ de déficit en moins, puis 50 Md€ de plus attendus de la croissance. Il propose la sortie de l'Union européenne, un SMIC à 1 600 € net par une baisse des cotisations salariales, un capital de 10 000 € à chaque naissance, la défense à 2,3 % puis 2,5 % du PIB et 40 000 places de prison. Cible : un déficit de 2,0 % du PIB en 2032.","solde_annonce":{"solde_md":104.0,"annonces_chiffrees":70,"mention":null,"ecart_md":200.1,"postes":{"économies et recettes non détaillées ou non créditées":130.0,"mesures juridiquement fragiles":36.0,"chiffres corrigés par un repère":21.04,"mesures que le candidat ne chiffre pas":5.95,"autres lectures de l'auteur":7.1},"dont_credite_au_seul_chiffre_du_candidat":0},"solde_verifie":-96.1,"solde_avec_fragiles":-77.37,"trajectoire":[{"annee":2027,"deficit":5.8,"comparateur":"=","dette":124.0},{"annee":2028,"deficit":4.8,"comparateur":"=","dette":127.0},{"annee":2029,"deficit":3.7,"comparateur":"=","dette":129.0},{"annee":2030,"deficit":2.9,"comparateur":"=","dette":130.0},{"annee":2031,"deficit":2.2,"comparateur":"=","dette":129.0},{"annee":2032,"deficit":2.0,"comparateur":"=","dette":129.0}],"mesures":[{"theme":"Union européenne","intitule":"Sortie de l'Union européenne : fin de la contribution nette","cout":-15.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"]},{"theme":"Dépenses de l'État","intitule":"Agences de l'État supprimées progressivement","cout":-20.0,"unite":"Md€","horizon":"3 ans","origine":"candidat","sources":["https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"]},{"theme":"Protection sociale","intitule":"Lutte contre les fraudes à la sécurité sociale","cout":-20.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"]},{"theme":"Fiscalité des ménages","intitule":"SMIC à 1 600 € net par une baisse des cotisations salariales","cout":3.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"]},{"theme":"Famille","intitule":"Capital de 10 000 € pour chaque nouveau-né","cout":6.0,"unite":"Md€","horizon":"par an","origine":"candidat","sources":["https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"]},{"theme":"Défense","intitule":"Défense à 2,3 % du PIB (2,5 % sur une page du 04/12/2026)","cout":7.0,"unite":"Md€","horizon":"2032","origine":"candidat","sources":["https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"]},{"theme":"Éducation","intitule":"Professeurs : +20 %, et +20 % contre des heures de soutien","cout":8.0,"unite":"Md€","horizon":null,"origine":"candidat","sources":["https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"]}]}]}
+{
+ "source": "chiffrage2027.fr, Nicolas Langlois d'Estaintot, CC BY 4.0 (site indépendant, non officiel)",
+ "date": "2026-12-16",
+ "pib_point_md": 30.2,
+ "depart": {
+  "deficit_pct_pib": 5.1,
+  "deficit_2026_prevision_pct_pib": 5.4,
+  "deficit_2027_cible_plf_pct_pib": 5.0,
+  "deficit_2027_politique_inchangee_hcfp_pct_pib": 6.5,
+  "dette_pct_pib": 119.0,
+  "dette_mds": 3595.5,
+  "dette_2027_prevision_pct_pib": 121.7,
+  "charge_dette_mds": 79.0,
+  "charge_dette_2027_mds": 91.0,
+  "taux_oat10": 4.57,
+  "taux_bund10": 3.24,
+  "ecart_oat_bund_pb": 132.8,
+  "prelevements_obligatoires_pct_pib": 43.6,
+  "depense_publique_pct_pib": 57.2,
+  "depense_publique_zone_euro_pct_pib": 49.8,
+  "deficit_stabilisant_dette_pct_pib": 2.2,
+  "inflation_octobre_2026_pct": 3.4
+ },
+ "candidats": [
+  {
+   "id": "le-pen",
+   "ordre": 1,
+   "nom": "Marine Le Pen",
+   "formation": "Rassemblement national",
+   "statut": "grille",
+   "programme_date": "2026-10-06",
+   "resume": "Candidate du Rassemblement national. Le 6 octobre 2026, elle a annoncé 140 Md€ d'économies nettes d'ici 2032, au moins 30 Md€ de baisses d'impôts, dont 20 Md€ d'impôts de production, et 15 Md€ de droits nouveaux, avec un déficit sous 3 % en 2030 selon la presse ; le dossier écrit « en 2032 au plus tard ». Mesures pour les ménages : TVA à 5,5 % sur les carburants, part fiscale pleine dès le deuxième enfant, impôt sur le revenu exonéré jusqu'à 30 ans. Retraites (projet du 17 novembre 2026) : départ de 60 à 62 ans selon l'âge du premier emploi, décote renforcée, et un fonds de capitalisation alimenté par 12 Md€ par an de prélèvements réaffectés. Le détail par mesure vient du dossier chiffré du 6 octobre 2026, hébergé par un tiers.",
+   "solde_annonce": {
+    "solde_md": 105.27,
+    "annonces_chiffrees": 123,
+    "mention": null,
+    "ecart_md": 193.94,
+    "postes": {
+     "économies et recettes non détaillées ou non créditées": 153.53,
+     "mesures juridiquement fragiles": 24.32,
+     "chiffres corrigés par un repère": 1.14,
+     "mesures que le candidat ne chiffre pas": 0.0,
+     "autres lectures de l'auteur": 14.95
+    },
+    "dont_credite_au_seul_chiffre_du_candidat": 21.54
+   },
+   "solde_verifie": -88.67,
+   "solde_avec_fragiles": -75.55,
+   "trajectoire": [
+    {
+     "annee": 2030,
+     "deficit": 3.0,
+     "comparateur": "<",
+     "dette": null
+    },
+    {
+     "annee": 2032,
+     "deficit": 2.5,
+     "comparateur": "<",
+     "dette": 112.0
+    }
+   ],
+   "mesures": [
+    {
+     "theme": "Ensemble",
+     "intitule": "Économies nettes par rapport à 2026",
+     "cout": -140.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net",
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    },
+    {
+     "theme": "Fiscalité des entreprises",
+     "intitule": "Baisses d'impôts nettes, dont 20 Md€ d'impôts de production",
+     "cout": 30.0,
+     "unite": "Md€",
+     "horizon": "quinquennat",
+     "origine": "candidat",
+     "sources": [
+      "https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net",
+      "https://echosplus.com/2026/10/06/finances-publiques-marine-le-pen-promet-140-milliards-deuros-deconomies-en-2032/"
+     ]
+    },
+    {
+     "theme": "Fiscalité des ménages",
+     "intitule": "TVA de 20 % à 5,5 % sur les énergies (gaz, électricité, carburants, bois, fioul)",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://adrien-fabre.com/Documents/budget_RN2027.pdf"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Priorité nationale sur des prestations",
+     "cout": -29.0,
+     "unite": "Md€",
+     "horizon": "année pleine (15 Md€ la 1re année)",
+     "origine": "candidat",
+     "sources": [
+      "https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net",
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Économies par des corrections du système",
+     "cout": -20.0,
+     "unite": "Md€",
+     "horizon": "à terme (fourchette annoncée 15 à 20 Md€)",
+     "origine": "candidat",
+     "sources": [
+      "https://www.lalibre.be/dernieres-depeches/2026/10/06/140-milliards-deconomies-ce-quil-faut-retenir-de-lintervention-de-marine-le-pen-ASYLNEWWL5DUJBSY6JRCGB2NQU/",
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Retour de l'âge légal à 62 ans, voire 60 ans pour les carrières longues",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Au moins 200 000 postes en moins sur 5 ans (collectivités, agences, organismes)",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net"
+     ]
+    },
+    {
+     "theme": "Dépenses nouvelles",
+     "intitule": "Droits nouveaux provisionnés",
+     "cout": 15.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net"
+     ]
+    },
+    {
+     "theme": "Europe et commerce",
+     "intitule": "Baisse de la contribution au budget de l'UE",
+     "cout": -9.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.lalibre.be/dernieres-depeches/2026/10/06/140-milliards-deconomies-ce-quil-faut-retenir-de-lintervention-de-marine-le-pen-ASYLNEWWL5DUJBSY6JRCGB2NQU/",
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    },
+    {
+     "theme": "Dette et gouvernance",
+     "intitule": "Règle d'or constitutionnelle par référendum",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://echosplus.com/2026/10/06/finances-publiques-marine-le-pen-promet-140-milliards-deuros-deconomies-en-2032/",
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    },
+    {
+     "theme": "Jeunesse",
+     "intitule": "Exonération d'impôt sur le revenu jusqu'à 30 ans, dans la limite de quatre fois le SMIC",
+     "cout": 2.0,
+     "unite": "Md€",
+     "horizon": "par an",
+     "origine": "candidat",
+     "sources": [
+      "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
+     ]
+    },
+    {
+     "theme": "Famille",
+     "intitule": "Part fiscale pleine dès le deuxième enfant (au lieu d'une demi-part)",
+     "cout": 3.5,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
+     ]
+    },
+    {
+     "theme": "Jeunesse",
+     "intitule": "Permis de conduire gratuit pour les jeunes au casier judiciaire vierge (demande dans leur dix-huitième année, environ 700 000 jeunes par an)",
+     "cout": 0.7,
+     "unite": "Md€",
+     "horizon": "par an",
+     "origine": "candidat",
+     "sources": [
+      "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
+     ]
+    },
+    {
+     "theme": "Jeunesse",
+     "intitule": "Prime d'activité étudiante",
+     "cout": 0.6,
+     "unite": "Md€",
+     "horizon": "par an",
+     "origine": "candidat",
+     "sources": [
+      "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
+     ]
+    },
+    {
+     "theme": "Jeunesse",
+     "intitule": "Priorité nationale pour le logement étudiant",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
+     ]
+    },
+    {
+     "theme": "Jeunesse",
+     "intitule": "Mesures de soutien au travail étudiant",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
+     ]
+    },
+    {
+     "theme": "Jeunesse",
+     "intitule": "Suppression de la contribution de vie étudiante et de campus (CVEC, 105 €)",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
+     ]
+    },
+    {
+     "theme": "Successions",
+     "intitule": "Relèvement du plafond d'exonération des dons familiaux de sommes d'argent (nouveau plafond non précisé)",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "« Justice fiscale et sociale », agrégat du dossier pour 2027 (« réorganisation de l'État » selon la presse)",
+     "cout": -20.7,
+     "unite": "Md€",
+     "horizon": "dès 2027",
+     "origine": "candidat",
+     "sources": [
+      "https://adrien-fabre.com/Documents/budget_RN2027.pdf",
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    },
+    {
+     "theme": "Collectivités",
+     "intitule": "Collectivités locales, dont suppression des EPCI et métropoles (environ 0,25 Md€) et ajustement des effectifs (environ 0,8 Md€)",
+     "cout": -8.2,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Agences et « organismes parasites » (une commission d'enquête du Sénat estimait le gain à environ 0,5 Md€, hors suppression de politiques publiques)",
+     "cout": -3.4,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Pilier de capitalisation",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    },
+    {
+     "theme": "Collectivités",
+     "intitule": "Rationalisation des compétences locales, fin du « millefeuille administratif »",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    },
+    {
+     "theme": "Dette et gouvernance",
+     "intitule": "Fin de la reconduction automatique des dépenses sans accord du ministre des Comptes publics",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    },
+    {
+     "theme": "Dette et gouvernance",
+     "intitule": "Budget « réversible » une fois au pouvoir",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/140-milliards-deuros-deconomies-dici-2032-leffort-radical-propose-par-marine-le-pen-pour-redresser-les-f"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "melenchon",
+   "ordre": 2,
+   "nom": "Jean-Luc Mélenchon",
+   "formation": "La France insoumise",
+   "statut": "grille",
+   "programme_date": "2026-11-06",
+   "resume": "Candidat de La France insoumise. Son budget 2027 prévoit 106,4 Md€ de recettes nouvelles (taxe Zucman, ISF, niches, successions) et 81,7 Md€ de dépenses nouvelles, soit 24,7 Md€ de déficit en moins en 2027, sans cible de déficit ni de dette. L'Avenir en commun ajoute le SMIC à 1 700 € net, la retraite à 60 ans et le remboursement à 100 % des soins, hors de ce budget.",
+   "solde_annonce": {
+    "solde_md": 16.35,
+    "annonces_chiffrees": 34,
+    "mention": null,
+    "ecart_md": 234.71,
+    "postes": {
+     "économies et recettes non détaillées ou non créditées": 48.5,
+     "mesures juridiquement fragiles": 15.0,
+     "chiffres corrigés par un repère": 59.36,
+     "mesures que le candidat ne chiffre pas": 111.85,
+     "autres lectures de l'auteur": 0.0
+    },
+    "dont_credite_au_seul_chiffre_du_candidat": 0
+   },
+   "solde_verifie": -218.36,
+   "solde_avec_fragiles": -203.36,
+   "trajectoire": [],
+   "mesures": [
+    {
+     "theme": "Fiscalité du capital",
+     "intitule": "Impôt sur la fortune renforcé (ISF climatique dans la presse)",
+     "cout": -10.0,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf",
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
+     ]
+    },
+    {
+     "theme": "Fiscalité du capital",
+     "intitule": "Suppression du prélèvement forfaitaire unique (flat tax)",
+     "cout": -9.0,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
+     ]
+    },
+    {
+     "theme": "Fiscalité du capital",
+     "intitule": "Taxe Zucman sur les patrimoines de plus de 100 M€",
+     "cout": -15.0,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
+     ]
+    },
+    {
+     "theme": "Successions",
+     "intitule": "Hausse de la fiscalité des héritages ; plafond d'héritage de 12 M€",
+     "cout": -20.0,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027",
+      "https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/"
+     ]
+    },
+    {
+     "theme": "Fiscalité des entreprises",
+     "intitule": "Réduction de niches, dont pacte Dutreil et crédit d'impôt recherche",
+     "cout": -22.0,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
+     ]
+    },
+    {
+     "theme": "Fiscalité des entreprises",
+     "intitule": "Renforcement de la taxe sur les géants du numérique",
+     "cout": -3.9,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf",
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
+     ]
+    },
+    {
+     "theme": "Fiscalité des entreprises",
+     "intitule": "CVAE des grandes entreprises 3 ; impôt sur les sociétés 3 ; taxe sur les multinationales 5 ; superprofits 5 ; transactions financières 5 ; rachats d'actions 2,5",
+     "cout": -23.5,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"
+     ]
+    },
+    {
+     "theme": "Fiscalité du capital",
+     "intitule": "Crypto-actifs 1 ; lutte contre la fraude fiscale 2",
+     "cout": -3.0,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Abrogation de la réforme des retraites à 64 ans",
+     "cout": 9.0,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf",
+      "https://www.moneyvox.fr/votre-argent/actualites/110808/presidentielle-lfi-promet-106-milliards-de-recettes-supplementaires-pour-2027-et-se-dit-raisonnable"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Retraite à 60 ans à taux plein après 40 annuités, à terme",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Garantie d'autonomie des jeunes de 1 337 € par mois",
+     "cout": 9.5,
+     "unite": "Md€",
+     "horizon": "annuel",
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Cantines gratuites",
+     "cout": 3.6,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "10 000 postes d'enseignants",
+     "cout": 0.5,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Hôpital : +3 Md€ dont 10 000 soignants",
+     "cout": 3.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Hausse de 10 % de la rémunération des fonctionnaires",
+     "cout": 17.0,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf",
+      "https://www.france-epargne.fr/news/melenchon-presente-un-contre-budget-2027-1064-milliards-de-recettes-25-milliards-pour-la-dette"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Pensions, allocations familiales et APL indexées et relevées de 10 % (périmètre réel non précisé)",
+     "cout": 8.0,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Planification écologique 10 (datée dès 2026) ; services publics 7 ; universités 3,5 ; logement d'urgence 3 ; violences sexistes 2,6 ; violences faites aux enfants 2",
+     "cout": 28.1,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Abrogation des réformes de l'assurance chômage",
+     "cout": 3.0,
+     "unite": "Md€",
+     "horizon": "2027",
+     "origine": "candidat",
+     "sources": [
+      "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf"
+     ]
+    },
+    {
+     "theme": "Travail et salaires",
+     "intitule": "SMIC à 1 700 € net",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glucksmann",
+   "ordre": 3,
+   "nom": "Raphaël Glucksmann",
+   "formation": "Place publique (investi par la primaire du PS)",
+   "statut": "grille",
+   "programme_date": "2026-11-09",
+   "resume": "Candidat de Place publique et du Parti socialiste, candidature annoncée le 23 août 2026. Son livret prévoit 200 Md€ d'investissements publics sur le quinquennat et une contribution exceptionnelle de 50 Md€ sur les patrimoines (5 % au-delà de 100 M€, une année). Il propose aussi de porter le SMIC à 2 040,65 € brut et de baisser la CSG sur les salaires jusqu'à 4 000 € net par mois (simulateur de salaire : 1 700 € net au SMIC ; 1 600 € en deux ans dans ses premières annonces), un chèque énergie, le retour à 62 ans comme base de l'âge de départ, une hausse des salaires des enseignants (au moins 10 %, jusqu'à 25 % selon la carrière ; 6 Md€ selon lui) et un service civique obligatoire de dix mois. Ni total ni cible de déficit ; dette stabilisée à l'horizon 2032, sans niveau.",
+   "solde_annonce": {
+    "solde_md": -46.0,
+    "annonces_chiffrees": 5,
+    "mention": null,
+    "ecart_md": 43.77,
+    "postes": {
+     "économies et recettes non détaillées ou non créditées": 0.0,
+     "mesures juridiquement fragiles": 0.0,
+     "chiffres corrigés par un repère": 0.0,
+     "mesures que le candidat ne chiffre pas": 43.77,
+     "autres lectures de l'auteur": 0.0
+    },
+    "dont_credite_au_seul_chiffre_du_candidat": 0
+   },
+   "solde_verifie": -89.77,
+   "solde_avec_fragiles": -69.77,
+   "trajectoire": [],
+   "mesures": [
+    {
+     "theme": "Transition écologique et énergie",
+     "intitule": "Investissements de toutes les administrations publiques",
+     "cout": 200.0,
+     "unite": "Md€",
+     "horizon": "quinquennat",
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+     ]
+    },
+    {
+     "theme": "Fiscalité du capital",
+     "intitule": "CEPIC : 5 % sur les patrimoines de plus de 100 M€, une année",
+     "cout": -50.0,
+     "unite": "Md€",
+     "horizon": "une fois",
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+     ]
+    },
+    {
+     "theme": "Fiscalité du capital",
+     "intitule": "Taxe Zucman de 2 % sur les patrimoines de plus de 100 M€",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+     ]
+    },
+    {
+     "theme": "Successions",
+     "intitule": "Successions de plus de 2 M€ (taux marginaux), pacte Dutreil dégressif, plus-values latentes transmises par héritage : financement annoncé de la baisse de CSG et de la hausse du SMIC",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://monsalaire.glucks2027.fr/",
+      "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
+     ]
+    },
+    {
+     "theme": "Transition écologique et énergie",
+     "intitule": "Chèque énergie de 500 € (6 M de familles) et 200 € (10 M de familles)",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+     ]
+    },
+    {
+     "theme": "Transition écologique et énergie",
+     "intitule": "Leasing social d'1 million de véhicules, pompes à chaleur, pass mobilité",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+     ]
+    },
+    {
+     "theme": "Travail et salaires",
+     "intitule": "SMIC à 2 040,65 € brut au 1er septembre 2027 (1 700 € net avec la baisse de CSG ; 1 600 € net en deux ans en août 2026) ; baisse de la CSG sur les salaires jusqu'à 4 000 € net par mois",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-pas-candidat-pour-le-moment-raphael-glucksmann-trace-son-chemin-et-defend-sa-vision-pour-le-pays",
+      "https://monsalaire.glucks2027.fr/"
+     ]
+    },
+    {
+     "theme": "Logement et immobilier",
+     "intitule": "Livret unique Livret A + LDDS, plafond doublé, taux 2,5 %",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Réforme intégrant l'espérance de vie en bonne santé",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "philippe",
+   "ordre": 4,
+   "nom": "Édouard Philippe",
+   "formation": "Horizons",
+   "statut": "grille",
+   "programme_date": "2026-11-18",
+   "resume": "Candidat d'Horizons, déclaré depuis septembre 2024. Depuis le 18 novembre 2026, son site vise un déficit sous 2,5 % de la richesse nationale à la fin du quinquennat, « soit près de 150 milliards d'économies » ; il visait auparavant environ 2 % du PIB, sans total en euros. L'effort est réparti entre dépenses sociales (moitié), État et collectivités (un quart) et croissance (un quart), sans montant par mesure. Mesures : retraite à 65 ans avec 45 annuités (30 Md€ « en moins de dix ans »), 250 000 postes de fonctionnaires en moins, 50 Md€ d'aides aux entreprises en moins contre 50 Md€ d'impôts de production en moins, service national obligatoire et universel, allocation familiale unique de 350 € dès le premier enfant.",
+   "solde_annonce": {
+    "solde_md": 148.0,
+    "annonces_chiffrees": 5,
+    "mention": null,
+    "ecart_md": 173.91,
+    "postes": {
+     "économies et recettes non détaillées ou non créditées": 170.0,
+     "mesures juridiquement fragiles": 0.0,
+     "chiffres corrigés par un repère": 12.28,
+     "mesures que le candidat ne chiffre pas": -7.06,
+     "autres lectures de l'auteur": -1.31
+    },
+    "dont_credite_au_seul_chiffre_du_candidat": 0
+   },
+   "solde_verifie": -25.91,
+   "solde_avec_fragiles": -25.91,
+   "trajectoire": [
+    {
+     "annee": 2032,
+     "deficit": 2.0,
+     "comparateur": "=",
+     "dette": null
+    }
+   ],
+   "mesures": [
+    {
+     "theme": "Retraites",
+     "intitule": "65 ans et 45 annuités en moins de 10 ans",
+     "cout": -30.0,
+     "unite": "Md€",
+     "horizon": "année pleine, moins de 10 ans",
+     "origine": "candidat",
+     "sources": [
+      "https://www.lagazettefrance.fr/article/age-de-depart-a-65-ans-45-annuites-de-cotisation-edouard-philippe-devoile-son-projet-de-reforme-des-retraites",
+      "https://lcp.fr/actualites/retraites-edouard-philippe-veut-porter-l-age-de-depart-a-65-ans-et-la-duree-de"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Capitalisation collective obligatoire ; PER pour chacun avec 500 € de l'État au premier emploi",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.lagazettefrance.fr/article/age-de-depart-a-65-ans-45-annuites-de-cotisation-edouard-philippe-devoile-son-projet-de-reforme-des-retraites"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Indemnisation chômage limitée à 12 mois pour les moins de 50 ans",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"
+     ]
+    },
+    {
+     "theme": "Travail et salaires",
+     "intitule": "Exonération de cotisations pour deux heures supplémentaires par semaine",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Non-remplacement d'un fonctionnaire sur trois",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"
+     ]
+    },
+    {
+     "theme": "Fiscalité des entreprises",
+     "intitule": "Baisse de 50 Md€ des impôts de production contre 50 Md€ de baisse des aides",
+     "cout": 0.0,
+     "unite": "Md€",
+     "horizon": "5 ans, neutre selon l'équipe",
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/entreprises-un-deal-a-250-milliards-deuros-sur-un-quinquennat-que-represente-la-proposition-dedouard-philippe"
+     ]
+    },
+    {
+     "theme": "Transition écologique et énergie",
+     "intitule": "Fonds d'adaptation au changement climatique",
+     "cout": 2.0,
+     "unite": "Md€",
+     "horizon": "annuel",
+     "origine": "candidat",
+     "sources": [
+      "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"
+     ]
+    },
+    {
+     "theme": "Dette et gouvernance",
+     "intitule": "Règle d'or constitutionnelle ; déficit à 2 % en 2032",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.lagazettefrance.fr/article/edouard-philippe-refute-promettre-aux-francais-du-sang-et-des-larmes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "attal",
+   "ordre": 5,
+   "nom": "Gabriel Attal",
+   "formation": "Renaissance",
+   "statut": "grille",
+   "programme_date": "2026-12-02",
+   "resume": "Candidat de Renaissance, déclaré le 22 mai 2026 ; propose une primaire depuis le 28 octobre. Sa brochure du 2 décembre 2026, « Un temps d'avance », détaille « 150 Md€ d'économies sur le quinquennat » en trois étages : 20 Md€ dès l'été 2027, 32 Md€ au budget 2028, puis 98 Md€ de réformes structurelles, « économies cumulées sur la période 2029-2032 ». Il vise un déficit sous 3 % avant 2032 et l'équilibre en 2037, sans hausse d'impôts pendant cinq ans. Mesures : 100 000 postes de fonctionnaires en moins, année blanche en 2028 pour l'État et pour les prestations sociales, réforme de l'assurance chômage, « droit au brut ». Cette dernière mesure a changé trois fois : baisse de cotisations en juillet 2026 ; suppression de la CSG de tous les salariés, « en moyenne 270 euros », le 16 novembre ; puis, dans la brochure, « jusqu'à 270 € d'augmentation nette par mois pour tous les salariés » et une suppression « sur les salaires inférieurs à 3 000 € bruts », chiffrée par lui à « environ 40 Mds€ ». Il propose aussi 1 000 € placés par l'État à la naissance de chaque enfant sur un plan d'épargne retraite.",
+   "solde_annonce": {
+    "solde_md": 23.34,
+    "annonces_chiffrees": 9,
+    "mention": null,
+    "ecart_md": 84.28,
+    "postes": {
+     "économies et recettes non détaillées ou non créditées": 53.75,
+     "mesures juridiquement fragiles": 0.0,
+     "chiffres corrigés par un repère": 26.73,
+     "mesures que le candidat ne chiffre pas": 3.8,
+     "autres lectures de l'auteur": 0.0
+    },
+    "dont_credite_au_seul_chiffre_du_candidat": 10.0
+   },
+   "solde_verifie": -60.94,
+   "solde_avec_fragiles": -60.94,
+   "trajectoire": [
+    {
+     "annee": 2031,
+     "deficit": 3.0,
+     "comparateur": "<",
+     "dette": null
+    },
+    {
+     "annee": 2037,
+     "deficit": 0.0,
+     "comparateur": "=",
+     "dette": null
+    }
+   ],
+   "mesures": [
+    {
+     "theme": "Ensemble",
+     "intitule": "150 Md€ d'économies sur le quinquennat, en 17 lignes",
+     "cout": null,
+     "unite": null,
+     "horizon": "20 Md€ dès l'été 2027, 32 Md€ au budget 2028, 98 Md€ cumulés sur 2029-2032",
+     "origine": "candidat",
+     "sources": [
+      "https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"
+     ]
+    },
+    {
+     "theme": "Fiscalité des ménages",
+     "intitule": "Droit au brut : suppression de la CSG sur les salaires, jusqu'à 270 € nets de plus par mois",
+     "cout": 40.0,
+     "unite": "Md€",
+     "horizon": "« environ 40 Mds€ » pour les salaires inférieurs à 3 000 € bruts",
+     "origine": "candidat",
+     "sources": [
+      "https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Année blanche pour l'État et ses opérateurs, hors école et régalien",
+     "cout": -10.0,
+     "unite": "Md€",
+     "horizon": "budget 2028",
+     "origine": "candidat",
+     "sources": [
+      "https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Année blanche sur toutes les prestations dès le budget 2028, hors petites retraites",
+     "cout": -8.0,
+     "unite": "Md€",
+     "horizon": "8 Md€ (tableau) ; « 5 à 10 Mds€ » (p. 17)",
+     "origine": "candidat",
+     "sources": [
+      "https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Réforme de l'assurance chômage",
+     "cout": -4.0,
+     "unite": "Md€",
+     "horizon": "5 Md€ (p. 17 et site) ; 1 Md€ au budget 2028 puis 12 Md€ cumulés sur 2029-2032 (tableau)",
+     "origine": "candidat",
+     "sources": [
+      "https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Suppression de 100 000 postes de fonctionnaires",
+     "cout": -3.0,
+     "unite": "Md€",
+     "horizon": "3 Md€ cumulés sur 2029-2032",
+     "origine": "candidat",
+     "sources": [
+      "https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"
+     ]
+    },
+    {
+     "theme": "Fiscalité des ménages",
+     "intitule": "Aucune hausse d'impôts pendant 5 ans",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://attalpresident.fr/programme/dette-de-letat"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Investir 200 Md€ dans l'IA et l'innovation d'ici dix ans (moitié publique)",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://attalpresident.fr/programme/dette-de-letat"
+     ]
+    },
+    {
+     "theme": "Dette et gouvernance",
+     "intitule": "Règle d'or instaurée en sept ans par référendum",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.moneyvox.fr/impot/actualites/109548/attal-veut-100-000-departs-volontaires-de-fonctionnaires-et-impunite-budgetaire-zero"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "retailleau",
+   "ordre": 6,
+   "nom": "Bruno Retailleau",
+   "formation": "Les Républicains",
+   "statut": "grille",
+   "programme_date": "2026-10-12",
+   "resume": "Candidat des Républicains, désigné le 19 avril 2026 ; accepte le principe d'une primaire de la droite et du centre. Son livret détaille 197 Md€ d'économies par an en 2032 : 146 Md€ pour le déficit, 51 Md€ rendus en baisses d'impôts et de cotisations, 14 Md€ de mesures dites autofinancées. Il vise un déficit de 2,8 % en 2031 et de 2,2 % en 2032, avec une croissance de 0,8 % en 2027 puis 1,0 %. Mesures : 400 000 départs à la retraite non remplacés, revenu familial de 240 € par enfant, revenu d'incitation à l'activité.",
+   "solde_annonce": {
+    "solde_md": 141.54,
+    "annonces_chiffrees": 41,
+    "mention": null,
+    "ecart_md": 100.2,
+    "postes": {
+     "économies et recettes non détaillées ou non créditées": 65.1,
+     "mesures juridiquement fragiles": 4.5,
+     "chiffres corrigés par un repère": 17.76,
+     "mesures que le candidat ne chiffre pas": 3.84,
+     "autres lectures de l'auteur": 9.0
+    },
+    "dont_credite_au_seul_chiffre_du_candidat": 67.3
+   },
+   "solde_verifie": 41.34,
+   "solde_avec_fragiles": 44.94,
+   "trajectoire": [
+    {
+     "annee": 2031,
+     "deficit": 3.0,
+     "comparateur": "<",
+     "dette": null
+    },
+    {
+     "annee": 2032,
+     "deficit": 2.2,
+     "comparateur": "=",
+     "dette": null
+    }
+   ],
+   "mesures": [
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Non-remplacement de 400 000 départs à la retraite",
+     "cout": -25.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Opérateurs : départs, non-renouvellements, suppressions",
+     "cout": -12.5,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Budget base zéro, externalisation, formation professionnelle aux régions",
+     "cout": -22.5,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Enveloppe non détaillée (renouvelables, APD, culture, audiovisuel public, contrats aidés, SNU, MaPrimeRénov')",
+     "cout": -23.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Immigration (dont 4,5 Md€ conditionnés à un référendum)",
+     "cout": -10.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Lutte contre la fraude fiscale et aux aides publiques (livret, fiche 5 ; fraude sociale, 4 Md€, à part en fiche 10)",
+     "cout": -5.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Subventions à certaines associations",
+     "cout": -3.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Décote entre 63 et 65 ans, capitalisation partielle, réserves, Agirc-Arrco, régimes spéciaux",
+     "cout": -42.0,
+     "unite": "Md€",
+     "horizon": "dont 12 Md€ de décote",
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Assurance chômage et plafond des prestations non contributives à 70 % du SMIC",
+     "cout": -30.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Arrêts maladie",
+     "cout": -4.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Collectivités de plus de 10 M€ de budget",
+     "cout": -10.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Fiscalité des entreprises",
+     "intitule": "Baisses d'impôts dont suppression d'impôts de production",
+     "cout": 30.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    },
+    {
+     "theme": "Fiscalité des ménages",
+     "intitule": "Baisses d'impôts dont exonération de cotisations sur les heures supplémentaires",
+     "cout": 21.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lisnard",
+   "ordre": 7,
+   "nom": "David Lisnard",
+   "formation": "Nouvelle Énergie",
+   "statut": "grille",
+   "programme_date": "2026-10-16",
+   "resume": "Candidat de Nouvelle Énergie, déclaré le 31 mars 2026 après avoir quitté LR ; demande une primaire ouverte. Annonce 200 Md€ de baisse de la dépense par an en fin de quinquennat (80 Md€ la première année), dont la liste n'est pas publiée : 120 Md€ rendus en salaire net par la baisse des cotisations, 40 Md€ d'impôts de production en moins, 40 Md€ pour la dette. Pas de cible de déficit. Retraite à 65 ans avec une part de capitalisation, désindexation des pensions au-dessus d'environ 2 000 € par mois.",
+   "solde_annonce": {
+    "solde_md": 4.8,
+    "annonces_chiffrees": 14,
+    "mention": null,
+    "ecart_md": 247.89,
+    "postes": {
+     "économies et recettes non détaillées ou non créditées": 137.0,
+     "mesures juridiquement fragiles": 9.0,
+     "chiffres corrigés par un repère": 15.93,
+     "mesures que le candidat ne chiffre pas": 45.97,
+     "autres lectures de l'auteur": 40.0
+    },
+    "dont_credite_au_seul_chiffre_du_candidat": 4
+   },
+   "solde_verifie": -243.09,
+   "solde_avec_fragiles": -240.3,
+   "trajectoire": [],
+   "mesures": [
+    {
+     "theme": "Ensemble",
+     "intitule": "Baisse de la dépense publique",
+     "cout": -200.0,
+     "unite": "Md€",
+     "horizon": "quinquennat (80 Md€ la 1re année)",
+     "origine": "candidat",
+     "sources": [
+      "https://www.europe1.fr/politique/aujourdhui-en-france-on-depouille-les-actifs-au-profit-des-inactifs-denonce-david-lisnard-938960",
+      "https://www.unenouvelleenergie.fr/app/uploads/2025/08/Tract-Ainsi-va-la-France.pdf"
+     ]
+    },
+    {
+     "theme": "Travail et salaires",
+     "intitule": "Baisse des cotisations pour augmenter le salaire net",
+     "cout": 120.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"
+     ]
+    },
+    {
+     "theme": "Fiscalité des entreprises",
+     "intitule": "Baisse des impôts de production, à commencer par la C3S",
+     "cout": 40.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"
+     ]
+    },
+    {
+     "theme": "Dette et gouvernance",
+     "intitule": "Part des économies affectée au désendettement",
+     "cout": -40.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Non-remplacement des départs, réduction des agences et opérateurs",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.unenouvelleenergie.fr/questions/quelles-economies-david-lisnard-propose-t-il-et-ou-exactement/"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Objectif de 65 ans et étage de capitalisation",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/"
+     ]
+    },
+    {
+     "theme": "Successions",
+     "intitule": "Suppression des droits de succession en ligne directe",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.unenouvelleenergie.fr/changer-de-logiciel-fiscal/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "zemmour",
+   "ordre": 8,
+   "nom": "Éric Zemmour",
+   "formation": "Reconquête",
+   "statut": "grille",
+   "programme_date": "2026-12",
+   "resume": "Candidature officialisée le 10/11/2026. À son premier meeting, à Toulon le 21/11/2026, il a annoncé « un grand plan d'économie de 280 milliards d'euros », dont 140 Md€ pour financer des baisses d'impôts et 140 Md€ pour combler le déficit, avec des comptes à l'équilibre « et même en excédent » à l'horizon 2032. Il y a annoncé la suppression de la CSG pour tous les actifs, celle des droits de succession en ligne directe et la disparition des impôts de production, sans montant. Le 26/11/2026 (CNews et Europe 1), il a chiffré à 30 Md€ une réforme de l'assurance chômage (douze mois d'indemnisation au plus, rien après une rupture conventionnelle) et, selon le seul compte rendu d'Europe 1, la retraite à 64 ans, puis 65 ans à partir de 2032, avec un passage progressif à la capitalisation pour les personnes nées après 1980. Le site de campagne annonce aussi 40 centimes de taxes en moins par litre de carburant et la suppression de l'IFI, sans coût. Le plan de Sarah Knafo, refait sur budget2027.fr (relevé le 12/12/2026), rattache les 280 Md€ à 20 mesures « pour l'année 2032 », qui font 312 Md€ d'économies, et à 32 Md€ de dépenses nouvelles (défense, santé, intérieur et justice, école, petites communes et outre-mer). Plan d'économies de Sarah Knafo (Reconquête), repris à son compte par le candidat à Toulon le 21 novembre 2026 ; aucun programme écrit publié par le candidat.",
+   "solde_annonce": {
+    "solde_md": 140.0,
+    "annonces_chiffrees": 28,
+    "mention": null,
+    "ecart_md": 202.38,
+    "postes": {
+     "économies et recettes non détaillées ou non créditées": 163.0,
+     "mesures juridiquement fragiles": 33.0,
+     "chiffres corrigés par un repère": 11.54,
+     "mesures que le candidat ne chiffre pas": -5.16,
+     "autres lectures de l'auteur": 0.0
+    },
+    "dont_credite_au_seul_chiffre_du_candidat": 36.0
+   },
+   "solde_verifie": -62.38,
+   "solde_avec_fragiles": -36.38,
+   "trajectoire": [],
+   "mesures": [
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Suppression de 800 000 postes d'agents publics",
+     "cout": -43.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Suppression d'agences et d'opérateurs de l'État",
+     "cout": -30.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Gains de productivité grâce à l'intelligence artificielle",
+     "cout": -5.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Collectivités",
+     "intitule": "Recentrage des collectivités locales sur leurs compétences",
+     "cout": -22.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Prestations sociales non contributives réservées aux Français",
+     "cout": -19.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Autres économies sur l'immigration et l'asile",
+     "cout": -9.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Suppression de l'aide publique au développement",
+     "cout": -14.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Union européenne",
+     "intitule": "Retour au budget de l'Union européenne d'avant le Covid",
+     "cout": -18.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Fin de l'assistanat",
+     "cout": -37.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Retraites (sans paramètre)",
+     "cout": -13.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Lutte contre les abus du modèle social",
+     "cout": -12.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Limitation à trois ans du RSA",
+     "cout": -6.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Retrait des aides sociales aux délinquants et criminels",
+     "cout": -3.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Fiscalité des ménages",
+     "intitule": "Suppression de niches fiscales (non nommées)",
+     "cout": -28.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Fin de la politique du chèque",
+     "cout": -10.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Transition écologique et énergie",
+     "intitule": "Fin du soutien public aux énergies renouvelables",
+     "cout": -8.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Fin de la politique de la ville",
+     "cout": -7.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Éducation",
+     "intitule": "Réforme de l'enseignement supérieur et de la formation professionnelle",
+     "cout": -20.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Privatisation de l'audiovisuel public",
+     "cout": -4.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Autres économies",
+     "cout": -4.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Dépenses nouvelles",
+     "intitule": "Défense 16 ; santé 7 ; intérieur et justice 3 ; école 3 ; petites communes et outre-mer 3",
+     "cout": 32.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.budget2027.fr/"
+     ]
+    },
+    {
+     "theme": "Fiscalité des ménages",
+     "intitule": "Suppression de la CSG sur les revenus d'activité (livre non lu directement ; montant connu par deux sources, S103 et S354)",
+     "cout": 87.5,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.economiematin.fr/critique-economique-casse-siecle-jaouad-zemmouri-sarah-knafo-fiche-paie-2",
+      "https://sarahknafo.fr/preuves",
+      "https://fr.news.yahoo.com/retraite-critique-marine-pen-hommage-040100701.html"
+     ]
+    },
+    {
+     "theme": "Fiscalité des entreprises",
+     "intitule": "Baisse des impôts de production",
+     "cout": 16.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.economiematin.fr/critique-economique-casse-siecle-jaouad-zemmouri-sarah-knafo-fiche-paie-2"
+     ]
+    },
+    {
+     "theme": "Successions",
+     "intitule": "Suppression des droits de succession en ligne directe",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.sudradio.fr/sud-radio/le-casse-du-siecle-lenquete-choc-de-sarah-knafo-sur-le-systeme-francais",
+      "https://www.lejdd.fr/politique/eric-zemmour-au-jdd-tout-faire-pour-que-notre-avenir-soit-francais-188724"
+     ]
+    },
+    {
+     "theme": "Transition écologique et énergie",
+     "intitule": "Baisse d'un tiers des accises sur les carburants (non chiffrée par le plan)",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.economiematin.fr/critique-economique-casse-siecle-jaouad-zemmouri-sarah-knafo-fiche-paie-2",
+      "https://www.connaissancedesenergies.org/afp/tva-accise-regle-dor-comment-fonctionne-la-fiscalite-sur-les-carburants-260922"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tondelier",
+   "ordre": 9,
+   "nom": "Marine Tondelier",
+   "formation": "Les Écologistes",
+   "statut": "retiré",
+   "programme_date": "2026-07-13",
+   "resume": "Candidature retirée le 13 décembre 2026 : les adhérents des Écologistes ont approuvé l'accord de coalition avec La France insoumise autour de la candidature de Jean-Luc Mélenchon. Le programme de juillet 2026 chiffre deux enveloppes (7 Md€ par an d'ici 2032 pour l'adaptation au climat, 3 Md€ contre les violences sexistes et sexuelles), sans total ni cible de déficit. Mesures : SMIC à 2 000 € brut dès 2027, garantie d'autonomie à 50 % du SMIC net, APL +10 %, taxe Zucman, ISF climatique, suppression de l'abattement de 10 % des retraités.",
+   "solde_annonce": null,
+   "solde_verifie": null,
+   "solde_avec_fragiles": null,
+   "trajectoire": [],
+   "mesures": []
+  },
+  {
+   "id": "ruffin",
+   "ordre": 10,
+   "nom": "François Ruffin",
+   "formation": "Debout !",
+   "statut": "retiré",
+   "programme_date": "2026-10-21",
+   "resume": "Candidature retirée le 21 novembre 2026. A publié un plan de redressement chiffré (21/10/2026) : 48 à 62 Md€ d'économies et de recettes en 2027 par rapport à 2026. Le site met en avant le SMIC à 1 600 € et la retraite à 60 ans, annoncés hors chiffrage. Un SMIC à 1 700 € net, une prime de 1 000 € et l'ISF, cités par la presse, sont absents du site.",
+   "solde_annonce": null,
+   "solde_verifie": null,
+   "solde_avec_fragiles": null,
+   "trajectoire": [],
+   "mesures": [
+    {
+     "theme": "Travail et salaires",
+     "intitule": "SMIC à 1 600 €",
+     "cout": null,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://nouspresident.fr/statut-travailleurs-essentiels/"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Retraite à 60 ans",
+     "cout": null,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://nouspresident.fr/statut-travailleurs-essentiels/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "villepin",
+   "ordre": 11,
+   "nom": "Dominique de Villepin",
+   "formation": "La France humaniste",
+   "statut": "grille",
+   "programme_date": "2026-11-20",
+   "resume": "Candidat de La France humaniste, déclaré le 20 novembre 2026. Son programme vise un déficit de 2,9 % du PIB en 2031, avec une croissance de 0,8 % « les premières années », sans chiffrage d'ensemble ni plan de financement. Il propose d'éteindre les niches fiscales et sociales par paliers d'environ 35 Md€ par an sur cinq ans, de rétablir un impôt sur la fortune, de basculer plus de 200 Md€ de cotisations vers la CSG sur dix ans et de verser 15 Md€ par an sur des comptes de retraite par capitalisation. Les chiffres de ses textes d'août 2026 (effort de 125 Md€, impôt unique sur le patrimoine) ne figurent plus dans le programme.",
+   "solde_annonce": {
+    "solde_md": 9.33,
+    "annonces_chiffrees": 8,
+    "mention": null,
+    "ecart_md": 21.88,
+    "postes": {
+     "économies et recettes non détaillées ou non créditées": 0.0,
+     "mesures juridiquement fragiles": 0.0,
+     "chiffres corrigés par un repère": 0.0,
+     "mesures que le candidat ne chiffre pas": 21.87,
+     "autres lectures de l'auteur": 0.0
+    },
+    "dont_credite_au_seul_chiffre_du_candidat": 0
+   },
+   "solde_verifie": -12.55,
+   "solde_avec_fragiles": -12.55,
+   "trajectoire": [
+    {
+     "annee": 2032,
+     "deficit": 3.0,
+     "comparateur": "=",
+     "dette": null
+    }
+   ],
+   "mesures": [
+    {
+     "theme": "Fiscalité des ménages",
+     "intitule": "Loi d'extinction de toutes les niches fiscales et sociales",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://lcp.fr/actualites/presidentielle-2027-dominique-villepin-veut-une-nouvelle-abolition-des-privileges-et-un"
+     ]
+    },
+    {
+     "theme": "Fiscalité du capital",
+     "intitule": "Impôt unique sur le patrimoine",
+     "cout": -8.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://lafrancehumaniste.fr/articles/big-bang-la-regle-republicaine.html"
+     ]
+    },
+    {
+     "theme": "Successions",
+     "intitule": "Imposition unique renforcée des successions ; donations de son vivant défiscalisées",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://lcp.fr/actualites/presidentielle-2027-dominique-villepin-veut-une-nouvelle-abolition-des-privileges-et-un"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Refonte de la CSG (bascule de plus de 200 Md€ de cotisations vers une CSG à taux unique)",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polony",
+   "ordre": 12,
+   "nom": "Natacha Polony",
+   "formation": "Nous sommes la France",
+   "statut": "grille",
+   "programme_date": "2026-12-11",
+   "resume": "Candidate du mouvement « Nous sommes la France », déclarée le 14 octobre 2026. Ses « 15 mesures » du 11 décembre 2026 visent un déficit public sous 3 % du PIB d'ici 2032. Elle propose 250 € nets de plus par mois pour les salaires jusqu'à 4 500 € brut, par un basculement de cotisations vers une CSG à assiette élargie, un fonds souverain d'au moins 400 Md€ alimenté par l'épargne, une hausse de 20 à 30 % de la rémunération des professeurs, 200 000 places d'accueil des jeunes enfants d'ici 2032 et le statut de fonctionnaire pour les AESH. Financements annoncés : 30 Md€ d'économies sur les niches fiscales et 5 Md€ sur les très hauts patrimoines et les héritages. Ces mesures sont dites non exhaustives ; un programme « intégralement chiffré » est annoncé pour janvier 2027.",
+   "solde_annonce": {
+    "solde_md": 32.51,
+    "annonces_chiffrees": 6,
+    "mention": null,
+    "ecart_md": 52.44,
+    "postes": {
+     "économies et recettes non détaillées ou non créditées": 35.0,
+     "mesures juridiquement fragiles": 0.0,
+     "chiffres corrigés par un repère": 0.0,
+     "mesures que le candidat ne chiffre pas": 17.43,
+     "autres lectures de l'auteur": 0.0
+    },
+    "dont_credite_au_seul_chiffre_du_candidat": 0
+   },
+   "solde_verifie": -19.93,
+   "solde_avec_fragiles": -19.93,
+   "trajectoire": [
+    {
+     "annee": 2032,
+     "deficit": 3.0,
+     "comparateur": "<",
+     "dette": null
+    }
+   ],
+   "mesures": [
+    {
+     "theme": "Travail et salaires",
+     "intitule": "Salaires nets : 250 € de plus par mois jusqu'à 4 500 € brut, par un basculement de cotisations vers une CSG à assiette élargie",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.npolony.fr/projet/mesures/programme-mesures.pdf"
+     ]
+    },
+    {
+     "theme": "Fiscalité des entreprises",
+     "intitule": "Fonds souverain d'au moins 400 Md€, alimenté par l'épargne des Français ; contribution sur les gains de l'intelligence artificielle et de la robotisation",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.npolony.fr/projet/mesures/programme-mesures.pdf"
+     ]
+    },
+    {
+     "theme": "Éducation",
+     "intitule": "Professeurs : rémunération augmentée de 20 à 30 %, 100 heures de formation par an",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.npolony.fr/projet/mesures/programme-mesures.pdf",
+      "https://www.npolony.fr/discours/premier-meeting"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Médecins : service territorial obligatoire de trois ans, 4 000 places de plus par an en médecine, internes payés de 2 500 à 3 000 € nets par mois",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.npolony.fr/projet/mesures/programme-mesures.pdf"
+     ]
+    },
+    {
+     "theme": "Famille",
+     "intitule": "Droit à une solution de garde dès six mois : 200 000 places d'accueil d'ici 2032",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.npolony.fr/projet/mesures/programme-mesures.pdf"
+     ]
+    },
+    {
+     "theme": "Fiscalité des ménages",
+     "intitule": "Économies sur les niches fiscales (non nommées)",
+     "cout": -30.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.npolony.fr/projet/mesures/programme-mesures.pdf"
+     ]
+    },
+    {
+     "theme": "Fiscalité du capital",
+     "intitule": "Fiscalité des très hauts patrimoines et des héritages de plusieurs millions d'euros",
+     "cout": -5.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.npolony.fr/projet/mesures/programme-mesures.pdf"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Désindexation des pensions de retraite supérieures à 2 500 € par mois",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.npolony.fr/projet/mesures/programme-mesures.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cazeneuve",
+   "ordre": 13,
+   "nom": "Bernard Cazeneuve",
+   "formation": "La Convention",
+   "statut": "retiré",
+   "programme_date": "2026-07-15",
+   "resume": "Candidat de La Convention, candidature annoncée mi-juillet 2026. Propose de baisser les impôts de production en réduisant les aides fiscales, de faire contribuer les très grandes fortunes et de rétablir les critères de pénibilité. Aides aux jeunes : au moins 2 000 € de plus par étudiant boursier et une avance jeunesse de 3 000 €. Aucun montant budgétaire, total ni cible de déficit.",
+   "solde_annonce": null,
+   "solde_verifie": null,
+   "solde_avec_fragiles": null,
+   "trajectoire": [],
+   "mesures": [
+    {
+     "theme": "Fiscalité des entreprises",
+     "intitule": "Baisse des impôts de production financée par la réduction des aides fiscales",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://actu.orange.fr/france/presidentielle-2027-l-ancien-premier-ministre-bernard-cazeneuve-annonce-sa-candidature-magic-CNT000002qxP1P.html",
+      "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+     ]
+    },
+    {
+     "theme": "Fiscalité du capital",
+     "intitule": "Contribution des très grandes fortunes",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://actu.orange.fr/france/presidentielle-2027-l-ancien-premier-ministre-bernard-cazeneuve-annonce-sa-candidature-magic-CNT000002qxP1P.html",
+      "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Rétablissement de la pénibilité ; durée de cotisation comme levier principal",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://actu.orange.fr/france/presidentielle-2027-l-ancien-premier-ministre-bernard-cazeneuve-annonce-sa-candidature-magic-CNT000002qxP1P.html",
+      "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+     ]
+    },
+    {
+     "theme": "Jeunesse",
+     "intitule": "Aide supplémentaire d'au moins 2 000 € pour chaque étudiant boursier durant ses deux premières années",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+     ]
+    },
+    {
+     "theme": "Jeunesse",
+     "intitule": "Avance jeunesse de 3 000 € sous conditions de ressources (18-24 ans sans diplôme ni emploi)",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roussel",
+   "ordre": 15,
+   "nom": "Fabien Roussel",
+   "formation": "PCF",
+   "statut": "liste à part",
+   "programme_date": null,
+   "resume": "Candidature validée par les adhérents du PCF le 06/09/2026. Aucun programme 2027 publié au 28/11/2026 : le site de campagne n'en publie pas. Document de campagne partiel : Plan Jeunesse 2027-2032 (90 000 enseignants ; volet scolaire de 8,5 Md€ par an une fois déployé, financé selon le document par 3,5 Md€ pris au budget de la défense et 5 Md€ repris sur les aides publiques aux entreprises). Le livre-programme de 2022, lu jusqu'au 28/11/2026 avec des résultats indicatifs, n'est plus compté : le programme est sur la liste à part en attendant un programme 2027.",
+   "solde_annonce": null,
+   "solde_verifie": null,
+   "solde_avec_fragiles": null,
+   "trajectoire": [],
+   "mesures": [
+    {
+     "theme": "Retraites",
+     "intitule": "Retraite à 60 ans avec 40 annuités",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://assets.nationbuilder.com/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf?1643038967"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "riner",
+   "ordre": 16,
+   "nom": "Teddy Riner",
+   "formation": "Sans étiquette",
+   "statut": "liste à part",
+   "programme_date": null,
+   "resume": "Candidature annoncée le 9 novembre 2026. Aucune mesure économique chiffrée publiée au 28 novembre 2026.",
+   "solde_annonce": null,
+   "solde_verifie": null,
+   "solde_avec_fragiles": null,
+   "trajectoire": [],
+   "mesures": []
+  },
+  {
+   "id": "dupont-aignan",
+   "ordre": 17,
+   "nom": "Nicolas Dupont-Aignan",
+   "formation": "Debout la France",
+   "statut": "grille",
+   "programme_date": "2026-11-16",
+   "resume": "Candidat de Debout la France, candidature annoncée le 8 mars 2025. Son plan du 16 novembre 2026 annonce 100 Md€ d'économies et 40 Md€ de recettes par an en 2032, qui financent 90 Md€ de dépenses nouvelles et de baisses d'impôts, soit 50 Md€ de déficit en moins, puis 50 Md€ de plus attendus de la croissance. Il propose la sortie de l'Union européenne, un SMIC à 1 600 € net par une baisse des cotisations salariales, un capital de 10 000 € à chaque naissance, la défense à 2,3 % puis 2,5 % du PIB et 40 000 places de prison. Cible : un déficit de 2,0 % du PIB en 2032.",
+   "solde_annonce": {
+    "solde_md": 104.0,
+    "annonces_chiffrees": 70,
+    "mention": null,
+    "ecart_md": 200.1,
+    "postes": {
+     "économies et recettes non détaillées ou non créditées": 130.0,
+     "mesures juridiquement fragiles": 36.0,
+     "chiffres corrigés par un repère": 21.04,
+     "mesures que le candidat ne chiffre pas": 5.95,
+     "autres lectures de l'auteur": 7.1
+    },
+    "dont_credite_au_seul_chiffre_du_candidat": 0
+   },
+   "solde_verifie": -96.1,
+   "solde_avec_fragiles": -77.37,
+   "trajectoire": [
+    {
+     "annee": 2027,
+     "deficit": 5.8,
+     "comparateur": "=",
+     "dette": 124.0
+    },
+    {
+     "annee": 2028,
+     "deficit": 4.8,
+     "comparateur": "=",
+     "dette": 127.0
+    },
+    {
+     "annee": 2029,
+     "deficit": 3.7,
+     "comparateur": "=",
+     "dette": 129.0
+    },
+    {
+     "annee": 2030,
+     "deficit": 2.9,
+     "comparateur": "=",
+     "dette": 130.0
+    },
+    {
+     "annee": 2031,
+     "deficit": 2.2,
+     "comparateur": "=",
+     "dette": 129.0
+    },
+    {
+     "annee": 2032,
+     "deficit": 2.0,
+     "comparateur": "=",
+     "dette": 129.0
+    }
+   ],
+   "mesures": [
+    {
+     "theme": "Union européenne",
+     "intitule": "Sortie de l'Union européenne : fin de la contribution nette",
+     "cout": -15.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Agences de l'État supprimées progressivement",
+     "cout": -20.0,
+     "unite": "Md€",
+     "horizon": "3 ans",
+     "origine": "candidat",
+     "sources": [
+      "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Lutte contre les fraudes à la sécurité sociale",
+     "cout": -20.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"
+     ]
+    },
+    {
+     "theme": "Fiscalité des ménages",
+     "intitule": "SMIC à 1 600 € net par une baisse des cotisations salariales",
+     "cout": 3.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"
+     ]
+    },
+    {
+     "theme": "Famille",
+     "intitule": "Capital de 10 000 € pour chaque nouveau-né",
+     "cout": 6.0,
+     "unite": "Md€",
+     "horizon": "par an",
+     "origine": "candidat",
+     "sources": [
+      "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"
+     ]
+    },
+    {
+     "theme": "Défense",
+     "intitule": "Défense à 2,3 % du PIB (2,5 % sur une page du 04/12/2026)",
+     "cout": 7.0,
+     "unite": "Md€",
+     "horizon": "2032",
+     "origine": "candidat",
+     "sources": [
+      "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"
+     ]
+    },
+    {
+     "theme": "Éducation",
+     "intitule": "Professeurs : +20 %, et +20 % contre des heures de soutien",
+     "cout": 8.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.debout-la-france.fr/wp-content/uploads/2026/11/Programme-et-plan-de-financement-economique.pdf"
+     ]
+    }
+   ]
+  }
+ ]
+}
