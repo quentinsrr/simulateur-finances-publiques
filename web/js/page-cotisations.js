@@ -5,7 +5,7 @@
   let apu = null;
   getJSON("data/apu.json").then((d) => { apu = d; }).catch(() => {});
   const { sankey } = globalThis.FinsimSankey;
-  const { barChart } = globalThis.FinsimCharts;
+  const { graphique } = globalThis.FinsimCharts;
   const { evaluer } = globalThis.FinsimUrssaf;
   const $ = (id) => document.getElementById(id);
   const S = "salarié . cotisations . ";
@@ -186,7 +186,7 @@
     const parts = fns.map((c) => (total * dep[c][a]) / dep.TOTAL[a]);
     box.hidden = false;
     $("titre-finance").textContent = `Vos ${eur(total)} de prélèvements, répartis comme la dépense publique de ${a}`;
-    barChart($("finance-barres"), { libelles: fns.map((c) => COFOG[c] ?? c), fmt: eur, series: [{ nom: "Montant", cls: "c1", valeurs: parts }] });
+    graphique($("finance-barres"), { libelles: fns.map((c) => COFOG[c] ?? c), fmt: eur, series: [{ nom: "Montant", cls: "c1", valeurs: parts }] });
   }
 
   async function lancer() {
@@ -218,7 +218,8 @@
       }));
       res.sort((a, b) => b[1] - a[1]);
       $("titre-comp").textContent = `Pour ${eur(env)} par an dépensés par l'entreprise (ou encaissés sans frais), revenu net après impôt (même foyer fiscal)`;
-      barChart($("comp"), {
+      graphique($("comp"), {
+        camembert: false, // statuts comparés, pas des parts d'un tout
         libelles: res.map((x) => x[0]), fmt: (v) => `${eur(v)} (${nf((v / env) * 100, 0)} %)`,
         series: [{ nom: "Revenu net", cls: "c1", valeurs: res.map((x) => x[1]) }],
       });

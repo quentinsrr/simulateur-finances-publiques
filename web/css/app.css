@@ -349,3 +349,20 @@ fieldset.seg { flex-wrap: wrap; min-width: 0; max-width: 100%; }
 /* Sur téléphone, les questions d'entrée passent avant les chiffres clés */
 @media (max-width: 760px) { .page > .entree { order: -1; } }
 nav.site-nav a.marque, nav.site-nav button { white-space: nowrap; flex: none; }
+/* Choix du type de graphique (barres / camembert), de la mesure et de l'ordre */
+.choix-graphique { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.2rem 0 0.6rem; font-size: 0.82rem; }
+.choix-graphique fieldset.seg { padding: 0.15rem 0.5rem; }
+.camemberts { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; }
+.camembert { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+svg.anneau { width: 210px; max-width: 60vw; height: auto; flex: none; }
+svg.anneau .part { stroke: var(--surface-1); stroke-width: 2; }
+svg.anneau .part:hover { opacity: 0.85; }
+.part.c1 { fill: var(--c1); } .part.c2 { fill: var(--c2); } .part.c3 { fill: var(--c3); }
+.part.c4 { fill: var(--c4); } .part.c5 { fill: var(--c5); } .part.c6 { fill: var(--c6); }
+.part.gris { fill: color-mix(in srgb, var(--text-secondary) 45%, transparent); }
+.key.gris { background: color-mix(in srgb, var(--text-secondary) 45%, transparent); }
+.anneau-total { font-size: 15px; font-weight: 650; fill: var(--text-primary); }
+ul.legende-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.85rem; min-width: 0; }
+ul.legende-parts li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.5rem; align-items: center; }
+ul.legende-parts b { font-variant-numeric: tabular-nums; text-align: right; }
+ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tabular-nums; text-align: right; min-width: 4.5rem; }

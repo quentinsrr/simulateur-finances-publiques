@@ -2,7 +2,7 @@
 (() => {
   const { getJSON, apuHelpers, erreur, nf } = globalThis.FinsimCommun;
   const { COFOG } = globalThis.FinsimLabels;
-  const { barChart } = globalThis.FinsimCharts;
+  const { graphique } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
   const der = (s) => Object.keys(s ?? {}).filter((a) => s[a] != null).sort().pop();
   const md = (v) => `${nf(v / 1000, 0)} Md€`;
@@ -35,7 +35,7 @@
       const dep = apu.depenses.S13.MIO_EUR, a = der(dep.TOTAL);
       const fns = Object.keys(dep).filter((c) => /^GF\d\d$/.test(c) && dep[c][a]).sort((x, y) => dep[y][a] - dep[x][a]);
       $("titre-cent").textContent = `Sur 100 € de dépense publique (${a})`;
-      barChart($("cent"), { libelles: fns.map((c) => COFOG[c] ?? c), fmt: (x) => `${nf(x, 1)} €`, series: [{ nom: "Pour 100 €", cls: "c1", valeurs: fns.map((c) => (dep[c][a] / dep.TOTAL[a]) * 100) }] });
+      graphique($("cent"), { libelles: fns.map((c) => COFOG[c] ?? c), fmt: (x) => `${nf(x, 1)} €`, series: [{ nom: "Pour 100 €", cls: "c1", valeurs: fns.map((c) => (dep[c][a] / dep.TOTAL[a]) * 100) }] });
 
       // France et zone euro, mêmes définitions
       if (eu) {

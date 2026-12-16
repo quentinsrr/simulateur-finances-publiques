@@ -174,5 +174,116 @@
     });
   }
 
-  globalThis.FinsimCharts = { formatEuros, lineChart, barChart };
+  // --- Camembert (anneau) -------------------------------------------------------------------
+  // 6 couleurs catégorielles distinctes au plus, dans un ordre fixe ; au-delà, regroupement en
+  // « Autres » (gris). Pas d'étiquette sur les parts : une légende à côté donne nom, valeur et part.
+  const COULEURS = ["c1", "c2", "c3", "c4", "c5", "c6"];
+
+  // reste / resteNb : montant et nombre d'éléments non listés (ils rejoignent la part « Autres »)
+  function pieChart(container, { libelles, valeurs, fmt = formatEuros, titre = "", autresLib = "Autres", max = 6, reste = 0, resteNb = 0 }) {
+    const ordre = libelles.map((l, i) => [l, valeurs[i]]).filter(([, v]) => v > 0).sort((x, y) => y[1] - x[1]);
+    const plie = ordre.length > max + 1 || reste > 0 ? ordre.slice(max) : [];
+    const garde = plie.length ? ordre.slice(0, max) : ordre;
+    const vAutres = plie.reduce((t, [, v]) => t + v, 0) + reste;
+    const parts = vAutres > 0 ? [...garde, [`${autresLib} (${plie.length + resteNb})`, vAutres]] : garde;
+    const iAutres = vAutres > 0 ? parts.length - 1 : -1;
+    const total = parts.reduce((t, [, v]) => t + v, 0) || 1;
+    const R = 88, r = 52, C = R + 4;
+    const bloc = document.createElement("div");
+    bloc.className = "camembert";
+    const svg = el("svg", { viewBox: `0 0 ${2 * C} ${2 * C}`, role: "img", class: "chart anneau" });
+    svg.setAttribute("aria-label", `Camembert${titre ? ` ${titre}` : ""} : ${parts.map(([l, v]) => `${l} ${nf1((v / total) * 100)} %`).join(", ")}.`);
+    const tip = tooltip(container);
+    let angle = -Math.PI / 2;
+    const pt = (a, rr) => [C + rr * Math.cos(a), C + rr * Math.sin(a)];
+    parts.forEach(([lib, v], i) => {
+      const da = (v / total) * Math.PI * 2;
+      const a1 = angle, a2 = angle + Math.min(da, Math.PI * 2 - 1e-4);
+      const grand = a2 - a1 > Math.PI ? 1 : 0;
+      const [x1, y1] = pt(a1, R), [x2, y2] = pt(a2, R), [x3, y3] = pt(a2, r), [x4, y4] = pt(a1, r);
+      const autre = i === iAutres;
+      const path = el("path", { d: `M${x1},${y1} A${R},${R} 0 ${grand} 1 ${x2},${y2} L${x3},${y3} A${r},${r} 0 ${grand} 0 ${x4},${y4} Z`, class: `part ${autre ? "gris" : COULEURS[i]}` }, svg);
+      path.addEventListener("mousemove", (ev) => {
+        const b = container.getBoundingClientRect();
+        tip.hidden = false;
+        tip.innerHTML = `<strong>${lib}</strong><div>${fmt(v)} · <b>${nf1((v / total) * 100)} %</b></div>`;
+        tip.style.left = `${Math.min(ev.clientX - b.left + 12, b.width - tip.offsetWidth - 4)}px`;
+        tip.style.top = `${ev.clientY - b.top + 12}px`;
+      });
+      path.addEventListener("mouseleave", () => { tip.hidden = true; });
+      angle += da;
+    });
+    el("text", { x: C, y: C - 4, class: "anneau-total", "text-anchor": "middle" }, svg).textContent = fmt(total);
+    el("text", { x: C, y: C + 14, class: "tick", "text-anchor": "middle" }, svg).textContent = titre || "total";
+    const leg = document.createElement("ul");
+    leg.className = "legende-parts";
+    leg.innerHTML = parts.map(([lib, v], i) => `<li><i class="key ${i === iAutres ? "gris" : COULEURS[i]}"></i><span>${lib}</span><b>${nf1((v / total) * 100)} %</b><small>${fmt(v)}</small></li>`).join("");
+    bloc.append(svg, leg);
+    return bloc;
+  }
+  const nf1 = (v) => v.toLocaleString("fr-FR", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+
+  // --- Graphique de parts au choix : barres ou camembert, montant ou part du total, tri ----------
+  // opts : { libelles, series:[{nom, cls, valeurs}], fmt, accent, total, autresLib, camembert }
+  // total : si fourni, la part « autres » (total − somme affichée) complète le camembert.
+  // camembert:false (comparaisons entre pays…) : seuls le tri et l'affichage en part restent proposés.
+  const CLE = "finsim.graphique";
+  function graphique(container, opts) {
+    const pref = (() => { try { return JSON.parse(localStorage.getItem(CLE)) ?? {}; } catch { return {}; } })();
+    const etat = container.__etat ??= { type: pref.type ?? "barres", mesure: pref.mesure ?? "montant", tri: pref.tri ?? "valeur" };
+    const permisCamembert = opts.camembert !== false && opts.series.every((s) => s.valeurs.every((v) => v == null || v >= 0));
+    if (!permisCamembert) etat.type = "barres";
+    container.__opts = opts;
+    let barre = container.previousElementSibling?.classList.contains("choix-graphique") ? container.previousElementSibling : null;
+    if (!barre) {
+      barre = document.createElement("div");
+      barre.className = "choix-graphique";
+      container.before(barre);
+      barre.addEventListener("change", (e) => {
+        etat[e.target.name.split("-")[0]] = e.target.value;
+        try { localStorage.setItem(CLE, JSON.stringify({ type: etat.type, mesure: etat.mesure, tri: etat.tri })); } catch { /* navigation privée */ }
+        graphique(container, container.__opts);
+      });
+    }
+    const id = container.id || (container.id = `g${Math.random().toString(36).slice(2, 8)}`);
+    const radio = (nom, val, lib) => `<label><input type="radio" name="${nom}-${id}" value="${val}"${etat[nom] === val ? " checked" : ""}> ${lib}</label>`;
+    barre.innerHTML =
+      (permisCamembert ? `<fieldset class="seg"><legend>Type</legend>${radio("type", "barres", "Barres")}${radio("type", "camembert", "Camembert")}</fieldset>` : "") +
+      `<fieldset class="seg"><legend>Valeurs</legend>${radio("mesure", "montant", "Montant")}${radio("mesure", "part", "Part du total")}</fieldset>` +
+      (etat.type === "barres" ? `<fieldset class="seg"><legend>Ordre</legend>${radio("tri", "valeur", "Décroissant")}${radio("tri", "origine", "D'origine")}${radio("tri", "nom", "Alphabétique")}</fieldset>` : "");
+
+    const { libelles, series, fmt = formatEuros } = opts;
+    container.querySelectorAll(".camembert, .camemberts").forEach((n) => n.remove());
+    container.querySelector("svg")?.remove();
+    // Part du total : chaque valeur rapportée au total de sa série (ou au total fourni)
+    const tot = (s) => opts.total ?? s.valeurs.reduce((t, v) => t + (v ?? 0), 0);
+    const enPart = etat.mesure === "part";
+    const fmtPart = (v) => `${nf1(v)} %`;
+    if (etat.type === "camembert") {
+      const box = document.createElement("div");
+      box.className = "camemberts";
+      for (const s of series) {
+        const vals = s.valeurs.map((v) => v ?? 0);
+        const reste = Math.max(0, opts.total != null ? opts.total - vals.reduce((t, v) => t + v, 0) : 0);
+        const t = vals.reduce((x, v) => x + v, 0) + reste;
+        const conv = (v) => (enPart ? (v / t) * 100 : v);
+        box.append(pieChart(container, { libelles, valeurs: vals.map(conv), reste: conv(reste), resteNb: opts.resteNb ?? 0,
+          autresLib: opts.autresLib ?? "Autres", fmt: enPart ? fmtPart : fmt, titre: series.length > 1 ? s.nom : "" }));
+      }
+      container.prepend(box);
+      container.__donnees = { entetes: ["Libellé", ...series.map((s) => s.nom)], lignes: libelles.map((l, i) => [l, ...series.map((s) => s.valeurs[i])]) };
+      return;
+    }
+    let idx = libelles.map((_, i) => i);
+    const ref = series[series.length - 1].valeurs;
+    if (etat.tri === "valeur") idx.sort((a, b) => (ref[b] ?? 0) - (ref[a] ?? 0));
+    if (etat.tri === "nom") idx.sort((a, b) => libelles[a].localeCompare(libelles[b], "fr"));
+    const accent = opts.accent == null ? null : idx.indexOf(opts.accent);
+    barChart(container, {
+      libelles: idx.map((i) => libelles[i]), accent, fmt: enPart ? fmtPart : fmt,
+      series: series.map((s) => ({ ...s, valeurs: idx.map((i) => (enPart ? ((s.valeurs[i] ?? 0) / tot(s)) * 100 : s.valeurs[i])) })),
+    });
+  }
+
+  globalThis.FinsimCharts = { formatEuros, lineChart, barChart, pieChart, graphique };
 })();

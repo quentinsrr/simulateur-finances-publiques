@@ -1,7 +1,7 @@
 // Page « Index des impôts et taxes » : trois listes officielles, recherche et fiches dépliables.
 (() => {
   const { getJSON, erreur, nf, surLargeur } = globalThis.FinsimCommun;
-  const { barChart } = globalThis.FinsimCharts;
+  const { graphique } = globalThis.FinsimCharts;
   const definition = globalThis.FinsimImpotsDef;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -90,10 +90,12 @@
     const ins = d.insee;
     if (!ins) return;
     const der = ins.annees[ins.annees.length - 1];
-    const l = ins.lignes.filter((x) => x.niv === 1 && !x.lib.startsWith("Crédits d'impôt") && !x.lib.startsWith("Cotisations") && x.v[der] > 0)
-      .sort((a, b) => b.v[der] - a.v[der]).slice(0, 15);
+    const tous = ins.lignes.filter((x) => x.niv === 1 && !x.lib.startsWith("Crédits d'impôt") && !x.lib.startsWith("Cotisations") && x.v[der] > 0)
+      .sort((a, b) => b.v[der] - a.v[der]);
+    const l = tous.slice(0, 15);
+    const total = tous.reduce((t, x) => t + x.v[der], 0);
     $("titre-top").textContent = `Les 15 impôts qui rapportent le plus (${der}, en milliards d'euros)`;
-    barChart($("top"), { libelles: l.map((x) => x.lib.replace(/\s*\(\*+\)/g, "").replace(/, avant crédits d'impôt/, "")), fmt: (x) => `${nf(x, 1)} Md€`, series: [{ nom: `${der}`, cls: "c1", valeurs: l.map((x) => x.v[der]) }] });
+    graphique($("top"), { total, resteNb: tous.length - l.length, autresLib: "Autres impôts", libelles: l.map((x) => x.lib.replace(/\s*\(\*+\)/g, "").replace(/, avant crédits d'impôt/, "")), fmt: (x) => `${nf(x, 1)} Md€`, series: [{ nom: `${der}`, cls: "c1", valeurs: l.map((x) => x.v[der]) }] });
   }
 
   function afficher() {

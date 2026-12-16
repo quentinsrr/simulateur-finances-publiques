@@ -2,7 +2,7 @@
 (() => {
   const { getJSON, erreur, nf } = globalThis.FinsimCommun;
   const { COFOG } = globalThis.FinsimLabels;
-  const { barChart, lineChart } = globalThis.FinsimCharts;
+  const { graphique, lineChart } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
   const INDICS = [
     ["TE", "Dépenses publiques totales"], ["TR", "Recettes publiques totales"], ["B9", "Solde public (déficit −)"],
@@ -53,7 +53,8 @@
     ].map(([t, x, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${x}</div><div class="kpi-n">${n}</div></div>`).join("");
 
     $("titre-barres").textContent = `${lib}, ${a}, ${unLib}`;
-    barChart($("barres"), {
+    graphique($("barres"), {
+      camembert: false, // pays comparés entre eux, pas des parts d'un tout
       libelles: rang.map((g) => nom(eu, g)), fmt, accent: rang.indexOf("FR"),
       series: [{ nom: lib, cls: "c1", valeurs: rang.map((g) => V[g][a]) }],
     });

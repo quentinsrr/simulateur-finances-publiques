@@ -2,7 +2,7 @@
 (() => {
   const { getJSON, erreur, nf } = globalThis.FinsimCommun;
   const { sankey } = globalThis.FinsimSankey;
-  const { barChart, lineChart } = globalThis.FinsimCharts;
+  const { graphique, lineChart } = globalThis.FinsimCharts;
   // Lignes de la situation mensuelle budgétaire correspondant à chaque titre du PLF
   const SMB_TITRES = {
     1: "Dotation des pouvoirs publics", 2: "Dépenses de personnel", 3: "Dépenses de fonctionnement",
@@ -159,7 +159,7 @@
     $("aide-exec").textContent = `Budget général hors remboursements et dégrèvements : ${fmt(total)} votés, ${fmt(tot)} exécutés` +
       (complet ? ` (écart ${nf(((tot - total) / total) * 100, 1)} %).` : " (cumul depuis janvier, année en cours).");
     const ts = Object.keys(SMB_TITRES).filter((t) => parTitre[t] || val(SMB_TITRES[t]));
-    barChart(box, {
+    graphique(box, {
       libelles: ts.map((t) => TITRES[t]), fmt,
       series: [{ nom: "Voté (PLF)", cls: "c4", valeurs: ts.map((t) => parTitre[t] ?? 0) },
         { nom: "Exécuté", cls: "c1", valeurs: ts.map((t) => val(SMB_TITRES[t])) }],
