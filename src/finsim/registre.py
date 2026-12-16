@@ -32,6 +32,12 @@ from finsim.log import get_logger, log_event
 from finsim.pensions import exporter_pensions, ingerer_pensions
 from finsim.storage import lake
 from finsim.transferts import exporter_transferts, ingerer_transferts
+from finsim.ue import (
+    exporter_budget_ue,
+    exporter_dette_detenteurs,
+    ingerer_budget_ue,
+    ingerer_dette_detenteurs,
+)
 
 if TYPE_CHECKING:
     import duckdb
@@ -120,6 +126,16 @@ JEUX: tuple[Jeu, ...] = (
         "Eurostat (balance des paiements, Banque de France) et OCDE (CAD, aide au développement)",
         "API JSON-stat (Eurostat) et SDMX (OCDE)", "réutilisation libre (Eurostat, OCDE)",
         "annuelle", 500, ("etranger.html",)),
+    Jeu("budget_ue", ingerer_budget_ue,
+        lambda con, _c: _un("budget_ue.json", exporter_budget_ue(con)), ("budget_ue",),
+        "Commission européenne, DG Budget (dépenses et recettes de l'UE par État membre)",
+        "classeur xlsx", "réutilisation libre (décision 2011/833/UE)", "annuelle", 500,
+        ("ue.html",)),
+    Jeu("dette_detenteurs", ingerer_dette_detenteurs,
+        lambda con, _c: _un("dette_detenteurs.json", exporter_dette_detenteurs(con)),
+        ("dette_detenteurs",),
+        "Eurostat (dette publique par secteur détenteur)", "API JSON-stat",
+        "réutilisation libre (Eurostat)", "annuelle", 500, ("dette.html",)),
 )
 
 

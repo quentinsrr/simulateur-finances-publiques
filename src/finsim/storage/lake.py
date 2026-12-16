@@ -22,6 +22,7 @@ TABLES = (
     "execution_etat", "europe", "budget_pensions", "insee", "taux_mensuel", "departements",
     "regions", "impots_insee", "taxes_affectees", "depenses_fiscales", "journal",
     "croisements", "pensions_distrib", "fp_bdm", "fp_salaires", "fp_metiers", "transferts",
+    "budget_ue", "dette_detenteurs",
 )
 
 

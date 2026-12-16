@@ -185,3 +185,13 @@ sources:
     dataset_bop: bop_rem6
     ocde_apd_url: https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,/FRA......
     depuis: 2013
+  # Budget de l'UE par État membre (Commission, DG Budget) : le lien du xlsx est relu sur la page,
+  # xlsx_url sert de repli.
+  budget_ue:
+    page_url: https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/spending-and-revenue_en
+    xlsx_url: https://commission.europa.eu/document/download/9f334bee-d097-4b68-8f93-2225eabeb631_en?filename=eu_budget_spending_and_revenue_2000-2025.xlsx
+  # Dette publique par secteur détenteur (Eurostat)
+  dette_detenteurs:
+    dataset: gov_10dd_ggd
+    pays: [FR, DE, IT, ES, BE, NL, PT, AT]
+    depuis: 2000

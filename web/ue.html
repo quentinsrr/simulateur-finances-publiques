@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ce que la France verse au budget de l'Union européenne, ce qu'elle en reçoit et le solde, année par année, comparé aux autres pays">
+  <meta property="og:title" content="Budget européen : ce que la France verse et reçoit">
+  <meta property="og:description" content="Ce que la France verse au budget de l'Union européenne, ce qu'elle en reçoit et le solde">
+  <meta name="color-scheme" content="light dark">
+  <title>Budget européen : ce que la France verse et reçoit</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Budget européen : ce que la France verse et ce qu'elle reçoit</h1>
+      <p class="sub">Contribution au budget de l'Union européenne, dépenses de l'UE en France, solde, et comparaison avec les autres États membres</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> Commission européenne (DG Budget)</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar"><label>Année <select id="annee"></select></label>
+      <label class="case"><input id="avec-ngeu" type="checkbox" checked> Compter le plan de relance NextGenerationEU dans ce qui est reçu</label></div>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2>Versé, reçu et solde, en milliards d'euros</h2>
+      <div class="chart-box" id="evol"></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-verse">Ce que la France verse</h2>
+        <div class="chart-box" id="verse"></div>
+        <p class="hint">Droits de douane : perçus par la France sur les importations hors UE, reversés à l'UE après une retenue pour frais de perception (25 % jusqu'en 2020, 20 % depuis). Rabais : part de la France dans les réductions accordées à d'autres pays (Royaume-Uni jusqu'en 2020, puis Allemagne, Pays-Bas, Autriche, Danemark, Suède).</p>
+      </section>
+      <section class="card">
+        <h2 id="titre-recu">Ce que l'UE dépense en France</h2>
+        <div class="chart-box" id="recu"></div>
+        <p class="hint">Par rubrique du cadre financier pluriannuel. L'essentiel est la politique agricole commune (aides directes aux agriculteurs, développement rural).</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 id="titre-pays">Solde de chaque État membre, en % de son revenu national brut</h2>
+      <p class="hint">Solde = ce que l'UE dépense dans le pays − ce que le pays verse. Positif : bénéficiaire net ; négatif : contributeur net.</p>
+      <div class="chart-box" id="pays"></div>
+    </section>
+
+    <section class="card">
+      <h2>Ce qu'il faut savoir</h2>
+      <ul class="hyp">
+        <li>Le <b>solde</b> calculé ici est simple : tout ce qui est reçu moins tout ce qui est versé. La Commission publiait un « solde budgétaire opérationnel » un peu différent, qui retire les droits de douane (considérés comme des recettes propres de l'UE) et les dépenses d'administration (concentrées en Belgique et au Luxembourg).</li>
+        <li><b>NextGenerationEU</b> (plan de relance de 2021) : subventions financées par un emprunt commun de l'UE, remboursé de 2028 à 2058 par le budget européen, donc par les contributions futures des États. Elles sont montrées à part.</li>
+        <li>Le solde ne mesure pas tous les effets de l'appartenance à l'UE (marché unique, commerce, politique de concurrence) : seulement les flux budgétaires.</li>
+        <li>Les dépenses sont rattachées au pays du bénéficiaire (agriculteur, région, université, entreprise) ; une partie des programmes (recherche, Erasmus) dépend des projets retenus, pas d'une enveloppe nationale.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Source : Commission européenne, DG Budget, « EU spending and revenue » 2000-2025 (classeur xlsx), millions d'euros courants.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-ue.js"></script>
+</body>
+</html>

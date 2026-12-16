@@ -187,6 +187,17 @@ class TransfertsSource(_Strict):
     depuis: int = Field(2013, ge=1995)
 
 
+class BudgetUeSource(_Strict):
+    page_url: str
+    xlsx_url: str
+
+
+class DetteDetenteursSource(_Strict):
+    dataset: str = "gov_10dd_ggd"
+    pays: list[str]
+    depuis: int = Field(2000, ge=1995)
+
+
 class Sources(_Strict):
     ofgl: OfglSource
     economie: EconomieSource
@@ -201,6 +212,8 @@ class Sources(_Strict):
     pensions: PensionsSource | None = None
     fonction_publique: FonctionPubliqueSource | None = None
     transferts: TransfertsSource | None = None
+    budget_ue: BudgetUeSource | None = None
+    dette_detenteurs: DetteDetenteursSource | None = None
 
 
 class SourcesConfig(_Strict):

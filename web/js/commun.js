@@ -30,6 +30,7 @@
       { href: "carte.html", lib: "Carte des collectivités", mots: "départements régions carte" },
       { href: "collectivites.html", lib: "Simuler une collectivité", mots: "commune epci intercommunalité projection" },
       { href: "europe.html", lib: "Comparaison européenne", mots: "allemagne zone euro pays" },
+      { href: "ue.html", lib: "Budget européen : versé et reçu", mots: "union européenne contribution solde contributeur net pac relance" },
       { href: "etranger.html", lib: "Argent envoyé à l'étranger", mots: "western union envois de fonds transferts migrants aide au développement apd frontaliers" },
     ]],
     ["À propos", [

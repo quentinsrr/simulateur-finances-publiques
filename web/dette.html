@@ -63,6 +63,22 @@
       </section>
     </div>
 
+    <section class="card" id="detenteurs" hidden>
+      <h2 id="titre-detenteurs">Qui détient la dette publique française ?</h2>
+      <p class="hint" id="intro-detenteurs"></p>
+      <div class="chart-box" id="graphe-detenteurs"></div>
+      <h3>Évolution, en % de la dette</h3>
+      <div class="chart-box" id="evol-detenteurs"></div>
+      <h3>Comparaison européenne (dernière année publiée)</h3>
+      <div class="table-wrap"><table id="comparaison-detenteurs"></table></div>
+      <ul class="hyp">
+        <li>Dette au sens de Maastricht, consolidée : les titres qu'une administration détient sur une autre sont retirés. Valeur de remboursement (faciale), pas valeur de marché.</li>
+        <li><b>Non-résidents</b> : banques centrales et fonds souverains étrangers, assureurs, fonds et banques établis hors de France. Leur nationalité n'est pas publiée : un fonds luxembourgeois peut gérer l'épargne de ménages français.</li>
+        <li><b>Banque de France</b> : titres achetés depuis 2015 dans le cadre des programmes de rachat de l'Eurosystème (PSPP, puis PEPP pendant la crise sanitaire) . Depuis mi-2023 (PSPP) puis 2025 (PEPP), les titres arrivés à échéance ne sont plus remplacés, d'où la baisse.</li>
+        <li><b>Assureurs et fonds</b> : en bonne partie l'assurance-vie des ménages, qui détiennent donc aussi la dette indirectement.</li>
+      </ul>
+    </section>
+
     <section class="card">
       <h2>Lecture et méthode</h2>
       <ul class="hyp">
@@ -79,5 +95,6 @@
   <script src="js/commun.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/page-dette.js"></script>
+  <script src="js/encart-detenteurs.js"></script>
 </body>
 </html>
