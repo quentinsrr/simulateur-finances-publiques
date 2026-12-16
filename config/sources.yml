@@ -207,6 +207,9 @@ sources:
   # Exécution de l'État en comptabilité générale (balance des comptes) et performance (RAP)
   execution:
     premiere_annee: 2016
+  # Impôt sur le revenu par commune (DGFiP, IRCOM, zips annuels sur data.gouv.fr)
+  ircom:
+    ecart_annees: 3
   # Banque de France (Webstat) : seulement si BDF_API_KEY est défini (clé gratuite, compte Webstat)
   webstat:
     series:

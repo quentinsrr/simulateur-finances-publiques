@@ -43,6 +43,11 @@
     $("titre-taux").textContent = `Taux d'impôts locaux à ${c.nom}`;
     $("taux").innerHTML = `<thead><tr><th style="text-align:left">Impôt</th><th>${t0}</th><th>${t1}</th><th>Médiane strate</th></tr></thead><tbody>` +
       TAUX.map(([k, lib]) => { const x0 = c.t?.[k]?.[t0], x1 = c.t?.[k]?.[t1], m = med[`taux:${k}`]; return `<tr><td style="text-align:left">${lib}</td><td class="num">${x0 == null ? "–" : `${nf(x0, 2)} %`}</td><td class="num">${x1 == null ? "–" : `${nf(x1, 2)} %`} ${ecart(x1, m)}</td><td class="num">${m == null ? "–" : `${nf(m, 2)} %`}</td></tr>`; }).join("") + "</tbody>";
+    const ai = d.annees_ir ?? [], [i0, i1] = [ai[0], ai.at(-1)], ir = c.ir ?? {};
+    const LIR = [[0, "Foyers fiscaux", (x) => nf(x, 0), null], [1, "Revenu fiscal de référence moyen", eur, "ir:rfr"], [2, "Impôt sur le revenu moyen", eur, "ir:impot"], [3, "Part des foyers imposés", (x) => `${nf(x, 1)} %`, "ir:imposes"]];
+    $("titre-ir").textContent = `Impôt sur le revenu des habitants de ${c.nom}`;
+    $("ir").innerHTML = ai.length ? `<thead><tr><th style="text-align:left">Par foyer</th><th>Revenus ${i0}</th><th>Revenus ${i1}</th><th>Médiane strate</th></tr></thead><tbody>` +
+      LIR.map(([i, lib, f, k]) => { const x0 = ir[i0]?.[i], x1 = ir[i1]?.[i], m = k ? med[k] : null; return `<tr><td style="text-align:left">${lib}</td><td class="num">${x0 == null ? "–" : f(x0)}</td><td class="num">${x1 == null ? "–" : f(x1)} ${k ? ecart(x1, m) : ""}</td><td class="num">${m == null ? "–" : f(m)}</td></tr>`; }).join("") + "</tbody>" : "";
     $("commune").value = c.nom;
     params.set("dep", dep); params.set("commune", code); history.replaceState(null, "", `?${params}`);
   }

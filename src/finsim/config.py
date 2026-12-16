@@ -252,6 +252,11 @@ class ExecutionSource(_Strict):
     premiere_annee: int = 2016
 
 
+class IrcomSource(_Strict):
+    dataset: str = "limpot-sur-le-revenu-par-collectivite-territoriale-ircom"
+    ecart_annees: int = 3
+
+
 class WebstatSerie(_Strict):
     serie: str
     libelle: str
@@ -307,6 +312,7 @@ class Sources(_Strict):
     fiscalite_locale: FiscaliteLocaleSource | None = None
     execution: ExecutionSource | None = None
     webstat: WebstatSource | None = None
+    ircom: IrcomSource | None = None
 
 
 class SourcesConfig(_Strict):

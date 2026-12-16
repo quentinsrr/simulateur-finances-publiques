@@ -47,6 +47,12 @@
     </div>
 
     <section class="card">
+      <h2 id="titre-ir">Impôt sur le revenu des habitants</h2>
+      <div class="table-wrap"><table id="ir"></table></div>
+      <p class="hint">Par foyer fiscal (une personne seule, un couple et leurs enfants à charge). Le revenu fiscal de référence est le revenu déclaré après abattements ; l'impôt est net des réductions et crédits d'impôt. Les deux années comparées sont des euros courants. Source : DGFiP, impôt sur le revenu par collectivité territoriale (IRCOM).</p>
+    </section>
+
+    <section class="card">
       <h2 id="titre-dep">Toutes les communes du département</h2>
       <div class="toolbar"><label>Trier par <select id="tri"></select></label></div>
       <div class="table-wrap" style="max-height:600px"><table id="table-dep"></table></div>
@@ -63,7 +69,7 @@
     </section>
   </main>
 
-  <footer>Sources : OFGL, comptes consolidés des communes et des groupements à fiscalité propre (data.ofgl.fr) ; DGFiP, fiscalité locale des particuliers et des entreprises (data.economie.gouv.fr). Licence Ouverte.</footer>
+  <footer>Sources : OFGL, comptes consolidés des communes et des groupements à fiscalité propre (data.ofgl.fr) ; DGFiP, fiscalité locale des particuliers et des entreprises (data.economie.gouv.fr) ; DGFiP, impôt sur le revenu par collectivité territoriale (IRCOM, data.gouv.fr). Licence Ouverte.</footer>
   <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
   <script src="js/labels.js"></script>
   <script src="js/commun.js"></script>

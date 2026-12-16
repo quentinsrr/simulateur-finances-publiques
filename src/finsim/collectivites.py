@@ -111,6 +111,24 @@ def exporter_collectivites(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
                 taux_ans.add(an)
     except Exception:
         pass
+    # impôt sur le revenu (jeu ircom) : [foyers, revenu moyen €, impôt moyen €, % imposés]
+    ir_ans: set[int] = set()
+    try:
+        ir: dict[tuple[str, int], dict[str, float]] = defaultdict(dict)
+        for per, an, code, montant in con.execute(
+                "SELECT perimetre, annee, code, montant FROM faits_publics "
+                "WHERE jeu = 'ircom'").fetchall():
+            ir[(per, an)][code] = montant
+        for (per, an), v in ir.items():
+            n = v.get("foyers")
+            if per in fiches and n:
+                fiches[per].setdefault("ir", {})[str(an)] = [
+                    int(n), round(v["rfr"] / n) if "rfr" in v else None,
+                    round(v["impot"] / n) if "impot" in v else None,
+                    round(100 * v["imposes"] / n, 1) if "imposes" in v else None]
+                ir_ans.add(an)
+    except Exception:
+        pass
     derniere = str(max(annees))
     # médianes nationales par strate (communes), pour situer une commune parmi ses pareilles
     par_strate: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
@@ -124,10 +142,15 @@ def exporter_collectivites(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
             for code, ans_t in (f.get("t") or {}).items():
                 if str(max(taux_ans)) in ans_t:
                     par_strate[strate(f["pop"])][f"taux:{code}"].append(ans_t[str(max(taux_ans))])
+        if ir_ans and (x := (f.get("ir") or {}).get(str(max(ir_ans)))):
+            for i, cle in ((1, "ir:rfr"), (2, "ir:impot"), (3, "ir:imposes")):
+                if x[i] is not None:
+                    par_strate[strate(f["pop"])][cle].append(x[i])
     meta = {"source": "OFGL, comptes consolidés des communes et des groupements à fiscalité "
                       "propre (budget principal + annexes)",
             "annees": sorted(str(a) for a in annees), "colonnes": ["euros_par_habitant", "montant"],
             "annees_taux": sorted(str(a) for a in taux_ans),
+            "annees_ir": sorted(str(a) for a in ir_ans),
             "source_taux": "DGFiP, recensement des éléments d'imposition (taux globaux, %)"}
     out: dict[str, Any] = {"communes/strates.json": {
         **meta, "strates": [lib for _, lib in STRATES],
@@ -137,7 +160,8 @@ def exporter_collectivites(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
     par_dep: dict[str, dict[str, Any]] = defaultdict(dict)
     for f in fiches.values():
         if f["niveau"] == "commune" and f["dep"]:
-            par_dep[f["dep"]][f["code"]] = {k: f.get(k) for k in ("nom", "epci", "pop", "v", "t")}
+            par_dep[f["dep"]][f["code"]] = {k: f.get(k)
+                                            for k in ("nom", "epci", "pop", "v", "t", "ir")}
     for dep, communes in par_dep.items():
         out[f"communes/{dep}.json"] = {**meta, "dep": dep, "communes": communes}
     champs = ("nom", "dep", "pop", "v")

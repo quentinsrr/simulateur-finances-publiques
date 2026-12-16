@@ -31,6 +31,7 @@ from finsim.fiscalite_locale import ingerer_fiscalite_locale
 from finsim.fonctionnaires import exporter_fonctionnaires, ingerer_fonctionnaires
 from finsim.impots import exporter_impots, ingerer_impots
 from finsim.insee import exporter_insee, ingerer_insee
+from finsim.ircom import ingerer_ircom
 from finsim.log import get_logger, log_event
 from finsim.operateurs import exporter_operateurs, ingerer_operateurs
 from finsim.pensions import exporter_pensions, ingerer_pensions
@@ -148,6 +149,10 @@ JEUX: tuple[Jeu, ...] = (
     Jeu("fiscalite_locale", ingerer_fiscalite_locale, lambda _con, _c: {}, ("faits_publics",),
         "DGFiP (recensement des éléments d'imposition, fiscalité locale)", "API Opendatasoft",
         "Licence Ouverte 2.0", "annuelle", 400, ("communes.html",)),
+    Jeu("ircom", ingerer_ircom, lambda _con, _c: {}, ("faits_publics",),
+        "DGFiP (impôt sur le revenu par collectivité territoriale, IRCOM)",
+        "Classeurs xlsx sur data.gouv.fr", "Licence Ouverte 2.0", "annuelle", 400,
+        ("communes.html",)),
     Jeu("collectivites", ingerer_collectivites, lambda con, _c: exporter_collectivites(con),
         ("faits_publics",), "OFGL (comptes consolidés des communes et intercommunalités)",
         "API Opendatasoft", "Licence Ouverte 2.0", "annuelle", 400, ("communes.html",)),
