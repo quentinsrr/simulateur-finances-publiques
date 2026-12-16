@@ -131,6 +131,8 @@
   "GF1009": "Protection sociale n.c.a.",
   "TOTAL": "Total",
   "B9": "Capacité de financement (+)/besoin de financement (-)",
+  "TE": "Total des dépenses des administrations publiques",
+  "TR": "Total des recettes des administrations publiques",
   "D1PAY": "Rémunération des salariés, dépenses",
   "D211REC": "Impôts de type « taxe sur la valeur ajoutée (TVA) », recettes",
   "D2REC": "Impôts sur la production et les importations, recettes",
@@ -147,8 +149,6 @@
   "P11_P12_P131": "Production marchande, production pour usage final propre et paiements au titre de production non marchande",
   "P2": "Consommation intermédiaire",
   "P5": "Formation brute de capital",
-  "TE": "Total des dépenses des administrations publiques",
-  "TR": "Total des recettes des administrations publiques",
   "GD": "Dette brute consolidée du gouvernement",
   "JAN": "Population au 1er janvier - totale"
  },

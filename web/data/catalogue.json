@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-16T14:07:01+00:00",
+ "genere_le": "2026-12-16T15:42:34+00:00",
  "fichiers": [
   {
    "fichier": "apu.json",
@@ -22,7 +22,7 @@
     2026
    ],
    "source": "Eurostat gov_10a_exp, gov_10a_main, gov_10q_ggdebt, gov_10a_taxag, tps00001",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -45,7 +45,7 @@
     2026
    ],
    "source": "Eurostat gov_10a_exp, gov_10a_main, gov_10dd_edpt1, spr_pns_ben, spr_exp_pens, demo_pjanind, nama_10_pc, irt_lt_mcby_a, irt_lt_mcby_m",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -68,7 +68,7 @@
     2025
    ],
    "source": "Insee, comptes nationaux annuels base 2020 (BDM)",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -86,7 +86,7 @@
    "octets": 239595,
    "annees": [],
    "source": "Etalab, contours administratifs (Licence Ouverte), simplifiés à 1 km",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -104,7 +104,7 @@
    "octets": 92566,
    "annees": [],
    "source": "Etalab, contours administratifs (Licence Ouverte), simplifiés à 1 km",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -125,7 +125,7 @@
     2025
    ],
    "source": "OFGL, comptes consolidés des départements (budget principal + annexes)",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -146,7 +146,7 @@
     2025
    ],
    "source": "OFGL, comptes consolidés des régions (budget principal + annexes)",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -168,7 +168,7 @@
     2026
    ],
    "source": "Insee, tableau 3.217 ; direction du Budget, PLF (voies et moyens, budget vert) ; liste hors prélèvements obligatoires sourcée ligne à ligne",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -192,7 +192,7 @@
     2025
    ],
    "source": "data.economie.gouv.fr, PLF : dépenses selon destination et nature (budget général, action x catégorie)",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -216,7 +216,7 @@
     2026
    ],
    "source": "DGFiP, situations mensuelles budgétaires de l'État (data.economie.gouv.fr)",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -240,7 +240,7 @@
     2024
    ],
    "source": "DREES, comptes de la protection sociale (305_les-comptes-de-la-protection-sociale)",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -264,7 +264,7 @@
     2025
    ],
    "source": "DREES, comptes de la santé, format SHA (cns_sha)",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -285,7 +285,7 @@
     2025
    ],
    "source": "DREES (indicateurs sociaux départementaux) et CNAF (data.caf.fr)",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -306,7 +306,7 @@
     2020
    ],
    "source": "DREES, échantillon interrégimes de retraités (EIR), « Distribution des pensions mensuelles » (data.drees, 4178_distribution-des-pensions-mensuelles)",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   },
@@ -327,7 +327,70 @@
     2024
    ],
    "source": "Insee : SIASP (effectifs au 31 décembre, BDM), séries longues et salaires par métier (Melodi), indice de traitement de la fonction publique",
-   "maj": "2026-12-16T14:07:01+00:00",
+   "maj": "2026-12-16T15:42:34+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "transferts.json",
+   "jeu": "transferts",
+   "producteur": "Eurostat (balance des paiements, Banque de France) et OCDE (CAD, aide au développement)",
+   "acces": "API JSON-stat (Eurostat) et SDMX (OCDE)",
+   "licence": "réutilisation libre (Eurostat, OCDE)",
+   "frequence": "annuelle",
+   "peremption_jours": 500,
+   "pages": [
+    "etranger.html"
+   ],
+   "octets": 85346,
+   "annees": [
+    2000,
+    2025
+   ],
+   "source": "Eurostat bop_rem6 (balance des paiements, Banque de France) ; OCDE, CAD (DF_DAC1), aide publique au développement en équivalent-don",
+   "maj": "2026-12-16T15:42:34+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "budget_ue.json",
+   "jeu": "budget_ue",
+   "producteur": "Commission européenne, DG Budget (dépenses et recettes de l'UE par État membre)",
+   "acces": "classeur xlsx",
+   "licence": "réutilisation libre (décision 2011/833/UE)",
+   "frequence": "annuelle",
+   "peremption_jours": 500,
+   "pages": [
+    "ue.html"
+   ],
+   "octets": 220840,
+   "annees": [
+    2000,
+    2025
+   ],
+   "source": "Commission européenne, DG Budget, « EU spending and revenue » (2000 à aujourd'hui), millions d'euros",
+   "maj": "2026-12-16T15:42:34+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "dette_detenteurs.json",
+   "jeu": "dette_detenteurs",
+   "producteur": "Eurostat (dette publique par secteur détenteur)",
+   "acces": "API JSON-stat",
+   "licence": "réutilisation libre (Eurostat)",
+   "frequence": "annuelle",
+   "peremption_jours": 500,
+   "pages": [
+    "dette.html"
+   ],
+   "octets": 50288,
+   "annees": [
+    2000,
+    2025
+   ],
+   "source": "Eurostat gov_10dd_ggd, dette brute consolidée des administrations publiques (au sens de Maastricht, valeur faciale) par secteur détenteur",
+   "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
   }
