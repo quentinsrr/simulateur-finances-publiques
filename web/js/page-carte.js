@@ -10,11 +10,31 @@
   let prix = null; // indice de prix du PIB (Insee), pour lire une évolution en euros courants
   let dep, carte, choisi = params.get("dep");
 
+  // Montant résiduel : la collectivité n'exerce plus (ou pas) la compétence. Cas du RSA, versé par
+  // l'État en Seine-Saint-Denis (depuis 2022), dans les Pyrénées-Orientales, l'Ariège et en outre-mer
+  // (recentralisation) ; cas des compétences transférées à la Métropole de Lyon. Un « 0 € » ferait
+  // croire à une dépense nulle et fausserait médiane, classement et total : on l'écarte et on le dit.
+  const SEUIL_RESIDUEL = 0.05; // moins de 5 % de la médiane, en euros par habitant
+  function residuels(serie) {
+    const xs = Object.values(serie).map((x) => x[0]).filter((x) => x != null).sort((p, q) => p - q);
+    const med = xs[Math.floor(xs.length / 2)];
+    if (!(med > 0)) return new Set();
+    return new Set(Object.keys(serie).filter((c) => serie[c][0] != null && serie[c][0] < med * SEUIL_RESIDUEL));
+  }
+  const sans = (serie, exclus) => Object.fromEntries(Object.entries(serie).filter(([c]) => !exclus.has(c)));
+  const motifExclusion = (ag) => /RSA/.test(ag) ? "RSA versé par l'État (recentralisation)" : "compétence exercée par une autre collectivité (montant résiduel)";
+
   function rendre() {
     const ag = $("agregat").value, a = $("annee").value, evol = $("mode").value === "evol";
-    const brut = dep.valeurs[ag]?.[a] ?? {};
+    const brut0 = dep.valeurs[ag]?.[a] ?? {};
     const a0 = Object.keys(dep.valeurs[ag] ?? {}).sort()[0];
-    const base = dep.valeurs[ag]?.[a0] ?? {};
+    const base0 = dep.valeurs[ag]?.[a0] ?? {};
+    const exclus = residuels(brut0), exclusBase = residuels(base0);
+    // Absent de ce poste mais présent ailleurs la même année : même motif (ex. RSA recentralisé)
+    for (const serie of Object.values(dep.valeurs)) {
+      for (const c of Object.keys(serie[a] ?? {})) if (!(c in brut0) && Object.keys(brut0).length) exclus.add(c);
+    }
+    const brut = sans(brut0, exclus), base = sans(base0, exclusBase);
     // En mode évolution, la 1re colonne devient la variation du montant par habitant depuis a0 (%)
     const v = !evol ? brut : Object.fromEntries(Object.entries(brut).filter(([c]) => base[c]?.[0]).map(([c, x]) => [c, [((x[0] - base[c][0]) / Math.abs(base[c][0])) * 100, x[1], x[2]]]));
     const codes = Object.keys(v).filter((c) => v[c][0] !== null);
@@ -49,7 +69,8 @@
     const chemins = Object.entries(carte.chemins).map(([c0, p]) => {
       const c = v[c0] ? c0 : ALIAS_COURANT[c0] ?? c0;
       const x = v[c]?.[0];
-      const lib = `${c === c0 ? p.nom : dep.noms[c]} (${c0}) : ${x == null ? "non disponible" : eur(x) + (evol ? ` par habitant depuis ${a0}` : " par habitant")}`;
+      const ecarte = exclus.has(c) || (evol && exclusBase.has(c));
+      const lib = `${c === c0 ? p.nom : dep.noms[c]} (${c0}) : ${ecarte ? motifExclusion(ag) : x == null ? "non disponible" : eur(x) + (evol ? ` par habitant depuis ${a0}` : " par habitant")}`;
       const style = x == null ? 'fill="url(#hach)"' : remplir(x);
       return `<path d="${p.d}" ${style} class="dep${c === choisi ? " choisi" : ""}" data-c="${c}" tabindex="0" role="img" aria-label="${lib}"><title>${lib}</title></path>`;
     }).join("");
@@ -57,6 +78,9 @@
       `<defs><pattern id="hach" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--surface-1)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--text-secondary)" stroke-width="1"/></pattern></defs>${chemins}</svg>`;
     $("carte").querySelectorAll("path").forEach((p) => p.addEventListener("click", () => { choisi = p.dataset.c; rendre(); }));
 
+    const ecartes = [...new Set([...exclus, ...(evol ? exclusBase : [])])].filter((c) => dep.noms[c]);
+    $("exclus").hidden = !ecartes.length;
+    $("exclus").textContent = ecartes.length ? `Hachurés et hors classement : ${ecartes.map((c) => `${dep.noms[c]} (${c})`).join(", ")}, ${motifExclusion(ag)}. Leur montant est nul ou résiduel (moins de 5 % de la médiane par habitant) : le compter fausserait médiane, classement et comparaison.` : "";
     $("titre-table").textContent = `Classement, ${a}`;
     $("table").innerHTML = `<thead><tr><th>Rang</th><th>${niveau === "regions" ? "Région" : "Département"}</th><th>${evol ? `Évolution depuis ${a0}` : "€ / hab"}</th><th>Montant (M€)</th></tr></thead><tbody>` +
       codes.sort((x, y) => v[y][0] - v[x][0]).map((c, i) => `<tr${c === choisi ? ' class="accent"' : ""}><td>${i + 1}</td><th scope="row">${dep.noms[c]} (${c})</th><td>${evol ? eur(v[c][0]) : nf(v[c][0], 0)}</td><td>${nf(v[c][1] / 1e6, 0)}</td></tr>`).join("") + "</tbody>";
