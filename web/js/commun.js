@@ -286,6 +286,8 @@
   // ce que je paie moi-même (montant saisi, lu sur ma fiche de paie et mon avis d'impôt).
   // postes : [{ lib, v (M€), href? }] ; total, recettes en M€ ; pop en habitants.
   const MESURES = [["cent", "Pour 100 €"], ["reel", "Total réel"], ["hab", "Par habitant"], ["salaire", "Mon salaire brut"], ["impots", "Mes impôts et cotisations"]];
+  // SMIC brut mensuel, 35 h, au 1er décembre 2026 (Insee, série 000879877) : borne basse du curseur
+  const SMIC_BRUT = 1897;
   function repartition(zone, { postes, total, recettes, pop, annee }) {
     const lire = (k, d) => { try { return localStorage.getItem(`finsim.part.${k}`) ?? d; } catch { return d; } };
     const ecrire = (k, v) => { try { localStorage.setItem(`finsim.part.${k}`, v); } catch { /* navigation privée */ } };
@@ -294,7 +296,8 @@
     const id = zone.id || "part";
     zone.innerHTML = `<div class="choix-graphique"><fieldset class="seg"><legend>Lire en</legend>${MESURES.filter(([k]) => pop || k === "cent" || k === "reel")
       .map(([k, l]) => `<label><input type="radio" name="${id}-mesure" value="${k}"${k === mesure ? " checked" : ""}><span>${l}</span></label>`).join("")}</fieldset>` +
-      `<label class="saisie" data-pour="salaire">Salaire brut mensuel (€) <input type="number" min="0" step="50" inputmode="numeric" data-k="salaire" value="${lire("salaire", "2500")}"></label>` +
+      `<div class="saisie curseur" data-pour="salaire"><label for="${id}-curseur">Salaire brut mensuel</label><span class="curseur-ligne"><span>SMIC</span><input type="range" aria-label="Salaire brut mensuel, du SMIC à 10 000 €" id="${id}-curseur" min="${SMIC_BRUT}" max="10000" step="50" data-curseur value="${Math.min(10000, Math.max(SMIC_BRUT, +lire("salaire", "2500")))}"><span>10 000 €</span></span>` +
+      `<label class="au-dela">ou saisis le montant (au-delà de 10 000 € possible) <input type="number" min="0" step="50" inputmode="numeric" data-k="salaire" value="${lire("salaire", "2500")}"> €</label></div>` +
       `<label class="saisie" data-pour="impots">Ce que je paie par an (€) <input type="number" min="0" step="100" inputmode="numeric" data-k="impots" value="${lire("impots", "10000")}"></label></div>` +
       `<p class="part-titre"></p><div class="part-barres"></div><p class="hint part-note"></p>` +
       (pop ? `<div class="invisible"><h3>Ce qu'on ne voit pas</h3><p class="hint">Chaque euro public a d'abord été gagné par quelqu'un, qui ne l'a ni dépensé, ni épargné, ni investi lui-même (Bastiat, « Ce qu'on voit et ce qu'on ne voit pas »). Entre le coût d'une mesure, d'un projet ou d'un poste ci-dessus.</p>` +
@@ -333,7 +336,11 @@
     const ctl = new AbortController(), signal = ctl.signal;
     zone.finsimPart = ctl;
     zone.addEventListener("change", (e) => { if (e.target.name === `${id}-mesure`) { mesure = e.target.value; ecrire("mesure", mesure); } dessiner(); }, { signal });
-    zone.addEventListener("input", (e) => { if (e.target.dataset.k) { ecrire(e.target.dataset.k, e.target.value); dessiner(); } }, { signal });
+    zone.addEventListener("input", (e) => {
+      const champ = zone.querySelector('[data-k="salaire"]'), curseur = zone.querySelector("[data-curseur]");
+      if (e.target === curseur) { champ.value = curseur.value; ecrire("salaire", curseur.value); dessiner(); return; }
+      if (e.target === champ) curseur.value = Math.min(10000, Math.max(SMIC_BRUT, +champ.value || 0));
+      if (e.target.dataset.k) { ecrire(e.target.dataset.k, e.target.value); dessiner(); } }, { signal });
     dessiner();
   }
 

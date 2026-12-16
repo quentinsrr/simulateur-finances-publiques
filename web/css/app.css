@@ -392,3 +392,9 @@ ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tab
 .saisie-libre { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.4rem 0; }
 .saisie-libre input { width: 7rem; }
 .invisible-res { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+.choix-graphique .curseur { flex: 1 1 18rem; min-width: 0; }
+.curseur-ligne { display: flex; align-items: center; gap: 0.5rem; text-transform: none; font-weight: 400; }
+.choix-graphique .curseur input[type=range] { position: static; opacity: 1; width: auto; height: auto; flex: 1; min-width: 0; accent-color: var(--c1); }
+.choix-graphique .curseur label { border: 0; padding: 0; background: none; cursor: auto; }
+.choix-graphique .curseur .au-dela { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; text-transform: none; font-weight: 400; }
+.choix-graphique .curseur .au-dela input { position: static; opacity: 1; width: 7rem; height: auto; }
