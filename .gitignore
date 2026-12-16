@@ -11,3 +11,4 @@ __pycache__/
 # Notes d'assistant locales, jamais versionnées
 CLAUDE.md
 .claude/
+web/og/

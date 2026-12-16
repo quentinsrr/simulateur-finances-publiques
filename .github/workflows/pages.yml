@@ -38,6 +38,15 @@ jobs:
           v=${GITHUB_SHA::8}
           sed -i -E "s#(src|href)=\"((js|css)/[^\"?]+\.(js|css))\"#\1=\"\2?v=$v\"#g" web/*.html
           grep -c "?v=$v" web/index.html
+      # Images d'aperçu pour les réseaux sociaux (og:image) : capture du haut de chaque page
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Images de partage
+        run: |
+          python3 -m http.server 8765 --directory web >/dev/null 2>&1 &
+          sleep 1
+          CHROME=$(command -v google-chrome || command -v chromium) node tools/og.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: web
