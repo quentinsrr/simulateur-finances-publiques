@@ -47,7 +47,14 @@ jobs:
           git add web/data
           if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
           git commit -m "data: refresh pre-aggregated datasets"
-          git push
+          # Des commits ont pu arriver sur main pendant le rafraîchissement : on se replace dessus.
+          # En cas de conflit sur web/data, la version fraîchement calculée ici l'emporte (-X theirs
+          # désigne, pendant un rebase, le commit rejoué).
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
       - name: Signaler les sources en échec
         if: steps.finsim.outcome == 'failure'
         run: |
