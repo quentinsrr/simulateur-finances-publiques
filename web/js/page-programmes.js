@@ -11,7 +11,7 @@
   const sg = (x, d = 0) => (x >= 0 ? "+" : "−") + nf(Math.abs(x), d);
   const kpis = (el, k) => { el.innerHTML = k.map(([t, v, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${v}</div><div class="kpi-n">${n}</div></div>`).join(""); };
 
-  Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_avis.json").catch(() => null)]).then(([d, av]) => {
+  Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_avis.json").catch(() => null), getJSON("data/apu.json").catch(() => null)]).then(([d, av, apu]) => {
     const dep = d.depart, pt = d.pib_point_md;
     const def0 = dep.deficit_2026_prevision_pct_pib ?? dep.deficit_pct_pib, dette0 = dep.dette_pct_pib;
     const cands = d.candidats.filter((c) => c.statut === "grille");
@@ -20,8 +20,8 @@
 
     kpis($("kpis"), [
       ["Déficit public, maintenant", `${nf(def0, 1)} % du PIB`, `prévision 2026 ; ${nf(dep.deficit_pct_pib, 1)} % observé en 2025`],
-      ["Dette publique", `${nf(dette0, 1)} % du PIB`, `${nf(dep.dette_mds / 1000, 2)} millier de Md€ (mi-2026)`],
-      ["Charge de la dette", `${nf(dep.charge_dette_mds, 0)} Md€`, `${nf(dep.charge_dette_2027_mds, 0)} Md€ prévus en 2027`],
+      ["Dette publique", `${nf(dette0, 1)} % du PIB`, `${nf(dep.dette_mds, 0)} Md€ (mi-2026)`],
+      ["Charge de la dette de l'État", `${nf(dep.charge_dette_mds, 0)} Md€`, `${nf(dep.charge_dette_2027_mds, 0)} Md€ prévus en 2027 (budget de l'État)`],
       ["Pour revenir à 3 % en 2032", `${nf((def0 - 3) * pt, 0)} Md€`, `d'effort par an en 2032 (1 point de PIB = ${nf(pt, 1)} Md€)`],
     ]);
 
@@ -69,8 +69,14 @@
       $("mesures").innerHTML = `<h3>Avis extérieurs</h3>` + (avis.length ? `<ul class="hyp">${avis.map(([qui, quoi, url]) => `<li><b>${esc(qui)}</b> : ${esc(quoi)} <a href="${esc(url)}" rel="noopener" target="_blank" class="hint">[source]</a></li>`).join("")}</ul><p class="hint">${esc(av.source)}</p>` : `<p class="hint">Aucune évaluation extérieure trouvée à ce jour.</p>`) + (c.resume ? `<p>${esc(c.resume)}</p>` : "") + Object.entries(parT).map(([t, ms]) => `<h3>${esc(t)}</h3><ul class="hyp">${ms.map((m) => `<li>${esc(m.intitule)} : <b>${montant(m)}</b>${m.horizon ? ` <span class="hint">(${esc(m.horizon)})</span>` : ""}${m.origine && m.origine !== "candidat" && m.cout != null ? ` <span class="hint">chiffrage : ${esc(m.origine)}</span>` : ""}${m.sources.map((u, i) => ` <a href="${esc(u)}" rel="noopener" target="_blank" class="hint">[${i + 1}]</a>`).join("")}</li>`).join("")}</ul>`).join("");
     }
     // Éventail : moteur de la page « Simuler la dette », départ 2026 repris de chiffrage2027.fr
-    const pib = pt * 100, interets0 = (dep.charge_dette_mds / pib) * 100;
-    const depart = { annee: AN0, dette: dette0, pib, tauxApparent: (dep.charge_dette_mds / dep.dette_mds) * 100, deficitPrimaire: def0 - interets0 };
+    // Intérêts de toutes les administrations publiques (Insee, D41 versés), pas la charge
+    // budgétaire de l'État : le taux apparent est celui de la dernière année connue
+    const pib = pt * 100;
+    const ans = apu ? Object.keys(apu.comptes.MIO_EUR.D41PAY.S13 ?? apu.comptes.MIO_EUR.D41PAY).sort() : [];
+    const d41 = apu?.comptes.MIO_EUR.D41PAY.S13 ?? apu?.comptes.MIO_EUR.D41PAY, stock = apu?.dette.S13.MIO_EUR;
+    const anRef = ans.filter((a) => stock?.[a]).at(-1);
+    const tauxApparent = anRef ? (d41[anRef] / stock[anRef]) * 100 : (dep.charge_dette_mds / dep.dette_mds) * 100;
+    const depart = { annee: AN0, dette: dette0, pib, tauxApparent, deficitPrimaire: def0 - (tauxApparent * dette0) / 100 };
     const NOMS = { favorable: "Scénario favorable", central: "Scénario central", defavorable: "Scénario défavorable" };
     const DESC = (h) => `${nf(h.realisation * 100, 0)} % des économies annoncées obtenues, multiplicateur ${nf(h.multiplicateur, 1)}, croissance réelle ${nf(h.croissance, 1)} %, taux à 10 ans ${nf(h.tauxMarche, 1)} %`;
     const COUL = { favorable: "var(--good, #2e7d32)", central: "var(--series-sc)", defavorable: "var(--bad)" };

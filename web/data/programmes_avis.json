@@ -1,40 +1,107 @@
 {
-  "source": "Relevé manuel de ce site (avis publiés sur les programmes 2027), décembre 2026. Chaque avis est attribué à son auteur ; aucun n'est un chiffrage officiel.",
-  "date": "2026-12-16",
-  "avis": {
-    "le-pen": [
-      ["France Budget", "Sur 140 Md€ d'économies annoncées, 38 Md€ sont détaillés et comptés ; 102 Md€ ne sont pas détaillés.", "https://francebudget.fr/scenarios/rn-2027"],
-      ["Institut de l'Entreprise", "Moins de 10 Md€ d'économies jugés crédibles.", "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"],
-      ["Institut Montaigne (programme 2022)", "Coût estimé à 120 Md€ par an, contre 68,3 Md€ annoncés en 2022.", "https://cassiusnotes.substack.com/p/cassius-notes-16-edition-speciale"]
-    ],
-    "melenchon": [
-      ["LFI (contre-budget)", "Retraite à 60 ans avec 40 annuités : 7 Md€.", "https://www.lappelfrance.fr/2026/11/10/presidentielle-2027-la-dette-grimpe-les-meetings-parlent-dautre-chose/"],
-      ["iFRAP (2024)", "Retraite à 60 ans : 68,8 Md€ en 2027.", "https://www.lappelfrance.fr/2026/11/10/presidentielle-2027-la-dette-grimpe-les-meetings-parlent-dautre-chose/"],
-      ["Institut Montaigne (2022)", "Retraite à 60 ans : 36 à 112,8 Md€ en 2027, 85,8 Md€ en valeur centrale ; programme 2022 : déficit creusé d'environ 219 Md€ par an.", "https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/retablir-la-retraite-a-60-ans-apres-40-ans-annees-de-cotisation/"],
-      ["Gilbert Cette (ancien président du COR)", "Retour à 60 ans : 50 à 120 Md€ par an.", "https://www.pourkivoter2027.fr/mesures/melenchon-retraite-60/"],
-      ["La Grande Conversation", "Coût des promesses : plus de 10 points de PIB par an, recettes possibles : guère plus de 5 points.", "https://www.lagrandeconversation.com/politique/programme-de-jean-luc-melenchon-une-kyrielle-de-promesses-non-financees/"]
-    ],
-    "glucksmann": [
-      ["Trajectoires France", "Effet net d'environ −74 Md€ par an sur le solde ; dette à 140,5 % du PIB en 2032.", "https://trajectoiresfrance.com/programmes/place-publique/"]
-    ],
-    "philippe": [
-      ["iFRAP (comparateur)", "Objectif de 150 Md€ d'économies d'ici 2032, sans détail publié à ce jour.", "https://www.ifrap.org/comparateurs/presidentielle-2027"]
-    ],
-    "attal": [
-      ["Promesses-2027 (suivi indépendant)", "Suppression de la CSG sur les salaires plafonnée à 270 € : 68 Md€ par an (61,6 à 74,1), contre environ 40 Md€ annoncés pour les salaires sous 3 000 € bruts.", "https://github.com/standujar/Promesses-2027/pull/76"]
-    ],
-    "retailleau": [
-      ["Metahodos", "197 Md€ : économie annuelle atteinte en 2032, pas un cumul ; une partie des économies reste à préciser.", "https://metahodos.fr/2026/11/23/economiser-197-milliards-dici-2032-maj-2-sur-les-effets-en-terme-de-pouvoir-dachat/"]
-    ],
-    "lisnard": [
-      ["Hugo Spring-Ragain (GénérationLibre), Atlantico", "Seuls 40 Md€ vont aux comptes publics (1,3 point de PIB) : le solde primaire resterait négatif et la dette continuerait de croître.", "https://atlantico.fr/article/decryptage/baisse-depenses-hausse-salaires-nets-ce-que-vaut-vraiment-plan-david-lisnard-presidentielle-2027-hugo-spring-ragain"],
-      ["L'Essentiel de l'Éco", "Aucun document ne dit quelles dépenses baisseraient pour atteindre 200 Md€.", "https://lessentieldeleco.fr/10070-lisnard-comme-un-doute/"],
-      ["Gabriel Zucman (franceinfo)", "200 Md€ équivalent aux budgets de l'Éducation, de l'Enseignement supérieur, de la Défense et de la Justice réunis.", "https://stephanelarue.com/david-lisnard-gabriel-zucman-compare-ses-200-milliards-deconomies-a-quatre-ministeres/"]
-    ],
-    "zemmour": [
-      ["François Ecalle (ancien magistrat de la Cour des comptes)", "800 000 postes publics en moins : 30 à 40 Md€ par an à terme (43 Md€ annoncés).", "https://lessentieldeleco.fr/8437-sarah-knafo-ses-idees-et-ses-modeles-politiques/"],
-      ["Institut Montaigne (programme 2022)", "Prestations réservées aux Français : 6,7 Md€ (19 Md€ annoncés en 2026).", "https://lessentieldeleco.fr/8437-sarah-knafo-ses-idees-et-ses-modeles-politiques/"],
-      ["Le Rempart", "Les baisses d'impôts détaillées utilisent déjà 126 des 140 Md€ prévus, avant la fin de l'IFI.", "https://www.le-rempart.org/presidentielle-2027/eric-zemmour"]
-    ]
-  }
+ "source": "Relevé manuel de ce site (avis publiés sur les programmes 2027), décembre 2026. Chaque avis est attribué à son auteur ; aucun n'est un chiffrage officiel.",
+ "date": "2026-12-16",
+ "avis": {
+  "le-pen": [
+   [
+    "France Budget",
+    "Sur 140 Md€ d'économies annoncées, 38 Md€ sont détaillés et comptés ; 102 Md€ ne sont pas détaillés.",
+    "https://francebudget.fr/scenarios/rn-2027"
+   ],
+   [
+    "Institut de l'Entreprise",
+    "Moins de 10 Md€ d'économies jugés crédibles.",
+    "https://www.planetegrandesecoles.com/budget-marine-le-pen-2027-mesures-contre-budget-rn"
+   ],
+   [
+    "Institut Montaigne (programme 2022)",
+    "Programme 2022 : 119,6 Md€ par an de dépenses nouvelles et de baisses d'impôts (68,3 Md€ selon la candidate), 17,8 Md€ d'économies, soit un déficit creusé d'environ 101,8 Md€ par an ; la candidate le disait équilibré.",
+    "https://www.institutmontaigne.org/presidentielle-2022/marine-le-pen/synthese/"
+   ]
+  ],
+  "melenchon": [
+   [
+    "LFI (contre-budget)",
+    "Retraite à 60 ans avec 40 annuités : 7 Md€ (contre-budget) ; premier retour à 62 ans : 9 Md€ (AFP, 14/10/2026).",
+    "https://www.lappelfrance.fr/2026/11/10/presidentielle-2027-la-dette-grimpe-les-meetings-parlent-dautre-chose/"
+   ],
+   [
+    "iFRAP (2024), cité par L'Appel",
+    "Retraite à 60 ans : 68,8 Md€ en 2027.",
+    "https://www.lappelfrance.fr/2026/11/10/presidentielle-2027-la-dette-grimpe-les-meetings-parlent-dautre-chose/"
+   ],
+   [
+    "Institut Montaigne (2022)",
+    "Retraite à 60 ans : 36 à 112,8 Md€ en 2027, 85,8 Md€ en valeur centrale (71,5 Md€ selon la campagne). Programme 2022 entier : déficit creusé de 218,9 Md€ par an, contre +17 Md€ annoncés.",
+    "https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/synthese/"
+   ],
+   [
+    "La Grande Conversation",
+    "Coût des promesses : plus de 10 points de PIB par an, recettes possibles : guère plus de 5 points.",
+    "https://www.lagrandeconversation.com/politique/programme-de-jean-luc-melenchon-une-kyrielle-de-promesses-non-financees/"
+   ]
+  ],
+  "glucksmann": [
+   [
+    "Trajectoires France",
+    "Effet net d'environ −74 Md€ par an sur le solde ; dette à 140,5 % du PIB en 2032.",
+    "https://trajectoiresfrance.com/programmes/place-publique/"
+   ]
+  ],
+  "philippe": [
+   [
+    "iFRAP (comparateur)",
+    "Objectif de 150 Md€ d'économies d'ici 2032, sans détail publié à ce jour.",
+    "https://www.ifrap.org/comparateurs/presidentielle-2027"
+   ]
+  ],
+  "attal": [
+   [
+    "Promesses-2027 (suivi indépendant)",
+    "Suppression de la CSG sur les salaires plafonnée à 270 € : 68 Md€ par an (61,6 à 74,1), contre environ 40 Md€ annoncés pour les salaires sous 3 000 € bruts.",
+    "https://github.com/standujar/Promesses-2027/pull/76"
+   ]
+  ],
+  "retailleau": [
+   [
+    "Metahodos",
+    "197 Md€ : économie annuelle atteinte en 2032, pas un cumul ; une partie des économies reste à préciser.",
+    "https://metahodos.fr/2026/11/23/economiser-197-milliards-dici-2032-maj-2-sur-les-effets-en-terme-de-pouvoir-dachat/"
+   ]
+  ],
+  "lisnard": [
+   [
+    "Hugo Spring-Ragain (GénérationLibre), Atlantico",
+    "Seuls 40 Md€ vont aux comptes publics (1,3 point de PIB) : le solde primaire resterait négatif et la dette continuerait de croître.",
+    "https://atlantico.fr/article/decryptage/baisse-depenses-hausse-salaires-nets-ce-que-vaut-vraiment-plan-david-lisnard-presidentielle-2027-hugo-spring-ragain"
+   ],
+   [
+    "L'Essentiel de l'Éco",
+    "Aucun document ne dit quelles dépenses baisseraient pour atteindre 200 Md€.",
+    "https://lessentieldeleco.fr/10070-lisnard-comme-un-doute/"
+   ],
+   [
+    "Gabriel Zucman (franceinfo)",
+    "200 Md€ équivalent aux budgets de l'Éducation, de l'Enseignement supérieur, de la Défense et de la Justice réunis.",
+    "https://stephanelarue.com/david-lisnard-gabriel-zucman-compare-ses-200-milliards-deconomies-a-quatre-ministeres/"
+   ]
+  ],
+  "zemmour": [
+   [
+    "François Ecalle (Fipeco), franceinfo",
+    "800 000 postes publics en moins : 30 à 40 Md€ par an, à terme et à condition de trouver les postes à supprimer (43 Md€ annoncés).",
+    "https://www.franceinfo.fr/vrai-ou-fake/vrai-ou-faux-sarah-knafo-a-t-elle-raison-de-denoncer-dans-son-livre-un-casse-du-siecle-orchestre-par-l-etat-au-detriment-des-contribuables_8175293.html"
+   ],
+   [
+    "Institut Montaigne (programme 2022)",
+    "Aides sociales non contributives retirées aux étrangers extra-européens : 6,7 Md€ par an (20 Md€ selon la campagne en 2022 ; 19 Md€ annoncés en 2026, périmètre plus large).",
+    "https://www.institutmontaigne.org/presidentielle-2022/eric-zemmour/retirer-les-aides-sociales-non-contributives-aux-etrangers-extra-europeens/"
+   ],
+   [
+    "Le Rempart",
+    "Les baisses d'impôts détaillées utilisent déjà 126 des 140 Md€ prévus, avant la fin de l'IFI.",
+    "https://www.le-rempart.org/presidentielle-2027/eric-zemmour"
+   ]
+  ]
+ }
 }
