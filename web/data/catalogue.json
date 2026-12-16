@@ -1,0 +1,272 @@
+{
+ "genere_le": "2026-12-16T10:16:40+00:00",
+ "fichiers": [
+  {
+   "fichier": "apu.json",
+   "jeu": "apu",
+   "producteur": "Eurostat, comptes des administrations publiques",
+   "acces": "API JSON-stat",
+   "licence": "CC BY 4.0",
+   "frequence": "annuelle (avril et octobre)",
+   "peremption_jours": 400,
+   "pages": [
+    "index.html",
+    "argent.html",
+    "qui-depense.html",
+    "impots.html",
+    "dette.html"
+   ],
+   "octets": 254579,
+   "annees": [
+    2010,
+    2026
+   ],
+   "source": "Eurostat gov_10a_exp, gov_10a_main, gov_10q_ggdebt, gov_10a_taxag, tps00001",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "europe.json",
+   "jeu": "europe",
+   "producteur": "Eurostat, comparaisons européennes et taux à 10 ans",
+   "acces": "API JSON-stat",
+   "licence": "CC BY 4.0",
+   "frequence": "annuelle ; taux mensuel",
+   "peremption_jours": 60,
+   "pages": [
+    "europe.html",
+    "dette.html",
+    "dette-simulateur.html"
+   ],
+   "octets": 117435,
+   "annees": [
+    2010,
+    2026
+   ],
+   "source": "Eurostat gov_10a_exp, gov_10a_main, gov_10dd_edpt1, spr_pns_ben, spr_exp_pens, demo_pjanind, nama_10_pc, irt_lt_mcby_a, irt_lt_mcby_m",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "macro.json",
+   "jeu": "insee",
+   "producteur": "Insee, Banque de données macroéconomiques",
+   "acces": "API SDMX",
+   "licence": "Licence Ouverte 2.0",
+   "frequence": "trimestrielle et annuelle",
+   "peremption_jours": 200,
+   "pages": [
+    "protection-sociale.html",
+    "dette.html",
+    "carte.html"
+   ],
+   "octets": 3422,
+   "annees": [
+    1950,
+    2025
+   ],
+   "source": "Insee, comptes nationaux annuels base 2020 (BDM)",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "carte_departements.json",
+   "jeu": "carte",
+   "producteur": "OFGL (comptes consolidés) et Etalab (contours)",
+   "acces": "API Opendatasoft, GeoJSON",
+   "licence": "Licence Ouverte 2.0",
+   "frequence": "annuelle",
+   "peremption_jours": 400,
+   "pages": [
+    "carte.html"
+   ],
+   "octets": 239595,
+   "annees": [],
+   "source": "Etalab, contours administratifs (Licence Ouverte), simplifiés à 1 km",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "carte_regions.json",
+   "jeu": "carte",
+   "producteur": "OFGL (comptes consolidés) et Etalab (contours)",
+   "acces": "API Opendatasoft, GeoJSON",
+   "licence": "Licence Ouverte 2.0",
+   "frequence": "annuelle",
+   "peremption_jours": 400,
+   "pages": [
+    "carte.html"
+   ],
+   "octets": 92566,
+   "annees": [],
+   "source": "Etalab, contours administratifs (Licence Ouverte), simplifiés à 1 km",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "departements.json",
+   "jeu": "carte",
+   "producteur": "OFGL (comptes consolidés) et Etalab (contours)",
+   "acces": "API Opendatasoft, GeoJSON",
+   "licence": "Licence Ouverte 2.0",
+   "frequence": "annuelle",
+   "peremption_jours": 400,
+   "pages": [
+    "carte.html"
+   ],
+   "octets": 265339,
+   "annees": [
+    2022,
+    2025
+   ],
+   "source": "OFGL, comptes consolidés des départements (budget principal + annexes)",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "regions.json",
+   "jeu": "carte",
+   "producteur": "OFGL (comptes consolidés) et Etalab (contours)",
+   "acces": "API Opendatasoft, GeoJSON",
+   "licence": "Licence Ouverte 2.0",
+   "frequence": "annuelle",
+   "peremption_jours": 400,
+   "pages": [
+    "carte.html"
+   ],
+   "octets": 48499,
+   "annees": [
+    2022,
+    2025
+   ],
+   "source": "OFGL, comptes consolidés des régions (budget principal + annexes)",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "impots.json",
+   "jeu": "impots",
+   "producteur": "Insee (tableau 3.217), direction du Budget (PLF), sources du fichier hors_po.yml",
+   "acces": "xlsx Insee, API Opendatasoft",
+   "licence": "Licence Ouverte 2.0",
+   "frequence": "annuelle",
+   "peremption_jours": 400,
+   "pages": [
+    "index-impots.html",
+    "simplifier.html"
+   ],
+   "octets": 354822,
+   "annees": [
+    1995,
+    2026
+   ],
+   "source": "Insee, tableau 3.217 ; direction du Budget, PLF (voies et moyens, budget vert) ; liste hors prélèvements obligatoires sourcée ligne à ligne",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "budget_etat.json",
+   "jeu": "complements",
+   "producteur": "DREES (protection sociale, santé), direction du Budget et DGFiP (budget de l'État)",
+   "acces": "API Opendatasoft",
+   "licence": "Licence Ouverte 2.0",
+   "frequence": "annuelle ; exécution mensuelle",
+   "peremption_jours": 60,
+   "pages": [
+    "protection-sociale.html",
+    "sante.html",
+    "budget-etat.html",
+    "controles.html"
+   ],
+   "octets": 862907,
+   "annees": [
+    2024,
+    2025
+   ],
+   "source": "data.economie.gouv.fr, PLF : dépenses selon destination et nature (budget général, action x catégorie)",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "execution_etat.json",
+   "jeu": "complements",
+   "producteur": "DREES (protection sociale, santé), direction du Budget et DGFiP (budget de l'État)",
+   "acces": "API Opendatasoft",
+   "licence": "Licence Ouverte 2.0",
+   "frequence": "annuelle ; exécution mensuelle",
+   "peremption_jours": 60,
+   "pages": [
+    "protection-sociale.html",
+    "sante.html",
+    "budget-etat.html",
+    "controles.html"
+   ],
+   "octets": 19692,
+   "annees": [
+    2024,
+    2026
+   ],
+   "source": "DGFiP, situations mensuelles budgétaires de l'État (data.economie.gouv.fr)",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "protection_sociale.json",
+   "jeu": "complements",
+   "producteur": "DREES (protection sociale, santé), direction du Budget et DGFiP (budget de l'État)",
+   "acces": "API Opendatasoft",
+   "licence": "Licence Ouverte 2.0",
+   "frequence": "annuelle ; exécution mensuelle",
+   "peremption_jours": 60,
+   "pages": [
+    "protection-sociale.html",
+    "sante.html",
+    "budget-etat.html",
+    "controles.html"
+   ],
+   "octets": 362799,
+   "annees": [
+    1959,
+    2024
+   ],
+   "source": "DREES, comptes de la protection sociale (305_les-comptes-de-la-protection-sociale)",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "sante.json",
+   "jeu": "complements",
+   "producteur": "DREES (protection sociale, santé), direction du Budget et DGFiP (budget de l'État)",
+   "acces": "API Opendatasoft",
+   "licence": "Licence Ouverte 2.0",
+   "frequence": "annuelle ; exécution mensuelle",
+   "peremption_jours": 60,
+   "pages": [
+    "protection-sociale.html",
+    "sante.html",
+    "budget-etat.html",
+    "controles.html"
+   ],
+   "octets": 136940,
+   "annees": [
+    2010,
+    2025
+   ],
+   "source": "DREES, comptes de la santé, format SHA (cns_sha)",
+   "maj": "2026-12-16T10:16:40+00:00",
+   "statut": "ok",
+   "detail": ""
+  }
+ ]
+}

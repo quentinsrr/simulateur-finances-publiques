@@ -15,16 +15,13 @@ from typing import Any
 
 import duckdb
 
-from finsim.apu import exporter_apu, exporter_europe
-from finsim.carte import exporter_carte
-from finsim.complements import exporter_complements
+from finsim.apu import exporter_apu
 from finsim.config import (
     ROOT,
     MappingConfig,
     PerimetresConfig,
     SourcesConfig,
     TabularResource,
-    load_hors_po,
 )
 from finsim.connectors.economie import EconomieConnector
 from finsim.connectors.geo import GeoConnector
@@ -32,11 +29,10 @@ from finsim.connectors.ods import OdsClient
 from finsim.connectors.ofgl import FILTRES, OfglConnector
 from finsim.connectors.tabular import TabularConnector
 from finsim.http import HttpClient
-from finsim.impots import exporter_impots
-from finsim.insee import exporter_insee
 from finsim.log import get_logger, log_event
 from finsim.models import OfglAgregat, Perimetre
 from finsim.referentiel import resoudre
+from finsim.registre import exporter_tout
 from finsim.storage import lake
 from finsim.transform.baseline import build_baseline
 
@@ -296,22 +292,8 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
         {"genere_le": datetime.now(UTC).isoformat(timespec="seconds"), "perimetres": index},
     )
     _write_json(out_dir / "presets.json", presets)
-    if apu is not None:
-        _write_json(out_dir / "apu.json", apu)
-    for nom, contenu in exporter_carte(con, ctx.cache_dir, ctx.sources.sources.carte).items():
-        _write_json(out_dir / nom, contenu)
-    macro = exporter_insee(con)
-    if macro is not None:
-        _write_json(out_dir / "macro.json", macro)
-    europe = exporter_europe(con)
-    if europe is not None:
-        _write_json(out_dir / "europe.json", europe)
-    impots = exporter_impots(con)
-    if impots is not None:
-        impots["hors_po"] = [p.model_dump() for p in load_hors_po().prelevements]
-        _write_json(out_dir / "impots.json", impots)
-    for nom, contenu in exporter_complements(con).items():
-        _write_json(out_dir / nom, contenu)
+    # Jeux du registre (Eurostat, Insee, carte, impôts, DREES, budget…) + data/catalogue.json
+    exporter_tout(con, ctx, out_dir, _write_json)
     _write_bundle(out_dir)
     log_event(log, "export.done", perimetres=len(index), out=str(out_dir))
     return len(index)

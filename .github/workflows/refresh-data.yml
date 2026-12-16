@@ -34,7 +34,11 @@ jobs:
           path: data/cache
           key: decp-${{ github.run_id }}
           restore-keys: decp-
+      # Une source en échec ne doit pas bloquer les autres : on exporte et on commite ce qui a
+      # réussi (data/catalogue.json marque les jeux non rafraîchis), puis on signale l'échec.
       - name: Ingestion et export
+        id: finsim
+        continue-on-error: true
         run: finsim all ${{ inputs.sans_decp && '--sans-decp' || '' }}
       - name: Commit des JSON s'ils ont changé
         run: |
@@ -44,3 +48,8 @@ jobs:
           if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
           git commit -m "data: refresh pre-aggregated datasets"
           git push
+      - name: Signaler les sources en échec
+        if: steps.finsim.outcome == 'failure'
+        run: |
+          python -c "import json; [print(f'::error::{f[\"fichier\"]} : {f[\"detail\"] or f[\"statut\"]}') for f in json.load(open('web/data/catalogue.json'))['fichiers'] if f['statut'] != 'ok']"
+          exit 1

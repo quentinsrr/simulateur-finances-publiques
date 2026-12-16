@@ -52,6 +52,7 @@ Toutes les pages fonctionnent depuis GitHub Pages comme en ouvrant le fichier di
 │   └── presets.yml        # profils de simulation
 ├── src/finsim/
 │   ├── config.py          # chargement + validation Pydantic de config/*.yml
+│   ├── registre.py        # registre des sources : ingestion, export, catalogue.json
 │   ├── http.py            # client HTTP : retries exponentiels, Retry-After, rate-limit, ETag
 │   ├── log.py             # logs JSON structurés
 │   ├── models.py          # schémas Pydantic des enregistrements entrants
@@ -131,8 +132,12 @@ duckdb data/finsim.duckdb "SELECT perimetre, annee, agregat, montant FROM faits 
 
 - **Ajouter une entité** : une ligne dans `config/perimetres.yml`
   (`{ type: commune, code: "69123" }`), puis `finsim all`.
-- **Changer ou ajouter une source** : modifier `config/sources.yml`. La méthode pour trouver les
-  identifiants est dans [docs/identifiants.md](docs/identifiants.md).
+- **Changer ou ajouter une source** : identifiants dans `config/sources.yml`, puis une entrée dans
+  le registre `src/finsim/registre.py` ; la procédure complète est dans
+  [docs/ajouter-une-source.md](docs/ajouter-une-source.md), la méthode pour trouver les
+  identifiants dans [docs/identifiants.md](docs/identifiants.md). Chaque source est isolée : un
+  échec garde sa version précédente, signalé dans `web/data/catalogue.json` et sur la page
+  « Méthode et sources ».
 - **Changer la ventilation des postes** : `config/mapping.yml`. Une ligne additionne des agrégats
   sources (`agregats`) ou prend un reste (`residuel`), ce qui garantit que les lignes somment au
   total publié. L'export recalcule le solde et le compare au solde publié par la source

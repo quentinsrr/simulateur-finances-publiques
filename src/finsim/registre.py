@@ -1,0 +1,193 @@
+"""Registre des sources : le seul endroit où brancher un nouveau jeu de données.
+
+Ajouter une source = déclarer ses identifiants dans config/sources.yml, écrire un module avec une
+fonction d'ingestion (API -> lac) et une fonction d'export (lac -> JSON), puis ajouter une entrée
+``Jeu`` ci-dessous. La CLI, l'export, le catalogue (page « Méthode et sources ») et les tests de
+cohérence parcourent ce registre : rien d'autre à modifier côté Python.
+
+Chaque jeu est isolé : une source en échec n'empêche ni l'ingestion ni l'export des autres, et son
+JSON précédent reste en place (le catalogue le signale comme non rafraîchi).
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+from finsim.apu import exporter_apu, exporter_europe, ingerer_apu, ingerer_europe
+from finsim.carte import exporter_carte, ingerer_carte
+from finsim.complements import exporter_complements, ingerer_complements
+from finsim.config import load_hors_po
+from finsim.impots import exporter_impots, ingerer_impots
+from finsim.insee import exporter_insee, ingerer_insee
+from finsim.log import get_logger, log_event
+from finsim.storage import lake
+
+if TYPE_CHECKING:
+    import duckdb
+
+    from finsim.pipeline import Context
+
+log = get_logger(__name__)
+
+Ingestion = Callable[["Context"], "bool | list[str]"]
+Export = Callable[["duckdb.DuckDBPyConnection", "Context"], dict[str, Any]]
+
+
+@dataclass(frozen=True)
+class Jeu:
+    nom: str
+    ingerer: Ingestion
+    exporter: Export
+    tables: tuple[str, ...]  # tables du lac écrites par l'ingestion
+    producteur: str
+    acces: str
+    licence: str
+    frequence: str
+    peremption_jours: int  # au-delà, le catalogue signale des données anciennes
+    pages: tuple[str, ...] = field(default_factory=tuple)
+
+
+def _un(nom: str, contenu: Any) -> dict[str, Any]:
+    return {} if contenu is None else {nom: contenu}
+
+
+def _impots(con: duckdb.DuckDBPyConnection, _ctx: Context) -> dict[str, Any]:
+    out = exporter_impots(con)
+    if out is None:
+        return {}
+    # liste tenue à la main (config/hors_po.yml), validée au chargement
+    out["hors_po"] = [p.model_dump() for p in load_hors_po().prelevements]
+    out["source"] = ("Insee, tableau 3.217 ; direction du Budget, PLF (voies et moyens, "
+                     "budget vert) ; liste hors prélèvements obligatoires sourcée ligne à ligne")
+    return {"impots.json": out}
+
+
+JEUX: tuple[Jeu, ...] = (
+    Jeu("apu", ingerer_apu, lambda con, _c: _un("apu.json", exporter_apu(con)), ("apu",),
+        "Eurostat, comptes des administrations publiques", "API JSON-stat", "CC BY 4.0",
+        "annuelle (avril et octobre)", 400,
+        ("index.html", "argent.html", "qui-depense.html", "impots.html", "dette.html")),
+    Jeu("europe", ingerer_europe, lambda con, _c: _un("europe.json", exporter_europe(con)),
+        ("europe", "taux_mensuel"),
+        "Eurostat, comparaisons européennes et taux à 10 ans", "API JSON-stat", "CC BY 4.0",
+        "annuelle ; taux mensuel", 60, ("europe.html", "dette.html", "dette-simulateur.html")),
+    Jeu("insee", ingerer_insee, lambda con, _c: _un("macro.json", exporter_insee(con)), ("insee",),
+        "Insee, Banque de données macroéconomiques", "API SDMX", "Licence Ouverte 2.0",
+        "trimestrielle et annuelle", 200, ("protection-sociale.html", "dette.html", "carte.html")),
+    Jeu("carte", ingerer_carte,
+        lambda con, c: exporter_carte(con, c.cache_dir, c.sources.sources.carte),
+        ("departements", "regions"),
+        "OFGL (comptes consolidés) et Etalab (contours)", "API Opendatasoft, GeoJSON",
+        "Licence Ouverte 2.0", "annuelle", 400, ("carte.html",)),
+    Jeu("impots", ingerer_impots, _impots, ("impots_insee", "taxes_affectees", "depenses_fiscales"),
+        "Insee (tableau 3.217), direction du Budget (PLF), sources du fichier hors_po.yml",
+        "xlsx Insee, API Opendatasoft", "Licence Ouverte 2.0", "annuelle", 400,
+        ("index-impots.html", "simplifier.html")),
+    Jeu("complements", ingerer_complements, lambda con, _c: exporter_complements(con),
+        ("protection_sociale", "sante", "budget_etat", "budget_pensions", "execution_etat"),
+        "DREES (protection sociale, santé), direction du Budget et DGFiP (budget de l'État)",
+        "API Opendatasoft", "Licence Ouverte 2.0", "annuelle ; exécution mensuelle", 60,
+        ("protection-sociale.html", "sante.html", "budget-etat.html", "controles.html")),
+)
+
+
+def ingerer_tout(ctx: Context) -> list[str]:
+    """Lance l'ingestion de chaque jeu ; renvoie les noms en échec (les autres continuent)."""
+    echecs: list[str] = []
+    for jeu in JEUX:
+        try:
+            res = jeu.ingerer(ctx)
+            if isinstance(res, list):
+                ko = [f"{jeu.nom}:{x}" for x in res]
+            else:
+                ko = [] if res else [jeu.nom]
+        except Exception as exc:  # garde-fou : une exception imprévue ne doit rien bloquer
+            log_event(log, "registre.ingest_crash", logging.ERROR, jeu=jeu.nom,
+                      error=str(exc)[:300])
+            ko = [jeu.nom]
+        lake.write_partition(ctx.lake_root, "journal", {"jeu": jeu.nom}, [{
+            "statut": "echec" if ko else "ok",
+            "detail": ", ".join(ko),
+            "date": datetime.now(UTC).isoformat(timespec="seconds"),
+        }])
+        echecs += ko
+    return echecs
+
+
+_ANNEE = re.compile(r"^(19[5-9]\d|20\d\d)(-\d\d){0,2}$")
+
+
+def annees(contenu: Any, profondeur: int = 0) -> set[int]:
+    """Années présentes comme clés ou valeurs « annee/annees » d'un JSON exporté (heuristique
+    générique : le catalogue n'a pas à connaître la structure de chaque fichier)."""
+    out: set[int] = set()
+    if profondeur > 6:
+        return out
+    if isinstance(contenu, dict):
+        for k, v in contenu.items():
+            if _ANNEE.match(str(k)):
+                out.add(int(str(k)[:4]))
+            if k in ("annee", "annees") and isinstance(v, int | list):
+                out |= {int(str(a)[:4]) for a in (v if isinstance(v, list) else [v])
+                        if _ANNEE.match(str(a))}
+            out |= annees(v, profondeur + 1)
+    elif isinstance(contenu, list):
+        for v in contenu[:50]:  # un échantillon suffit à dater une liste homogène
+            out |= annees(v, profondeur + 1)
+    return out
+
+
+def exporter_tout(con: duckdb.DuckDBPyConnection, ctx: Context, out_dir: Path,
+                  ecrire: Callable[[Path, Any], None]) -> dict[str, Any]:
+    """Exporte chaque jeu et écrit data/catalogue.json. Renvoie le catalogue."""
+    precedent: dict[str, Any] = {}
+    chemin = out_dir / "catalogue.json"
+    if chemin.exists():
+        precedent = {f["fichier"]: f for f in json.loads(chemin.read_text()).get("fichiers", [])}
+    journal: dict[str, dict[str, Any]] = {}
+    if "journal" in {r[0] for r in con.execute("SELECT view_name FROM duckdb_views()").fetchall()}:
+        journal = {r[0]: {"statut": r[1], "detail": r[2], "date": r[3]}
+                   for r in con.execute("SELECT jeu, statut, detail, date FROM journal").fetchall()}
+    maintenant = datetime.now(UTC).isoformat(timespec="seconds")
+    fichiers = []
+    for jeu in JEUX:
+        try:
+            sortie = jeu.exporter(con, ctx)
+        except Exception as exc:
+            log_event(log, "registre.export_failed", logging.ERROR, jeu=jeu.nom,
+                      error=str(exc)[:300])
+            sortie = {}
+        j = journal.get(jeu.nom, {})
+        noms = set(sortie) or {f for f, p in precedent.items() if p.get("jeu") == jeu.nom}
+        for nom in sorted(noms):
+            if nom in sortie:
+                ecrire(out_dir / nom, sortie[nom])
+            p = out_dir / nom
+            if not p.exists():
+                continue
+            frais = nom in sortie and j.get("statut") != "echec"
+            ancien = precedent.get(nom, {})
+            contenu = sortie.get(nom)
+            ans = sorted(annees(contenu)) if nom in sortie else ancien.get("annees", [])
+            echec = j.get("statut") == "echec"
+            statut = "ok" if frais else "echec" if echec else "inchange"
+            fichiers.append({
+                "fichier": nom, "jeu": jeu.nom, "producteur": jeu.producteur, "acces": jeu.acces,
+                "licence": jeu.licence, "frequence": jeu.frequence,
+                "peremption_jours": jeu.peremption_jours, "pages": list(jeu.pages),
+                "octets": p.stat().st_size, "annees": [ans[0], ans[-1]] if ans else [],
+                "source": contenu.get("source") if isinstance(contenu, dict) else None,
+                "maj": maintenant if frais else ancien.get("maj"),
+                "statut": statut,
+                "detail": j.get("detail", ""),
+            })
+    catalogue = {"genere_le": maintenant, "fichiers": fichiers}
+    ecrire(chemin, catalogue)
+    return catalogue

@@ -1,28 +1,27 @@
-// Page « Méthode et sources » : un jeu par ligne, avec sa source exacte et les années couvertes.
+// Page « Méthode et sources » : lue dans data/catalogue.json, généré à chaque export à partir du
+// registre des sources (src/finsim/registre.py). Ajouter une source l'ajoute ici sans rien toucher.
 (() => {
-  const { getJSON, erreur } = globalThis.FinsimCommun;
-  // [fichier, utilisé par, producteur et accès, fréquence, années (fonction du contenu)]
-  const JEUX = [
-    ["apu.json", "Où va l'argent, Qui dépense, Impôts, Dette", "Eurostat, API JSON-stat", "annuelle (avril et octobre)", (d) => d.annees],
-    ["europe.json", "Comparaison européenne, Retraites, Simuler la dette", "Eurostat, API JSON-stat", "annuelle ; taux à 10 ans mensuel", (d) => Object.keys(d.valeurs.TE?.FR ?? {})],
-    ["protection_sociale.json", "Retraites et prestations sociales", "DREES, API Opendatasoft", "annuelle (fin d'année)", (d) => Object.keys(d.totaux?.["E11-0"] ?? {})],
-    ["sante.json", "Santé : qui paie ?", "DREES, API Opendatasoft", "annuelle (septembre)", (d) => Object.keys(d.valeurs)],
-    ["budget_etat.json", "Budget de l'État", "data.economie.gouv.fr, API Opendatasoft (PLF)", "annuelle (octobre)", (d) => Object.keys(d.lois)],
-    ["execution_etat.json", "Budget de l'État, Contrôles croisés", "DGFiP, data.economie.gouv.fr", "mensuelle", (d) => [...new Set(Object.keys(d.mois).map((m) => m.slice(0, 4)))]],
-    ["departements.json", "Carte des départements", "OFGL, API Opendatasoft", "annuelle", (d) => Object.keys(Object.values(d.valeurs)[0] ?? {})],
-    ["macro.json", "Séries longues en euros constants", "Insee, BDM (SDMX)", "trimestrielle et annuelle", (d) => Object.keys(d.pib ?? {})],
-    ["carte_departements.json", "Fond de carte", "Etalab, contours administratifs", "annuelle", () => []],
-  ];
-  const plage = (a) => (a.length ? `${a.map(String).sort()[0]}–${a.map(String).sort().pop()}` : "–");
-  Promise.all([getJSON("data/index.json"), ...JEUX.map(([f]) => getJSON(`data/${f}`).catch(() => null))]).then(([idx, ...ds]) => {
-    const g = new Date(idx.genere_le);
-    document.getElementById("genere").textContent = `Données rechargées le ${g.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}`;
-    document.getElementById("table").innerHTML = "<thead><tr><th>Jeu</th><th>Source exacte</th><th>Accès</th><th>Mise à jour</th><th>Années</th><th>Pages</th></tr></thead><tbody>" +
-      JEUX.map(([f, pages, acces, freq, ans], i) => {
-        const d = ds[i];
-        let a = [];
-        try { a = d ? ans(d) : []; } catch { /* structure inattendue : années inconnues */ }
-        return `<tr><th scope="row"><code>${f}</code></th><td>${d?.source ?? "indisponible"}</td><td>${acces}</td><td>${freq}</td><td>${plage(a)}</td><td>${pages}</td></tr>`;
-      }).join("") + "</tbody>";
+  const { getJSON, erreur, nf } = globalThis.FinsimCommun;
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const date = (s) => s ? new Date(s).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "–";
+  const poids = (o) => o >= 1e6 ? `${nf(o / 1e6, 1)} Mo` : `${nf(o / 1e3, 0)} ko`;
+
+  // État d'un fichier : à jour, ancien (au-delà de sa durée de validité), ou non rafraîchi (échec)
+  function etat(f, maintenant) {
+    if (f.statut === "echec") return `<span class="badge alerte" title="${esc(f.detail)}">Échec du dernier rafraîchissement</span>`;
+    const age = f.maj ? (maintenant - new Date(f.maj)) / 864e5 : Infinity;
+    if (age > f.peremption_jours) return `<span class="badge estim">Ancien (${nf(age, 0)} jours)</span>`;
+    return `<span class="badge reel">À jour</span>`;
+  }
+
+  getJSON("data/catalogue.json").then((c) => {
+    const maintenant = new Date(c.genere_le);
+    document.getElementById("genere").textContent = `Catalogue généré le ${date(c.genere_le)}`;
+    document.getElementById("table").innerHTML = "<thead><tr><th>Fichier</th><th>Source exacte</th><th>Producteur et accès</th><th>Licence</th><th>Mise à jour</th><th>Années</th><th>État</th><th>Pages</th></tr></thead><tbody>" +
+      c.fichiers.map((f) => `<tr><th scope="row"><code>${esc(f.fichier)}</code><br><small>${poids(f.octets)}</small></th>` +
+        `<td>${esc(f.source ?? "–")}</td><td>${esc(f.producteur)}<br><small>${esc(f.acces)}</small></td><td>${esc(f.licence)}</td>` +
+        `<td>${esc(f.frequence)}<br><small>rafraîchi le ${date(f.maj)}</small></td>` +
+        `<td>${f.annees.length ? `${f.annees[0]}–${f.annees[1]}` : "–"}</td><td>${etat(f, maintenant)}</td>` +
+        `<td>${f.pages.map((p) => `<a href="${esc(p)}">${esc(p.replace(".html", ""))}</a>`).join(", ")}</td></tr>`).join("") + "</tbody>";
   }).catch(erreur);
 })();
