@@ -23,5 +23,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - name: Parité moteur Python / JS
-        run: node --test web/tests/engine.test.mjs web/tests/dette.test.mjs
+      - name: Tests JS (parité moteur Python / JS, barèmes, succession…)
+        run: node --test web/tests/*.test.mjs
+      # Survol des graphiques dans un vrai Chrome : infobulle au premier plan, sans défilement
+      - name: Survol des graphiques
+        run: |
+          python -m http.server 8765 --directory web >/dev/null 2>&1 &
+          sleep 1
+          CHROME=$(command -v google-chrome || command -v chromium) node web/tests/survol.e2e.mjs
