@@ -1,8 +1,7 @@
 // Page « L'essentiel » : une tuile par grand chiffre, avec lien vers la page détaillée.
 (() => {
-  const { getJSON, apuHelpers, erreur, nf } = globalThis.FinsimCommun;
+  const { getJSON, apuHelpers, erreur, nf, repartition } = globalThis.FinsimCommun;
   const { COFOG } = globalThis.FinsimLabels;
-  const { graphique } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
   const der = (s) => Object.keys(s ?? {}).filter((a) => s[a] != null).sort().pop();
   const md = (v) => `${nf(v / 1000, 0)} Md€`;
@@ -35,7 +34,9 @@
       const dep = apu.depenses.S13.MIO_EUR, a = der(dep.TOTAL);
       const fns = Object.keys(dep).filter((c) => /^GF\d\d$/.test(c) && dep[c][a]).sort((x, y) => dep[y][a] - dep[x][a]);
       $("titre-cent").textContent = `Sur 100 € de dépense publique (${a})`;
-      graphique($("cent"), { libelles: fns.map((c) => COFOG[c] ?? c), fmt: (x) => `${nf(x, 1)} €`, series: [{ nom: "Pour 100 €", cls: "c1", valeurs: fns.map((c) => (dep[c][a] / dep.TOTAL[a]) * 100) }] });
+      $("titre-cent").textContent = "Ma part de la dépense publique";
+      repartition($("cent"), { annee: a, total: dep.TOTAL[a], recettes: h.compte("TR", a) || null, pop: h.pop(a),
+        postes: fns.map((c) => ({ lib: COFOG[c] ?? c, v: dep[c][a], href: `fonction.html?f=${c}&annee=${a}` })) });
 
       // France et zone euro, mêmes définitions
       if (eu) {

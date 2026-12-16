@@ -1,7 +1,7 @@
 // Page « D'où vient l'argent, où va-t-il » : recettes -> APU -> fonctions -> sous-fonctions.
 (() => {
   const { COFOG, RECETTES, NATURES, DIVISIONS, sousFonctions } = globalThis.FinsimLabels;
-  const { getJSON, apuHelpers, formateur, erreur, controles, nf } = globalThis.FinsimCommun;
+  const { getJSON, apuHelpers, formateur, erreur, controles, nf, repartition } = globalThis.FinsimCommun;
   const { sankey } = globalThis.FinsimSankey;
   const $ = (id) => document.getElementById(id);
   const ouvertes = new Set(["GF10", "GF07"]);
@@ -81,15 +81,11 @@
       onNodeClick: (id) => { ouvertes.has(id) ? ouvertes.delete(id) : ouvertes.add(id); rendre(etat.a, etat.unite); },
     });
 
-    // Sur 100 € : barres horizontales simples, triées
+    // Ma part : 100 €, total réel, par habitant, jours de salaire ou mes impôts répartis
     const total = h.dep("S13", "TOTAL", a);
-    $("titre-100").textContent = `Sur 100 € de dépense publique en ${a}`;
-    $("cent").innerHTML = DIVISIONS.map((d) => [d, h.dep("S13", d, a)]).sort((x, y) => y[1] - x[1])
-      .map(([d, v]) => {
-        const p = (v / total) * 100;
-        return `<a class="cent-row" href="fonction.html?f=${d}&annee=${a}&unite=${unite}"><span class="cent-lib">${COFOG[d]}</span>` +
-          `<span class="cent-bar"><i style="width:${(p / 30) * 100}%"></i></span><b>${nf(p, 1)} €</b></a>`;
-      }).join("");
+    $("titre-100").textContent = "Ma part de la dépense publique";
+    repartition($("cent"), { annee: a, total, recettes: h.compte("TR", a) || null, pop: h.pop(a),
+      postes: DIVISIONS.map((d) => ({ lib: COFOG[d], v: h.dep("S13", d, a), href: `fonction.html?f=${d}&annee=${a}&unite=${unite}` })) });
 
     const dette = h.dep("S13", "GF0107", a);
     $("lecture").innerHTML = [

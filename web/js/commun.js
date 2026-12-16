@@ -280,7 +280,52 @@
     });
   }
 
-  globalThis.FinsimCommun = { navigation, surLargeur, getJSON, apuHelpers, formateur, erreur, controles, nf };
+  // « Ma part » : la répartition de la dépense lue de cinq façons. Pour 100 € et en % sont la même
+  // chose ; les autres ramènent les montants réels à une échelle personnelle, sans estimation :
+  // par habitant (population Insee/Eurostat), en jours de mon salaire brut, ou en répartissant
+  // ce que je paie moi-même (montant saisi, lu sur ma fiche de paie et mon avis d'impôt).
+  // postes : [{ lib, v (M€), href? }] ; total, recettes en M€ ; pop en habitants.
+  const MESURES = [["cent", "Pour 100 €"], ["reel", "Total réel"], ["hab", "Par habitant"], ["salaire", "Mon salaire brut"], ["impots", "Mes impôts et cotisations"]];
+  function repartition(zone, { postes, total, recettes, pop, annee }) {
+    const lire = (k, d) => { try { return localStorage.getItem(`finsim.part.${k}`) ?? d; } catch { return d; } };
+    const ecrire = (k, v) => { try { localStorage.setItem(`finsim.part.${k}`, v); } catch { /* navigation privée */ } };
+    let mesure = new URLSearchParams(location.search).get("part") ?? lire("mesure", "cent"); // ?part= pour partager une lecture
+    if (!MESURES.some(([k]) => k === mesure) || (!pop && mesure !== "cent" && mesure !== "reel")) mesure = "cent";
+    const id = zone.id || "part";
+    zone.innerHTML = `<div class="choix-graphique"><fieldset class="seg"><legend>Lire en</legend>${MESURES.filter(([k]) => pop || k === "cent" || k === "reel")
+      .map(([k, l]) => `<label><input type="radio" name="${id}-mesure" value="${k}"${k === mesure ? " checked" : ""}><span>${l}</span></label>`).join("")}</fieldset>` +
+      `<label class="saisie" data-pour="salaire">Salaire brut mensuel (€) <input type="number" min="0" step="50" inputmode="numeric" data-k="salaire" value="${lire("salaire", "2500")}"></label>` +
+      `<label class="saisie" data-pour="impots">Ce que je paie par an (€) <input type="number" min="0" step="100" inputmode="numeric" data-k="impots" value="${lire("impots", "10000")}"></label></div>` +
+      `<p class="part-titre"></p><div class="part-barres"></div><p class="hint part-note"></p>`;
+    const tri = [...postes].sort((x, y) => y.v - x.v), max = tri[0]?.v || 1;
+    const eur = (x, d = 0) => `${nf(x, d)} €`;
+    function dessiner() {
+      const salaire = +zone.querySelector('[data-k="salaire"]').value || 0, impots = +zone.querySelector('[data-k="impots"]').value || 0;
+      zone.querySelectorAll(".saisie").forEach((l) => { l.hidden = l.dataset.pour !== mesure; });
+      const parHab = (v) => (v * 1e6) / pop, jour = (salaire * 12) / 365;
+      const M = {
+        cent: [(v) => eur((v / total) * 100, 1), `Sur 100 € de dépense publique en ${annee}`, "Pour 100 € ou en % : c'est la même lecture (12 € = 12 %)."],
+        reel: [(v) => v >= 1e5 ? `${nf(v / 1e3, 0)} Md€` : `${nf(v / 1e3, 1)} Md€`, `${nf(total / 1e3, 0)} milliards d'euros dépensés en ${annee}`, "Montants consolidés de l'ensemble des administrations publiques (État, collectivités, Sécurité sociale)."],
+        hab: [(v) => eur(parHab(v)), `${eur(parHab(total))} par habitant en ${annee}, soit ${eur(parHab(total) / 12)} par mois`, "Par habitant, nourrissons et retraités compris."],
+        salaire: [(v) => salaire ? `${nf(parHab(v) / jour, 0)} j` : "–", salaire ? `La dépense publique par habitant (${eur(parHab(total))}) vaut ${nf(parHab(total) / (salaire * 12), 1)} année(s) de ton salaire brut, soit ${nf(parHab(total) / jour, 0)} jours` : "Saisis ton salaire brut mensuel",
+          "Jours de salaire brut (année de 365 jours) qu'il faudrait pour payer la part d'un habitant. Ce n'est pas ce que tu paies : cela dépend de ta situation, voir « Mes impôts et cotisations »."],
+        impots: [(v) => eur((v / total) * impots), impots ? `Où vont tes ${eur(impots)} par an` : "Saisis le total que tu paies par an",
+          `Additionne cotisations salariales et patronales (fiche de paie), CSG, impôt sur le revenu, TVA estimée, taxe foncière… Ils sont répartis comme la dépense publique.${recettes && total > recettes && impots ? ` Comme ${nf((1 - recettes / total) * 100, 0)} % de la dépense est financée par l'emprunt, ${eur(impots * (total / recettes - 1))} de plus sont empruntés pour chaque contribuable dans ton cas, à rembourser plus tard.` : ""}`],
+      }[mesure];
+      zone.querySelector(".part-titre").textContent = M[1];
+      zone.querySelector(".part-note").textContent = M[2];
+      zone.querySelector(".part-barres").innerHTML = tri.map((p) => `<${p.href ? `a href="${p.href}"` : "div"} class="cent-row"><span class="cent-lib">${p.lib}</span>` +
+        `<span class="cent-bar"><i style="width:${(p.v / max) * 100}%"></i></span><b>${M[0](p.v)}</b></${p.href ? "a" : "div"}>`).join("");
+    }
+    zone.finsimPart?.abort(); // la page redessine à chaque changement d'année : un seul jeu d'écouteurs
+    const ctl = new AbortController(), signal = ctl.signal;
+    zone.finsimPart = ctl;
+    zone.addEventListener("change", (e) => { if (e.target.name === `${id}-mesure`) { mesure = e.target.value; ecrire("mesure", mesure); } dessiner(); }, { signal });
+    zone.addEventListener("input", (e) => { if (e.target.dataset.k) { ecrire(e.target.dataset.k, e.target.value); dessiner(); } }, { signal });
+    dessiner();
+  }
+
+  globalThis.FinsimCommun = { navigation, surLargeur, getJSON, apuHelpers, formateur, erreur, controles, nf, repartition };
   // Toute erreur JavaScript est notée sur <html data-erreur-js> : les tests de pages la détectent
   const noter = (msg) => { document.documentElement.dataset.erreurJs = String(msg).slice(0, 300); };
   window.addEventListener("error", (e) => noter(e.message));

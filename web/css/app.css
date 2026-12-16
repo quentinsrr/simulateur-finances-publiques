@@ -379,3 +379,11 @@ ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tab
 .choix-graphique input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .choix-graphique label:has(input:checked) { background: var(--c1); border-color: var(--c1); color: #fff; font-weight: 600; z-index: 1; }
 .choix-graphique label:has(input:focus-visible) { outline: 2px solid var(--c1); outline-offset: 2px; z-index: 2; }
+
+/* « Ma part » */
+.choix-graphique .saisie { display: inline-flex; flex-direction: column; gap: 0.2rem; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-secondary); padding: 0; border: 0; background: none; cursor: auto; }
+.choix-graphique .saisie[hidden] { display: none; }
+.choix-graphique .saisie input { position: static; opacity: 1; height: auto; width: 9rem; font-size: 0.95rem; padding: 0.3rem 0.5rem; text-transform: none; }
+.part-titre { font-weight: 600; margin: 0.4rem 0; }
+.cent-row b { white-space: nowrap; }
+.cent-row { grid-template-columns: minmax(7rem, 14rem) 1fr auto; }
