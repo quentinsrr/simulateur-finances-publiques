@@ -15,7 +15,7 @@
     "protection-sociale.html": SOCIAL, "cotisations.html": SOCIAL, "sante.html": ["Protection sociale"],
     "retraites-demain.html": ["Retraites"], "impots.html": FISCAL, "index-impots.html": FISCAL,
     "niches.html": FISCAL, "simplifier.html": FISCAL, "succession.html": ["Successions", "Fiscalité du capital"],
-    "carte.html": ["Collectivités"], "collectivites.html": ["Collectivités"],
+    "carte.html": ["Collectivités"], "communes.html": ["Collectivités", "Logement et immobilier"], "collectivites.html": ["Collectivités"],
     "ue.html": ["Union européenne", "Europe et commerce"], "europe.html": ["Union européenne", "Europe et commerce"],
     "fonction.html": [...DEPENSES, "Éducation", "Défense", "Transition écologique et énergie", "Logement et immobilier"],
   };

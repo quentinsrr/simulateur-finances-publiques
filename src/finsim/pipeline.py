@@ -300,8 +300,12 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
 
 
 def _write_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=False) + "\n")
+    # fiches des communes : compactes (≈ 100 fichiers volumineux, lus par le navigateur seul)
+    compact = "communes" in path.parts or path.name == "epci.json"
+    tmp.write_text(json.dumps(data, ensure_ascii=False, sort_keys=False,
+                              **({"separators": (",", ":")} if compact else {"indent": 1})) + "\n")
     tmp.replace(path)
 
 
@@ -311,6 +315,8 @@ def _write_bundle(out_dir: Path) -> None:
     bundle = {
         f"data/{p.relative_to(out_dir).as_posix()}": json.loads(p.read_text())
         for p in sorted(out_dir.rglob("*.json"))
+        # fiches des communes (≈ 100 fichiers, chargés à la demande) : hors du bundle hors ligne
+        if p.relative_to(out_dir).parts[0] != "communes"
     }
     tmp = out_dir / "bundle.js.tmp"
     tmp.write_text(

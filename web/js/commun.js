@@ -33,6 +33,7 @@
     ]],
     ["Territoires et Europe", [
       { href: "carte.html", lib: "Carte des collectivités", mots: "départements régions carte" },
+      { href: "communes.html", lib: "Ma commune : finances et impôts locaux", mots: "commune mairie taxe foncière dette locale intercommunalité teom cfe" },
       { href: "collectivites.html", lib: "Simuler une collectivité", mots: "commune epci intercommunalité projection" },
       { href: "europe.html", lib: "Comparaison européenne", mots: "allemagne zone euro pays" },
       { href: "ue.html", lib: "Budget européen : versé et reçu", mots: "union européenne contribution solde contributeur net pac relance" },

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les finances et les impôts locaux de chaque commune : dette, épargne, investissement, taux de taxe foncière, comparés aux communes de même taille">
+  <meta property="og:title" content="Ma commune : finances et impôts locaux">
+  <meta property="og:description" content="Dette, épargne, investissement et taux d'impôts locaux de votre commune">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/communes.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/communes.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Ma commune : finances et impôts locaux</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Ma commune : finances et impôts locaux</h1>
+      <p class="sub">Dette, épargne, investissement et taux d'impôts locaux des 35 000 communes, comparés aux communes de même taille</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Donnée réelle</span> OFGL, DGFiP</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar">
+      <label>Département <select id="dep"></select></label>
+      <label>Commune <input id="commune" list="liste-communes" placeholder="Nom ou code Insee" autocomplete="off"></label>
+      <datalist id="liste-communes"></datalist>
+    </div>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2 id="titre-fin">Finances</h2>
+        <div class="table-wrap"><table id="fin"></table></div>
+        <p class="hint" id="note-fin"></p>
+      </section>
+      <section class="card">
+        <h2 id="titre-taux">Taux d'impôts locaux</h2>
+        <div class="table-wrap"><table id="taux"></table></div>
+        <p class="hint">Taux globaux votés, toutes collectivités confondues (commune, intercommunalité, syndicats, taxes spéciales), en % de la valeur locative cadastrale. La taxe d'habitation ne porte plus que sur les résidences secondaires. Source : DGFiP, recensement des éléments d'imposition.</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 id="titre-dep">Toutes les communes du département</h2>
+      <div class="toolbar"><label>Trier par <select id="tri"></select></label></div>
+      <div class="table-wrap" style="max-height:600px"><table id="table-dep"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Ce qu'il faut savoir</h2>
+      <ul class="hyp">
+        <li>Comptes consolidés : budget principal et budgets annexes de la commune (eau, assainissement, transports…). Une partie des services est assurée par l'intercommunalité : ses comptes sont donnés à part, sous ceux de la commune.</li>
+        <li><b>Épargne brute</b> : recettes moins dépenses de fonctionnement ; c'est ce qui reste pour investir et rembourser. <b>Années pour rembourser</b> (capacité de désendettement) : dette divisée par l'épargne brute ; au-delà de 12 ans, l'État juge la situation tendue.</li>
+        <li><b>Comparaison</b> : médiane des communes de la même strate de population, en France entière. La moitié des communes de la strate est au-dessus, l'autre en dessous.</li>
+        <li>Les petites communes ont des comptes très variables d'une année à l'autre (un gros chantier suffit) : comparer sur plusieurs années.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Sources : OFGL, comptes consolidés des communes et des groupements à fiscalité propre (data.ofgl.fr) ; DGFiP, fiscalité locale des particuliers et des entreprises (data.economie.gouv.fr). Licence Ouverte.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/page-communes.js"></script>
+</body>
+</html>

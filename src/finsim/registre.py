@@ -22,9 +22,11 @@ from typing import TYPE_CHECKING, Any
 
 from finsim.apu import exporter_apu, exporter_europe, ingerer_apu, ingerer_europe
 from finsim.carte import exporter_carte, ingerer_carte
+from finsim.collectivites import exporter_collectivites, ingerer_collectivites
 from finsim.complements import exporter_complements, ingerer_complements
 from finsim.config import load_estimations, load_hors_po
 from finsim.croisements import exporter_croisements, ingerer_croisements
+from finsim.fiscalite_locale import ingerer_fiscalite_locale
 from finsim.fonctionnaires import exporter_fonctionnaires, ingerer_fonctionnaires
 from finsim.impots import exporter_impots, ingerer_impots
 from finsim.insee import exporter_insee, ingerer_insee
@@ -140,6 +142,13 @@ JEUX: tuple[Jeu, ...] = (
         lambda con, _c: _un("operateurs.json", exporter_operateurs(con)), ("operateurs",),
         "Direction du Budget, jaune « Opérateurs de l'État » (PLF)", "API Opendatasoft",
         "Licence Ouverte 2.0", "annuelle (PLF)", 500, ("operateurs.html",)),
+    # avant « collectivites » : son export joint ces taux aux fiches des communes
+    Jeu("fiscalite_locale", ingerer_fiscalite_locale, lambda _con, _c: {}, ("faits_publics",),
+        "DGFiP (recensement des éléments d'imposition, fiscalité locale)", "API Opendatasoft",
+        "Licence Ouverte 2.0", "annuelle", 400, ("communes.html",)),
+    Jeu("collectivites", ingerer_collectivites, lambda con, _c: exporter_collectivites(con),
+        ("faits_publics",), "OFGL (comptes consolidés des communes et intercommunalités)",
+        "API Opendatasoft", "Licence Ouverte 2.0", "annuelle", 400, ("communes.html",)),
     Jeu("programmes", ingerer_programmes,
         lambda con, _c: _programmes(con), ("programmes",),
         "chiffrage2027.fr (chiffrage indépendant des programmes présidentiels, non officiel)",

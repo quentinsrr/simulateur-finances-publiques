@@ -194,6 +194,16 @@ sources:
   budget_ue:
     page_url: https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/spending-and-revenue_en
     xlsx_url: https://commission.europa.eu/document/download/9f334bee-d097-4b68-8f93-2225eabeb631_en?filename=eu_budget_spending_and_revenue_2000-2025.xlsx
+  # Toutes les communes et intercommunalités (OFGL, comptes consolidés) : fiches par département
+  collectivites:
+    agregats: ["Encours de dette", "Epargne brute", "Recettes de fonctionnement",
+               "Dépenses de fonctionnement", "Dépenses d'équipement", "Frais de personnel",
+               "Impôts locaux", "Dotation globale de fonctionnement", "Annuité de la dette"]
+    ecart_annees: 5
+  # Taux de fiscalité locale par commune (DGFiP, REI), première et dernière années publiées
+  fiscalite_locale:
+    dataset_entreprises: fiscalite-locale-des-entreprises
+    dataset_particuliers: fiscalite-locale-des-particuliers
   # Présidentielle 2027 : chiffrage indépendant des programmes (chiffrage2027.fr, CC BY 4.0)
   programmes:
     index_url: https://chiffrage2027.fr/donnees/index.json

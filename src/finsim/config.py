@@ -232,6 +232,18 @@ def load_estimations(path: Path | None = None) -> EstimationsConfig:
         _read_yaml(path or CONFIG_DIR / "estimations_programmes.yml"))
 
 
+class CollectivitesSource(_Strict):
+    dataset_communes: str = "ofgl-base-communes-consolidee"
+    dataset_epci: str = "ofgl-base-gfp-consolidee"
+    agregats: list[str]
+    ecart_annees: int = Field(5, ge=1, le=10)  # année de comparaison : dernière - ecart_annees
+
+
+class FiscaliteLocaleSource(_Strict):
+    dataset_entreprises: str = "fiscalite-locale-des-entreprises"
+    dataset_particuliers: str = "fiscalite-locale-des-particuliers"
+
+
 class ProgrammesSource(_Strict):
     index_url: str = "https://chiffrage2027.fr/donnees/index.json"
 
@@ -272,6 +284,8 @@ class Sources(_Strict):
     dette_detenteurs: DetteDetenteursSource | None = None
     operateurs: OperateursSource | None = None
     programmes: ProgrammesSource | None = None
+    collectivites: CollectivitesSource | None = None
+    fiscalite_locale: FiscaliteLocaleSource | None = None
 
 
 class SourcesConfig(_Strict):
