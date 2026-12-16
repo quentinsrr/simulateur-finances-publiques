@@ -22,7 +22,8 @@ if TYPE_CHECKING:
     from finsim.pipeline import Context
 
 FICHIERS = ("tables/candidats.csv", "tables/mesures_cles.csv", "tables/trajectoires.csv",
-            "tables/sources.csv", "tables/situation_depart.csv", "grille.json")
+            "tables/sources.csv", "tables/situation_depart.csv", "grille.json",
+            "tables/mesures.csv", "tables/montants_annonces.csv")
 
 
 def _num(x: str | None) -> float | None:
@@ -57,6 +58,20 @@ def assembler(f: dict[str, str]) -> list[dict[str, Any]]:
         trajs.setdefault(t["candidat_id"], []).append({
             "annee": int(t["annee"]), "deficit": _num(t["deficit_pct_pib"]),
             "comparateur": t.get("comparateur") or None, "dette": _num(t["dette_pct_pib"])})
+    # inventaire des lignes (notre méthode les rechiffre : seuls libellé, sens, règle et montant
+    # annoncé par le candidat sont repris, jamais la valeur retenue par chiffrage2027)
+    annonces = {a["mesure_id"]: a for a in lire("tables/montants_annonces.csv")
+                if not a.get("remplace_par") and a.get("exclue") != "oui"}
+    lignes: dict[str, list] = {}
+    for m in lire("tables/mesures.csv"):
+        a = annonces.get(m["mesure_id"])
+        if m.get("active") == "non":
+            continue
+        lignes.setdefault(m["candidat_id"], []).append({
+            "id": m["mesure_id"], "libelle": m["libelle"], "sens": m["sens"],
+            "regle": m["regle"], "fragile": m.get("fragile") == "oui",
+            "type": m.get("mesure_type_id") or None,
+            "annonce": _num(a.get("niveau_2032_md")) if a else None})
     for c in sorted(lire("tables/candidats.csv"), key=lambda c: int(c["ordre"])):
         g = grille.get("candidats", {}).get(c["candidat_id"], {})
         rows.append({"candidat": c["candidat_id"], "contenu": json.dumps({
@@ -68,6 +83,7 @@ def assembler(f: dict[str, str]) -> list[dict[str, Any]]:
             "solde_avec_fragiles": g.get("solde_avec_fragiles"),
             "trajectoire": trajs.get(c["candidat_id"], []),
             "mesures": mesures.get(c["candidat_id"], []),
+            "lignes": lignes.get(c["candidat_id"], []),
         })})
     return rows
 

@@ -13,9 +13,21 @@ def test_assembler_un_candidat():
                                    "c1,2032,2.5,<,\n",
         "tables/candidats.csv": "candidat_id,ordre,nom,formation,grille_statut\nc1,1,A,P,grille\n",
         "grille.json": json.dumps({"meta": {"date": "d"}, "candidats": {"c1": {"solde_2032": -5}}}),
+        "tables/mesures.csv": "mesure_id,candidat_id,libelle,sens,regle,fragile,mesure_type_id,"
+                              "active\nc1.a,c1,Postes,améliore,confrontée,non,postes,\n"
+                              "c1.b,c1,Vieux,améliore,confrontée,non,,non\n"
+                              "c1.c,c1,Sans,dégrade,chiffrage de l'auteur,non,,\n",
+        "tables/montants_annonces.csv": "mesure_id,niveau_2032_md,exclue,remplace_par\n"
+                                        "c1.a,43,,\nc1.b,9,,\n",
     }
     meta, c = assembler(f)
     assert json.loads(meta["contenu"])["depart"] == {"dette_pct_pib": 119.0}
     x = json.loads(c["contenu"])
     assert x["solde_verifie"] == -5 and x["mesures"][0]["cout"] == -20.0
+    assert x["lignes"] == [{"id": "c1.a", "libelle": "Postes", "sens": "améliore",
+                            "regle": "confrontée", "fragile": False, "type": "postes",
+                            "annonce": 43.0},
+                           {"id": "c1.c", "libelle": "Sans", "sens": "dégrade",
+                            "regle": "chiffrage de l'auteur", "fragile": False, "type": None,
+                            "annonce": None}]
     assert x["mesures"][0]["sources"] == ["https://x.fr"] and x["trajectoire"][0]["dette"] is None

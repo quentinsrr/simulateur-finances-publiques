@@ -1,0 +1,265 @@
+# Notre chiffrage des programmes 2027 (méthode : docs/methode-chiffrage.md).
+#
+# chiffrage2027.fr ne sert que d'inventaire : la liste des lignes de chaque programme, leur sens
+# et le montant que le CANDIDAT annonce. Les valeurs que ce site retient ne sont jamais reprises.
+# Montants en milliards d'euros par an, niveau atteint en 2032 ; signe + = le solde public s'améliore.
+#
+# Une fiche = une formule : somme de termes, chaque terme = produit de facteurs. Chaque facteur
+# a une valeur basse et haute (min, max) ; le centre est leur milieu. Valeur basse de la fiche =
+# produit des bas, haute = produit des hauts (tous les facteurs sont positifs).
+# verifie: false = valeur ou hypothèse pas encore recoupée à la source primaire.
+
+# Assiettes : chiffres officiels, la plupart repris de nos propres données (champ « donnee »,
+# contrôlé par tests/test_chiffrage.py contre web/data à 2 % près).
+assiettes:
+  remu_apu:
+    libelle: Rémunération des salariés des administrations publiques (cotisations employeurs comprises)
+    valeur: 370.0
+    annee: 2025
+    source: Eurostat gov_10a_main (D1PAY), via apu.json
+    donnee: [apu.json, comptes, MIO_EUR, D1PAY, "2025", 0.001]
+  effectifs_fp:
+    libelle: Effectifs de la fonction publique (millions)
+    valeur: 5.527
+    annee: 2023
+    source: Insee, TCRED effectifs de la fonction publique, via fonctionnaires.json
+  csg:
+    libelle: Contribution sociale généralisée
+    valeur: 156.6
+    annee: 2025
+    source: Insee, tableau 3.217, via impots.json
+  part_csg_activite:
+    libelle: Part de la CSG prélevée sur les revenus d'activité
+    valeur: 0.703
+    annee: 2024
+    source: DREES, comptes de la protection sociale 2024, tableau 1
+    verifie: false
+  niches_fiscales:
+    libelle: Coût des dépenses fiscales
+    valeur: 88.3
+    annee: 2026
+    source: PLF 2026, voies et moyens tome II, via impots.json
+  niches_sociales:
+    libelle: Coût des niches sociales
+    valeur: 88.5
+    annee: 2025
+    source: PLFSS 2026, annexe 4
+    verifie: false
+  apd:
+    libelle: Aide publique au développement totale
+    valeur: 12.88
+    annee: 2025
+    source: OCDE DAC1, via transferts.json
+    donnee: [transferts.json, apd, "1010", "2025", 0.001]
+  apd_non_budgetaire:
+    libelle: "APD qui n'est pas une dépense supprimable : accueil des réfugiés (1,13), frais d'étudiants (1,02), part du budget de l'UE (3,53)"
+    valeur: 5.68
+    annee: 2024
+    source: OCDE DAC1, via transferts.json
+  ue_solde_net:
+    libelle: "Solde net de la France avec l'UE : ressources versées (25,87) moins dépenses de l'UE en France (16,39)"
+    valeur: 9.48
+    annee: 2025
+    source: Commission européenne, DG Budget, via budget_ue.json
+  energie_logement:
+    libelle: Dépenses des ménages en électricité, gaz et autres combustibles (TTC)
+    valeur: 62.45
+    annee: 2022
+    source: Eurostat nama_10_co3_p3, CP045 (dernière année publiée en COICOP 2018 ; prix de 2022 élevés)
+    verifie: false
+  carburants_menages:
+    libelle: Dépenses des ménages en carburants (TTC), hypothèse faute de série publiée
+    min: 45
+    max: 60
+    annee: 2024
+    source: hypothèse de méthode, à remplacer par le bilan énergétique du SDES
+    verifie: false
+  are:
+    libelle: Allocation d'aide au retour à l'emploi versée
+    valeur: 32.9
+    annee: 2024
+    source: DREES, comptes de la protection sociale (E11-42.1.01), via protection_sociale.json
+  pensions:
+    libelle: Pensions de droit direct et dérivé
+    valeur: 401.1
+    annee: 2024
+    source: DREES, comptes de la protection sociale (E11-21.1 + E11-22.1)
+  alloc_familiales_logement:
+    libelle: Allocations familiales (13,7) et aides au logement (16,1)
+    valeur: 29.8
+    annee: 2024
+    source: DREES, comptes de la protection sociale (E11-30.1.01, E11-50)
+
+# Lignes sans fiche : traitement selon la règle que chiffrage2027 donne à la ligne, appliqué au
+# montant ANNONCÉ par le candidat (facteurs bas, centre, haut).
+regles:
+  non_documentee:   # aucun levier décrit : rien au centre, l'annonce au mieux
+    regles_source: [non vérifiable floue, non rattaché, non créditée (mécanisme), croissance,
+                    retour mécanique non crédité, autofinancement non crédité]
+    ameliore: [0, 0, 1]
+    degrade: [1, 1, 1]
+  choix_de_depense:  # le candidat fixe le montant : c'est son coût
+    regles_source: [enveloppe, enveloppe ou coût du candidat]
+    ameliore: [0.5, 0.75, 1]
+    degrade: [1, 1, 1]
+  non_verifiee:     # mesure décrite mais pas encore rechiffrée par nous : décote de prudence
+    regles_source: [confrontée, non vérifiable précise, coût du candidat, à risque, ajustement,
+                    chiffrage de l'auteur, calcul de l'auteur, chiffrage d'un tiers,
+                    lecture du candidat, chiffrage du candidat hors total]
+    ameliore: [0.5, 0.75, 1]
+    degrade: [1, 1.15, 1.5]
+  nulle:
+    regles_source: [neutre, ponctuelle, hors programme, incluse dans une autre ligne, non chiffrée,
+                    non trouvé]
+    ameliore: [0, 0, 0]
+    degrade: [0, 0, 0]
+# Mesure juridiquement fragile (censure probable, droit de l'UE) : 0 au centre, entre 0 et la
+# valeur calculée aux bouts.
+
+fiches:
+  - id: postes_zemmour
+    libelle: Suppression de 800 000 postes d'agents publics
+    mesures: [zemmour.l1]
+    sens: ameliore
+    termes:
+      - - {nom: "postes supprimés", min: 800000, max: 800000, source: programme du candidat}
+        - {nom: "coût moyen d'un agent (Md€) = remu_apu / effectifs_fp", min: 0.0000669, max: 0.0000669, source: "370,0 Md€ / 5,527 M"}
+        - {nom: "coût d'un poste non pourvu / coût moyen (recrutés plus jeunes)", min: 0.75, max: 1.0, source: hypothèse, verifie: false}
+        - {nom: "part restant économisée (heures supplémentaires, sous-traitance)", min: 0.7, max: 0.9, source: hypothèse, verifie: false}
+        - {nom: "part atteinte en 2032 sans licenciement (limitée par les départs à la retraite)", min: 0.5, max: 1.0, source: hypothèse, verifie: false}
+  - id: postes_retailleau
+    libelle: 400 000 départs à la retraite non remplacés
+    mesures: [retailleau.f3-1]
+    sens: ameliore
+    termes:
+      - - {nom: "postes non remplacés", min: 400000, max: 400000, source: programme du candidat}
+        - {nom: "coût moyen d'un agent (Md€)", min: 0.0000669, max: 0.0000669, source: "370,0 Md€ / 5,527 M"}
+        - {nom: "coût d'un poste non pourvu / coût moyen", min: 0.75, max: 1.0, source: hypothèse, verifie: false}
+        - {nom: "part restant économisée", min: 0.7, max: 0.9, source: hypothèse, verifie: false}
+        - {nom: "part atteinte en 2032", min: 0.8, max: 1.0, source: hypothèse, verifie: false}
+  - id: apd_zemmour
+    libelle: Suppression de l'aide publique au développement
+    mesures: [zemmour.l14]
+    sens: ameliore
+    termes:
+      - - {nom: "APD supprimable (Md€) : 12,88 − 5,68 non budgétaire ; bas = charges de la mission APD (6,7)", min: 6.7, max: 7.2, source: "transferts.json, execution.json"}
+        - {nom: "part atteinte en 2032 (engagements pluriannuels, prêts en cours)", min: 0.8, max: 1.0, source: hypothèse, verifie: false}
+  - id: ue_contribution
+    libelle: "Baisse de la contribution à l'UE, ou sortie : au plus le solde net"
+    mesures: [le-pen.rn26-21, zemmour.l15, dupont-aignan.nda-e3]
+    sens: ameliore
+    plafond_annonce: true
+    termes:
+      - - {nom: "solde net de la France avec l'UE (Md€)", min: 9.48, max: 9.48, source: budget_ue.json}
+        - {nom: "part obtenue (décision à l'unanimité ; dépenses de l'UE en France à reprendre)", min: 0, max: 1.0, source: hypothèse, verifie: false}
+  - id: tva_energie
+    libelle: TVA à 5,5 % sur l'énergie (électricité, gaz, carburants, fioul, bois)
+    mesures: [le-pen.rn24-49]
+    sens: degrade
+    termes:
+      - - {nom: "dépenses d'énergie du logement TTC (Md€)", min: 62.45, max: 62.45, source: Eurostat CP045 2022, verifie: false}
+        - {nom: "TVA perdue par euro TTC : 20/120 − 5,5/105,5", min: 0.1145, max: 0.1145, source: calcul}
+        - {nom: "part restant perdue (hausse de la consommation)", min: 0.9, max: 1.0, source: hypothèse, verifie: false}
+      - - {nom: "carburants des ménages TTC (Md€)", min: 45, max: 60, source: hypothèse, verifie: false}
+        - {nom: "TVA perdue par euro TTC", min: 0.1145, max: 0.1145, source: calcul}
+        - {nom: "part restant perdue", min: 0.9, max: 1.0, source: hypothèse, verifie: false}
+  - id: csg_attal
+    libelle: Suppression de la CSG sur les salaires jusqu'à 3 000 € bruts
+    mesures: [attal.a-brut]
+    sens: degrade
+    termes:
+      - - {nom: "CSG sur les revenus d'activité (Md€) = 156,6 × 70,3 %", min: 110.1, max: 110.1, source: "impots.json ; DREES", verifie: false}
+        - {nom: "part des salaires dans les revenus d'activité", min: 0.9, max: 0.95, source: hypothèse, verifie: false}
+        - {nom: "part exonérée : salariés sous 3 000 € seuls (bas) ou tranche jusqu'à 3 000 € pour tous (haut)", min: 0.4, max: 0.75, source: "deux lectures du texte du candidat", verifie: false}
+  - id: niches_villepin
+    libelle: Extinction de toutes les niches fiscales et sociales en cinq ans
+    mesures: [villepin.v-niches]
+    sens: ameliore
+    termes:
+      - - {nom: "niches fiscales et sociales (Md€) = 88,3 + 88,5", min: 176.8, max: 176.8, source: "PLF 2026 ; PLFSS 2026", verifie: false}
+        - {nom: "rendement réel (niches structurelles, réactions des contribuables)", min: 0.4, max: 0.7, source: hypothèse, verifie: false}
+        - {nom: "part affectée au déficit par le candidat", min: 0.333, max: 0.333, source: programme du candidat}
+  - id: indice_melenchon
+    libelle: Point d'indice de la fonction publique +10 %
+    mesures: [melenchon.d-indice]
+    sens: degrade
+    termes:
+      - - {nom: "rémunérations des administrations (Md€)", min: 370.0, max: 370.0, source: apu.json}
+        - {nom: "part indexée sur le point (hors primes et contractuels de droit privé)", min: 0.55, max: 0.70, source: hypothèse, verifie: false}
+        - {nom: "hausse", min: 0.10, max: 0.10, source: programme du candidat}
+  - id: prestations_melenchon
+    libelle: Pensions, allocations familiales et APL +10 %
+    mesures: [melenchon.d-prest]
+    sens: degrade
+    termes:
+      - - {nom: "assiette (Md€) : pensions 401,1 + AF et logement 29,8", min: 430.9, max: 430.9, source: protection_sociale.json}
+        - {nom: "part concernée : APL seules (bas, L'Avenir en commun) ou tout (haut, lecture littérale)", min: 0.037, max: 1.0, source: deux lectures du programme}
+        - {nom: "hausse", min: 0.10, max: 0.10, source: programme du candidat}
+  - id: chomage_zemmour
+    libelle: Assurance chômage limitée à douze mois d'indemnisation
+    mesures: [zemmour.z-chomage]
+    sens: ameliore
+    termes:
+      - - {nom: "ARE versée (Md€)", min: 32.9, max: 32.9, source: protection_sociale.json}
+        - {nom: "part versée au-delà du 12e mois d'indemnisation", min: 0.15, max: 0.30, source: hypothèse, verifie: false}
+        - {nom: "part restant économisée (bascule vers le RSA et l'ASS)", min: 0.7, max: 0.9, source: hypothèse, verifie: false}
+
+  # Lignes que le candidat ne chiffre pas : sans fiche, elles resteraient hors du total.
+  - id: csg_actifs_zemmour
+    libelle: Suppression de la CSG des actifs
+    mesures: [zemmour.z-csg]
+    sens: degrade
+    termes:
+      - - {nom: "CSG sur les revenus d'activité (Md€) = 156,6 × 70,3 %", min: 110.1, max: 110.1, source: "impots.json ; DREES", verifie: false}
+        - {nom: "part supprimée (revenus d'activité de remplacement exclus ou non)", min: 0.95, max: 1.0, source: hypothèse, verifie: false}
+  - id: succession_ligne_directe
+    libelle: Suppression des droits de succession en ligne directe
+    mesures: [zemmour.z-succ, lisnard.l-succ]
+    sens: degrade
+    termes:
+      - - {nom: droits de succession perçus (Md€), min: 16.07, max: 16.07, source: impots.json (Insee)}
+        - {nom: part payée en ligne directe, min: 0.4, max: 0.6, source: hypothèse, verifie: false}
+  - id: ifi_suppression
+    libelle: Suppression de l'impôt sur la fortune immobilière
+    mesures: [zemmour.z-ifi, lisnard.l-ifi]
+    sens: degrade
+    termes:
+      - - {nom: IFI perçu (Md€), min: 2.71, max: 2.71, source: impots.json (Insee)}
+  - id: zucman_glucksmann
+    libelle: Taxe de 2 % sur les patrimoines de plus de 100 M€
+    mesures: [glucksmann.g-zucman]
+    sens: ameliore
+    termes:
+      - - {nom: "rendement (Md€) : après réactions des contribuables (bas) ou mécanique (haut)", min: 4.75, max: 18.26, source: "CAE, Focus n° 124, octobre 2025", verifie: false}
+  - id: postes_philippe
+    libelle: 250 000 postes publics en moins sur le quinquennat
+    mesures: [philippe.p-postes]
+    sens: ameliore
+    termes:
+      - - {nom: postes supprimés, min: 250000, max: 250000, source: programme du candidat}
+        - {nom: "coût moyen d'un agent (Md€)", min: 0.0000669, max: 0.0000669, source: "370,0 Md€ / 5,527 M"}
+        - {nom: "coût d'un poste non pourvu / coût moyen", min: 0.75, max: 1.0, source: hypothèse, verifie: false}
+        - {nom: part restant économisée, min: 0.7, max: 0.9, source: hypothèse, verifie: false}
+        - {nom: part atteinte en 2032, min: 0.8, max: 1.0, source: hypothèse, verifie: false}
+  - id: chomage_philippe
+    libelle: Assurance chômage limitée à douze mois avant 50 ans
+    mesures: [philippe.p-chomage]
+    sens: ameliore
+    termes:
+      - - {nom: ARE versée (Md€), min: 32.9, max: 32.9, source: protection_sociale.json}
+        - {nom: "part versée au-delà du 12e mois aux moins de 50 ans", min: 0.10, max: 0.22, source: hypothèse, verifie: false}
+        - {nom: part restant économisée, min: 0.7, max: 0.9, source: hypothèse, verifie: false}
+  - id: aah_smic_melenchon
+    libelle: AAH portée à 1 700 € net
+    mesures: [melenchon.m-r80-aah]
+    sens: degrade
+    termes:
+      - - {nom: AAH versée (Md€), min: 13.8, max: 13.8, source: protection_sociale.json (E11-12.2.11)}
+        - {nom: "hausse du montant maximal : 1 700 / 1 033 − 1", min: 0.646, max: 0.646, source: "montant de l'AAH au 1er avril 2026", verifie: false}
+        - {nom: "effet sur la dépense : allocations différentielles (bas), nouveaux bénéficiaires (haut)", min: 0.8, max: 1.2, source: hypothèse, verifie: false}
+  - id: apd_villepin
+    libelle: Aide publique au développement portée à 0,7 % du RNB
+    mesures: [villepin.v-apd]
+    sens: degrade
+    termes:
+      - - {nom: "écart à 0,7 % du RNB (Md€) : 0,7 % × 3 037 − 12,88 ; bas : part des prêts et frais non budgétaires", min: 7.5, max: 8.4, source: "budget_ue.json (RNB 2025) ; transferts.json"}

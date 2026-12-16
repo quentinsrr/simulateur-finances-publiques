@@ -24,3 +24,11 @@ test("programme qui creuse le déficit : déficit primaire plus haut", () => {
   const l = scenario({ depart, soldes: { strict: -90, annonce: -90 } }, NOMMES.central);
   assert.ok(l.at(-1).deficitPrimaire > depart.deficitPrimaire + 2.5);
 });
+
+test("avec un centre, la réalisation 0,5 donne le centre", () => {
+  const { scenario, NOMMES } = globalThis.FinsimEventail;
+  const depart = { annee: 2026, dette: 116, deficit: 5.4, interets: 1.9, pib: 3000 };
+  const avec = scenario({ depart, soldes: { strict: -100, centre: -90, annonce: 50 } }, NOMMES.central);
+  const fixe = scenario({ depart, soldes: { strict: -90, annonce: -90 } }, NOMMES.central);
+  assert.deepEqual(avec, fixe);
+});

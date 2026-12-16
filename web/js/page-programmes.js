@@ -11,7 +11,7 @@
   const sg = (x, d = 0) => (x >= 0 ? "+" : "−") + nf(Math.abs(x), d);
   const kpis = (el, k) => { el.innerHTML = k.map(([t, v, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${v}</div><div class="kpi-n">${n}</div></div>`).join(""); };
 
-  Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_estimations.json").catch(() => null), getJSON("data/apu.json").catch(() => null)]).then(([d, est, apu]) => {
+  Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_estimations.json").catch(() => null), getJSON("data/apu.json").catch(() => null), getJSON("data/programmes_chiffrage.json").catch(() => null)]).then(([d, est, apu, ch]) => {
     const dep = d.depart, pt = d.pib_point_md;
     const def0 = dep.deficit_2026_prevision_pct_pib ?? dep.deficit_pct_pib, dette0 = dep.dette_pct_pib;
     const cands = d.candidats.filter((c) => c.statut === "grille");
@@ -27,8 +27,9 @@
 
     const def32 = (s) => def0 - s / pt;
     const lecture = (c, l) => est?.lignes.find((x) => x.candidat === c.id && x.lecture === l)?.montant;
-    const solde = (c, l) => (l === "annonce" ? c.solde_annonce?.solde_md : l === "fragiles" ? c.solde_avec_fragiles : l === "large" ? lecture(c, "large") : c.solde_verifie) ?? 0;
-    const LECT = { annonce: "annoncé par le candidat", large: "si les économies non détaillées sont obtenues", fragiles: "mesures détaillées, y compris juridiquement fragiles", verifie: "mesures détaillées et juridiquement solides" };
+    const notre = (c) => ch?.candidats.find((x) => x.id === c.id);
+    const solde = (c, l) => (l === "notre" ? notre(c)?.centre : l === "annonce" ? c.solde_annonce?.solde_md : l === "fragiles" ? c.solde_avec_fragiles : l === "large" ? lecture(c, "large") : c.solde_verifie) ?? 0;
+    const LECT = { notre: "notre chiffrage (centre)", annonce: "annoncé par le candidat", large: "si les économies non détaillées sont obtenues", fragiles: "mesures détaillées, y compris juridiquement fragiles", verifie: "mesures détaillées et juridiquement solides" };
     const objectif = (c) => c.trajectoire.map((t) => `${t.comparateur === "<" ? "sous " : ""}${nf(t.deficit, 1)} % en ${t.annee}`).join(", ") || "–";
     const max = Math.max(...cands.flatMap((c) => [Math.abs(solde(c, "annonce")), Math.abs(solde(c, "verifie"))]), 1);
     const barre = (x, cls) => `<span style="display:inline-block;height:9px;width:${(Math.abs(x) / max) * 90}px;background:var(--${x >= 0 ? cls : "bad"});border-radius:2px;vertical-align:middle;${x < 0 ? "opacity:.8" : ""}"></span>`;
@@ -86,7 +87,8 @@
 
     function dessinerEventail(c) {
       const cle = $("var-eventail").value, unite = (x) => `${nf(x, 1)} %`;
-      const soldes = { strict: c.solde_verifie ?? 0, annonce: c.solde_annonce?.solde_md ?? 0 };
+      const n = $("lecture").value === "notre" ? notre(c) : null;
+      const soldes = n ? { strict: n.bas, centre: n.centre, annonce: n.haut } : { strict: c.solde_verifie ?? 0, annonce: c.solde_annonce?.solde_md ?? 0 };
       const P = eventail({ depart, soldes }, cle), A = eventail({ depart }, cle);
       // Un programme qui creuse le déficit gagne à un multiplicateur fort : on inverse alors les bornes
       const creuse = (soldes.strict + soldes.annonce) / 2 < 0;
@@ -150,7 +152,32 @@
 
     sel.addEventListener("change", rendre);
     $("lecture").addEventListener("change", rendre);
+    if (ch) notreChiffrage(ch);
     addEventListener("resize", rendre);
     rendre();
   }).catch(erreur);
+
+  // Notre chiffrage (data/programmes_chiffrage.json) : tableau par candidat et détail des lignes
+  function notreChiffrage(ch) {
+    const sg = (v) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf(Math.abs(v), 1)}`);
+    const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (k) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[k]);
+    const METH = { fiche: "recalculée", "regle:non_documentee": "sans levier décrit", "regle:choix_de_depense": "enveloppe du candidat", "regle:non_verifiee": "montant du candidat, décote de prudence", "regle:nulle": "nulle en 2032" };
+    const lib = (m) => { const [base, frag] = m.split("+"); return (METH[base.startsWith("fiche:") ? "fiche" : base] ?? base) + (frag ? ", juridiquement fragile" : ""); };
+    const fiches = Object.fromEntries(ch.fiches.map((f) => [f.id, f]));
+    const cands = ch.candidats.slice().sort((a, b) => b.centre - a.centre);
+    const el = document.getElementById("notre");
+    el.innerHTML = `<thead><tr><th style="text-align:left">Candidat</th><th>Annoncé</th><th>chiffrage2027</th><th>Notre centre</th><th>Notre fourchette</th><th>Part recalculée</th><th>Lignes non chiffrées</th></tr></thead><tbody>` +
+      cands.map((c) => `<tr data-c="${c.id}" style="cursor:pointer"><td style="text-align:left">▸ ${esc(c.nom)}</td><td class="num">${sg(c.annonce)}</td><td class="num">${sg(c.chiffrage2027)}</td><td class="num"><b>${sg(c.centre)}</b></td><td class="num">${sg(c.bas)} à ${sg(c.haut)}</td><td class="num">${nf(c.part_rechiffree * 100, 0)} %</td><td class="num">${c.non_chiffrees.length || ""}</td></tr>`).join("") + "</tbody>";
+    const detail = (id) => {
+      const c = ch.candidats.find((x) => x.id === id);
+      const lignes = c.lignes.filter((x) => x.bas || x.haut || x.annonce);
+      document.getElementById("notre-detail").innerHTML = `<h3>${esc(c.nom)} : ${lignes.length} lignes comptées, en Md€ par an en 2032</h3>
+        <div class="table-wrap" style="max-height:560px"><table><thead><tr><th style="text-align:left">Ligne</th><th>Annoncé</th><th>Notre centre</th><th>Fourchette</th><th style="text-align:left">Traitement</th></tr></thead><tbody>` +
+        lignes.map((x) => { const f = x.methode.startsWith("fiche:") ? fiches[x.methode.slice(6).split("+")[0]] : null;
+          const calc = f ? `<details><summary>${lib(x.methode)}</summary><ul class="hint">${f.termes.map((t, i) => `${f.termes.length > 1 ? `<li>Terme ${i + 1}, produit de :</li>` : ""}${t.map((k) => { const v = (x) => nf(x, Number.isInteger(x) ? 0 : x < 0.01 ? 7 : 3); return `<li style="white-space:normal">${esc(k.nom)} : ${k.min === k.max ? v(k.min) : `${v(k.min)} à ${v(k.max)}`}${k.verifie ? "" : " (hypothèse à vérifier)"}</li>`; }).join("")}`).join("")}</ul></details>` : lib(x.methode);
+          return `<tr><td style="text-align:left;white-space:normal;min-width:18em">${esc(x.libelle.length > 140 ? `${x.libelle.slice(0, 139)}…` : x.libelle)}</td><td class="num">${sg(x.annonce)}</td><td class="num">${sg(x.centre)}</td><td class="num">${sg(x.bas)} à ${sg(x.haut)}</td><td style="text-align:left">${calc}</td></tr>`; }).join("") + "</tbody></table></div>" +
+        (c.non_chiffrees.length ? `<p class="hint"><b>Hors total, ni chiffrées par le candidat ni encore par nous :</b> ${c.non_chiffrees.map((x) => `${esc(x.libelle)} (${x.sens === "améliore" ? "économie ou recette" : "coût"})`).join(" ; ")}. Notre total est donc incomplet ${c.non_chiffrees.some((x) => x.sens !== "améliore") ? "et sans doute trop favorable" : ""}.</p>` : "");
+    };
+    el.querySelectorAll("tr[data-c]").forEach((tr) => tr.addEventListener("click", () => detail(tr.dataset.c)));
+  }
 })();

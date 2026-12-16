@@ -36,9 +36,16 @@
     </section>
 
     <section class="card">
+      <h2>Notre chiffrage</h2>
+      <p class="hint">Calcul de ce site, indépendant des montants retenus par chiffrage2027.fr, qui ne sert que de liste des mesures. Les plus grosses lignes sont recalculées à partir de chiffres officiels (masse salariale publique, CSG, allocations chômage, budget de l'UE…), avec une fourchette sur chaque hypothèse. Les autres partent du montant annoncé par le candidat, corrigé par une règle commune : une économie sans levier décrit compte zéro au centre, un coût annoncé est majoré de 15 %, une mesure juridiquement fragile compte zéro au centre. Cliquez sur un candidat pour le détail ligne par ligne. <a href="https://github.com/quentinsrr/simulateur-finances-publiques/blob/main/docs/methode-chiffrage.md">Méthode complète</a>.</p>
+      <div class="table-wrap"><table id="notre"></table></div>
+      <div id="notre-detail"></div>
+    </section>
+
+    <section class="card">
       <h2 id="titre-sim">Simulation : maintenant ou demain</h2>
       <div class="toolbar"><label>Programme <select id="cand"></select></label>
-        <label>Chiffres <select id="lecture"><option value="annonce">annoncés par le candidat</option><option value="large">si les économies non détaillées sont obtenues</option><option value="fragiles">mesures détaillées, y compris fragiles</option><option value="verifie">mesures détaillées et solides</option></select></label></div>
+        <label>Chiffres <select id="lecture"><option value="notre" selected>notre chiffrage (centre)</option><option value="annonce">annoncés par le candidat</option><option value="large">si les économies non détaillées sont obtenues</option><option value="fragiles">mesures détaillées, y compris fragiles</option><option value="verifie">mesures détaillées et solides</option></select></label></div>
       <section class="kpis" id="kpis-sim"></section>
       <p class="hint" id="hyp-sim"></p>
     </section>
@@ -49,7 +56,7 @@
       <section class="kpis" id="kpis-eventail"></section>
       <div class="legend" id="legende-eventail"></div>
       <div class="chart-box" id="eventail"></div>
-      <p class="hint">Chaque trajectoire croise quatre incertitudes : la part des économies annoncées réellement obtenue (de 0 %, la lecture stricte, à 100 %, le chiffre du candidat), le multiplicateur budgétaire (une coupe de 1 point de PIB retire 0,3 à 1 point de croissance l'année où elle a lieu ; une baisse d'impôts ou une dépense nouvelle en ajoute autant), la croissance réelle (0,5 à 1,6 % par an) et le taux d'emprunt à 10 ans (3,5 à 5,5 %), qui ne se répercute sur la dette qu'à mesure qu'elle est renouvelée (maturité moyenne de 8,5 ans), à partir du taux apparent des administrations publiques (intérêts versés sur dette, Insee, dernière année connue). Inflation : 1,5 % par an. Bande foncée : la moitié centrale des 135 scénarios ; bande claire : 80 % d'entre eux. En gris : la politique actuelle, avec les mêmes incertitudes de croissance et de taux. Les scénarios favorable et défavorable cumulent toutes les hypothèses dans le même sens : ce sont les bords extrêmes, hors de la bande des 80 %.</p>
+      <p class="hint">Chaque trajectoire croise quatre incertitudes : la part des économies annoncées réellement obtenue (de 0 %, la lecture stricte, à 100 %, le chiffre du candidat ; avec « notre chiffrage », du bas au haut de notre fourchette, notre centre à 50 %), le multiplicateur budgétaire (une coupe de 1 point de PIB retire 0,3 à 1 point de croissance l'année où elle a lieu ; une baisse d'impôts ou une dépense nouvelle en ajoute autant), la croissance réelle (0,5 à 1,6 % par an) et le taux d'emprunt à 10 ans (3,5 à 5,5 %), qui ne se répercute sur la dette qu'à mesure qu'elle est renouvelée (maturité moyenne de 8,5 ans), à partir du taux apparent des administrations publiques (intérêts versés sur dette, Insee, dernière année connue). Inflation : 1,5 % par an. Bande foncée : la moitié centrale des 135 scénarios ; bande claire : 80 % d'entre eux. En gris : la politique actuelle, avec les mêmes incertitudes de croissance et de taux. Les scénarios favorable et défavorable cumulent toutes les hypothèses dans le même sens : ce sont les bords extrêmes, hors de la bande des 80 %.</p>
       <ul class="hyp" id="nommes"></ul>
     </section>
 

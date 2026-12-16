@@ -20,7 +20,10 @@
    * depart : {annee, dette, pib, tauxApparent, deficitPrimaire} ; montee : années pour atteindre le solde.
    */
   function scenario({ depart, soldes, montee = 6, horizon = 11, inflation = 1.5, maturite = 8.5 }, h) {
-    const s = soldes ? soldes.strict + h.realisation * (soldes.annonce - soldes.strict) : 0;
+    // Avec un centre (notre chiffrage) : bas -> centre pour une réalisation de 0 à 0,5, puis centre -> haut
+    const r = h.realisation, ctr = soldes?.centre;
+    const s = !soldes ? 0 : ctr == null ? soldes.strict + r * (soldes.annonce - soldes.strict)
+      : r <= 0.5 ? soldes.strict + 2 * r * (ctr - soldes.strict) : ctr + (2 * r - 1) * (soldes.annonce - ctr);
     const points = (s / depart.pib) * 100; // correction totale du solde, en points de PIB
     return globalThis.FinsimDette.trajectoire({
       depart, croissance: h.croissance, inflation, productivite: 0, tauxMarche: h.tauxMarche, maturite,
