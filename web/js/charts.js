@@ -346,10 +346,10 @@
       if (G.v - somme > G.v * 0.005) enfants.push({ lib: `${G.lib} : autres`, v: G.v - somme, cle: `${G.lib}-autres` });
       const cases = enfants.length ? squarify(enfants, g.x, g.y + 18, g.w, Math.max(0, g.h - 18)) : [];
       el("rect", { x: g.x, y: g.y, width: g.w, height: g.h, class: `tm-groupe ${G.cls}` }, svg);
-      cases.forEach((c, i) => {
+      cases.forEach((c) => {
         const fort = accent.has(c.d.cle);
         const r = el("rect", { x: c.x + 1, y: c.y + 1, width: Math.max(0, c.w - 2), height: Math.max(0, c.h - 2), rx: 2,
-          class: `tm-case ${G.cls}${fort ? " tm-accent" : ""}`, style: `fill-opacity:${fort ? 1 : 0.35 + 0.45 * (1 - i / Math.max(1, cases.length))}` }, svg);
+          class: `tm-case ${G.cls}${fort ? " tm-accent" : ""}`, style: `fill-opacity:${fort ? 1 : 0.6}` }, svg);
         r.addEventListener("mousemove", (ev) => montrer(ev, `<strong>${c.d.lib}</strong><div>${G.lib}</div><div><b>${fmt(c.d.v)}</b> · ${pct(c.d.v)} de la dépense</div>`));
         r.addEventListener("mouseleave", () => { tip.hidden = true; });
         if (G.href) { r.style.cursor = "pointer"; r.addEventListener("click", () => { location.href = G.href; }); }

@@ -37,9 +37,10 @@
     const fh = q("sexe").value === "FH", ma = +q("ma").value || 0;
     const libs = s.bas.map((b, i) => (s.bas[i + 1] == null ? `${nf(b, 0)} € et plus` : `${nf(b, 0)} à ${nf(s.bas[i + 1], 0)} €`));
     const accent = ma ? Math.max(0, s.bas.findLastIndex((b) => ma >= b)) : null;
-    // Rouge pour les plus petites pensions, vert à partir de la médiane, linéaire entre les deux
+    // Rouge pour les plus petites pensions, bleu à partir de la médiane, mélange linéaire (OKLab)
+    // entre les deux : rouge/bleu reste lisible pour les daltoniens, contrairement à rouge/vert.
     const mediane = quantile(s, "Ensemble", 50) ?? 1500;
-    const teinte = (i) => { const milieu = s.bas[i + 1] == null ? s.bas[i] : (s.bas[i] + s.bas[i + 1]) / 2; return `hsl(${Math.round(120 * Math.min(1, milieu / mediane))} 62% 44%)`; };
+    const teinte = (i) => { const milieu = s.bas[i + 1] == null ? s.bas[i] : (s.bas[i] + s.bas[i + 1]) / 2; return `color-mix(in oklab, var(--c1) ${Math.round(100 * Math.min(1, milieu / mediane))}%, #d0362a)`; };
     const graphe = box.querySelector("[data-graphe]");
     barChart(graphe, {
       libelles: libs, accent, fmt: (v) => `${nf(v, 1)} %`, couleurs: teinte,

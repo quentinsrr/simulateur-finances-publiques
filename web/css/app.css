@@ -425,3 +425,5 @@ ul.legende-parts small { color: var(--text-secondary); font-variant-numeric: tab
 .curseur-vertical .hint { text-align: center; margin: 0; font-size: 0.75rem; }
 .ligne-seuil { stroke: var(--text-primary); stroke-width: 1.5; stroke-dasharray: 4 3; pointer-events: none; }
 .seuil-res { position: sticky; top: 3.2rem; background: var(--surface-1); z-index: 2; padding: 0.3rem 0; }
+/* ancres : le titre visé ne passe pas sous l'en-tête fixe */
+[id] { scroll-margin-top: 96px; }
