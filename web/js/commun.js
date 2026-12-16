@@ -15,7 +15,7 @@
       { href: "index-impots.html", lib: "Index des impôts et taxes", mots: "taxes redevances niches fiscales copie privée liste" },
       { href: "succession.html", lib: "Droits de succession", mots: "héritage succession donation simulateur assurance-vie abattement" },
       { href: "cotisations.html", lib: "Cotisations et superbrut", mots: "salaire brut net urssaf employeur statut" },
-      { href: "simplifier.html", lib: "Simplifier et couper (point de vue)", mots: "libertarien réforme économies coupes" },
+      { href: "simplifier.html", lib: "Nombre et poids des prélèvements", mots: "complexité petites taxes niches taxes affectées hors statistiques" },
     ]],
     ["Social et santé", [
       { href: "protection-sociale.html", lib: "Retraites et prestations sociales", mots: "pensions chômage famille drees" },
@@ -305,7 +305,7 @@
       `<label data-conjoint>Salaire brut mensuel du conjoint (€) <input type="number" min="0" step="50" data-k="conjoint" value="${lire("conjoint", "0")}"></label></span></div>` +
       `<label class="saisie" data-pour="impots">Ce que je paie par an (€) <input type="number" min="0" step="100" inputmode="numeric" data-k="impots" value="${lire("impots", "10000")}"></label></div>` +
       `<p class="part-titre"></p><div class="part-barres"></div><p class="hint part-note"></p>` +
-      (pop ? `<div class="invisible"><h3>Ce qu'on ne voit pas</h3><p class="hint">Chaque euro public a d'abord été gagné par quelqu'un, qui ne l'a ni dépensé, ni épargné, ni investi lui-même (Bastiat, « Ce qu'on voit et ce qu'on ne voit pas »). Entre le coût d'une mesure, d'un projet ou d'un poste ci-dessus.</p>` +
+      (pop ? `<div class="invisible"><h3>Ramener une dépense à l'échelle de chacun</h3><p class="hint">Entrez le coût annuel d'une mesure, d'un projet ou d'un poste ci-dessus.</p>` +
         `<label class="saisie-libre">Une dépense de <input type="number" min="0" step="any" inputmode="decimal" data-k="montant" value="${lire("montant", "1")}"> <select data-k="unite">${[["1e6", "M€"], ["1e9", "Md€"]].map(([v, l]) => `<option value="${v}"${lire("unite", "1e9") === v ? " selected" : ""}>${l}</option>`).join("")}</select> par an</label><ul class="invisible-res"></ul></div>` : "");
     const tri = [...postes].sort((x, y) => y.v - x.v), max = tri[0]?.v || 1;
     const eur = (x, d = 0) => `${nf(x, d)} €`;

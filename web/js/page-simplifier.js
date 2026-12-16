@@ -1,4 +1,4 @@
-// Page « Simplifier et couper » : les chiffres de la note sont calculés à partir de data/impots.json.
+// Page « Nombre et poids des prélèvements » : chiffres calculés à partir de data/impots.json.
 (() => {
   const { getJSON, erreur, nf } = globalThis.FinsimCommun;
   const $ = (id) => document.getElementById(id);
@@ -29,18 +29,18 @@
     ].map(kpi).join("");
 
     $("constat").innerHTML = [
-      `La France prélève <b>${nf(ins.po[der], 0)} Md€</b> par an en impôts et cotisations (${der}). L'index de ce site recense <b>${nf(ins.lignes.filter((l) => l.niv === 1).length + aff.taxes.length + halo.length + ni.niches.length, 0)}</b> lignes : grands impôts, taxes affectées, prélèvements hors statistiques et niches. Aucun citoyen, et peu de parlementaires, ne peuvent les connaître toutes : c'est en soi un problème démocratique.`,
-      `<b>${nf(petites.length, 0)} taxes affectées sur ${nf(taxes.length, 0)}</b> rapportent moins de 50 M€ chacune, soit ${euros(somme(petites.map((t) => t.m[an])))} au total : ${nf((somme(petites.map((t) => t.m[an])) / (ins.po[der] * 1e9)) * 100, 2)} % des prélèvements obligatoires pour une large part de la complexité.`,
-      `Les niches fiscales chiffrées coûtent <b>${euros(coutNiches)}</b> (${anN}) : de quoi baisser fortement les taux si on les supprimait, mais les dix plus chères en représentent à elles seules ${nf((somme(top10.map((n) => n.m[anN])) / coutNiches) * 100, 0)} %. L'essentiel de l'enjeu tient en quelques décisions politiques lourdes, pas dans les centaines de petites niches.`,
-      `Hors des statistiques officielles, des obligations légales font payer aux ménages et aux entreprises environ <b>${euros(somme(quasi.map((h) => h.montant)))}</b> par an (certificats d'économies d'énergie, éco-contributions, surprime catastrophes naturelles, copie privée…), sans vote budgétaire annuel.`,
+      `La France prélève <b>${nf(ins.po[der], 0)} Md€</b> par an en impôts et cotisations (${der}). L'index de ce site recense <b>${nf(ins.lignes.filter((l) => l.niv === 1).length + aff.taxes.length + halo.length + ni.niches.length, 0)}</b> lignes : grands impôts, taxes affectées, prélèvements hors statistiques et niches.`,
+      `<b>${nf(petites.length, 0)} taxes affectées sur ${nf(taxes.length, 0)}</b> rapportent moins de 50 M€ chacune, soit ${euros(somme(petites.map((t) => t.m[an])))} au total : ${nf((somme(petites.map((t) => t.m[an])) / (ins.po[der] * 1e9)) * 100, 2)} % des prélèvements obligatoires.`,
+      `Les niches fiscales chiffrées coûtent <b>${euros(coutNiches)}</b> (${anN}) ; les dix plus chères en représentent ${nf((somme(top10.map((n) => n.m[anN])) / coutNiches) * 100, 0)} %.`,
+      `Hors des statistiques officielles, des obligations légales font payer aux ménages et aux entreprises environ <b>${euros(somme(quasi.map((h) => h.montant)))}</b> par an (certificats d'économies d'énergie, éco-contributions, surprime catastrophes naturelles, copie privée…). Ils ne figurent pas dans le budget voté chaque année.`,
     ].map((x) => `<li>${x}</li>`).join("");
 
-    $("micro-intro").innerHTML = `${nf(micro.length, 0)} taxes affectées rapportent moins de 10 M€ par an (prévisions ${an}) ; les voici, de la plus petite à la plus grande. Le principe : une taxe dont le produit ne justifie pas l'existence doit disparaître, ou se fondre dans un impôt existant.`;
+    $("micro-intro").innerHTML = `${nf(micro.length, 0)} taxes affectées rapportent moins de 10 M€ par an (prévisions ${an}) ; les voici, de la plus petite à la plus grande.`;
     $("micro").innerHTML = `<thead><tr><th>Taxe</th><th>Bénéficiaire</th><th>${an}</th></tr></thead><tbody>` +
       micro.map((t) => `<tr><th scope="row">${esc(t.lib)}</th><td>${esc(t.benef.map((b) => b.nom).filter(Boolean).join(", "))}</td><td>${euros(t.m[an])}</td></tr>`).join("") + "</tbody>";
 
     const grandes = taxes.filter((t) => t.m[an] >= 1e9);
-    $("affectees-intro").innerHTML = `${nf(taxes.length, 0)} taxes sont versées directement à un organisme plutôt qu'au budget général, pour ${euros(somme(taxes.map((t) => t.m[an])))} en ${an}. Mais ${grandes.length} d'entre elles (fractions de CSG, de TVA, de taxe sur les salaires…) font ${nf((somme(grandes.map((t) => t.m[an])) / somme(taxes.map((t) => t.m[an]))) * 100, 0)} % du total : ce sont des circuits de financement de la Sécurité sociale et des collectivités, pas des taxes à supprimer.`;
+    $("affectees-intro").innerHTML = `${nf(taxes.length, 0)} taxes sont versées directement à un organisme plutôt qu'au budget général, pour ${euros(somme(taxes.map((t) => t.m[an])))} en ${an}. Mais ${grandes.length} d'entre elles (fractions de CSG, de TVA, de taxe sur les salaires…) font ${nf((somme(grandes.map((t) => t.m[an])) / somme(taxes.map((t) => t.m[an]))) * 100, 0)} % du total : ce sont pour l'essentiel des circuits de financement de la Sécurité sociale et des collectivités.`;
 
     $("niches-intro").innerHTML = `${nf(ni.niches.length, 0)} dépenses fiscales sont recensées dans le budget ${ni.annee}. Les dix plus coûteuses (${anN}) :`;
     $("niches").innerHTML = `<thead><tr><th>Niche</th><th>Impôt concerné</th><th>Coût ${anN}</th></tr></thead><tbody>` +
@@ -52,9 +52,9 @@
       halo.map((h) => `<tr><th scope="row"><a href="${esc(h.url)}" rel="noopener">${esc(h.nom)}</a></th><td>${NAT[h.nature]}</td><td>${esc(h.collecteur)}</td><td>${euros(h.montant)} <small>(${h.annee})</small></td></tr>`).join("") + "</tbody>";
 
     $("regle").innerHTML = [
-      `Supprimer des recettes sans réduire la dépense, c'est seulement reporter l'impôt sur les générations suivantes, par la dette (voir <a href="dette.html">Dette et déficits</a>). Pour un libertarien, la dette n'est pas une baisse d'impôt mais un impôt différé, sans le consentement de ceux qui le paieront.`,
-      `Les ordres de grandeur commandent : toutes les micro-taxes réunies pèsent moins qu'une seule ligne de dépense importante. L'impôt sur le revenu rapporte ${recettesEtat ? `${nf(recettesEtat, 0)} Md€` : "une centaine de milliards"} ; les retraites et la santé, elles, coûtent des centaines de milliards (voir <a href="argent.html">Où va l'argent ?</a>). La simplification fiscale rend le système lisible ; seule la réduction de la dépense rend la baisse des prélèvements durable.`,
-      `Chaque coupe a des perdants identifiables et des gagnants dispersés : il faut publier, pour chaque mesure, qui perd combien, et ce que gagne le contribuable moyen. Une réforme dont on cache le coût est défaite au premier cas médiatisé.`,
+      `Prélèvements obligatoires ${der} : <b>${nf(ins.po[der], 0)} Md€</b>. Impôt sur le revenu : ${recettesEtat ? `<b>${nf(recettesEtat, 0)} Md€</b>` : "–"}. Toutes les taxes affectées de moins de 10 M€ réunies : <b>${euros(somme(micro.map((t) => t.m[an])))}</b>.`,
+      `Niches fiscales chiffrées : <b>${euros(coutNiches)}</b>, soit ${nf((coutNiches / (ins.po[der] * 1e9)) * 100, 1)} % des prélèvements obligatoires.`,
+      `Les recettes financent la dépense publique ; l'écart entre les deux est le déficit, financé par l'emprunt (voir <a href="dette.html">Dette et déficits</a> et <a href="argent.html">D'où vient l'argent, où va-t-il ?</a>).`,
     ].map((x) => `<li>${x}</li>`).join("");
   }).catch(erreur);
 })();
