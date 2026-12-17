@@ -1,13 +1,18 @@
-"""Notre chiffrage des programmes 2027 (méthode : docs/methode-chiffrage.md).
+"""Chiffrage des programmes 2027 et règles économiques communes (docs/methode-chiffrage.md).
 
-chiffrage2027.fr ne fournit que l'inventaire des lignes (libellé, sens, règle, montant annoncé
-par le candidat). Chaque grosse ligne est rechiffrée par une fiche de config/chiffrage.yml :
-somme de termes, produit de facteurs bornés (bas, haut). Les autres lignes suivent une règle
-par catégorie appliquée au montant annoncé. Signe : + améliore le solde public (Md€, 2032).
+Même méthode pour chaque ligne de chaque candidat, en trois étages :
+1. effet statique : fiche de config/chiffrage.yml (assiette officielle × changement), sinon
+   montant annoncé par le candidat corrigé par la règle d'incertitude commune ;
+2. réactions des comportements : part conservée selon la famille de la mesure ;
+3. effet sur l'activité : net = X × (1 − s × m) (multiplicateur m, semi-élasticité du solde s).
+Une mesure à l'obstacle juridique établi compte 0 au centre. Signe : + améliore le solde (Md€,
+2032). L'inventaire (libellés, montants annoncés) vient du relevé chiffrage2027.fr ; aucune
+valeur calculée par ce relevé n'est utilisée.
 """
 
 from __future__ import annotations
 
+import itertools
 import math
 from pathlib import Path
 from typing import Any, Literal
@@ -15,7 +20,10 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-CONFIG = Path(__file__).resolve().parents[2] / "config" / "chiffrage.yml"
+RACINE = Path(__file__).resolve().parents[2] / "config"
+CONFIG = RACINE / "chiffrage.yml"
+REGLES = RACINE / "regles_economiques.yml"
+Triplet = tuple[float, float, float]
 
 
 class _Strict(BaseModel):
@@ -41,14 +49,9 @@ class Fiche(_Strict):
     libelle: str
     mesures: list[str] = Field(min_length=1)
     sens: Literal["ameliore", "degrade"]
+    famille: str | None = None
     plafond_annonce: bool = False
     termes: list[list[Facteur]] = Field(min_length=1)
-
-
-class Regle(_Strict):
-    regles_source: list[str]
-    ameliore: tuple[float, float, float]
-    degrade: tuple[float, float, float]
 
 
 class Assiette(_Strict):
@@ -64,7 +67,6 @@ class Assiette(_Strict):
 
 class Config(_Strict):
     assiettes: dict[str, Assiette]
-    regles: dict[str, Regle]
     fiches: list[Fiche]
 
     @model_validator(mode="after")
@@ -75,9 +77,45 @@ class Config(_Strict):
                 if m in vues:
                     raise ValueError(f"ligne {m} dans deux fiches")
                 vues.add(m)
-        regles = [r for g in self.regles.values() for r in g.regles_source]
-        if len(regles) != len(set(regles)):
-            raise ValueError("une règle source est classée deux fois")
+        return self
+
+
+class Famille(_Strict):
+    libelle: str
+    conserve: tuple[float, float]
+    multiplicateur: tuple[float, float]
+    source_comportement: str
+    source_multiplicateur: str
+    verifie: bool = True
+
+
+class Borne(_Strict):
+    min: float
+    max: float
+    libelle: str
+    source: str
+    verifie: bool = True
+
+
+class Risque(_Strict):
+    motif: list[str]
+    raison: str
+    source: str
+
+
+class Regles(_Strict):
+    semi_elasticite_solde: Borne
+    familles: dict[str, Famille]
+    classement: dict[str, list[str]]
+    classement_prelevements: dict[str, list[str]] = {}
+    incertitude: dict[str, dict[str, Triplet]]
+    risques_juridiques: list[Risque]
+
+    @model_validator(mode="after")
+    def _coherent(self) -> Regles:
+        inconnues = set(self.classement) - set(self.familles)
+        if inconnues:
+            raise ValueError(f"classement vers des familles inconnues : {inconnues}")
         return self
 
 
@@ -85,7 +123,11 @@ def load(path: Path = CONFIG) -> Config:
     return Config.model_validate(yaml.safe_load(path.read_text()))
 
 
-def valeur_fiche(f: Fiche) -> tuple[float, float, float]:
+def load_regles(path: Path = REGLES) -> Regles:
+    return Regles.model_validate(yaml.safe_load(path.read_text()))
+
+
+def valeur_fiche(f: Fiche) -> Triplet:
     """(bas, centre, haut) en valeur absolue, Md€."""
     bas = sum(math.prod(x.min for x in t) for t in f.termes)
     haut = sum(math.prod(x.max for x in t) for t in f.termes)
@@ -93,88 +135,124 @@ def valeur_fiche(f: Fiche) -> tuple[float, float, float]:
     return bas, centre, haut
 
 
-def _signer(sens: str, bas: float, centre: float, haut: float) -> tuple[float, float, float]:
-    """Absolu -> signé, rangé du plus défavorable au plus favorable au solde."""
-    return (bas, centre, haut) if sens == "ameliore" else (-haut, -centre, -bas)
+def classer(texte: str, ameliore: bool, regles: Regles) -> str:
+    t = texte.lower()
+    for famille, motifs in regles.classement.items():
+        if any(m in t for m in motifs):
+            return famille
+    return "non_affecte" if ameliore else "fonctionnement"
 
 
-def chiffrer_ligne(ligne: dict[str, Any], cfg: Config,
+def risque(texte: str, regles: Regles) -> Risque | None:
+    t = texte.lower()
+    return next((r for r in regles.risques_juridiques if any(m in t for m in r.motif)), None)
+
+
+def _etages(statique: Triplet, fam: Famille, s: Borne) -> dict[str, Triplet]:
+    """Statique -> après comportements -> net de l'effet sur l'activité (bornes par coins)."""
+    def bornes(f, *intervalles: tuple[float, float]) -> Triplet:
+        coins = [f(*c) for c in itertools.product(*intervalles)]
+        milieu = f(*[(a + b) / 2 for a, b in intervalles])
+        return min(coins), milieu, max(coins)
+
+    xb, xc, xh = statique
+    comp = bornes(lambda x, k: x * k, (xb, xh), fam.conserve)
+    comp = (comp[0], xc * sum(fam.conserve) / 2, comp[2])
+    net = bornes(lambda x, k, m, e: x * k * (1 - e * m), (xb, xh), fam.conserve,
+                 fam.multiplicateur, (s.min, s.max))
+    c_m, c_e = sum(fam.multiplicateur) / 2, (s.min + s.max) / 2
+    net = (net[0], comp[1] * (1 - c_e * c_m), net[2])
+    return {"statique": statique, "comportements": comp, "net": net}
+
+
+def chiffrer_ligne(ligne: dict[str, Any], regles: Regles,
                    fiches: dict[str, Fiche]) -> dict[str, Any] | None:
-    """Une ligne de l'inventaire -> {bas, centre, haut, methode} signés ; None si hors calcul."""
     annonce = ligne.get("annonce")
+    texte = f"{ligne.get('type') or ''} {ligne['libelle']}"
     f = fiches.get(ligne["id"])
     if f is not None:
-        bas, centre, haut = valeur_fiche(f)
+        b, c, h = valeur_fiche(f)
         if f.plafond_annonce and annonce is not None:
-            cap = abs(annonce)
-            bas, centre, haut = min(bas, cap), min(centre, cap), min(haut, cap)
-        v = _signer(f.sens, bas, centre, haut)
+            b, c, h = (min(x, abs(annonce)) for x in (b, c, h))
+        ameliore = f.sens == "ameliore"
+        statique = (b, c, h) if ameliore else (-h, -c, -b)
+        famille = f.famille or classer(texte, ameliore, regles)
         methode = f"fiche:{f.id}"
     else:
         if annonce is None:
             return None
-        groupe = next((k for k, r in cfg.regles.items()
-                       if ligne.get("regle") in r.regles_source), "non_verifiee")
-        r = cfg.regles[groupe]
-        sens = "ameliore" if annonce > 0 else "degrade"
-        fb, fc, fh = r.ameliore if sens == "ameliore" else r.degrade
+        ameliore = annonce > 0
+        famille = classer(texte, ameliore, regles)
+        regle = ("sans_mesure_precise" if famille == "non_affecte" else "economie_annoncee"
+                 ) if ameliore else "cout_annonce"
+        fb, fc, fh = regles.incertitude[regle]["ameliore" if ameliore else "degrade"]
         a = abs(annonce)
-        v = _signer(sens, a * fb, a * fc, a * fh)
-        methode = f"regle:{groupe}"
-    if ligne.get("fragile"):  # juridiquement fragile : rien au centre
-        v = (min(v[0], 0.0), 0.0, max(v[2], 0.0))
-        methode += "+fragile"
-    return {"bas": round(v[0], 2), "centre": round(v[1], 2), "haut": round(v[2], 2),
-            "methode": methode}
+        statique = (a * fb, a * fc, a * fh) if ameliore else (-a * fh, -a * fc, -a * fb)
+        methode = f"regle:{regle}"
+    et = _etages(statique, regles.familles[famille], regles.semi_elasticite_solde)
+    r = risque(texte, regles)
+    if r is not None:  # obstacle juridique : rien au centre
+        et = {k: (min(v[0], 0.0), 0.0, max(v[2], 0.0)) for k, v in et.items()}
+    out: dict[str, Any] = {"famille": famille, "methode": methode,
+                           "risque": r.raison if r else None}
+    for k, v in et.items():
+        out[k] = [round(x, 2) for x in v]
+    return out
 
 
-def chiffrer_programmes(programmes: dict[str, Any], cfg: Config | None = None) -> dict[str, Any]:
-    cfg = cfg or load()
+def chiffrer_programmes(programmes: dict[str, Any], cfg: Config | None = None,
+                        regles: Regles | None = None) -> dict[str, Any]:
+    cfg, regles = cfg or load(), regles or load_regles()
     fiches = {m: f for f in cfg.fiches for m in f.mesures}
     vues: set[str] = set()
     out = []
     for c in programmes.get("candidats", []):
-        lignes, tot = [], {"bas": 0.0, "centre": 0.0, "haut": 0.0}
-        couvert = total_abs = 0.0
-        annonce_tot = 0.0
+        lignes: list[dict[str, Any]] = []
         sans_montant = []
+        tot = {k: [0.0, 0.0, 0.0] for k in ("statique", "comportements", "net")}
+        couvert = total_abs = annonce_tot = 0.0
         for ligne in c.get("lignes", []):
-            r = chiffrer_ligne(ligne, cfg, fiches)
-            if r is None:  # ni montant du candidat, ni fiche : hors total, listée à part
-                if ligne.get("regle") not in cfg.regles["nulle"].regles_source:
-                    sans_montant.append({"id": ligne["id"], "libelle": ligne["libelle"],
-                                         "sens": ligne.get("sens")})
+            r = chiffrer_ligne(ligne, regles, fiches)
+            if r is None:
+                sans_montant.append({"id": ligne["id"], "libelle": ligne["libelle"]})
                 continue
             for k in tot:
-                tot[k] += r[k]
-            a = abs(ligne.get("annonce") or 0)
-            total_abs += a
+                tot[k] = [a + b for a, b in zip(tot[k], r[k], strict=True)]
+            poids = max(abs(ligne.get("annonce") or 0), abs(r["statique"][1]))
+            total_abs += poids
             annonce_tot += ligne.get("annonce") or 0
             if r["methode"].startswith("fiche:"):
-                couvert += max(a, abs(r["centre"]))
+                couvert += poids
                 vues.add(ligne["id"])
             lignes.append({"id": ligne["id"], "libelle": ligne["libelle"],
                            "annonce": ligne.get("annonce"), **r})
-        total_abs += sum(abs(x["centre"]) for x in lignes
-                         if x["annonce"] is None)  # lignes chiffrées par nous seuls
-        lignes.sort(key=lambda x: -abs(x["annonce"] or 0))
         if not lignes and not sans_montant:
             continue
-        out.append({"id": c["id"], "nom": c["nom"],
-                    "annonce": round(annonce_tot, 1),
-                    **{k: round(v, 1) for k, v in tot.items()},
+        lignes.sort(key=lambda x: -abs(x["statique"][1]))
+        out.append({"id": c["id"], "nom": c["nom"], "annonce": round(annonce_tot, 1),
+                    **{k: [round(x, 1) for x in v] for k, v in tot.items()},
                     "part_rechiffree": round(couvert / total_abs, 3) if total_abs else 0.0,
                     "lignes": lignes, "non_chiffrees": sans_montant})
-    inconnues = sorted(set(fiches) - vues)
     return {
-        "methode": "Notre chiffrage : grosses lignes recalculées sur des assiettes officielles, "
-                   "autres lignes par règle appliquée au montant annoncé "
+        "methode": "Même calcul pour chaque ligne : effet statique (assiette officielle ou montant "
+                   "annoncé corrigé), puis réactions des comportements, puis effet sur l'activité "
                    "(docs/methode-chiffrage.md)",
-        "unite": "Md€ par an en 2032 ; + améliore le solde public",
-        "regles": {k: r.model_dump() for k, r in cfg.regles.items()},
+        "unite": "Md€ par an en 2032 ; + améliore le solde public ; [bas, centre, haut]",
         "fiches": [{**f.model_dump(), "valeur": [round(x, 2) for x in valeur_fiche(f)]}
                    for f in cfg.fiches],
-        "assiettes": {k: a.model_dump(exclude={"donnee"}) for k, a in cfg.assiettes.items()},
-        "fiches_sans_ligne": inconnues,
+        "fiches_sans_ligne": sorted({m for f in cfg.fiches for m in f.mesures} - vues),
         "candidats": out,
     }
+
+
+def exporter_regles(regles: Regles | None = None) -> dict[str, Any]:
+    """Les règles communes, publiées pour les pages (prélèvements, dépenses, méthode)."""
+    regles = regles or load_regles()
+    return {"regles_economiques.json": {
+        "semi_elasticite_solde": regles.semi_elasticite_solde.model_dump(),
+        "familles": {k: f.model_dump() for k, f in regles.familles.items()},
+        "classement": regles.classement,
+        "classement_prelevements": regles.classement_prelevements,
+        "incertitude": regles.incertitude,
+        "risques_juridiques": [r.model_dump() for r in regles.risques_juridiques],
+    }}

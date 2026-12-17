@@ -60,8 +60,8 @@ def assembler(f: dict[str, str]) -> list[dict[str, Any]]:
         trajs.setdefault(t["candidat_id"], []).append({
             "annee": int(t["annee"]), "deficit": _num(t["deficit_pct_pib"]),
             "comparateur": t.get("comparateur") or None, "dette": _num(t["dette_pct_pib"])})
-    # inventaire des lignes (notre méthode les rechiffre : seuls libellé, sens, règle et montant
-    # annoncé par le candidat sont repris, jamais la valeur retenue par chiffrage2027)
+    # inventaire des lignes : libellé, type et montant annoncé par le candidat ; aucune valeur ni
+    # appréciation calculée par le relevé (règle, fragilité, montant retenu) n'est reprise
     annonces = {a["mesure_id"]: a for a in lire("tables/montants_annonces.csv")
                 if not a.get("remplace_par") and a.get("exclue") != "oui"}
     lignes: dict[str, list] = {}
@@ -70,8 +70,7 @@ def assembler(f: dict[str, str]) -> list[dict[str, Any]]:
         if m.get("active") == "non":
             continue
         lignes.setdefault(m["candidat_id"], []).append({
-            "id": m["mesure_id"], "libelle": m["libelle"], "sens": m["sens"],
-            "regle": m["regle"], "fragile": m.get("fragile") == "oui",
+            "id": m["mesure_id"], "libelle": m["libelle"],
             "type": m.get("mesure_type_id") or None,
             "annonce": _num(a.get("niveau_2032_md")) if a else None})
     for c in sorted(lire("tables/candidats.csv"), key=lambda c: int(c["ordre"])):

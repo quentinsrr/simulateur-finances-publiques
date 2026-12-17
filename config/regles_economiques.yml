@@ -1,0 +1,140 @@
+# Règles économiques communes, appliquées à l'identique à toutes les mesures de tous les
+# candidats et aux prélèvements et dépenses publiés sur le site (méthode : docs/methode-chiffrage.md).
+#
+# Trois étages, toujours dans cet ordre :
+#   1. effet statique : assiette officielle × changement (fiches de config/chiffrage.yml), ou
+#      montant annoncé corrigé par la règle d'incertitude ci-dessous ;
+#   2. réactions des comportements : part du gain statique qui reste (« conserve ») ;
+#   3. effet sur l'activité : une mesure qui améliore le solde de X freine le PIB de m × X
+#      (multiplicateur m), ce qui coûte s × m × X de recettes et de dépenses automatiques
+#      (semi-élasticité du solde s). Effet net = X × (1 − s × m).
+# Fourchettes : bornes tirées de la littérature citée ; verifie: false = valeur reprise d'une
+# synthèse, pas encore relue dans la publication d'origine.
+
+semi_elasticite_solde:
+  min: 0.55
+  max: 0.65
+  libelle: Variation du solde public (en points de PIB) pour 1 % de PIB en plus ou en moins
+  source: "Commission européenne, Mourre, Poissonnier et Lausegger (2019), « The semi-elasticities underlying the cyclically-adjusted budget balance », Discussion Paper 104 : 0,6 pour la France"
+  verifie: false
+
+# Horizon : effet en 2032, environ cinq ans après la mise en place.
+familles:
+  non_affecte:
+    libelle: Économie ou recette sans mesure précise (« économies à trouver », lutte contre la fraude, effet de croissance)
+    conserve: [1, 1]
+    multiplicateur: [0.3, 0.7]
+    source_comportement: sans objet (l'incertitude est portée par la règle d'incertitude)
+    source_multiplicateur: moyenne des familles de dépense et de prélèvement, faute de savoir ce qui sera touché
+  impots_capital:
+    libelle: Impôts sur le patrimoine, les successions et les revenus du capital
+    conserve: [0.3, 0.8]
+    multiplicateur: [0.0, 0.2]
+    source_comportement: "CAE, Focus n° 124 (2025) : taxe plancher sur les très hauts patrimoines, 4,75 Md€ après réactions pour 18,3 Md€ mécaniques ; France Stratégie, comité d'évaluation des réformes de la fiscalité du capital (2019-2023)"
+    source_multiplicateur: "Coenen et al. (2012), « Effects of fiscal stimulus in structural models », AEJ Macroeconomics : effets faibles des impôts sur le capital à court terme"
+    verifie: false
+  impots_entreprises:
+    libelle: Impôt sur les sociétés, impôts de production, crédits d'impôt aux entreprises
+    conserve: [0.6, 0.9]
+    multiplicateur: [0.1, 0.4]
+    source_comportement: "OCDE, travaux BEPS sur le transfert de bénéfices ; semi-élasticité de la base de l'IS au taux"
+    source_multiplicateur: "Coenen et al. (2012) ; DG Trésor, modèle Mésange (document de travail 2017/04)"
+    verifie: false
+  impots_menages:
+    libelle: Impôt sur le revenu, CSG, quotient familial
+    conserve: [0.7, 0.95]
+    multiplicateur: [0.2, 0.6]
+    source_comportement: "Saez, Slemrod et Giertz (2012), « The elasticity of taxable income » (Journal of Economic Literature) : élasticité du revenu imposable de 0,1 à 0,4"
+    source_multiplicateur: "Coenen et al. (2012) ; DG Trésor, Mésange (2017)"
+    verifie: false
+  cotisations:
+    libelle: Cotisations sociales, allègements, heures supplémentaires, SMIC
+    conserve: [0.8, 0.95]
+    multiplicateur: [0.2, 0.6]
+    source_comportement: "Conseil d'orientation pour l'emploi (2013) et France Stratégie (comité de suivi du CICE) : effets sur l'emploi des baisses de cotisations, concentrés près du SMIC"
+    source_multiplicateur: "DG Trésor, Mésange (2017)"
+    verifie: false
+  tva_accises:
+    libelle: TVA, accises sur l'énergie, autres taxes sur la consommation
+    conserve: [0.9, 1.0]
+    multiplicateur: [0.3, 0.7]
+    source_comportement: "Benzarti et Carloni (2019), « Who really benefits from consumption tax cuts? », AEJ Policy (TVA restauration 2009) ; élasticité-prix de la demande d'énergie faible à court terme"
+    source_multiplicateur: "Coenen et al. (2012) ; Commission européenne, modèle QUEST"
+    verifie: false
+  transferts:
+    libelle: Retraites, prestations sociales, allocations
+    conserve: [0.85, 1.0]
+    multiplicateur: [0.3, 0.8]
+    source_comportement: "non-recours et reports entre prestations ; Le Barbanchon (2016) sur la durée d'indemnisation du chômage"
+    source_multiplicateur: "Coenen et al. (2012) ; OFCE (2016), « Évaluation des multiplicateurs budgétaires » : transferts aux ménages modestes plus efficaces"
+    verifie: false
+  masse_salariale:
+    libelle: Emplois et rémunérations publics
+    conserve: [0.9, 1.0]
+    multiplicateur: [0.5, 1.0]
+    source_comportement: "remplacement partiel (heures supplémentaires, contractuels, sous-traitance), compté dans les fiches"
+    source_multiplicateur: "Coenen et al. (2012) ; FMI, Perspectives de l'économie mondiale (octobre 2010, chapitre 3)"
+    verifie: false
+  investissement:
+    libelle: Investissement public, programmes d'équipement, défense
+    conserve: [0.9, 1.0]
+    multiplicateur: [0.5, 1.2]
+    source_comportement: "délais de mise en œuvre"
+    source_multiplicateur: "FMI, Perspectives de l'économie mondiale (octobre 2014, chapitre 3) ; Coenen et al. (2012)"
+    verifie: false
+  fonctionnement:
+    libelle: Fonctionnement, subventions, agences, contributions internationales
+    conserve: [0.8, 1.0]
+    multiplicateur: [0.4, 0.9]
+    source_comportement: "reports de charges vers d'autres administrations"
+    source_multiplicateur: "Coenen et al. (2012) ; Commission européenne, QUEST"
+    verifie: false
+
+# Classement d'une mesure : premier motif trouvé dans « type de mesure + libellé » (minuscules).
+classement:
+  non_affecte: ["fraude", "sans levier", "non détaill", "à trouver", "documentées", "rationalisation", "efficacit", "croissance", "reprise", "base zéro", "abus", "indues", "optimisation", "recentrage", "doublons", "retour_mecanique", "travail_dissimule", "tva_a_la_source", "au-delà des mesures", "économies du tableau", "économies annoncées", "réforme de l'enseignement supérieur", "produits financiers", "banque de france", "économies sur les niches", "suppression de niches", "niches fiscales et sociales", "suppression d'agences", "agences et d'opérateurs", "mesures sectorielles", "subventions aux associations", "collectivités (fonctionnement"]
+  impots_capital: ["isf", "ifi", "iff_", "zucman", "succession", "donation", "transmission", "pfu", "flat tax", "patrimoine", "fortune", "ttf", "rachats_actions", "csg_capital", "dmto", "mutation", "niche_cope", "epargne"]
+  impots_entreprises: ["impots_production", "impôts de production", "cvae", "c3s", "cfe", "is_", "impôt sur les sociétés", "taxe_numerique", "multinationales", "cir_", "recherche_credits", "crédit d'impôt recherche", "aides aux entreprises", "apprentissage"]
+  cotisations: ["cotisation", "exonerations", "exonérations", "heures_sup", "heures supplémentaires", "smic", "superbrut", "droit au brut"]
+  impots_menages: ["csg", "ir_", "impôt sur le revenu", "quotient", "part_fiscale", "abattement", "pensions_alimentaires", "niches"]
+  tva_accises: ["tva", "carburant", "accise", "gazole", "électricité", "visas", "droits_douane", "péage"]
+  transferts: ["retraite", "pension", "prestation", "allocation", "aah", "aspa", "apl", "rsa", "chômage", "chomage", "famil", "autonomie", "chèque", "cheque", "bourses", "secu_100", "100 % sécu", "franchises", "arrets_maladie", "arrêt maladie", "carence", "conge", "congé", "ame", "revenu", "minimum", "capitalisation", "ruptures"]
+  masse_salariale: ["postes", "indice", "enseignant", "professeur", "aesh", "remuneration", "rémunération", "salaire", "internes", "chercheur", "fonctionnaire", "agents", "categories", "rafp", "juges", "psycholog", "magistrat", "effectifs", "greffier", "policier", "soignant", "recrutement"]
+  investissement: ["invest", "renovation", "rénovation", "logement", "prison", "places", "plan_ia", "plan ia", "climat", "adaptation", "chauffage", "leasing", "defense", "défense", "transition", "écolog", "atténuation", "équipement", "infrastructure"]
+  fonctionnement: ["agence", "operateur", "opérateur", "subvention", "association", "audiovisuel", "presse", "culture", "ademe", "anah", "ars_", "cese", "parlementaires", "contribution_ue", "union européenne", "apd", "aide publique au développement", "maisons", "politique_ville", "collectivit", "sécurité sociale", "gestion"]
+# Sans motif trouvé : une économie ou recette va en non_affecte, un coût en fonctionnement.
+
+# Incertitude de l'effet statique d'une ligne sans fiche, appliquée au montant annoncé
+# (facteurs bas, centre, haut). Même règle pour tous les candidats.
+incertitude:
+  sans_mesure_precise:   # famille non_affecte
+    ameliore: [0, 0, 1]
+  economie_annoncee:     # économie ou recette d'une mesure précise, non encore rechiffrée
+    ameliore: [0.5, 0.75, 1]
+  cout_annonce:          # coût annoncé : au moins ce coût, dépassements plus fréquents
+    degrade: [1, 1.15, 1.5]
+
+# Obstacles juridiques établis : la mesure compte 0 au centre, entre 0 et sa valeur aux bouts.
+risques_juridiques:
+  - motif: ["prestations_reservees_francais", "prestations_familiales_reservees_francais", "prestations_condition_5_ans_travail", "réservées aux français", "réserver les prestations"]
+    raison: "Principe d'égalité : le Conseil constitutionnel censure les conditions de nationalité pour les prestations sociales (décision n° 89-269 DC du 22 janvier 1990)"
+    source: "https://www.conseil-constitutionnel.fr/decision/1990/89269DC.htm"
+  - motif: ["contribution_ue_baisse", "sortie de l'union", "budget de l'union européenne d'avant"]
+    raison: "Les ressources propres de l'UE sont fixées par une décision adoptée à l'unanimité et ratifiée (article 311 TFUE) : une baisse unilatérale n'est pas possible"
+    source: "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12016E311"
+  - motif: ["tva_energie_baisse"]
+    raison: "Directive 2006/112/CE : les carburants ne figurent pas parmi les biens éligibles aux taux réduits (annexe III)"
+    source: "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02006L0112-20250101"
+  - motif: ["taxe_zucman", "zucman"]
+    raison: "Risque de censure pour caractère confiscatoire ou rupture d'égalité devant les charges publiques (jurisprudence du Conseil constitutionnel sur l'ISF et la contribution exceptionnelle sur les hauts revenus, décision n° 2012-662 DC)"
+    source: "https://www.conseil-constitutionnel.fr/decision/2012/2012662DC.htm"
+
+# Prélèvements publiés sur le site (Insee, tableau 3.217) : motifs testés avant le classement
+# général, puis catégorie Insee (cotisations, D21 consommation, D29 production, D91 capital,
+# sinon revenus des ménages).
+classement_prelevements:
+  cotisations: ["taxe sur les salaires", "cotisations sociales"]
+  impots_entreprises: ["cotisation foncière des entreprises", "remises pharmaceutiques", "bénéfices", "versement mobilité", "formation professionnelle", "sociétés", "valeur ajoutée des entreprises"]
+  tva_accises: ["électricité", "ticfe", "accise", "tabac", "tva", "conventions d'assurances", "enregistrement"]
+  impots_capital: ["mutation", "fortune", "succession"]
+  impots_menages: ["foncière", "csg", "contribution sociale généralisée", "revenu", "crds", "habitation"]

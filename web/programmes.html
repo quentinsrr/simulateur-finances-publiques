@@ -37,7 +37,7 @@
 
     <section class="card">
       <h2>Notre chiffrage</h2>
-      <p class="hint">Calcul de ce site, indépendant des montants retenus par chiffrage2027.fr, qui ne sert que de liste des mesures. Les plus grosses lignes sont recalculées à partir de chiffres officiels (masse salariale publique, CSG, allocations chômage, budget de l'UE…), avec une fourchette sur chaque hypothèse. Les autres partent du montant annoncé par le candidat, corrigé par une règle commune : une économie sans levier décrit compte zéro au centre, un coût annoncé est majoré de 15 %, une mesure juridiquement fragile compte zéro au centre. Cliquez sur un candidat pour le détail ligne par ligne. <a href="https://github.com/quentinsrr/simulateur-finances-publiques/blob/main/docs/methode-chiffrage.md">Méthode complète</a>.</p>
+      <p class="hint">Le même calcul pour chaque mesure de chaque candidat, en trois étages. <b>1. Effet statique</b> : les plus grosses mesures sont recalculées sur des chiffres officiels (masse salariale publique, CSG, allocations chômage, budget de l'UE…) ; les autres partent du montant annoncé, corrigé par une règle commune (une économie sans mesure précise compte zéro au centre, un coût annoncé est majoré de 15 %). <b>2. Réactions des comportements</b> : part du gain qui reste selon la famille de la mesure (impôts sur le capital, cotisations, prestations…). <b>3. Effet sur l'activité</b> : une économie freine la croissance, ce qui réduit les recettes ; une dépense fait l'inverse. Une mesure qui se heurte à un obstacle juridique établi compte zéro au centre. Les règles et leurs sources sont sur la page <a href="regles.html">Règles économiques</a>. Cliquez sur un candidat pour le détail.</p>
       <div class="table-wrap"><table id="notre"></table></div>
       <div id="notre-detail"></div>
     </section>
@@ -45,7 +45,7 @@
     <section class="card">
       <h2 id="titre-sim">Simulation : maintenant ou demain</h2>
       <div class="toolbar"><label>Programme <select id="cand"></select></label>
-        <label>Chiffres <select id="lecture"><option value="notre" selected>notre chiffrage (centre)</option><option value="annonce">annoncés par le candidat</option></select></label></div>
+        <label>Chiffres <select id="lecture"><option value="notre" selected>notre chiffrage (après réactions des comportements)</option><option value="annonce">annoncés par le candidat</option></select></label></div>
       <section class="kpis" id="kpis-sim"></section>
       <p class="hint" id="hyp-sim"></p>
     </section>
@@ -74,7 +74,7 @@
     <section class="card">
       <h2>Ce qu'il faut savoir</h2>
       <ul class="hyp">
-        <li>La liste des mesures et les montants annoncés par les candidats sont relevés par <a href="https://chiffrage2027.fr/">chiffrage2027.fr</a>, site indépendant, sans lien avec les candidats ni avec l'État. Ses propres soldes recalculés ne sont pas repris ici : le chiffrage est celui de ce site, à partir de chiffres officiels. Aucun organisme public n'a chiffré les programmes ; l'Institut Montaigne annonce un chiffrage pour le premier trimestre 2027.</li>
+        <li>Le chiffrage est celui de ce site, avec la même méthode et les mêmes règles pour tous les candidats. Aucun organisme public n'a chiffré les programmes ; l'Institut Montaigne annonce un chiffrage pour le premier trimestre 2027.</li>
         <li>Les programmes changent : plusieurs ne sont pas encore complets. La date du programme lu est indiquée pour chaque candidat.</li>
         <li>La simulation est <b>statique</b> : elle ne tient pas compte de l'effet des mesures sur la croissance, l'emploi ou les taux d'intérêt, que chaque camp juge favorable au sien.</li>
         <li>Ordre d'affichage : celui du jeu de données publié, sans valeur de classement. Cette page ne recommande aucun vote.</li>

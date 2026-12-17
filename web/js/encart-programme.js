@@ -1,5 +1,5 @@
 // Encart commun « Comparer avec un programme 2027 » : sur une page thématique, montre les mesures
-// des candidats qui touchent ce thème (chiffrage2027.fr, CC BY 4.0, site indépendant non officiel).
+// des candidats qui touchent ce thème (liste des mesures : chiffrage2027.fr, CC BY 4.0).
 // Le choix suit l'utilisateur de page en page (localStorage) et peut venir de l'adresse (?programme=).
 (() => {
   const { getJSON, nf } = globalThis.FinsimCommun;
@@ -35,6 +35,7 @@
   const sel = box.querySelector("select"), det = box.querySelector("#detail-programme");
 
   Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_estimations.json").catch(() => null), getJSON("data/programmes_chiffrage.json").catch(() => null)]).then(([d, est, ch]) => {
+    if (ch) for (const c of ch.candidats) [c.bas, c.centre, c.haut] = c.comportements;
     const cands = d.candidats.filter((c) => c.statut === "grille" || c.statut === "liste à part");
     sel.innerHTML += cands.map((c) => `<option value="${c.id}">${esc(c.nom)} (${esc(c.formation)})</option>`).join("");
     const voulu = new URLSearchParams(location.search).get("programme") ?? lire();
@@ -52,7 +53,7 @@
       det.innerHTML = `<p style="margin:.6em 0 .3em"><b>${esc(c.nom)}</b> : ${ms.length ? `${ms.length} mesure${ms.length > 1 ? "s" : ""} sur ce thème` : "aucune mesure phare sur ce thème"}.
         ${s != null ? `Effet de tout le programme sur le solde public en 2032 : ${sg(s)} Md€ par an selon le candidat${n ? `, ${sg(n.centre)} Md€ selon notre chiffrage (de ${sg(n.bas)} à ${sg(n.haut)})` : ""}${f ? `, de ${sg(f.min)} à ${sg(f.max)} Md€ selon les estimations publiées par des tiers` : ""} (positif : le déficit baisse).` : ""}</p>` +
         (ms.length ? `<ul class="hyp">${ms.map((m) => `<li>${esc(m.intitule)} : <b>${montant(m)}</b>${m.horizon ? ` <span class="hint">(${esc(m.horizon)})</span>` : ""}${m.origine && m.origine !== "candidat" && m.cout != null ? ` <span class="hint">chiffrage : ${esc(m.origine)}</span>` : ""}${m.sources.map((u, i) => ` <a href="${esc(u)}" rel="noopener" target="_blank" class="hint">[${i + 1}]</a>`).join("")}</li>`).join("")}</ul>` : "") +
-        `<p class="hint">Montants annoncés par le candidat ; mesures relevées par chiffrage2027.fr (site indépendant, non officiel, CC BY 4.0), données au ${esc(d.date)}. <a href="programmes.html?programme=${c.id}">Voir le programme en entier</a>.</p>`;
+        `<p class="hint">Montants annoncés par le candidat ; chiffrage de ce site, même méthode pour tous. Source de la liste des mesures : chiffrage2027.fr (CC BY 4.0), données au ${esc(d.date)}. <a href="programmes.html?programme=${c.id}">Voir le programme en entier</a>.</p>`;
     }
     sel.addEventListener("change", rendre);
     rendre();

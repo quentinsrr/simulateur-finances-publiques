@@ -1,4 +1,4 @@
-// Page « Programmes 2027 : maintenant ou demain » (chiffrage2027.fr, CC BY 4.0).
+// Page « Programmes 2027 : maintenant ou demain » (liste des mesures : chiffrage2027.fr, CC BY 4.0).
 // Simulation statique : le déficit de 2026 reste constant à politique inchangée ; un programme
 // le corrige de son solde 2032, monté en ligne droite de 2027 à 2032 ; la dette suit
 // dette(t) = dette(t-1) / (1 + g) + déficit(t), g = croissance nominale du PIB.
@@ -12,13 +12,16 @@
   const kpis = (el, k) => { el.innerHTML = k.map(([t, v, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${v}</div><div class="kpi-n">${n}</div></div>`).join(""); };
 
   Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_estimations.json").catch(() => null), getJSON("data/apu.json").catch(() => null), getJSON("data/programmes_chiffrage.json").catch(() => null)]).then(([d, est, apu, ch]) => {
+    // Chiffre principal : effet sur le solde après réactions des comportements (l'effet sur
+    // l'activité est traité dans l'éventail, et affiché à part dans « Notre chiffrage »)
+    if (ch) for (const c of ch.candidats) [c.bas, c.centre, c.haut] = c.comportements;
     const dep = d.depart;
     // 1 point de PIB, tiré de la dette publique en Md€ et en % du PIB (Insee, mi-2026)
     const pt = dep.dette_mds && dep.dette_pct_pib ? dep.dette_mds / dep.dette_pct_pib : 30;
     const def0 = dep.deficit_2026_prevision_pct_pib ?? dep.deficit_pct_pib, dette0 = dep.dette_pct_pib;
     const cands = d.candidats.filter((c) => c.statut === "grille");
     const aPart = d.candidats.filter((c) => c.statut === "liste à part");
-    $("avert").innerHTML = `Liste des mesures et montants annoncés par les candidats relevés par chiffrage2027.fr (site indépendant, non officiel), données au ${esc(d.date)} ; chiffrage de ce site. ${cands.length} candidats${aPart.length ? ` ; sans chiffrage faute de programme : ${aPart.map((c) => esc(c.nom)).join(", ")}` : ""}.`;
+    $("avert").innerHTML = `Programmes lus au ${esc(d.date)} ; chiffrage de ce site, même méthode pour tous. ${cands.length} candidats${aPart.length ? ` ; sans chiffrage faute de programme : ${aPart.map((c) => esc(c.nom)).join(", ")}` : ""}.`;
 
     kpis($("kpis"), [
       ["Déficit public, maintenant", `${nf(def0, 1)} % du PIB`, `prévision 2026 ; ${nf(dep.deficit_pct_pib, 1)} % observé en 2025`],
@@ -30,7 +33,7 @@
     const def32 = (s) => def0 - s / pt;
     const notre = (c) => ch?.candidats.find((x) => x.id === c.id);
     const solde = (c, l) => (l === "notre" ? notre(c)?.centre : c.solde_annonce?.solde_md) ?? 0;
-    const LECT = { notre: "notre chiffrage (centre)", annonce: "annoncé par le candidat" };
+    const LECT = { notre: "notre chiffrage", annonce: "annoncé par le candidat" };
     const objectif = (c) => c.trajectoire.map((t) => `${t.comparateur === "<" ? "sous " : ""}${nf(t.deficit, 1)} % en ${t.annee}`).join(", ") || "–";
     const max = Math.max(...cands.flatMap((c) => [Math.abs(solde(c, "annonce")), Math.abs(solde(c, "notre"))]), 1);
     const barre = (x, cls) => `<span style="display:inline-block;height:9px;width:${(Math.abs(x) / max) * 90}px;background:var(--${x >= 0 ? cls : "bad"});border-radius:2px;vertical-align:middle;${x < 0 ? "opacity:.8" : ""}"></span>`;
@@ -160,24 +163,30 @@
   // Notre chiffrage (data/programmes_chiffrage.json) : tableau par candidat et détail des lignes
   function notreChiffrage(ch) {
     const sg = (v) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf(Math.abs(v), 1)}`);
+    const tri = (t) => `<b>${sg(t[1])}</b><br><span class="hint">${sg(t[0])} à ${sg(t[2])}</span>`;
     const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (k) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[k]);
-    const METH = { fiche: "recalculée", "regle:non_documentee": "sans levier décrit", "regle:choix_de_depense": "enveloppe du candidat", "regle:non_verifiee": "montant du candidat, décote de prudence", "regle:nulle": "nulle en 2032" };
-    const lib = (m) => { const [base, frag] = m.split("+"); return (METH[base.startsWith("fiche:") ? "fiche" : base] ?? base) + (frag ? ", juridiquement fragile" : ""); };
+    const METH = { "regle:sans_mesure_precise": "sans mesure précise : 0 à l'annonce", "regle:economie_annoncee": "montant annoncé, décote de prudence", "regle:cout_annonce": "coût annoncé, majoré" };
     const fiches = Object.fromEntries(ch.fiches.map((f) => [f.id, f]));
-    const cands = ch.candidats.slice().sort((a, b) => b.centre - a.centre);
-    const el = document.getElementById("notre");
-    el.innerHTML = `<thead><tr><th style="text-align:left">Candidat</th><th>Annoncé</th><th>Notre centre</th><th>Notre fourchette</th><th>Part recalculée</th><th>Lignes non chiffrées</th></tr></thead><tbody>` +
-      cands.map((c) => `<tr data-c="${c.id}" style="cursor:pointer"><td style="text-align:left">▸ ${esc(c.nom)}</td><td class="num">${sg(c.annonce)}</td><td class="num"><b>${sg(c.centre)}</b></td><td class="num">${sg(c.bas)} à ${sg(c.haut)}</td><td class="num">${nf(c.part_rechiffree * 100, 0)} %</td><td class="num">${c.non_chiffrees.length || ""}</td></tr>`).join("") + "</tbody>";
-    const detail = (id) => {
-      const c = ch.candidats.find((x) => x.id === id);
-      const lignes = c.lignes.filter((x) => x.bas || x.haut || x.annonce);
-      document.getElementById("notre-detail").innerHTML = `<h3>${esc(c.nom)} : ${lignes.length} lignes comptées, en Md€ par an en 2032</h3>
-        <div class="table-wrap" style="max-height:560px"><table><thead><tr><th style="text-align:left">Ligne</th><th>Annoncé</th><th>Notre centre</th><th>Fourchette</th><th style="text-align:left">Traitement</th></tr></thead><tbody>` +
-        lignes.map((x) => { const f = x.methode.startsWith("fiche:") ? fiches[x.methode.slice(6).split("+")[0]] : null;
-          const calc = f ? `<details><summary>${lib(x.methode)}</summary><ul class="hint">${f.termes.map((t, i) => `${f.termes.length > 1 ? `<li>Terme ${i + 1}, produit de :</li>` : ""}${t.map((k) => { const v = (x) => nf(x, Number.isInteger(x) ? 0 : x < 0.01 ? 7 : 3); return `<li style="white-space:normal">${esc(k.nom)} : ${k.min === k.max ? v(k.min) : `${v(k.min)} à ${v(k.max)}`}${k.verifie ? "" : " (hypothèse à vérifier)"}</li>`; }).join("")}`).join("")}</ul></details>` : lib(x.methode);
-          return `<tr><td style="text-align:left;white-space:normal;min-width:18em">${esc(x.libelle.length > 140 ? `${x.libelle.slice(0, 139)}…` : x.libelle)}</td><td class="num">${sg(x.annonce)}</td><td class="num">${sg(x.centre)}</td><td class="num">${sg(x.bas)} à ${sg(x.haut)}</td><td style="text-align:left">${calc}</td></tr>`; }).join("") + "</tbody></table></div>" +
-        (c.non_chiffrees.length ? `<p class="hint"><b>Hors total, ni chiffrées par le candidat ni encore par nous :</b> ${c.non_chiffrees.map((x) => `${esc(x.libelle)} (${x.sens === "améliore" ? "économie ou recette" : "coût"})`).join(" ; ")}. Notre total est donc incomplet ${c.non_chiffrees.some((x) => x.sens !== "améliore") ? "et sans doute trop favorable" : ""}.</p>` : "");
-    };
-    el.querySelectorAll("tr[data-c]").forEach((tr) => tr.addEventListener("click", () => detail(tr.dataset.c)));
+    getJSON("data/regles_economiques.json").then((R) => {
+      const fam = (k) => R.familles[k]?.libelle ?? k;
+      const cands = ch.candidats.slice().sort((a, b) => b.centre - a.centre);
+      const el = document.getElementById("notre");
+      el.innerHTML = `<thead><tr><th style="text-align:left">Candidat</th><th>Annoncé</th><th>1. Effet statique</th><th>2. Après réactions des comportements</th><th>3. Net, avec l'effet sur l'activité</th><th>Part recalculée sur assiette</th><th>Mesures sans montant</th></tr></thead><tbody>` +
+        cands.map((c) => `<tr data-c="${c.id}" style="cursor:pointer"><td style="text-align:left">▸ ${esc(c.nom)}</td><td class="num">${sg(c.annonce)}</td><td class="num">${tri(c.statique)}</td><td class="num">${tri(c.comportements)}</td><td class="num">${tri(c.net)}</td><td class="num">${nf(c.part_rechiffree * 100, 0)} %</td><td class="num">${c.non_chiffrees.length || ""}</td></tr>`).join("") + "</tbody>";
+      const detail = (id) => {
+        const c = ch.candidats.find((x) => x.id === id);
+        const lignes = c.lignes.filter((x) => x.statique.some((v) => v));
+        document.getElementById("notre-detail").innerHTML = `<h3>${esc(c.nom)} : ${lignes.length} mesures chiffrées, Md€ par an en 2032 (centre, puis fourchette)</h3>
+          <div class="table-wrap" style="max-height:600px"><table><thead><tr><th style="text-align:left">Mesure</th><th>Annoncé</th><th>Statique</th><th>Comportements</th><th>Net</th><th style="text-align:left">Famille et calcul</th></tr></thead><tbody>` +
+          lignes.map((x) => {
+            const f = x.methode.startsWith("fiche:") ? fiches[x.methode.slice(6)] : null;
+            const v = (y) => nf(y, Number.isInteger(y) ? 0 : y < 0.01 ? 7 : 3);
+            const calc = f ? `<details><summary>recalculée sur assiette officielle</summary><ul class="hint">${f.termes.map((t, i) => `${f.termes.length > 1 ? `<li>Terme ${i + 1}, produit de :</li>` : ""}${t.map((k) => `<li style="white-space:normal">${esc(k.nom)} : ${k.min === k.max ? v(k.min) : `${v(k.min)} à ${v(k.max)}`}${k.verifie ? "" : " (hypothèse à vérifier)"}</li>`).join("")}`).join("")}</ul></details>` : METH[x.methode] ?? x.methode;
+            return `<tr><td style="text-align:left;white-space:normal;min-width:18em">${esc(x.libelle.length > 140 ? `${x.libelle.slice(0, 139)}…` : x.libelle)}${x.risque ? `<br><span class="hint">⚠ obstacle juridique : ${esc(x.risque)}</span>` : ""}</td><td class="num">${sg(x.annonce)}</td><td class="num">${tri(x.statique)}</td><td class="num">${tri(x.comportements)}</td><td class="num">${tri(x.net)}</td><td style="text-align:left;white-space:normal;min-width:14em"><span class="hint">${esc(fam(x.famille))}</span><br>${calc}</td></tr>`;
+          }).join("") + "</tbody></table></div>" +
+          (c.non_chiffrees.length ? `<p class="hint"><b>Mesures sans montant annoncé ni fiche de calcul</b> (hors total ; certaines n'ont pas d'effet budgétaire) : ${c.non_chiffrees.map((x) => esc(x.libelle)).join(" ; ")}.</p>` : "");
+      };
+      el.querySelectorAll("tr[data-c]").forEach((tr) => tr.addEventListener("click", () => detail(tr.dataset.c)));
+    }).catch(erreur);
   }
 })();

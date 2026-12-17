@@ -4,24 +4,27 @@ Ce document décrit comment le simulateur chiffre lui-même l'effet des programm
 sur le solde public. Les paramètres sont dans `config/chiffrage.yml`, le calcul dans
 `src/finsim/chiffrage.py`, le résultat dans `web/data/programmes_chiffrage.json`.
 
-## Principe : ne rien prendre pour argent comptant
+## Principe : un seul calcul, des règles communes et sourcées
 
-- **chiffrage2027.fr sert d'inventaire, pas de source de montants.** On reprend la liste des
-  lignes de chaque programme, leur sens (améliore ou dégrade le solde), la catégorie qui décrit
-  la ligne et le montant que *le candidat* annonce. La valeur que chiffrage2027 retient n'entre
-  dans aucun de nos calculs ; elle n'est affichée qu'à titre de comparaison.
-- **Le montant du candidat n'est pas une preuve.** Il sert de point de départ pour les lignes
-  que nous n'avons pas encore rechiffrées. Il est alors corrigé par une règle écrite à l'avance,
-  la même pour tous, sans considération du candidat.
-- **Chaque grosse ligne est recalculée** sur une assiette officielle (Insee, DGFiP, DREES,
-  Eurostat, Commission européenne, OCDE), le plus souvent tirée des données déjà publiées sur
-  le site. Chaque paramètre a une valeur basse et une valeur haute, et sa source ; une hypothèse
-  de méthode est dite telle (`verifie: false`).
-- **Toujours une fourchette.** Un chiffre unique masque l'incertitude. On publie le bas, le
-  centre et le haut, et la part du programme que nous avons réellement rechiffrée.
+- **Inventaire** : la liste des mesures et les montants que les candidats annoncent (relevé
+  chiffrage2027.fr, CC BY 4.0, cité comme source). Aucune valeur ni appréciation calculée par
+  ce relevé n'est reprise : ni ses montants retenus, ni ses catégories, ni ses fragilités.
+- **Même calcul pour chaque ligne de chaque candidat**, en trois étages :
+  1. *effet statique* : fiche de calcul sur une assiette officielle, ou montant annoncé corrigé
+     par la règle d'incertitude commune ;
+  2. *réactions des comportements* : part conservée selon la famille de la mesure ;
+  3. *effet sur l'activité* : net = X × (1 − s × m), multiplicateur m de la famille,
+     semi-élasticité du solde s (0,55 à 0,65 pour la France, Commission européenne).
+- **Règles économiques communes** dans `config/regles_economiques.yml` : familles (impôts sur
+  le capital, sur les entreprises, sur les ménages, cotisations, TVA et accises, transferts,
+  masse salariale, investissement, fonctionnement, sans mesure précise), avec pour chacune une
+  fourchette de comportement et de multiplicateur et ses sources ; classement des mesures par
+  motifs ; obstacles juridiques établis (Conseil constitutionnel, traités, directive TVA).
+  Les mêmes règles s'appliquent aux prélèvements et dépenses du site (page `regles.html`).
+- **Toujours une fourchette**, et la part du programme recalculée sur assiette.
 
-Unité : milliards d'euros par an, au niveau atteint en 2032. Signe : positif quand le solde
-public s'améliore (économie, recette), négatif quand il se dégrade (dépense, baisse d'impôt).
+Le chiffre principal affiché (simulation, encarts) est l'effet après comportements : l'effet
+sur l'activité est traité dans l'éventail des trajectoires de dette, et publié à part.
 
 ## Lignes rechiffrées : les fiches
 
@@ -52,29 +55,24 @@ Les lignes que **le candidat ne chiffre pas** ont aussi besoin d'une fiche : sin
 seraient hors du total, ce qui avantagerait les programmes les moins chiffrés. Celles qui n'en
 ont pas encore sont listées à part, avec leur sens, et le total est déclaré incomplet.
 
-## Lignes non encore rechiffrées : les règles
+## Lignes sans fiche : règle d'incertitude commune
 
-Elles partent du montant annoncé, multiplié par trois facteurs (bas, centre, haut) selon la
-catégorie de la ligne :
+Elles partent du montant annoncé, multiplié par (bas, centre, haut) :
 
-| Catégorie | Économie ou recette | Dépense ou baisse d'impôt |
-|---|---|---|
-| Non documentée (aucun levier décrit, « économies à trouver », effet de croissance) | 0 / 0 / 1 | 1 / 1 / 1 |
-| Choix de dépense (enveloppe fixée par le candidat) | 0,5 / 0,75 / 1 | 1 / 1 / 1 |
-| Décrite mais non vérifiée par nous | 0,5 / 0,75 / 1 | 1 / 1,15 / 1,5 |
-| Nulle en 2032 (ponctuelle, neutre, hors programme) | 0 | 0 |
+| Ligne | Facteurs |
+|---|---|
+| Économie ou recette sans mesure précise (famille « non affecté ») | 0 / 0 / 1 |
+| Économie ou recette d'une mesure précise | 0,5 / 0,75 / 1 |
+| Coût | 1 / 1,15 / 1,5 |
 
-L'asymétrie est voulue. Une économie sans levier n'est pas comptée au centre. Un coût annoncé
-par le candidat est au moins ce coût, et les dépassements sont plus fréquents que les bonnes
-surprises. Les facteurs sont dans `config/chiffrage.yml` (`regles`) et s'appliquent à tous.
-
-**Mesures juridiquement fragiles** (contraires à la Constitution ou au droit de l'UE selon
-l'analyse disponible) : 0 au centre, entre 0 et la valeur calculée aux bouts.
+Une économie sans levier n'est pas comptée au centre ; un coût annoncé est au moins ce coût, et
+les dépassements sont plus fréquents que les bonnes surprises. Une mesure qui se heurte à un
+obstacle juridique établi compte 0 au centre, entre 0 et sa valeur aux bouts.
 
 ## Ce qui n'est pas compté
 
-- Les effets macroéconomiques (croissance, multiplicateurs) : ils sont traités à part dans
-  l'éventail des trajectoires de dette, avec des hypothèses communes à tous.
+- Les effets d'offre de long terme (au-delà de cinq ans) : emploi des seniors après un recul de
+  l'âge, offre de travail après une baisse de prélèvements.
 - L'inflation : tout est en euros constants. Une indexation sur les prix coûte zéro.
 - Les effets de second tour d'une mesure sur une autre (une hausse du SMIC sur les
   allègements de cotisations par exemple), sauf quand une fiche le dit.

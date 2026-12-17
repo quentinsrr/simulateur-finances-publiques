@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les règles économiques communes du site : réactions des comportements et effet sur l'activité de chaque impôt et de chaque dépense, avec leurs sources">
+  <meta property="og:title" content="Règles économiques">
+  <meta property="og:description" content="Ce que rapporte vraiment 1 milliard d'impôt ou d'économie">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/regles.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/regles.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Règles économiques</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Règles économiques</h1>
+      <p class="sub">Ce que rapporte vraiment 1 milliard d'impôt en plus, ou d'économie, une fois que chacun a réagi</p>
+    </div>
+    <div class="legend-nature"><span class="badge proj">Estimation</span> fourchettes tirées de la littérature économique</div>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <h2>La méthode, en trois étages</h2>
+      <ol class="hyp">
+        <li><b>Effet statique</b> : l'assiette (ce que la mesure touche, en chiffres officiels) multipliée par le changement. C'est le chiffre « toutes choses égales par ailleurs ».</li>
+        <li><b>Réactions des comportements</b> : contribuables, entreprises et bénéficiaires s'adaptent (optimisation, départs, non-recours, report sur d'autres dispositifs). On garde une part du gain statique, qui dépend de la famille de la mesure.</li>
+        <li><b>Effet sur l'activité</b> : une économie ou un impôt en plus freine la croissance pendant quelques années (multiplicateur), ce qui fait baisser les recettes et monter certaines dépenses (semi-élasticité du solde, <span id="s"></span>). Une dépense ou une baisse d'impôt fait l'inverse. Effet net = effet après comportements × (1 − semi-élasticité × multiplicateur).</li>
+      </ol>
+      <p class="hint">Ces règles s'appliquent à l'identique à toutes les mesures de tous les candidats (page <a href="programmes.html">Programmes 2027</a>) et aux tableaux ci-dessous. Les fourchettes viennent de travaux publics cités ; « à relire » signale une valeur reprise d'une synthèse, pas encore relue dans la publication d'origine. Horizon : environ cinq ans après la mesure.</p>
+    </section>
+
+    <section class="card">
+      <h2>Les familles de mesures</h2>
+      <div class="table-wrap"><table id="familles"></table></div>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-prel">Chaque prélèvement : ce que rapporte 1 Md€ de hausse</h2>
+      <p class="hint">Recette nette, après réactions et effet sur l'activité, pour 1 Md€ de hausse statique. Une baisse coûte le même montant, en sens inverse. Montants perçus : Insee, comptes nationaux.</p>
+      <div class="table-wrap" style="max-height:620px"><table id="prel"></table></div>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-dep">Chaque grande dépense : ce que rapporte 1 Md€ d'économie</h2>
+      <p class="hint">Amélioration nette du solde pour 1 Md€ d'économie, toutes administrations publiques. Hors intérêts de la dette. Montants : Insee et Eurostat, comptes des administrations publiques.</p>
+      <div class="table-wrap"><table id="dep"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Obstacles juridiques établis</h2>
+      <p class="hint">Une mesure qui s'y heurte compte zéro au centre de notre chiffrage, entre zéro et sa valeur aux bouts de la fourchette.</p>
+      <ul class="hyp" id="risques"></ul>
+    </section>
+  </main>
+
+  <footer>Sources : citées famille par famille. Montants : Insee (tableau 3.217, comptes des administrations publiques), Eurostat. Règles : config/regles_economiques.yml du dépôt du site.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/page-regles.js"></script>
+</body>
+</html>

@@ -1,7 +1,9 @@
 # Notre chiffrage des programmes 2027 (méthode : docs/methode-chiffrage.md).
 #
-# chiffrage2027.fr ne sert que d'inventaire : la liste des lignes de chaque programme, leur sens
-# et le montant que le CANDIDAT annonce. Les valeurs que ce site retient ne sont jamais reprises.
+# Source de l'inventaire : liste des mesures et montants annoncés par les candidats (relevé
+# chiffrage2027.fr, CC BY 4.0). Aucune valeur calculée par ce relevé n'est reprise.
+# Les fiches donnent l'effet STATIQUE ; comportements et effet sur l'activité viennent des
+# règles communes de config/regles_economiques.yml (champ famille facultatif pour forcer la famille).
 # Montants en milliards d'euros par an, niveau atteint en 2032 ; signe + = le solde public s'améliore.
 #
 # Une fiche = une formule : somme de termes, chaque terme = produit de facteurs. Chaque facteur
@@ -90,32 +92,6 @@ assiettes:
     annee: 2024
     source: DREES, comptes de la protection sociale (E11-30.1.01, E11-50)
 
-# Lignes sans fiche : traitement selon la règle que chiffrage2027 donne à la ligne, appliqué au
-# montant ANNONCÉ par le candidat (facteurs bas, centre, haut).
-regles:
-  non_documentee:   # aucun levier décrit : rien au centre, l'annonce au mieux
-    regles_source: [non vérifiable floue, non rattaché, non créditée (mécanisme), croissance,
-                    retour mécanique non crédité, autofinancement non crédité]
-    ameliore: [0, 0, 1]
-    degrade: [1, 1, 1]
-  choix_de_depense:  # le candidat fixe le montant : c'est son coût
-    regles_source: [enveloppe, enveloppe ou coût du candidat]
-    ameliore: [0.5, 0.75, 1]
-    degrade: [1, 1, 1]
-  non_verifiee:     # mesure décrite mais pas encore rechiffrée par nous : décote de prudence
-    regles_source: [confrontée, non vérifiable précise, coût du candidat, à risque, ajustement,
-                    chiffrage de l'auteur, calcul de l'auteur, chiffrage d'un tiers,
-                    lecture du candidat, chiffrage du candidat hors total]
-    ameliore: [0.5, 0.75, 1]
-    degrade: [1, 1.15, 1.5]
-  nulle:
-    regles_source: [neutre, ponctuelle, hors programme, incluse dans une autre ligne, non chiffrée,
-                    non trouvé]
-    ameliore: [0, 0, 0]
-    degrade: [0, 0, 0]
-# Mesure juridiquement fragile (censure probable, droit de l'UE) : 0 au centre, entre 0 et la
-# valeur calculée aux bouts.
-
 fiches:
   - id: postes_zemmour
     libelle: Suppression de 800 000 postes d'agents publics
@@ -159,10 +135,8 @@ fiches:
     termes:
       - - {nom: "dépenses d'énergie du logement TTC (Md€)", min: 62.45, max: 62.45, source: Eurostat CP045 2022, verifie: false}
         - {nom: "TVA perdue par euro TTC : 20/120 − 5,5/105,5", min: 0.1145, max: 0.1145, source: calcul}
-        - {nom: "part restant perdue (hausse de la consommation)", min: 0.9, max: 1.0, source: hypothèse, verifie: false}
       - - {nom: "carburants des ménages TTC (Md€)", min: 45, max: 60, source: hypothèse, verifie: false}
         - {nom: "TVA perdue par euro TTC", min: 0.1145, max: 0.1145, source: calcul}
-        - {nom: "part restant perdue", min: 0.9, max: 1.0, source: hypothèse, verifie: false}
   - id: csg_attal
     libelle: Suppression de la CSG sur les salaires jusqu'à 3 000 € bruts
     mesures: [attal.a-brut]
@@ -177,7 +151,7 @@ fiches:
     sens: ameliore
     termes:
       - - {nom: "niches fiscales et sociales (Md€) = 88,3 + 88,5", min: 176.8, max: 176.8, source: "PLF 2026 ; PLFSS 2026", verifie: false}
-        - {nom: "rendement réel (niches structurelles, réactions des contribuables)", min: 0.4, max: 0.7, source: hypothèse, verifie: false}
+        - {nom: "part effectivement supprimable (niches d'assiette ou structurelles exclues)", min: 0.5, max: 0.8, source: hypothèse, verifie: false}
         - {nom: "part affectée au déficit par le candidat", min: 0.333, max: 0.333, source: programme du candidat}
   - id: indice_melenchon
     libelle: Point d'indice de la fonction publique +10 %
@@ -230,7 +204,7 @@ fiches:
     mesures: [glucksmann.g-zucman]
     sens: ameliore
     termes:
-      - - {nom: "rendement (Md€) : après réactions des contribuables (bas) ou mécanique (haut)", min: 4.75, max: 18.26, source: "CAE, Focus n° 124, octobre 2025", verifie: false}
+      - - {nom: "rendement mécanique, avant réactions (Md€)", min: 18.26, max: 20, source: "CAE, Focus n° 124 (2025) ; G. Zucman", verifie: false}
   - id: postes_philippe
     libelle: 250 000 postes publics en moins sur le quinquennat
     mesures: [philippe.p-postes]

@@ -24,10 +24,10 @@ def test_assembler_un_candidat():
     assert json.loads(meta["contenu"])["depart"] == {"dette_pct_pib": 119.0}
     x = json.loads(c["contenu"])
     assert "solde_verifie" not in x and x["mesures"][0]["cout"] == -20.0
-    assert x["lignes"] == [{"id": "c1.a", "libelle": "Postes", "sens": "améliore",
-                            "regle": "confrontée", "fragile": False, "type": "postes",
+    assert x["lignes"] == [{"id": "c1.a", "libelle": "Postes",
+                            "type": "postes",
                             "annonce": 43.0},
-                           {"id": "c1.c", "libelle": "Sans", "sens": "dégrade",
-                            "regle": "chiffrage de l'auteur", "fragile": False, "type": None,
+                           {"id": "c1.c", "libelle": "Sans",
+                            "type": None,
                             "annonce": None}]
     assert x["mesures"][0]["sources"] == ["https://x.fr"] and x["trajectoire"][0]["dette"] is None

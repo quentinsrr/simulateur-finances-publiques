@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING, Any
 from finsim.apu import exporter_apu, exporter_europe, ingerer_apu, ingerer_europe
 from finsim.baremes import exporter_baremes, ingerer_baremes
 from finsim.carte import exporter_carte, ingerer_carte
-from finsim.chiffrage import chiffrer_programmes
+from finsim.chiffrage import chiffrer_programmes, exporter_regles
 from finsim.collectivites import exporter_collectivites, ingerer_collectivites
 from finsim.complements import exporter_complements, ingerer_complements
 from finsim.config import load_estimations, load_hors_po
@@ -84,7 +84,7 @@ def _programmes(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
     return {"programmes.json": {**p, "candidats": [{k: v for k, v in c.items() if k != "lignes"}
                                                    for c in p["candidats"]]},
             "programmes_estimations.json": base_estimations(p, load_estimations()),
-            "programmes_chiffrage.json": chiffrer_programmes(p)}
+            "programmes_chiffrage.json": chiffrer_programmes(p), **exporter_regles()}
 
 
 def _impots(con: duckdb.DuckDBPyConnection, _ctx: Context) -> dict[str, Any]:
