@@ -25,6 +25,12 @@ FICHIERS = ("tables/candidats.csv", "tables/mesures_cles.csv", "tables/trajectoi
             "tables/sources.csv", "tables/situation_depart.csv", "grille.json",
             "tables/mesures.csv", "tables/montants_annonces.csv")
 
+# Liens morts de la source, remplacés par une reprise de la même dépêche (vérifié le 2026-12-17).
+LIENS_REMPLACES = {
+    "https://www.sudradio.fr/societe/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net":
+        "https://www.lagazettefrance.fr/article/presidentielle-en-quete-de-credibilite-budgetaire-le-pen-promet-un-effort-radical-de-140-milliards-net",
+}
+
 
 def _num(x: str | None) -> float | None:
     try:
@@ -36,7 +42,8 @@ def _num(x: str | None) -> float | None:
 def assembler(f: dict[str, str]) -> list[dict[str, Any]]:
     """Fichiers bruts (texte) -> lignes du lac : une par candidat, contenu en JSON."""
     lire = lambda nom: list(csv.DictReader(io.StringIO(f[nom])))  # noqa: E731
-    urls = {s["source_id"]: s["url"] for s in lire("tables/sources.csv")}
+    urls = {s["source_id"]: LIENS_REMPLACES.get(s["url"], s["url"])
+            for s in lire("tables/sources.csv")}
     grille = json.loads(f["grille.json"])
     meta = grille.get("meta", {})
     depart = {s["cle"]: s for s in lire("tables/situation_depart.csv")}

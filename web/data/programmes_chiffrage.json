@@ -4594,6 +4594,14 @@
     {
      "id": "melenchon.m-culture",
      "libelle": "Dépense publique consacrée à l'art, à la culture et à la création portée à 1 % du PIB par an"
+    },
+    {
+     "id": "melenchon.m-eps",
+     "libelle": "Quatre heures d'EPS par semaine tout au long de la scolarité"
+    },
+    {
+     "id": "melenchon.m-concordat",
+     "libelle": "Abrogation du concordat d'Alsace-Moselle (régime des cultes)"
     }
    ]
   },
