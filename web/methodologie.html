@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comment le site chiffre lui-même les programmes 2027 : le même calcul en trois étages pour chaque mesure de chaque candidat, des règles économiques communes et sourcées, toujours une fourchette">
+  <meta property="og:title" content="Méthodologie du chiffrage">
+  <meta property="og:description" content="Le même calcul pour chaque mesure de chaque candidat">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/methodologie.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/methodologie.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Méthodologie du chiffrage</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Méthodologie du chiffrage</h1>
+      <p class="sub">Comment ce site chiffre lui-même chaque mesure de chaque candidat, avec les mêmes règles pour tous</p>
+    </div>
+    <div class="legend-nature"><span class="badge proj">Estimation</span> toujours une fourchette, jamais un chiffre seul</div>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <h2>Les principes</h2>
+      <ul class="hyp">
+        <li><b>Un seul calcul pour tous.</b> Chaque mesure de chaque candidat passe par les mêmes étages et les mêmes règles. Aucun candidat n'a de traitement particulier.</li>
+        <li><b>Des règles communes et sourcées.</b> Les réactions des comportements et les effets sur l'activité viennent de travaux économiques publics, cités sur la page <a href="regles.html">Règles économiques</a>.</li>
+        <li><b>Toujours une fourchette.</b> Bas, centre et haut, avec la part de chaque programme recalculée sur des chiffres officiels.</li>
+        <li><b>Ce que dit le candidat, pas ce qu'en disent d'autres.</b> L'inventaire des mesures et des montants annoncés vient du relevé de <a href="https://chiffrage2027.fr/" rel="noopener" target="_blank">chiffrage2027.fr</a> (CC BY 4.0). Aucun chiffre calculé par ce relevé n'est repris : ni ses montants retenus, ni ses catégories, ni ses avis de fragilité.</li>
+        <li><b>Convention.</b> Montants en milliards d'euros par an en 2032, en euros constants. Un signe + améliore le solde public (le déficit baisse), un signe − le dégrade.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Les trois étages du calcul</h2>
+      <ol class="hyp">
+        <li><b>Effet statique</b> : ce que la mesure rapporte ou coûte si personne ne change de comportement. Calculé sur une assiette officielle quand une fiche existe, sinon à partir du montant annoncé corrigé par la règle d'incertitude commune.</li>
+        <li><b>Réactions des comportements</b> : contribuables, entreprises, bénéficiaires et administrations s'adaptent (optimisation, départs, non-recours, report vers d'autres aides, heures supplémentaires). On garde une part de l'effet statique, qui dépend de la famille de la mesure : de 30 à 80 % pour un impôt sur le capital, de 90 à 100 % pour la TVA.</li>
+        <li><b>Effet sur l'activité</b> : une économie ou un impôt en plus freine la croissance pendant quelques années, ce qui fait baisser les recettes et monter certaines dépenses. Une dépense ou une baisse d'impôt fait l'inverse.<br>
+          Effet net = effet après comportements × (1 − s × m), avec <i>m</i> le multiplicateur de la famille et <i>s</i> la semi-élasticité du solde public au PIB (0,55 à 0,65 pour la France, Commission européenne).</li>
+      </ol>
+      <p class="hint">Les bornes sont prises sur toutes les combinaisons des fourchettes : le bas croise les hypothèses les plus défavorables, le haut les plus favorables. Le chiffre principal affiché (tableau, simulation, encarts) est l'effet après comportements. L'effet sur l'activité est publié à part, et la simulation de dette dans la durée le traite par son propre multiplicateur.</p>
+    </section>
+
+    <section class="card">
+      <h2>Mesures recalculées : les fiches</h2>
+      <p>Les plus grosses mesures sont recalculées sur une assiette officielle (masse salariale publique, CSG, allocations chômage versées, solde net avec l'Union européenne…). Une fiche est une somme de termes ; chaque terme est un produit de facteurs, chacun avec un minimum et un maximum. Par exemple : postes supprimés × coût moyen d'un agent × part réellement économisée × part atteinte en 2032.</p>
+      <ul class="hyp">
+        <li>bas = produit des minimums ; haut = produit des maximums ; centre = produit des milieux.</li>
+        <li>Quand le texte du candidat se lit de deux façons, les deux lectures font les deux bouts.</li>
+        <li>Une fiche peut être plafonnée au montant annoncé quand la mesure ne peut pas rapporter plus que ce que le candidat vise.</li>
+      </ul>
+      <p>Chaque fiche répond aux mêmes questions :</p>
+      <ol class="hyp">
+        <li><b>Assiette</b> : combien pèse aujourd'hui ce que la mesure touche ?</li>
+        <li><b>Changement</b> : quelle part de cette assiette la mesure modifie, et de combien ?</li>
+        <li><b>Calendrier</b> : quelle part est atteinte en 2032 (départs à la retraite pour les postes, engagements déjà signés…) ?</li>
+      </ol>
+      <p class="hint">Le détail de chaque fiche, facteur par facteur, est affiché sous chaque candidat dans la section « Notre chiffrage » de la page <a href="programmes.html">Programmes 2027</a>. Un facteur sans source primaire relue est marqué « hypothèse à vérifier ».</p>
+    </section>
+
+    <section class="card">
+      <h2>Mesures sans fiche : la règle d'incertitude commune</h2>
+      <p>Elles partent du montant annoncé par le candidat, multiplié par trois facteurs :</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th style="text-align:left">Mesure</th><th class="num">Bas</th><th class="num">Centre</th><th class="num">Haut</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Économie ou recette sans mesure précise (« lutte contre les gaspillages »…)</th><td class="num">0</td><td class="num">0</td><td class="num">1</td></tr>
+          <tr><th scope="row">Économie ou recette d'une mesure précise</th><td class="num">0,5</td><td class="num">0,75</td><td class="num">1</td></tr>
+          <tr><th scope="row">Coût annoncé</th><td class="num">1</td><td class="num">1,15</td><td class="num">1,5</td></tr>
+        </tbody>
+      </table></div>
+      <p class="hint">Une économie sans levier identifié ne compte pas au centre. Un coût annoncé vaut au moins ce coût : les dépassements sont plus fréquents que les bonnes surprises. Le résultat passe ensuite par les étages 2 et 3 comme les autres.</p>
+    </section>
+
+    <section class="card">
+      <h2>Classement des mesures</h2>
+      <p>Chaque mesure est rangée dans une famille (impôts sur le capital, sur les entreprises, sur les ménages, cotisations, TVA et accises, transferts, masse salariale, investissement, fonctionnement, sans mesure précise) d'après son type et son intitulé, par une liste de mots-clés commune. Une mesure qui ne correspond à aucun mot-clé est rangée « sans mesure précise » si elle améliore le solde, « fonctionnement » sinon.</p>
+      <p class="hint">Ce classement est automatique : une mesure rare peut tomber dans la mauvaise famille. La famille retenue est affichée pour chaque mesure, pour qu'on puisse la contester.</p>
+    </section>
+
+    <section class="card">
+      <h2>Obstacles juridiques</h2>
+      <p>Une mesure qui se heurte à un obstacle juridique établi (décision du Conseil constitutionnel, traité européen, directive) compte zéro au centre, et entre zéro et sa valeur aux bouts de la fourchette. La liste des obstacles retenus, avec la décision ou le texte, est sur la page <a href="regles.html">Règles économiques</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Ce qui n'est pas compté</h2>
+      <ul class="hyp">
+        <li><b>Les mesures sans montant annoncé et sans fiche</b> : elles sont listées à part sous chaque candidat, avec leur sens, et le total est déclaré incomplet.</li>
+        <li><b>Les effets d'offre de long terme</b> (au-delà de cinq ans) : emploi des seniors après un recul de l'âge de départ, offre de travail après une baisse de prélèvements.</li>
+        <li><b>L'inflation</b> : tout est en euros constants ; une indexation sur les prix coûte zéro.</li>
+        <li><b>Les effets d'une mesure sur une autre</b> (une hausse du SMIC sur les allègements de cotisations par exemple), sauf quand une fiche le dit.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>De la mesure à la dette : la simulation dans la durée</h2>
+      <p>L'éventail des trajectoires de dette jusqu'en 2037 croise quatre incertitudes : la part de l'effet du programme réellement obtenue (de notre bas à notre haut, en passant par notre centre), le multiplicateur budgétaire (0,3 à 1), la croissance réelle (0,5 à 1,6 % par an) et le taux d'intérêt à 10 ans (3,5 à 5,5 %). Soit 135 scénarios par programme, résumés en bandes de probabilité.</p>
+      <p class="hint">Ce n'est pas une prévision : c'est la plage de ce qui arrive selon les hypothèses, toutes affichées.</p>
+    </section>
+
+    <section class="card">
+      <h2>Vérifier et contester</h2>
+      <ul class="hyp">
+        <li>Tous les paramètres sont publics dans le dépôt du site : fiches dans <code>config/chiffrage.yml</code>, règles dans <code>config/regles_economiques.yml</code>, calcul dans <code>src/finsim/chiffrage.py</code>.</li>
+        <li>Des tests automatiques contrôlent les fiches, les règles et le résultat sur un programme fictif à chaque modification.</li>
+        <li>D'où viennent les données de base, et à quel rythme elles sont mises à jour : page <a href="sources.html">Méthode et sources</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Inventaire des mesures et montants annoncés : chiffrage2027.fr (CC BY 4.0). Règles et chiffrage : ce site, à partir des sources citées sur la page Règles économiques.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+</body>
+</html>

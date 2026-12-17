@@ -44,6 +44,7 @@
     ["À propos", [
       { href: "controles.html", lib: "Contrôles croisés", mots: "vérification cohérence sources" },
       { href: "sources.html", lib: "Méthode et sources", mots: "données catalogue licence" },
+      { href: "methodologie.html", lib: "Méthodologie du chiffrage", mots: "méthode chiffrage programmes candidats fiches incertitude étages hypothèses" },
       { href: "regles.html", lib: "Règles économiques", mots: "multiplicateur élasticité comportements effet croissance rendement impôt économie méthode chiffrage" },
       { href: "lexique.html", lib: "Lexique", mots: "définitions vocabulaire" },
       { href: "mentions.html", lib: "Mentions légales et licence", mots: "contact" },
