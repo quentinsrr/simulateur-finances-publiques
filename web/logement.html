@@ -36,24 +36,29 @@
     </section>
 
     <section class="card" id="loyers">
-      <h2 id="titre-loyers">Les loyers par département et par ville</h2>
+      <h2 id="titre-loyers">Loyers et prix de vente par département et par ville</h2>
       <div class="toolbar">
+        <label>Indicateur <select id="l-ind"><option value="loyer">Loyer d'annonce</option><option value="prix">Prix de vente</option><option value="rendement">Rendement locatif brut</option></select></label>
         <label>Logement <select id="l-type"><option value="appartement">Appartements</option><option value="maison">Maisons</option></select></label>
         <label>Afficher <select id="l-mode"><option value="niveau">le loyer au m²</option><option value="evol">l'évolution depuis…</option></select></label>
         <label id="l-depuis-lab" hidden>Depuis <select id="l-depuis"></select></label>
-        <label class="curseur-ligne">Édition <input id="l-edition" type="range" min="0" step="1" aria-label="Édition de la carte des loyers"> <b id="l-edition-lib"></b></label>
+        <label class="curseur-ligne">Édition <input id="l-edition" type="range" min="0" step="1" aria-label="Année ou édition affichée"> <b id="l-edition-lib"></b></label>
         <label class="case"><input id="l-fixe" type="checkbox"> même échelle pour toutes les éditions</label>
       </div>
       <section class="kpis" id="l-kpis"></section>
       <div class="legend" id="l-legende"></div>
       <div class="chart-box" id="l-carte"></div>
-      <p class="hint">Cliquez sur un département pour voir ses villes. Couleurs : chaque teinte regroupe un cinquième des départements affichés ; l'échelle s'adapte à l'édition choisie, sauf si « même échelle » est coché (pour voir la hausse générale en faisant glisser le curseur). Hachuré : pas de donnée (Mayotte).</p>
+      <p class="hint">Cliquez sur un département pour voir ses villes. Couleurs : chaque teinte regroupe un cinquième des départements affichés ; l'échelle s'adapte à l'édition choisie, sauf si « même échelle » est coché (pour voir la hausse générale en faisant glisser le curseur). Hachuré : pas de donnée (Mayotte pour les loyers ; Alsace-Moselle et Mayotte pour les prix de vente, absents de DVF).</p>
       <div id="l-detail" hidden>
         <h3 id="l-titre-dep"></h3>
         <div class="toolbar"><label>Chercher une ville <input id="l-cherche" type="search" placeholder="nom de la commune" style="width:14em"></label><span class="hint" id="l-compte"></span></div>
         <div id="l-graphe" class="chart"></div>
         <div class="table-wrap" style="max-height:420px"><table id="l-table"></table></div>
       </div>
+      <ul class="hyp">
+        <li><b>Prix de vente</b> : prix médian au m² des ventes de logements anciens et neufs enregistrées par la DGFiP (Demandes de valeurs foncières), statistiques mensuelles d'Etalab moyennées sur l'année en pondérant chaque mois par son nombre de ventes. Seules les cinq dernières années sont publiées ; dans une commune où il se vend peu de logements, le prix médian varie beaucoup d'une année à l'autre.</li>
+        <li><b>Rendement locatif brut</b> : loyer d'annonce sur un an rapporté au prix de vente au m². Avant charges non récupérables, taxe foncière, vacance, travaux et impôts : le rendement net est nettement plus faible. Un rendement élevé signale souvent un marché où les prix sont bas parce que la demande est faible.</li>
+      </ul>
       <p class="hint">Loyers d'annonce, charges comprises, en euros par m², estimés pour chaque commune par le ministère de la Transition écologique et l'ANIL à partir des annonces en ligne (Carte des loyers). Moyenne départementale pondérée par le nombre d'annonces de chaque commune. Pas d'édition de 2019 à 2021, et le modèle change d'une édition à l'autre : l'édition 2018 n'est pas strictement comparable aux suivantes, et dans les communes à peu d'annonces le loyer est estimé à partir des communes voisines, d'où des variations erratiques. Un loyer d'annonce est celui des nouveaux baux, souvent plus élevé que celui des locataires en place.</p>
     </section>
 
@@ -101,12 +106,13 @@
         <li>Insee, indices des prix à la consommation : ensemble et loyers (voir <a href="inflation.html">Inflation du quotidien</a>).</li>
         <li><a href="https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.FR.B.A2C.A.R.A.2250.EUR.N" rel="noopener" target="_blank">Banque centrale européenne, taux des nouveaux crédits à l'habitat en France</a>.</li>
         <li><a href="https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025" rel="noopener" target="_blank">Ministère de la Transition écologique et ANIL, Carte des loyers</a> : loyers d'annonce par commune, éditions 2018 et 2022 à 2025.</li>
+        <li><a href="https://www.data.gouv.fr/datasets/statistiques-dvf" rel="noopener" target="_blank">DGFiP et Etalab, statistiques DVF</a> : prix au m² des ventes de logements par commune, chaque mois, sur les cinq dernières années.</li>
         <li><a href="https://www.economie.gouv.fr/hcsf" rel="noopener" target="_blank">Haut Conseil de stabilité financière</a>, décision du 29 septembre 2021 sur les conditions d'octroi des crédits immobiliers.</li>
       </ul>
     </section>
   </main>
 
-  <footer>Sources : Insee (indices Notaires-Insee, salaires, prix à la consommation), Banque centrale européenne, ministère de la Transition écologique et ANIL (Carte des loyers). Licence Ouverte.</footer>
+  <footer>Sources : Insee (indices Notaires-Insee, salaires, prix à la consommation), Banque centrale européenne, ministère de la Transition écologique et ANIL (Carte des loyers), DGFiP (DVF). Licence Ouverte.</footer>
   <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
   <script src="js/labels.js"></script>
   <script src="js/commun.js"></script>

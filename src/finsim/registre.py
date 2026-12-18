@@ -28,6 +28,7 @@ from finsim.collectivites import exporter_collectivites, ingerer_collectivites
 from finsim.complements import exporter_complements, ingerer_complements
 from finsim.config import load_estimations, load_hors_po
 from finsim.croisements import exporter_croisements, ingerer_croisements
+from finsim.dvf import exporter_dvf, ingerer_dvf
 from finsim.epargne import exporter_epargne, ingerer_epargne
 from finsim.execution import exporter_execution, ingerer_execution
 from finsim.fiscalite_locale import ingerer_fiscalite_locale
@@ -212,6 +213,9 @@ JEUX: tuple[Jeu, ...] = (
     Jeu("loyers", ingerer_loyers, lambda con, _c: exporter_loyers(con), ("loyers",),
         "Ministère de la Transition écologique et ANIL (Carte des loyers)",
         "fichiers CSV (data.gouv.fr)", "Licence Ouverte", "annuelle", 400, ("logement.html",)),
+    Jeu("dvf", ingerer_dvf, lambda con, _c: exporter_dvf(con), ("dvf",),
+        "DGFiP (Demandes de valeurs foncières), statistiques d'Etalab",
+        "fichier CSV (data.gouv.fr)", "Licence Ouverte", "semestrielle", 250, ("logement.html",)),
 )
 
 

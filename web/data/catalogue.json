@@ -498,6 +498,27 @@
    "maj": "2026-12-18T14:01:08+00:00",
    "statut": "ok",
    "detail": ""
+  },
+  {
+   "fichier": "prix.json",
+   "jeu": "dvf",
+   "producteur": "DGFiP (Demandes de valeurs foncières), statistiques d'Etalab",
+   "acces": "fichier CSV (data.gouv.fr)",
+   "licence": "Licence Ouverte",
+   "frequence": "semestrielle",
+   "peremption_jours": 250,
+   "pages": [
+    "logement.html"
+   ],
+   "octets": 20112,
+   "annees": [
+    2022,
+    2025
+   ],
+   "source": "DGFiP, Demandes de valeurs foncières (DVF), statistiques mensuelles d'Etalab : prix médian au m² des ventes de logements, par commune",
+   "maj": "2026-12-18T14:10:52+00:00",
+   "statut": "ok",
+   "detail": ""
   }
  ]
 }

@@ -1,6 +1,8 @@
-// Page « Logement », section loyers : carte des départements et villes du département choisi.
-// Données : data/loyers.json (France, départements), data/loyers/<dep>.json (communes, à la
-// demande), data/carte_departements.json (tracés). Classes de couleur : js/menages-calc.js.
+// Page « Logement », section carte : loyers d'annonce (Carte des loyers), prix de vente (DVF) et
+// rendement locatif brut, par département puis par ville du département choisi.
+// Données : data/loyers.json et data/prix.json (France, départements), data/loyers/<dep>.json et
+// data/prix/<dep>.json (communes, à la demande), data/carte_departements.json (tracés).
+// Classes de couleur : js/menages-calc.js.
 (() => {
   const { getJSON, erreur, nf, suivre } = globalThis.FinsimCommun;
   const { lineChart } = globalThis.FinsimCharts;
@@ -10,80 +12,117 @@
   const OPAC = [0.14, 0.32, 0.52, 0.74, 1];
   // divergent : baisse forte, baisse, stable, hausse, hausse forte
   const DIV = [["var(--c1)", 1], ["var(--c1)", 0.45], ["var(--text-secondary)", 0.3], ["var(--c2)", 0.45], ["var(--c2)", 1]];
-  const m2 = (v) => (v == null ? "–" : `${nf(v, 1)} €/m²`);
-  const pct = (v, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${nf(Math.abs(v), d)} %`);
-  const evo = (s, de, a) => (s?.[de] && s?.[a] ? (s[a] / s[de] - 1) * 100 : null);
+  const signe = (v) => (v > 0 ? "+" : v < 0 ? "−" : "");
+  const pct = (v, d = 1) => (v == null ? "–" : `${signe(v)}${nf(Math.abs(v), d)} %`);
   const kpi = ([t, x, n]) => `<div class="kpi"><div class="kpi-t">${t}</div><div class="kpi-v">${x}</div><div class="kpi-n">${n}</div></div>`;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  // rendement locatif brut (%) : loyer mensuel au m² × 12 / prix de vente au m²
+  const rdt = (loyer, prix) => (loyer && prix ? (1200 * loyer) / prix : null);
 
-  Promise.all([getJSON("data/loyers.json"), getJSON("data/carte_departements.json")]).then(([L, carte]) => {
-    const eds = L.editions, D = L.departements;
+  Promise.all([getJSON("data/loyers.json"), getJSON("data/prix.json"), getJSON("data/carte_departements.json")]).then(([L, P, carte]) => {
     const nom = (c) => carte.chemins[c]?.nom ?? c;
-    const communes = {};
-    let choisi = D[params.get("dep")] ? params.get("dep") : null, ville = params.get("ville");
+    const communs = L.editions.filter((e) => P.annees.includes(e));
+    const serieRdt = (l, p) => Object.fromEntries(communs.map((e) => [e, rdt(l?.[e], p?.[e])]).filter(([, v]) => v != null));
+    // Chaque indicateur : éditions, séries France et départements, communes d'un département
+    const IND = {
+      loyer: {
+        lib: "Loyer d'annonce", eds: L.editions, unite: (v) => `${nf(v, 1)} €/m²`, uniteAxe: (v) => `${nf(v, 0)} €`, nLib: "Annonces",
+        fr: (t) => L.france[t], dep: (c, t) => L.departements[c]?.[t], fichiers: ["loyers"],
+        communes: ([l]) => l.communes.map((c) => ({ code: c[0], nom: c[1], s: { appartement: aligne(c[2], l.editions), maison: aligne(c[3], l.editions) }, n: c[4] })),
+      },
+      prix: {
+        lib: "Prix de vente", eds: P.annees, unite: (v) => `${nf(v, 0)} €/m²`, uniteAxe: (v) => `${nf(v, 0)} €`, nLib: "Ventes",
+        fr: (t) => P.france[t], dep: (c, t) => P.departements[c]?.[t], fichiers: ["prix"],
+        communes: ([p]) => p.communes.map((c) => ({ code: c[0], nom: c[1], s: { appartement: aligne(c[2], p.annees), maison: aligne(c[3], p.annees) }, n: c[4] })),
+      },
+      rendement: {
+        lib: "Rendement locatif brut", eds: communs, unite: (v) => `${nf(v, 1)} %`, uniteAxe: (v) => `${nf(v, 1)} %`, nLib: "Ventes", points: true,
+        fr: (t) => serieRdt(L.france[t], P.france[t]), dep: (c, t) => serieRdt(L.departements[c]?.[t], P.departements[c]?.[t]), fichiers: ["loyers", "prix"],
+        communes: ([l, p]) => {
+          const loy = new Map(IND.loyer.communes([l]).map((c) => [c.code, c]));
+          return IND.prix.communes([p]).filter((c) => loy.has(c.code)).map((c) => ({ ...c, s: Object.fromEntries(["appartement", "maison"].map((t) => [t, serieRdt(loy.get(c.code).s[t], c.s[t])])) }));
+        },
+      },
+    };
+    function aligne(valeurs, eds) { return Object.fromEntries(eds.map((e, i) => [e, valeurs[i]]).filter(([, v]) => v != null)); }
+    const cache = {};
+    const fichier = (f, d) => (cache[`${f}/${d}`] ??= getJSON(`data/${f}/${d}.json`).catch(() => ({ communes: [], editions: [], annees: [] })));
 
-    $("l-edition").max = eds.length - 1;
-    $("l-edition").value = Math.max(0, eds.indexOf(params.get("edition") ?? eds.at(-1)));
-    $("l-depuis").innerHTML = eds.slice(0, -1).map((e) => `<option${e === (params.get("depuis") ?? "2022") ? " selected" : ""}>${e}</option>`).join("");
+    let choisi = params.get("dep"), ville = params.get("ville");
+    if (IND[params.get("ind")]) $("l-ind").value = params.get("ind");
     if (params.get("type") === "maison") $("l-type").value = "maison";
     if (params.get("lmode") === "evol") $("l-mode").value = "evol";
     if (params.get("fixe") === "1") $("l-fixe").checked = true;
+    let edVoulue = params.get("edition"), deVoulue = params.get("depuis");
 
-    // valeur affichée d'une série {édition: loyer} : niveau, ou évolution depuis « de »
-    const valeur = (s, ed, evol, de) => (evol ? (ed > de ? evo(s, de, ed) : null) : s?.[ed] ?? null);
-
-    function etat() {
-      const t = $("l-type").value, evol = $("l-mode").value === "evol";
-      const ed = eds[+$("l-edition").value], de = $("l-depuis").value;
-      return { t, evol, ed, de };
+    function preparer() {
+      const I = IND[$("l-ind").value];
+      $("l-edition").max = I.eds.length - 1;
+      $("l-edition").value = Math.max(0, I.eds.indexOf(edVoulue ?? I.eds.at(-1)));
+      if (!I.eds.includes(edVoulue)) $("l-edition").value = I.eds.length - 1;
+      const de = I.eds.slice(0, -1).includes(deVoulue) ? deVoulue : I.eds.includes("2022") && I.eds[0] !== "2022" ? "2022" : I.eds[0];
+      $("l-depuis").innerHTML = I.eds.slice(0, -1).map((e) => `<option${e === de ? " selected" : ""}>${e}</option>`).join("");
     }
 
+    const etat = () => {
+      const I = IND[$("l-ind").value];
+      return { I, ind: $("l-ind").value, t: $("l-type").value, evol: $("l-mode").value === "evol", ed: I.eds[+$("l-edition").value], de: $("l-depuis").value };
+    };
+    // évolution : en % pour loyers et prix, en points pour le rendement
+    const ecart = (I, s, de, a) => (s?.[de] == null || s?.[a] == null ? null : I.points ? s[a] - s[de] : (s[a] / s[de] - 1) * 100);
+    const fmtEcart = (I, v) => (v == null ? "–" : I.points ? `${signe(v)}${nf(Math.abs(v), 1)} pt` : pct(v));
+
     function rendre() {
-      // en évolution, l'édition affichée doit suivre l'année de départ
-      if ($("l-mode").value === "evol" && eds[+$("l-edition").value] <= $("l-depuis").value) $("l-edition").value = eds.length - 1;
-      const { t, evol, ed, de } = etat();
+      if ($("l-mode").value === "evol" && etat().ed <= $("l-depuis").value) $("l-edition").value = etat().I.eds.length - 1;
+      const { I, ind, t, evol, ed, de } = etat();
+      edVoulue = ed; deVoulue = de;
       $("l-depuis-lab").hidden = !evol;
       $("l-edition-lib").textContent = ed;
-      const v = Object.fromEntries(Object.keys(D).map((c) => [c, valeur(D[c][t], ed, evol, de)]));
+      const codes = Object.keys(carte.chemins);
+      const valeur = (c, e) => { const s = I.dep(c, t); return evol ? (e > de ? ecart(I, s, de, e) : null) : s?.[e] ?? null; };
+      const v = Object.fromEntries(codes.map((c) => [c, valeur(c, ed)]));
       // échelle adaptée à l'édition, ou commune à toutes les éditions (curseur comparable)
-      const pool = $("l-fixe").checked ? Object.keys(D).flatMap((c) => eds.map((e) => valeur(D[c][t], e, evol, de))) : Object.values(v);
+      const pool = $("l-fixe").checked ? codes.flatMap((c) => I.eds.map((e) => valeur(c, e))) : Object.values(v);
+      const fmt = (x) => (evol ? `${fmtEcart(I, x)} depuis ${de}` : I.unite(x));
       let remplir, legende;
       if (!evol) {
         const s = seuils(pool, 5), b = pool.filter((x) => x != null);
         const bornes = [Math.min(...b), ...s, Math.max(...b)];
         remplir = (x) => `fill="var(--c1)" fill-opacity="${OPAC[classe(x, s)]}"`;
-        legende = OPAC.map((o, i) => `<span><i class="key" style="background:var(--c1);opacity:${o}"></i>${nf(bornes[i], 1)} – ${nf(bornes[i + 1], 1)} €/m²</span>`).join("");
+        legende = OPAC.map((o, i) => `<span><i class="key" style="background:var(--c1);opacity:${o}"></i>${I.unite(bornes[i])} – ${I.unite(bornes[i + 1])}</span>`).join("");
       } else {
         // seuils symétriques autour de zéro, sur l'écart absolu (tiers des départements)
         const [t1, t2] = seuils(pool.filter((x) => x != null).map(Math.abs), 3);
-        const s = [-t2, -t1, t1, t2];
+        const s = [-t2, -t1, t1, t2], f = (x) => fmtEcart(I, x);
         remplir = (x) => { const [c, o] = DIV[classe(x, s)]; return `fill="${c}" fill-opacity="${o}"`; };
-        legende = [`moins de ${pct(-t2)}`, `${pct(-t2)} à ${pct(-t1)}`, `${pct(-t1)} à ${pct(t1)}`, `${pct(t1)} à ${pct(t2)}`, `plus de ${pct(t2)}`]
+        legende = [`moins de ${f(-t2)}`, `${f(-t2)} à ${f(-t1)}`, `${f(-t1)} à ${f(t1)}`, `${f(t1)} à ${f(t2)}`, `plus de ${f(t2)}`]
           .map((l, i) => `<span><i class="key" style="background:${DIV[i][0]};opacity:${DIV[i][1]}"></i>${l}</span>`).join("");
       }
       $("l-legende").innerHTML = legende;
-      const fmt = (x) => (evol ? `${pct(x)} depuis ${de}` : m2(x));
-      $("l-carte").innerHTML = `<svg viewBox="${carte.viewBox}" class="carte" role="group" aria-label="Carte des loyers par département, ${ed}">` +
+      $("l-carte").innerHTML = `<svg viewBox="${carte.viewBox}" class="carte" role="group" aria-label="Carte, ${I.lib.toLowerCase()} par département, ${ed}">` +
         `<defs><pattern id="l-hach" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--surface-1)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--text-secondary)" stroke-width="1"/></pattern></defs>` +
         Object.entries(carte.chemins).map(([c, p]) => {
           const x = v[c], lib = `${p.nom} (${c}) : ${x == null ? "non disponible" : fmt(x)}`;
           return `<path d="${p.d}" ${x == null ? 'fill="url(#l-hach)"' : remplir(x)} class="dep${c === choisi ? " choisi" : ""}" data-c="${c}" tabindex="0" role="img" aria-label="${esc(lib)}"><title>${esc(lib)}</title></path>`;
         }).join("") + "</svg>";
       $("l-carte").querySelectorAll("path").forEach((p) => {
-        const ouvrir = () => { if (D[p.dataset.c]) { choisi = p.dataset.c; ville = null; rendre(); suivre("loyers_departement", { dep: choisi }); } };
+        const ouvrir = () => { choisi = p.dataset.c; ville = null; rendre(); suivre("carte_logement", { ind, dep: choisi }); };
         p.addEventListener("click", ouvrir);
         p.addEventListener("keydown", (e) => { if (e.key === "Enter") ouvrir(); });
       });
 
-      const F = L.france[t], tri = Object.entries(v).filter(([, x]) => x != null).sort((a, b) => b[1] - a[1]);
+      const F = I.fr(t), tri = Object.entries(v).filter(([, x]) => x != null).sort((a, b) => b[1] - a[1]);
       const typeLib = t === "maison" ? "maisons" : "appartements";
-      $("titre-loyers").textContent = evol ? `Loyers des ${typeLib} : évolution de ${de} à ${ed}` : `Loyers des ${typeLib} par département, ${ed}`;
-      $("l-kpis").innerHTML = [
-        ["France", m2(F[ed]), `${typeLib}, ${ed} ; ${pct(evo(F, de, ed))} depuis ${de}`],
-        [evol ? "Plus forte hausse" : "Le plus cher", `${nom(tri[0][0])}`, fmt(tri[0][1])],
-        [evol ? "Plus faible hausse" : "Le moins cher", `${nom(tri.at(-1)[0])}`, fmt(tri.at(-1)[1])],
-      ].concat(choisi ? [[nom(choisi), m2(D[choisi][t][ed]), `${pct(evo(D[choisi][t], de, ed))} depuis ${de} ; rang ${tri.findIndex(([c]) => c === choisi) + 1} sur ${tri.length}`]] : []).map(kpi).join("");
-      for (const [k, x] of [["type", t], ["lmode", evol ? "evol" : "niveau"], ["edition", ed], ["depuis", de], ["fixe", $("l-fixe").checked ? "1" : "0"]]) params.set(k, x);
+      $("titre-loyers").textContent = `${I.lib} des ${typeLib}${evol ? ` : évolution de ${de} à ${ed}` : ` par département, ${ed}`}`;
+      const haut = evol ? "Plus forte hausse" : ind === "rendement" ? "Le plus rentable" : "Le plus cher";
+      const bas = evol ? "Plus faible hausse" : ind === "rendement" ? "Le moins rentable" : "Le moins cher";
+      $("l-kpis").innerHTML = (tri.length ? [
+        ["France", F?.[ed] == null ? "–" : I.unite(F[ed]), `${typeLib}, ${ed} ; ${fmtEcart(I, ecart(I, F, de, ed))} depuis ${de}`],
+        [haut, nom(tri[0][0]), fmt(tri[0][1])],
+        [bas, nom(tri.at(-1)[0]), fmt(tri.at(-1)[1])],
+      ] : []).concat(choisi && I.dep(choisi, t)?.[ed] != null ? [[nom(choisi), I.unite(I.dep(choisi, t)[ed]), `${fmtEcart(I, ecart(I, I.dep(choisi, t), de, ed))} depuis ${de} ; rang ${tri.findIndex(([c]) => c === choisi) + 1} sur ${tri.length}`]] : []).map(kpi).join("");
+      for (const [k, x] of [["ind", ind], ["type", t], ["lmode", evol ? "evol" : "niveau"], ["edition", ed], ["depuis", de], ["fixe", $("l-fixe").checked ? "1" : "0"]]) params.set(k, x);
       if (choisi) params.set("dep", choisi); else params.delete("dep");
       if (ville) params.set("ville", ville); else params.delete("ville");
       history.replaceState(null, "", `?${params}#loyers`);
@@ -91,21 +130,19 @@
     }
 
     async function detail() {
-      const dep = choisi;
-      communes[dep] ??= await getJSON(`data/loyers/${dep}.json`);
-      if (dep !== choisi) return;
-      const { t, ed, de } = etat(), i = t === "maison" ? 3 : 2;
-      const iEd = eds.indexOf(ed), iDe = eds.indexOf(de);
-      const liste = communes[dep].communes.map((c) => ({ code: c[0], nom: c[1], s: c[i], n: c[4] }));
+      const dep = choisi, { I, t, ed, de } = etat();
+      const donnees = await Promise.all(I.fichiers.map((f) => fichier(f, dep)));
+      if (dep !== choisi || I !== etat().I) return;
+      const liste = I.communes(donnees);
       $("l-detail").hidden = false;
-      $("l-titre-dep").textContent = `${nom(dep)} (${dep}) : loyers des ${t === "maison" ? "maisons" : "appartements"} par ville`;
-      const q = $("l-cherche").value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-      const trouve = liste.filter((c) => !q || c.nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(q)).sort((a, b) => b.n - a.n);
+      $("l-titre-dep").textContent = `${nom(dep)} (${dep}) : ${I.lib.toLowerCase()} des ${t === "maison" ? "maisons" : "appartements"} par ville`;
+      const q = norm($("l-cherche").value.trim());
+      const trouve = liste.filter((c) => !q || norm(c.nom).includes(q)).sort((a, b) => b.n - a.n);
       const vues = trouve.slice(0, 80);
-      $("l-compte").textContent = `${trouve.length} commune${trouve.length > 1 ? "s" : ""}${trouve.length > vues.length ? `, les ${vues.length} qui comptent le plus d'annonces` : ""}`;
-      const ev = (c) => (c.s[iDe] && c.s[iEd] && iEd > iDe ? (c.s[iEd] / c.s[iDe] - 1) * 100 : null);
-      $("l-table").innerHTML = `<thead><tr><th style="text-align:left">Commune</th><th>${ed}</th><th>Depuis ${de}</th><th title="Annonces d'appartements dans la commune, dernière édition">Annonces</th></tr></thead><tbody>` +
-        vues.map((c) => `<tr data-code="${c.code}" tabindex="0" style="cursor:pointer"${c.code === ville ? ' class="actif"' : ""}><th scope="row">${esc(c.nom)}</th><td>${m2(c.s[iEd])}</td><td>${pct(ev(c))}</td><td>${c.n < 5 ? `${c.n} <span class="hint" title="Peu d'annonces : loyer estimé surtout d'après les communes voisines">estimé</span>` : nf(c.n, 0)}</td></tr>`).join("") + "</tbody>";
+      $("l-compte").textContent = liste.length ? `${trouve.length} commune${trouve.length > 1 ? "s" : ""}${trouve.length > vues.length ? `, les ${vues.length} qui comptent le plus ${I.nLib === "Ventes" ? "de ventes" : "d'annonces"}` : ""}` : ["57", "67", "68"].includes(dep) && I.nLib === "Ventes" ? "Alsace-Moselle : les ventes relèvent du livre foncier et ne sont pas publiées dans DVF" : "aucune donnée pour ce département";
+      const peu = (c) => (I.nLib === "Ventes" ? c.n < 10 : c.n < 5);
+      $("l-table").innerHTML = `<thead><tr><th style="text-align:left">Commune</th><th>${ed}</th><th>Depuis ${de}</th><th title="${I.nLib === "Ventes" ? "Ventes de logements, dernière année" : "Annonces d'appartements, dernière édition"}">${I.nLib}</th></tr></thead><tbody>` +
+        vues.map((c) => `<tr data-code="${c.code}" tabindex="0" style="cursor:pointer"${c.code === ville ? ' class="actif"' : ""}><th scope="row">${esc(c.nom)}</th><td>${c.s[t][ed] == null ? "–" : I.unite(c.s[t][ed])}</td><td>${fmtEcart(I, ed > de ? ecart(I, c.s[t], de, ed) : null)}</td><td>${nf(c.n, 0)}${peu(c) ? ` <span class="hint" title="Peu ${I.nLib === "Ventes" ? "de ventes : prix médian fragile" : "d'annonces : loyer estimé surtout d'après les communes voisines"}">fragile</span>` : ""}</td></tr>`).join("") + "</tbody>";
       $("l-table").querySelectorAll("tr[data-code]").forEach((tr) => {
         const choisir = () => { ville = tr.dataset.code; rendre(); };
         tr.addEventListener("click", choisir);
@@ -113,17 +150,19 @@
       });
       const sel = liste.find((c) => c.code === ville) ?? vues[0];
       if (sel) {
-        lineChart($("l-graphe"), { annees: eds, fmt: (x) => `${nf(x, 0)} €`, zero: false, height: 220, series: [
-          { nom: sel.nom, cls: "c2", valeurs: sel.s },
-          { nom: nom(dep), cls: "c1", valeurs: eds.map((e) => D[dep][t][e] ?? null) },
-          { nom: "France", cls: "c6", valeurs: eds.map((e) => L.france[t][e] ?? null) },
+        lineChart($("l-graphe"), { annees: I.eds, fmt: I.uniteAxe, zero: false, height: 220, series: [
+          { nom: sel.nom, cls: "c2", valeurs: I.eds.map((e) => sel.s[t][e] ?? null) },
+          { nom: nom(dep), cls: "c1", valeurs: I.eds.map((e) => I.dep(dep, t)?.[e] ?? null) },
+          { nom: "France", cls: "c6", valeurs: I.eds.map((e) => I.fr(t)?.[e] ?? null) },
         ] });
-      }
+      } else $("l-graphe").innerHTML = "";
     }
 
+    $("l-ind").addEventListener("change", () => { preparer(); rendre(); });
     for (const id of ["l-type", "l-mode", "l-depuis", "l-fixe"]) $(id).addEventListener("change", rendre);
     $("l-edition").addEventListener("input", rendre);
     $("l-cherche").addEventListener("input", () => detail());
+    preparer();
     rendre();
   }).catch(erreur);
 })();
