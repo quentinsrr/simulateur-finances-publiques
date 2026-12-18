@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Livret A, LDDS, LEP, PEL, assurance-vie et flat tax : taux depuis 2008 face à l'inflation, fiscalité des revenus de l'épargne, placements des ménages et coût des exonérations pour l'État">
+  <meta property="og:title" content="Épargne et flat tax">
+  <meta property="og:description" content="Ce que rapportent vraiment le Livret A, le LEP et le PEL, et ce que coûtent leurs exonérations">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/epargne.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/epargne.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Épargne et flat tax</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Épargne et flat tax</h1>
+      <p class="sub">Livret A, LEP, PEL, assurance-vie : ce qu'ils rapportent face à l'inflation, comment leurs revenus sont imposés, et ce que coûtent leurs exonérations</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Réel</span> taux officiels, inflation Eurostat</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2>Taux des livrets et inflation depuis 2008</h2>
+      <div id="graphe-taux" class="chart"></div>
+      <p class="hint">Taux moyen de l'année (les taux changent au 1er février et au 1er août). Le LDDS a le même taux que le Livret A. Inflation : indice des prix harmonisé, moyenne annuelle (Eurostat) ; l'année en cours n'est pas encore connue. Quand la courbe de l'inflation passe au-dessus d'un taux, l'épargne placée perd du pouvoir d'achat.</p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-reel">Taux réel : ce qui reste après l'inflation</h2>
+      <div id="graphe-reel" class="chart"></div>
+      <p class="hint">Taux réel = (1 + taux) ÷ (1 + inflation) − 1, en moyenne annuelle.</p>
+    </section>
+
+    <section class="card">
+      <h2>Simuler un placement</h2>
+      <div class="toolbar">
+        <label>Placement <select id="produit"></select></label>
+        <label>Montant (€) <input id="montant" type="number" min="0" step="500" value="10000" style="width:8em"></label>
+        <label>Placé le 1er janvier <select id="debut"></select></label>
+        <label>jusqu'au 31 décembre <select id="fin"></select></label>
+      </div>
+      <section class="kpis" id="kpis-sim"></section>
+      <div id="graphe-sim" class="chart"></div>
+      <div class="table-wrap" style="max-height:420px"><table id="table-sim"></table></div>
+      <p class="hint" id="hyp-sim"></p>
+    </section>
+
+    <section class="card">
+      <h2>La fiscalité des revenus de l'épargne</h2>
+      <div class="table-wrap"><table id="table-fisc"></table></div>
+      <h3>Prélèvements sociaux sur les produits de placement</h3>
+      <div class="table-wrap"><table id="table-ps"></table></div>
+      <div id="fisc-notes"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-portefeuille">Où les ménages placent leur argent</h2>
+      <div id="graphe-portefeuille" class="chart"></div>
+      <p class="hint" id="note-portefeuille"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-niches">Ce que coûtent les exonérations à l'État</h2>
+      <div class="table-wrap"><table id="table-niches"></table></div>
+      <p class="hint">Dépenses fiscales : impôt sur le revenu que l'État ne perçoit pas grâce à l'exonération (exécution pour la première année, prévisions ensuite), d'après les documents budgétaires (PLF, « voies et moyens »). Les prélèvements sociaux non perçus ne sont pas comptés. Le coût suit les taux : il baisse quand le taux du Livret A baisse. Toutes les niches fiscales : page <a href="niches.html">Niches fiscales</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul class="hyp" id="sources"></ul>
+      <p class="hint">« À relire » : taux relevé dans une source secondaire, pas encore relu dans l'arrêté publié au Journal officiel.</p>
+    </section>
+  </main>
+
+  <footer>Sources : Banque de France (rapport annuel sur l'épargne réglementée), lois de finances et de financement de la Sécurité sociale, Eurostat (inflation), direction du Budget (dépenses fiscales). Données : config/epargne.yml du dépôt du site.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/epargne-calc.js"></script>
+  <script src="js/page-epargne.js"></script>
+</body>
+</html>

@@ -28,6 +28,7 @@ from finsim.collectivites import exporter_collectivites, ingerer_collectivites
 from finsim.complements import exporter_complements, ingerer_complements
 from finsim.config import load_estimations, load_hors_po
 from finsim.croisements import exporter_croisements, ingerer_croisements
+from finsim.epargne import exporter_epargne, ingerer_epargne
 from finsim.execution import exporter_execution, ingerer_execution
 from finsim.fiscalite_locale import ingerer_fiscalite_locale
 from finsim.fonctionnaires import exporter_fonctionnaires, ingerer_fonctionnaires
@@ -186,6 +187,12 @@ JEUX: tuple[Jeu, ...] = (
         ("dette_detenteurs",),
         "Eurostat (dette publique par secteur détenteur)", "API JSON-stat",
         "réutilisation libre (Eurostat)", "annuelle", 500, ("dette.html",)),
+    Jeu("epargne", ingerer_epargne, lambda con, _c: exporter_epargne(con) or {},
+        ("epargne_inflation",),
+        "Banque de France (taux réglementés, encours), lois de finances (fiscalité), Eurostat "
+        "(inflation), direction du Budget (coût des exonérations)",
+        "relevé sourcé (config/epargne.yml) et API JSON-stat", "Licence Ouverte, Eurostat",
+        "semestrielle", 200, ("epargne.html",)),
 )
 
 

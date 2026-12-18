@@ -1,0 +1,165 @@
+# Épargne des ménages : taux réglementés, fiscalité des revenus du capital, encours.
+# Tenu à la main, chaque valeur avec sa source. verifie: false = relevé dans une source
+# secondaire, pas encore relu dans le texte officiel (arrêté au Journal officiel, loi).
+# Mise à jour : chaque 1er février et 1er août (taux des livrets), chaque 1er janvier (PEL),
+# chaque loi de financement de la Sécurité sociale (prélèvements sociaux), chaque juillet
+# (rapport annuel de la Banque de France sur l'épargne réglementée, encours de l'année passée).
+
+sources:
+  bdf_rapport: {lib: "Banque de France, L'épargne réglementée, rapport annuel 2025 (juillet 2026)", url: "https://www.banque-france.fr/fr/publications-et-statistiques/publications/rapport-sur-lepargne-reglementee-2025"}
+  bdf_cadre: {lib: "Banque de France, rapport 2025, annexe 4 « Cadre juridique » (taux du PEL par génération, plafonds)", url: "https://www.banque-france.fr/fr/system/files/2026-07/ER2025_A4_Cadre-juridique.pdf"}
+  bdf_aout2026: {lib: "Banque de France, « Livrets d'épargne réglementée : leur rémunération change » (taux au 1er août 2026)", url: "https://www.banque-france.fr/fr/actualites/livrets-depargne-reglementee-leur-remuneration-change"}
+  wiki_livret_a: {lib: "Wikipédia, Livret A, historique des taux (renvois aux arrêtés publiés au Journal officiel)", url: "https://fr.wikipedia.org/wiki/Livret_A"}
+  wiki_lep: {lib: "Wikipédia, Livret d'épargne populaire, historique des taux", url: "https://fr.wikipedia.org/wiki/Livret_d%27%C3%A9pargne_populaire"}
+  lfss_2026: {lib: "Loi n° 2025-1403 du 30 décembre 2025 de financement de la Sécurité sociale pour 2026, article 12 : CSG sur les revenus du capital portée à 10,6 % (CSS art. L136-8)", url: "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000053226452"}
+  lf_2018: {lib: "Loi n° 2017-1837 du 30 décembre 2017 de finances pour 2018, prélèvement forfaitaire unique (CGI art. 200 A)", url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000036339197"}
+  bofip_ps: {lib: "BOFiP, prélèvements sociaux sur les revenus du patrimoine, taux global de 17,2 %", url: "https://bofip.impots.gouv.fr/export/pdf/12360"}
+  wiki_ps: {lib: "Wikipédia, Contributions sociales sur les revenus du capital (historique des taux)", url: "https://fr.wikipedia.org/wiki/Contributions_sociales_sur_les_revenus_du_capital"}
+  previssima: {lib: "Previssima, prélèvements sociaux sur les revenus de placement (dates d'effet)", url: "https://www.previssima.fr/actualite/revenus-du-patrimoine-et-de-placement-comment-sapplique-les-prelevements-sociaux.html"}
+
+# Taux annuels nets (en %), à partir de la date indiquée. Le LDDS suit le Livret A depuis 2003.
+livrets:
+  livret_a:
+    lib: Livret A et LDDS
+    plafond: 22950
+    plafond_note: "22 950 € pour le Livret A, 12 000 € pour le LDDS"
+    fiscalite: "Intérêts exonérés d'impôt sur le revenu et de prélèvements sociaux"
+    niches: ["140102", "140104"]
+    sources: [wiki_livret_a, bdf_rapport, bdf_aout2026]
+    taux:
+      - {depuis: "2007-08-01", taux: 3.0, verifie: false}
+      - {depuis: "2008-02-01", taux: 3.5, verifie: false}
+      - {depuis: "2008-08-01", taux: 4.0, verifie: false}
+      - {depuis: "2009-02-01", taux: 2.5, verifie: false}
+      - {depuis: "2009-05-01", taux: 1.75, verifie: false}
+      - {depuis: "2009-08-01", taux: 1.25, verifie: false}
+      - {depuis: "2010-08-01", taux: 1.75, verifie: false}
+      - {depuis: "2011-02-01", taux: 2.0, verifie: false}
+      - {depuis: "2011-08-01", taux: 2.25, verifie: false}
+      - {depuis: "2013-02-01", taux: 1.75, verifie: false}
+      - {depuis: "2013-08-01", taux: 1.25, verifie: false}
+      - {depuis: "2014-08-01", taux: 1.0, verifie: false}
+      - {depuis: "2015-08-01", taux: 0.75, verifie: false}
+      - {depuis: "2020-02-01", taux: 0.5, verifie: false}
+      - {depuis: "2022-02-01", taux: 1.0, verifie: false}
+      - {depuis: "2022-08-01", taux: 2.0, verifie: false}
+      - {depuis: "2023-02-01", taux: 3.0, verifie: true}
+      - {depuis: "2025-02-01", taux: 2.4, verifie: true}
+      - {depuis: "2025-08-01", taux: 1.7, verifie: true}
+      - {depuis: "2026-02-01", taux: 1.5, verifie: true}
+      - {depuis: "2026-08-01", taux: 1.7, verifie: true}
+  lep:
+    lib: Livret d'épargne populaire (LEP)
+    plafond: 10000
+    plafond_note: "10 000 €, sous condition de revenus"
+    fiscalite: "Intérêts exonérés d'impôt sur le revenu et de prélèvements sociaux"
+    niches: ["140105"]
+    sources: [wiki_lep, bdf_rapport, bdf_aout2026]
+    taux:
+      - {depuis: "2007-08-01", taux: 4.0, verifie: false}
+      - {depuis: "2008-02-01", taux: 4.25, verifie: false}
+      - {depuis: "2008-08-01", taux: 4.5, verifie: false}
+      - {depuis: "2009-02-01", taux: 3.0, verifie: false}
+      - {depuis: "2009-05-01", taux: 2.25, verifie: false}
+      - {depuis: "2009-08-01", taux: 1.75, verifie: false}
+      - {depuis: "2010-08-01", taux: 2.25, verifie: false}
+      - {depuis: "2011-02-01", taux: 2.5, verifie: false}
+      - {depuis: "2011-08-01", taux: 2.75, verifie: false}
+      - {depuis: "2013-02-01", taux: 2.25, verifie: false}
+      - {depuis: "2013-08-01", taux: 1.75, verifie: false}
+      - {depuis: "2014-08-01", taux: 1.5, verifie: false}
+      - {depuis: "2015-08-01", taux: 1.25, verifie: false}
+      - {depuis: "2020-02-01", taux: 1.0, verifie: false}
+      - {depuis: "2022-02-01", taux: 2.2, verifie: false}
+      - {depuis: "2022-08-01", taux: 4.6, verifie: false}
+      - {depuis: "2023-02-01", taux: 6.1, verifie: false}
+      - {depuis: "2023-08-01", taux: 6.0, verifie: false}
+      - {depuis: "2024-02-01", taux: 5.0, verifie: true}
+      - {depuis: "2024-08-01", taux: 4.0, verifie: true}
+      - {depuis: "2025-02-01", taux: 3.5, verifie: true}
+      - {depuis: "2025-08-01", taux: 2.7, verifie: true}
+      - {depuis: "2026-02-01", taux: 2.5, verifie: true}
+
+# PEL : taux fixé à l'ouverture, gardé toute la vie du plan (hors prime d'État).
+pel:
+  lib: Plan d'épargne logement (PEL)
+  plafond: 61200
+  fiscalite: >-
+    Ouvert avant 2018 : intérêts exonérés d'impôt sur le revenu jusqu'au 12e anniversaire,
+    prélèvements sociaux chaque année (taux de 17,2 % maintenu en 2026). Ouvert depuis 2018 :
+    prélèvement forfaitaire unique (31,4 % en 2026).
+  niches: ["140101"]
+  sources: [bdf_cadre]
+  generations:
+    - {depuis: "2003-08-01", taux: 2.5}
+    - {depuis: "2015-02-01", taux: 2.0}
+    - {depuis: "2016-02-01", taux: 1.5}
+    - {depuis: "2016-08-01", taux: 1.0}
+    - {depuis: "2023-01-01", taux: 2.0}
+    - {depuis: "2024-01-01", taux: 2.25}
+    - {depuis: "2025-01-01", taux: 1.75}
+    - {depuis: "2026-01-01", taux: 2.0}
+
+# Prélèvements sociaux (CSG, CRDS, prélèvement de solidarité…) sur les produits de placement,
+# taux global en %, à partir de la date d'effet.
+prelevements_sociaux:
+  - {depuis: "2005-01-01", taux: 11.0, sources: [wiki_ps], verifie: false}
+  - {depuis: "2009-01-01", taux: 12.1, sources: [wiki_ps], verifie: false}
+  - {depuis: "2011-01-01", taux: 12.3, sources: [previssima], verifie: false}
+  - {depuis: "2011-10-01", taux: 13.5, sources: [previssima], verifie: false}
+  - {depuis: "2012-07-01", taux: 15.5, sources: [previssima], verifie: false}
+  - {depuis: "2018-01-01", taux: 17.2, sources: [bofip_ps], verifie: true}
+  - {depuis: "2026-01-01", taux: 18.6, sources: [lfss_2026], verifie: true}
+
+# Prélèvement forfaitaire unique (« flat tax ») : impôt sur le revenu + prélèvements sociaux.
+flat_tax:
+  - {depuis: "2018-01-01", ir: 12.8, ps: 17.2, sources: [lf_2018]}
+  - {depuis: "2026-01-01", ir: 12.8, ps: 18.6, sources: [lfss_2026]}
+flat_tax_note: >-
+  Avant 2018, intérêts et dividendes étaient imposés au barème progressif de l'impôt sur le
+  revenu (ou, pour les intérêts jusqu'en 2012, à un prélèvement libératoire sur option), plus
+  les prélèvements sociaux. Le barème reste possible sur option, intéressant pour les foyers
+  non imposables ou dans la tranche à 11 %.
+# Revenus restés à 17,2 % de prélèvements sociaux en 2026 (CSS art. L136-8, IV)
+exceptions_2026:
+  - Assurance-vie et contrats de capitalisation
+  - Revenus fonciers et plus-values immobilières
+  - PEL et CEL ouverts jusqu'au 31 décembre 2017 (intérêts exonérés d'impôt sur le revenu)
+  - Plans d'épargne populaire (PEP)
+
+# Placements financiers des ménages au 31 décembre 2025 (Md€), rapport Banque de France p. 13
+portefeuille:
+  annee: 2025
+  source: bdf_rapport
+  postes:
+    - {lib: "Numéraire et dépôts à vue", encours: 763.0, encours_prec: 742.2, groupe: taux}
+    - {lib: "Livret A", encours: 439.6, encours_prec: 432.0, groupe: reglemente}
+    - {lib: "LDDS", encours: 164.9, encours_prec: 159.8, groupe: reglemente}
+    - {lib: "LEP", encours: 83.7, encours_prec: 82.1, groupe: reglemente}
+    - {lib: "PEL", encours: 201.1, encours_prec: 222.3, groupe: reglemente}
+    - {lib: "CEL, PEP, livret jeune, intérêts à verser", encours: 58.3, encours_prec: 59.4, groupe: reglemente}
+    - {lib: "Comptes à terme et livrets ordinaires", encours: 415.9, encours_prec: 409.8, groupe: taux}
+    - {lib: "Assurance-vie en euros", encours: 1570.6, encours_prec: 1550.0, groupe: taux}
+    - {lib: "Assurance-vie en unités de compte", encours: 606.8, encours_prec: 538.8, groupe: actions}
+    - {lib: "Actions cotées", encours: 263.3, encours_prec: 319.8, groupe: actions}
+    - {lib: "Actions non cotées et autres participations", encours: 1507.4, encours_prec: 1433.5, groupe: actions}
+    - {lib: "Fonds (OPC) et titres de dette", encours: 413.1, encours_prec: 373.4, groupe: autres}
+    - {lib: "Autres", encours: 103.1, encours_prec: 92.0, groupe: autres}
+  total: 6590.7
+  note: >-
+    Un changement de méthode a réduit les encours 2025 de 61 Md€ : les variations d'une année
+    sur l'autre ne sont pas toutes des flux. Champ : ménages et institutions sans but lucratif.
+
+# Autres exonérations du portefeuille financier (codes des dépenses fiscales du PLF)
+niches_autres:
+  "140119": Assurance-vie
+  "140117": PEA (dividendes capitalisés)
+  "140123": Plan d'épargne populaire (PEP)
+  "140109": Épargne salariale (revenus)
+  "140103": Livret bleu
+  "140106": Livret jeune
+
+# Inflation : indice des prix harmonisé, moyenne annuelle (Eurostat)
+inflation:
+  dataset: prc_hicp_aind
+  depuis: 2000

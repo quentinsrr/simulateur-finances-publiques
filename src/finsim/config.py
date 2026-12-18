@@ -422,6 +422,101 @@ def load_hors_po(path: Path | None = None) -> HorsPOConfig:
     return HorsPOConfig.model_validate(_read_yaml(path or CONFIG_DIR / "hors_po.yml"))
 
 
+class SourceEpargne(_Strict):
+    lib: str
+    url: str = Field(pattern=r"^https://")
+
+
+class TauxDate(_Strict):
+    depuis: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    taux: float = Field(ge=0, le=25)
+    verifie: bool = True
+    sources: list[str] = []
+
+
+class Livret(_Strict):
+    lib: str
+    plafond: int = Field(gt=0)
+    plafond_note: str
+    fiscalite: str
+    niches: list[str]
+    sources: list[str] = Field(min_length=1)
+    taux: list[TauxDate] = Field(min_length=1)
+
+
+class Pel(_Strict):
+    lib: str
+    plafond: int = Field(gt=0)
+    fiscalite: str
+    niches: list[str]
+    sources: list[str] = Field(min_length=1)
+    generations: list[TauxDate] = Field(min_length=1)
+
+
+class FlatTax(_Strict):
+    depuis: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    ir: float
+    ps: float
+    sources: list[str] = Field(min_length=1)
+
+
+class PostePortefeuille(_Strict):
+    lib: str
+    encours: float = Field(ge=0)
+    encours_prec: float = Field(ge=0)
+    groupe: Literal["reglemente", "taux", "actions", "autres"]
+
+
+class Portefeuille(_Strict):
+    annee: int
+    source: str
+    postes: list[PostePortefeuille] = Field(min_length=1)
+    total: float
+    note: str
+
+
+class InflationSource(_Strict):
+    dataset: str
+    depuis: int = Field(ge=1996)
+
+
+class EpargneConfig(_Strict):
+    """Taux réglementés, fiscalité des revenus du capital, encours (config/epargne.yml)."""
+
+    sources: dict[str, SourceEpargne]
+    livrets: dict[str, Livret]
+    pel: Pel
+    prelevements_sociaux: list[TauxDate] = Field(min_length=1)
+    flat_tax: list[FlatTax] = Field(min_length=1)
+    flat_tax_note: str
+    exceptions_2026: list[str]
+    portefeuille: Portefeuille
+    niches_autres: dict[str, str]
+    inflation: InflationSource
+
+    @model_validator(mode="after")
+    def _coherence(self) -> EpargneConfig:
+        cites = [s for lv in self.livrets.values() for s in lv.sources] + self.pel.sources
+        cites += [s for t in self.prelevements_sociaux for s in t.sources]
+        cites += [s for f in self.flat_tax for s in f.sources] + [self.portefeuille.source]
+        if inconnues := sorted(set(cites) - set(self.sources)):
+            raise ValueError(f"sources inconnues : {inconnues}")
+        series = [lv.taux for lv in self.livrets.values()]
+        series += [self.pel.generations, self.prelevements_sociaux]
+        for serie in series:
+            dates = [t.depuis for t in serie]
+            if dates != sorted(dates) or len(set(dates)) != len(dates):
+                raise ValueError(f"dates non croissantes : {dates}")
+        somme = sum(p.encours for p in self.portefeuille.postes)
+        if abs(somme - self.portefeuille.total) > 1:
+            raise ValueError(f"portefeuille : somme {somme:.1f} != total {self.portefeuille.total}")
+        return self
+
+
+def load_epargne(path: Path | None = None) -> EpargneConfig:
+    return EpargneConfig.model_validate(_read_yaml(path or CONFIG_DIR / "epargne.yml"))
+
+
 def load_presets(path: Path | None = None) -> dict[str, dict[str, Any]]:
     """Les presets sont validés par le moteur (Hypotheses) au moment de leur application."""
     return _read_yaml(path or CONFIG_DIR / "presets.yml")["presets"]
