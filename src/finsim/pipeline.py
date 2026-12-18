@@ -299,11 +299,14 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
     return len(index)
 
 
+PAR_DEPARTEMENT = ("communes", "loyers", "prix", "contours", "sections", "geo")
+
+
 def _write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    # fiches des communes : compactes (≈ 100 fichiers volumineux, lus par le navigateur seul)
-    compact = "communes" in path.parts or path.name == "epci.json"
+    # fichiers par département : compacts (≈ 100 fichiers volumineux, lus par le navigateur seul)
+    compact = bool(set(PAR_DEPARTEMENT) & set(path.parts)) or path.name == "epci.json"
     tmp.write_text(json.dumps(data, ensure_ascii=False, sort_keys=False,
                               **({"separators": (",", ":")} if compact else {"indent": 1})) + "\n")
     tmp.replace(path)
@@ -315,9 +318,8 @@ def _write_bundle(out_dir: Path) -> None:
     bundle = {
         f"data/{p.relative_to(out_dir).as_posix()}": json.loads(p.read_text())
         for p in sorted(out_dir.rglob("*.json"))
-        # fichiers par département (communes, loyers, prix, contours ; ≈ 100 chacun, chargés à
-        # la demande) : hors du bundle hors ligne
-        if p.relative_to(out_dir).parts[0] not in ("communes", "loyers", "prix", "contours")
+        # fichiers par département (≈ 100 par dossier, chargés à la demande) : hors du bundle
+        if p.relative_to(out_dir).parts[0] not in PAR_DEPARTEMENT
     }
     tmp = out_dir / "bundle.js.tmp"
     tmp.write_text(

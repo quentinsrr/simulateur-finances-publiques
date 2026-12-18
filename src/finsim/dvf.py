@@ -3,8 +3,9 @@ valeurs foncières), mensuelles, par département et par commune.
 
 Ingestion : table ``dvf`` (annee, echelle, code, nom, dep, type, prix, nb, mois) : prix au m²
 annuel = moyenne des prix médians mensuels pondérée par le nombre de ventes du mois.
-Export : ``web/data/prix.json`` (France, départements, années complètes) et
-``web/data/prix/<dep>.json`` (communes, chargé à la demande).
+Export : ``web/data/prix.json`` (France, départements, années complètes),
+``web/data/prix/<dep>.json`` (communes) et ``web/data/sections/<dep>.json`` (sections
+cadastrales, pour la carte des quartiers), chargés à la demande.
 """
 
 from __future__ import annotations
@@ -31,15 +32,17 @@ SOURCE = ("DGFiP, Demandes de valeurs foncières (DVF), statistiques mensuelles 
 AGREGAT = """
 SELECT substr(annee_mois, 1, 4) AS annee, echelle_geo AS echelle, code_geo AS code,
        any_value(libelle_geo) AS nom,
-       CASE WHEN echelle_geo = 'commune' AND code_geo LIKE '97%' THEN substr(code_geo, 1, 3)
-            WHEN echelle_geo = 'commune' THEN substr(code_geo, 1, 2) ELSE code_geo END AS dep,
+       CASE WHEN echelle_geo IN ('commune', 'section') AND code_geo LIKE '97%'
+              THEN substr(code_geo, 1, 3)
+            WHEN echelle_geo IN ('commune', 'section') THEN substr(code_geo, 1, 2)
+            ELSE code_geo END AS dep,
        '{t}' AS type,
        sum(TRY_CAST(med_prix_m2_{t} AS DOUBLE) * TRY_CAST(nb_ventes_{t} AS DOUBLE))
          / sum(TRY_CAST(nb_ventes_{t} AS DOUBLE)) AS prix,
        CAST(sum(TRY_CAST(nb_ventes_{t} AS DOUBLE)) AS INTEGER) AS nb,
        count(DISTINCT annee_mois) AS mois
 FROM read_csv(?, all_varchar = true, quote = '"', header = true)
-WHERE echelle_geo IN ('nation', 'departement', 'commune')
+WHERE echelle_geo IN ('nation', 'departement', 'commune', 'section')
   AND TRY_CAST(med_prix_m2_{t} AS DOUBLE) > 0 AND TRY_CAST(nb_ventes_{t} AS DOUBLE) > 0
 GROUP BY ALL
 """
@@ -84,11 +87,16 @@ def exporter_dvf(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
     france: dict[str, dict[str, Any]] = {t: {} for t in TYPES}
     deps: dict[str, dict[str, Any]] = {}
     communes: dict[str, dict[str, Any]] = {}
+    sections: dict[str, dict[str, Any]] = {}
     for an, ech, code, nom, dep, t, prix, nb in rows:
         if ech == "nation":
             france[t][an] = r0(prix)
         elif ech == "departement":
             deps.setdefault(code, {x: {} for x in TYPES})[t][an] = r0(prix)
+        elif ech == "section":
+            sc = sections.setdefault(code, {"dep": dep, "n": 0, **{x: {} for x in TYPES}})
+            sc[t][an] = r0(prix)
+            sc["n"] += nb
         elif code not in VILLES_A_ARRONDISSEMENTS:
             c = communes.setdefault(code, {"nom": nom, "dep": dep, "n": {},
                                            **{x: {} for x in TYPES}})
@@ -100,4 +108,11 @@ def exporter_dvf(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
         out[f"prix/{d}.json"] = {"dep": d, "annees": ans, "communes": [
             [code, c["nom"], *[[c[t].get(a) for a in ans] for t in TYPES], c["n"].get(ans[-1], 0)]
             for code, c in sorted(communes.items()) if c["dep"] == d]}
+    # sections : {code: [[prix appartements par année], [prix maisons], ventes sur la période]}
+    par_dep: dict[str, dict[str, Any]] = {}
+    for code, sc in sorted(sections.items()):
+        par_dep.setdefault(sc["dep"], {})[code] = [
+            *[[sc[t].get(a) for a in ans] for t in TYPES], sc["n"]]
+    for d, ss in par_dep.items():
+        out[f"sections/{d}.json"] = {"dep": d, "annees": ans, "sections": ss}
     return out

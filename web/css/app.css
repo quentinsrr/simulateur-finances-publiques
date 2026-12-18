@@ -462,3 +462,10 @@ input[readonly] { background: var(--surface-0); color: var(--text-secondary); }
 .theme-choix { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--text-secondary); margin-left: auto; margin-right: 0.5rem; cursor: pointer; white-space: nowrap; }
 .theme-choix input { margin: 0; }
 @media (max-width: 760px) { .theme-choix { display: none; } }
+
+/* Carte zoomable des prix par quartier (MapLibre) */
+.carte-zoom { height: min(72vh, 760px); min-height: 420px; border-radius: 8px; overflow: hidden; }
+.maplibregl-popup-content { color: #222; font-size: 0.85rem; }
+.maplibregl-popup-content table.mini { border-collapse: collapse; }
+.maplibregl-popup-content table.mini th, .maplibregl-popup-content table.mini td { padding: 2px 6px; text-align: right; white-space: nowrap; }
+.maplibregl-popup-content table.mini th[scope="row"] { text-align: left; }

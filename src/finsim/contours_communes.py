@@ -3,7 +3,8 @@
 Ingestion : contours Etalab simplifiés à 100 m (communes) et arrondissements municipaux de Paris,
 Lyon et Marseille (API Géo), dans le cache ; pas de table dans le lac.
 Export : ``web/data/contours/<dep>.json`` : ``viewBox`` et chemins SVG par code commune, chargé
-à la demande par la page logement.
+à la demande par la page logement ; ``web/data/geo/departements.json`` et
+``web/data/geo/communes.json`` (GeoJSON légers) pour la carte zoomable des quartiers.
 """
 
 from __future__ import annotations
@@ -28,16 +29,58 @@ ARRONDISSEMENTS = {"75": "75056", "69": "69123", "13": "13055"}
 API_ARR = ("https://geo.api.gouv.fr/communes?codeDepartement={dep}&type=arrondissement-municipal"
            "&format=geojson&geometry=contour&fields=code,nom")
 LARGEUR = 600
+URL_1000 = ("https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/latest/geojson/"
+            "communes-1000m.geojson.gz")
 
 
 def _fichiers(cache: Path) -> tuple[Path, Path]:
     return cache / "communes-100m.geojson.gz", cache / "arrondissements-municipaux.geojson"
 
 
+def _arrondir(geom: dict[str, Any], n: int = 4) -> dict[str, Any]:
+    """Coordonnées à 4 décimales (≈ 10 m), points consécutifs identiques retirés."""
+    def anneau(r: list[list[float]]) -> list[list[float]]:
+        out: list[list[float]] = []
+        for lon, lat in r:
+            p = [round(lon, n), round(lat, n)]
+            if not out or p != out[-1]:
+                out.append(p)
+        return out
+    if geom["type"] == "Polygon":
+        return {"type": "Polygon", "coordinates": [anneau(r) for r in geom["coordinates"]]}
+    return {"type": "MultiPolygon",
+            "coordinates": [[anneau(r) for r in poly] for poly in geom["coordinates"]]}
+
+
+def geojson_carte(cache: Path) -> dict[str, Any]:
+    """Départements et communes (1 km, arrondissements municipaux à la place de Paris, Lyon et
+    Marseille) en GeoJSON léger, pour la carte zoomable des prix par quartier."""
+    out: dict[str, Any] = {}
+    dep = cache / "departements-1000m.geojson"
+    if dep.exists():
+        fs = json.loads(dep.read_text())["features"]
+        out["geo/departements.json"] = {"type": "FeatureCollection", "features": [
+            {"type": "Feature", "properties": {"code": f["properties"]["code"],
+                                               "nom": f["properties"]["nom"]},
+             "geometry": _arrondir(f["geometry"], 3)} for f in fs if f.get("geometry")]}
+    com, arr = cache / "communes-1000m.geojson.gz", _fichiers(cache)[1]
+    if com.exists():
+        fs = [f for f in json.loads(gzip.decompress(com.read_bytes()))["features"]
+              if f.get("geometry") and f["properties"]["code"] not in ARRONDISSEMENTS.values()]
+        if arr.exists():
+            fs += json.loads(arr.read_text())["features"]
+        out["geo/communes.json"] = {"type": "FeatureCollection", "features": [
+            {"type": "Feature", "properties": {"code": f["properties"]["code"],
+                                               "nom": f["properties"]["nom"]},
+             "geometry": _arrondir(f["geometry"])} for f in fs]}
+    return out
+
+
 def ingerer_contours(ctx: Context) -> bool:
     communes, arr = _fichiers(ctx.cache_dir)
     try:
         ctx.http.download(URL, communes)
+        ctx.http.download(URL_1000, ctx.cache_dir / "communes-1000m.geojson.gz")
         features = []
         for dep in ARRONDISSEMENTS:
             features += ctx.http.get_json(API_ARR.format(dep=dep))["features"]
@@ -83,7 +126,7 @@ def projeter_dep(features: list[dict[str, Any]]) -> dict[str, Any]:
 def exporter_contours(cache: Path) -> dict[str, Any]:
     communes, arr = _fichiers(cache)
     if not communes.exists():
-        return {}
+        return geojson_carte(cache)
     feats = json.loads(gzip.decompress(communes.read_bytes()))["features"]
     if arr.exists():
         feats = [f for f in feats if f["properties"]["code"] not in ARRONDISSEMENTS.values()]
@@ -94,7 +137,7 @@ def exporter_contours(cache: Path) -> dict[str, Any]:
         if f.get("geometry") and dep_de(f["properties"]["code"]) not in ("97", "975", "977",
                                                                            "978", "98"):
             par_dep.setdefault(dep_de(f["properties"]["code"]), []).append(f)
-    return {f"contours/{d}.json": {
+    return {**geojson_carte(cache), **{f"contours/{d}.json": {
         "source": "Etalab, contours administratifs des communes simplifiés à 100 m ; API Géo "
                   "(arrondissements municipaux). Licence Ouverte",
-        **projeter_dep(fs)} for d, fs in sorted(par_dep.items())}
+        **projeter_dep(fs)} for d, fs in sorted(par_dep.items())}}

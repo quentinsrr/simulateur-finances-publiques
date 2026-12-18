@@ -29,6 +29,8 @@ def test_export_annees_completes_et_arrondissements():
         ("2025", "nation", "nation", "nation", "nation", "appartement", 3339, 999, 12),
         ("2025", "commune", "75056", "Paris", "75", "appartement", 9669, 90, 12),
         ("2025", "commune", "75115", "Paris 15e", "75", "appartement", 9500, 40, 12),
+        ("2025", "section", "75115000AB", "75115000AB", "75", "appartement", 9800.4, 7, 12),
+        ("2025", "section", "75115000AB", "75115000AB", "75", "maison", 12000, 1, 3),
     ])
     con.execute("CREATE VIEW dvf AS SELECT * FROM t")
     out = exporter_dvf(con)
@@ -37,3 +39,4 @@ def test_export_annees_completes_et_arrondissements():
     assert p["departements"]["75"]["appartement"] == {"2025": 9669}
     assert p["france"]["appartement"] == {"2025": 3339}
     assert out["prix/75.json"]["communes"] == [["75115", "Paris 15e", [9500], [None], 40]]
+    assert out["sections/75.json"]["sections"] == {"75115000AB": [[9800], [12000], 8]}

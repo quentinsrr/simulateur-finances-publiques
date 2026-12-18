@@ -21,6 +21,7 @@
       { href: "succession.html", lib: "Droits de succession", mots: "héritage succession donation simulateur assurance-vie abattement" },
       { href: "cotisations.html", lib: "Cotisations et superbrut", mots: "salaire brut net urssaf employeur statut" },
       { href: "salaires.html", lib: "Salaires et pouvoir d'achat", mots: "salaire smic médian moyen déciles euros constants inflation cadres ouvriers employés femmes hommes écart pouvoir d achat" },
+      { href: "quartiers.html", lib: "Prix immobiliers par quartier", mots: "carte prix immobilier quartier m2 dvf ventes cadastre section parcelle commune ville adresse appartement maison" },
       { href: "logement.html", lib: "Logement : prix, salaires et crédit", mots: "immobilier prix des logements notaires achat crédit immobilier taux emprunt capacité d emprunt loyers hcsf 35 % apport" },
       { href: "simplifier.html", lib: "Nombre et poids des prélèvements", mots: "complexité petites taxes niches taxes affectées hors statistiques" },
     ]],

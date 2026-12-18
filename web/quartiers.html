@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Carte des prix immobiliers dans toute la France, du département à la section cadastrale : prix de vente médian au m² des appartements et des maisons, 2022-2025, d'après les ventes enregistrées par la DGFiP (DVF)">
+  <meta property="og:title" content="Prix immobiliers par quartier">
+  <meta property="og:description" content="Prix de vente au m² des logements dans toute la France, zoomable jusqu'au quartier, d'après les ventes réelles (DVF)">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/quartiers.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/quartiers.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Prix immobiliers par quartier</title>
+  <link rel="stylesheet" href="vendor/maplibre-gl-6.22.0/maplibre-gl.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Prix immobiliers par quartier</h1>
+      <p class="sub">Prix de vente au m² des logements dans toute la France, du département au quartier, d'après les ventes réelles</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Réel</span> ventes enregistrées par la DGFiP (DVF)</div>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <h2 id="q-titre">Prix de vente des logements</h2>
+      <div class="toolbar">
+        <label>Chercher <input id="q-cherche" type="search" list="q-suggestions" placeholder="ville, rue ou adresse" autocomplete="off" style="width:16em"></label>
+        <datalist id="q-suggestions"></datalist>
+        <label>Logement <select id="q-type"><option value="appartement">Appartements</option><option value="maison">Maisons</option></select></label>
+        <label>Afficher <select id="q-mode"><option value="niveau">le prix au m²</option><option value="evol">l'évolution depuis…</option></select></label>
+        <label id="q-depuis-lab" hidden>Depuis <select id="q-depuis"></select></label>
+        <label class="curseur-ligne">Année <input id="q-annee" type="range" min="0" step="1" aria-label="Année des ventes"> <b id="q-annee-lib"></b></label>
+      </div>
+      <div class="legend" id="q-legende"></div>
+      <p class="hint" id="q-statut" aria-live="polite"></p>
+      <div id="q-carte" class="carte-zoom" role="region" aria-label="Carte zoomable des prix immobiliers"></div>
+      <p class="hint">Zoomez : départements, puis communes, puis sections cadastrales (quelques pâtés de maisons), avec les parcelles et les bâtiments au zoom le plus fort. Les couleurs s'adaptent à la zone affichée : chaque teinte regroupe un cinquième des zones visibles. Cliquez sur une zone pour ses prix année par année et un lien vers ses ventes une par une. Sans couleur : pas de vente du type choisi cette année-là. Les mêmes données, en tableaux et par ville, sont sur la page <a href="logement.html#loyers">Logement</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Lecture</h2>
+      <ul class="hyp">
+        <li><b>Des ventes réelles</b> : chaque vente de logement enregistrée par l'administration fiscale (Demandes de valeurs foncières), sur les cinq dernières années publiées. Le prix est un prix médian au m² : la moitié des ventes est au-dessus, l'autre au-dessous.</li>
+        <li><b>Une moyenne de médianes mensuelles</b> : Etalab publie un prix médian par mois et par zone ; la carte en fait la moyenne sur l'année, chaque mois pesant son nombre de ventes.</li>
+        <li><b>Peu de ventes, prix fragile</b> : dans une section où il se vend deux ou trois logements par an, le prix dépend de ces quelques biens (taille, état, étage). Le nombre de ventes est indiqué au clic.</li>
+        <li><b>Zones sans données</b> : Alsace-Moselle (livre foncier, hors DVF) et Mayotte.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul class="hyp">
+        <li><a href="https://www.data.gouv.fr/datasets/statistiques-dvf" rel="noopener" target="_blank">DGFiP et Etalab, statistiques DVF</a> : prix au m² par département, commune et section cadastrale, chaque mois.</li>
+        <li><a href="https://cadastre.data.gouv.fr/" rel="noopener" target="_blank">DINUM, cadastre</a> (sections, parcelles, bâtiments) et <a href="https://www.data.gouv.fr/datasets/contours-administratifs" rel="noopener" target="_blank">Etalab, contours administratifs</a>.</li>
+        <li>Fond de carte : <a href="https://openfreemap.org/" rel="noopener" target="_blank">OpenFreeMap</a>, données © contributeurs OpenStreetMap. Recherche : API Adresse de l'État. Affichage : MapLibre GL JS.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Sources : DGFiP (DVF) et Etalab, DINUM (cadastre), OpenStreetMap. Licence Ouverte, ODbL pour le fond de carte.</footer>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/menages-calc.js"></script>
+  <script type="module" src="js/page-quartiers.mjs"></script>
+</body>
+</html>
