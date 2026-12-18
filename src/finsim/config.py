@@ -558,6 +558,29 @@ class MenagesConfig(_Strict):
     jeux: dict[str, JeuMenages] = Field(min_length=1)
 
 
+class EditionLoyers(_Strict):
+    annee: int = Field(ge=2015)
+    appartement: str = Field(pattern=r"^https://")
+    maison: str = Field(pattern=r"^https://")
+
+
+class LoyersConfig(_Strict):
+    """Éditions de la Carte des loyers (config/loyers.yml)."""
+
+    editions: list[EditionLoyers] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _ordre(self) -> LoyersConfig:
+        ans = [e.annee for e in self.editions]
+        if ans != sorted(set(ans)):
+            raise ValueError("éditions non triées ou en double")
+        return self
+
+
+def load_loyers(path: Path | None = None) -> LoyersConfig:
+    return LoyersConfig.model_validate(_read_yaml(path or CONFIG_DIR / "loyers.yml"))
+
+
 def load_menages(path: Path | None = None) -> MenagesConfig:
     return MenagesConfig.model_validate(_read_yaml(path or CONFIG_DIR / "menages.yml"))
 

@@ -52,5 +52,15 @@
     return a == null || b == null ? null : (v * b) / a;
   }
 
-  globalThis.FinsimMenages = { moyenneAnnuelle, base100, capital, credit, centile, euros };
+  /** Seuils de classes de même effectif (quantiles) : n classes, n - 1 seuils. */
+  function seuils(valeurs, n = 5) {
+    const t = valeurs.filter((v) => v != null && Number.isFinite(v)).sort((a, b) => a - b);
+    if (!t.length) return [];
+    return Array.from({ length: n - 1 }, (_, i) => t[Math.min(t.length - 1, Math.floor(((i + 1) * t.length) / n))]);
+  }
+
+  /** Numéro de classe (0 à seuils.length) d'une valeur. */
+  const classe = (v, s) => s.filter((x) => v >= x).length;
+
+  globalThis.FinsimMenages = { moyenneAnnuelle, base100, capital, credit, centile, euros, seuils, classe };
 })();

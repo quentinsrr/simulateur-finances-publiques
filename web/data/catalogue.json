@@ -477,6 +477,27 @@
    "maj": "2026-12-18T13:50:50+00:00",
    "statut": "ok",
    "detail": ""
+  },
+  {
+   "fichier": "loyers.json",
+   "jeu": "loyers",
+   "producteur": "Ministère de la Transition écologique et ANIL (Carte des loyers)",
+   "acces": "fichiers CSV (data.gouv.fr)",
+   "licence": "Licence Ouverte",
+   "frequence": "annuelle",
+   "peremption_jours": 400,
+   "pages": [
+    "logement.html"
+   ],
+   "octets": 24806,
+   "annees": [
+    2018,
+    2025
+   ],
+   "source": "Ministère de la Transition écologique et ANIL, Carte des loyers : loyers d'annonce prédits par commune, charges comprises, en euros par m²",
+   "maj": "2026-12-18T14:01:08+00:00",
+   "statut": "ok",
+   "detail": ""
   }
  ]
 }

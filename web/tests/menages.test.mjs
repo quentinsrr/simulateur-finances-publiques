@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import "../js/menages-calc.js";
 
-const { moyenneAnnuelle, base100, capital, credit, centile, euros } = globalThis.FinsimMenages;
+const { moyenneAnnuelle, base100, capital, credit, centile, euros, seuils, classe } = globalThis.FinsimMenages;
 const proche = (a, b, eps = 0.01) => assert.ok(Math.abs(a - b) < eps, `${a} ≠ ${b}`);
 
 test("moyennes annuelles des seules années complètes", () => {
@@ -45,4 +45,13 @@ test("position dans la distribution des salaires", () => {
 test("conversion en euros d'une autre année", () => {
   assert.equal(euros(100, { 2000: 50, 2025: 100 }, "2025", "2000"), 50);
   assert.equal(euros(100, { 2025: 100 }, "2025", "1990"), null);
+});
+
+test("classes de même effectif pour la carte", () => {
+  const s = seuils([10, 1, 9, 2, 8, 3, 7, 4, 6, 5, null], 5);
+  assert.deepEqual(s, [3, 5, 7, 9]);
+  assert.equal(classe(1, s), 0);
+  assert.equal(classe(5, s), 2);
+  assert.equal(classe(10, s), 4);
+  assert.deepEqual(seuils([], 5), []);
 });

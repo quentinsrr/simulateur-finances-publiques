@@ -37,6 +37,7 @@ from finsim.inflation import exporter_inflation, ingerer_inflation
 from finsim.insee import exporter_insee, ingerer_insee
 from finsim.ircom import ingerer_ircom
 from finsim.log import get_logger, log_event
+from finsim.loyers import exporter_loyers, ingerer_loyers
 from finsim.menages import exporter_menages, ingerer_menages
 from finsim.operateurs import exporter_operateurs, ingerer_operateurs
 from finsim.pensions import exporter_pensions, ingerer_pensions
@@ -208,6 +209,9 @@ JEUX: tuple[Jeu, ...] = (
         lambda con, _c: _un("salaires.json", exporter_menages(con, "salaires")), ("menages",),
         "Insee (Smic, distribution des salaires du secteur privé)", "API SDMX (BDM)",
         "Licence Ouverte", "annuelle", 400, ("salaires.html",)),
+    Jeu("loyers", ingerer_loyers, lambda con, _c: exporter_loyers(con), ("loyers",),
+        "Ministère de la Transition écologique et ANIL (Carte des loyers)",
+        "fichiers CSV (data.gouv.fr)", "Licence Ouverte", "annuelle", 400, ("logement.html",)),
 )
 
 

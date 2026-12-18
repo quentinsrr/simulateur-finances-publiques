@@ -1,0 +1,20 @@
+# Carte des loyers (ministère de la Transition écologique, ANIL) : loyers d'annonce prédits, en
+# euros par m² charges comprises, pour chaque commune. Une édition par an (pas de 2019 à 2021) ;
+# le modèle évolue d'une édition à l'autre : les comparaisons dans le temps restent indicatives.
+# Ajouter une édition = ajouter une entrée (les URL sont sur data.gouv.fr).
+editions:
+  - annee: 2018
+    appartement: https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2018/20201203-114600/indicateurs-loyers-appartements.csv
+    maison: https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2018/20201203-114457/indicateurs-loyers-maisons.csv
+  - annee: 2022
+    appartement: https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2022/20221216-153948/pred-app-mef-dhup.csv
+    maison: https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2022/20221216-154025/pred-mai-mef-dhup.csv
+  - annee: 2023
+    appartement: https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2023/20240115-134743/pred-app-mef-dhup.csv
+    maison: https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2023/20240115-134640/pred-mai-mef-dhup.csv
+  - annee: 2024
+    appartement: https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2024/20241205-153050/pred-app-mef-dhup.csv
+    maison: https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2024/20241205-145700/pred-mai-mef-dhup.csv
+  - annee: 2025
+    appartement: https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025/20251211-145010/pred-app-mef-dhup.csv
+    maison: https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025/20251211-145039/pred-mai-mef-dhup.csv
