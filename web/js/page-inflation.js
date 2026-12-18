@@ -129,6 +129,6 @@
     $("titre-irl").textContent = `Loyers : l'indice de référence augmente de ${pct(glissementTrim(d.irl, tDer), 2)} sur un an (${tDer.replace("-Q", ", trimestre ")})`;
     lineChart($("graphe-irl"), { annees: T, fmt: pctAxe, height: 220, series: [
       { nom: "Indice de référence des loyers, sur un an", cls: "c1", valeurs: T.map((t) => glissementTrim(d.irl, t)) },
-    ], refs: [{ v: 3.5, lib: "Plafond 2022-2024 : 3,5 %" }] });
+    ], refs: [{ v: 3.5, lib: "Plafond 3,5 % (T3 2022 à T1 2024)" }] });
   }).catch(erreur);
 })();

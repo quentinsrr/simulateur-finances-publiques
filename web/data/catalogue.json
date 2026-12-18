@@ -393,6 +393,48 @@
    "maj": "2026-12-16T15:42:34+00:00",
    "statut": "ok",
    "detail": ""
+  },
+  {
+   "fichier": "epargne.json",
+   "jeu": "epargne",
+   "producteur": "Banque de France (taux réglementés, encours), lois de finances (fiscalité), Eurostat (inflation), direction du Budget (coût des exonérations)",
+   "acces": "relevé sourcé (config/epargne.yml) et API JSON-stat",
+   "licence": "Licence Ouverte, Eurostat",
+   "frequence": "semestrielle",
+   "peremption_jours": 200,
+   "pages": [
+    "epargne.html"
+   ],
+   "octets": 15013,
+   "annees": [
+    2000,
+    2026
+   ],
+   "source": null,
+   "maj": "2026-12-18T12:37:33+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "inflation.json",
+   "jeu": "inflation",
+   "producteur": "Insee (indices des prix à la consommation, prix moyens, indice de référence des loyers)",
+   "acces": "API SDMX (BDM)",
+   "licence": "Licence Ouverte",
+   "frequence": "mensuelle",
+   "peremption_jours": 60,
+   "pages": [
+    "inflation.html"
+   ],
+   "octets": 240865,
+   "annees": [
+    1996,
+    2026
+   ],
+   "source": "Insee, indices des prix à la consommation (base 2025) et prix moyens de vente au détail, base de données macroéconomiques (BDM)",
+   "maj": "2026-12-18T12:37:33+00:00",
+   "statut": "ok",
+   "detail": ""
   }
  ]
 }
