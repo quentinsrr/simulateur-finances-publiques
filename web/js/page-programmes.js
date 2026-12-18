@@ -153,7 +153,7 @@
 
     $("var-eventail").addEventListener("change", () => dessinerEventail(cands.find((x) => x.id === sel.value)));
 
-    sel.addEventListener("change", rendre);
+    sel.addEventListener("change", () => { rendre(); globalThis.FinsimCommun.suivre("programme", { candidat: sel.value }); });
     $("lecture").addEventListener("change", rendre);
     if (ch) notreChiffrage(ch);
     addEventListener("resize", rendre);

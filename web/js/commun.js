@@ -168,7 +168,7 @@
       const a = liste.querySelector("a");
       if (a) a.click();
     });
-    const ouvrir = () => { champ.value = ""; afficher(); dlg.showModal(); champ.focus(); };
+    const ouvrir = () => { suivre("recherche"); champ.value = ""; afficher(); dlg.showModal(); champ.focus(); };
     bouton.addEventListener("click", ouvrir);
     document.addEventListener("keydown", (e) => {
       const cible = e.target.tagName;
@@ -300,6 +300,7 @@
         b.type = "button"; b.className = "csv"; b.textContent = "CSV";
         b.title = "Télécharger les données de ce bloc (CSV)";
         b.addEventListener("click", () => {
+          suivre("csv", { page: location.pathname.split("/").pop() || "index.html", bloc: titre(card).slice(0, 80) });
           const table = card.querySelector("table");
           if (table) {
             const lignes = [...table.querySelectorAll("tr")].map((tr) => [...tr.children].map((c) => {
@@ -319,6 +320,9 @@
     new MutationObserver(() => ajouter()).observe(document.body, { childList: true, subtree: true });
   }
 
+  // Événement de mesure d'audience (sans effet si Umami n'est pas chargé ou est bloqué)
+  function suivre(nom, donnees) { try { window.umami?.track?.(nom, donnees); } catch { /* bloqué */ } }
+
   // « Copier le lien » : l'URL de chaque page porte ses réglages (année, unité, indicateur…)
   function boutonLien() {
     const zone = document.querySelector("header.top");
@@ -327,6 +331,7 @@
     b.type = "button"; b.className = "lien"; b.textContent = "Copier le lien";
     b.title = "Copier l'adresse de cette vue, avec ses réglages";
     b.addEventListener("click", async () => {
+      suivre("lien_copie", { page: location.pathname.split("/").pop() || "index.html" });
       try { await navigator.clipboard.writeText(location.href); b.textContent = "Lien copié"; } catch { b.textContent = "Copie refusée"; }
       setTimeout(() => { b.textContent = "Copier le lien"; }, 2000);
     });
@@ -424,11 +429,18 @@
 
   try { const t = localStorage.getItem("finsim.theme"); if (t === "clair" || t === "sombre") document.documentElement.dataset.theme = t; } catch { /* navigation privée */ }
 
-  globalThis.FinsimCommun = { navigation, surLargeur, getJSON, apuHelpers, formateur, erreur, controles, nf, repartition, eurosConstants };
+  globalThis.FinsimCommun = { suivre, navigation, surLargeur, getJSON, apuHelpers, formateur, erreur, controles, nf, repartition, eurosConstants };
   // Toute erreur JavaScript est notée sur <html data-erreur-js> : les tests de pages la détectent
   const noter = (msg) => { document.documentElement.dataset.erreurJs = String(msg).slice(0, 300); };
   window.addEventListener("error", (e) => noter(e.message));
   window.addEventListener("unhandledrejection", (e) => noter(e.reason?.message ?? e.reason));
+  // Mesure d'audience Umami Cloud : sans cookie, sur le site publié seulement (pas en local ni en test)
+  const UMAMI_ID = "";
+  if (UMAMI_ID && location.hostname === "quentinsrr.github.io") {
+    const sc = document.createElement("script");
+    sc.defer = true; sc.src = "https://cloud.umami.is/script.js"; sc.dataset.websiteId = UMAMI_ID;
+    document.head.append(sc);
+  }
   navigation();
   boutonLien();
   boutonsCsv();
