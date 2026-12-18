@@ -27,6 +27,7 @@ from finsim.chiffrage import chiffrer_programmes, exporter_regles
 from finsim.collectivites import exporter_collectivites, ingerer_collectivites
 from finsim.complements import exporter_complements, ingerer_complements
 from finsim.config import load_estimations, load_hors_po
+from finsim.contours_communes import exporter_contours, ingerer_contours
 from finsim.croisements import exporter_croisements, ingerer_croisements
 from finsim.dvf import exporter_dvf, ingerer_dvf
 from finsim.epargne import exporter_epargne, ingerer_epargne
@@ -216,6 +217,9 @@ JEUX: tuple[Jeu, ...] = (
     Jeu("dvf", ingerer_dvf, lambda con, _c: exporter_dvf(con), ("dvf",),
         "DGFiP (Demandes de valeurs foncières), statistiques d'Etalab",
         "fichier CSV (data.gouv.fr)", "Licence Ouverte", "semestrielle", 250, ("logement.html",)),
+    Jeu("contours_communes", ingerer_contours, lambda _con, c: exporter_contours(c.cache_dir), (),
+        "Etalab (contours administratifs des communes), API Géo (arrondissements municipaux)",
+        "fichiers GeoJSON", "Licence Ouverte", "annuelle", 400, ("logement.html",)),
 )
 
 

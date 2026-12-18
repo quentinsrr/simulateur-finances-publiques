@@ -244,6 +244,9 @@ svg.carte { width: 100%; height: auto; display: block; }
 svg.carte path.dep { stroke: var(--surface-1); stroke-width: 0.6; cursor: pointer; }
 svg.carte path.dep:hover, svg.carte path.dep:focus { stroke: var(--text-primary); stroke-width: 1.4; outline: none; }
 svg.carte path.choisi { stroke: var(--c2); stroke-width: 2; }
+svg.carte path.commune { stroke-width: 0.3; }
+svg.carte path.commune.choisi { stroke-width: 2; }
+#l-carte-villes svg.carte { max-height: min(520px, 70vh); }
 .badge.alerte { background: var(--proj-bg); color: var(--bad); }
 .card { position: relative; }
 .card.avec-csv { padding-bottom: 40px; }

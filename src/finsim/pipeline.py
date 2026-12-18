@@ -315,9 +315,9 @@ def _write_bundle(out_dir: Path) -> None:
     bundle = {
         f"data/{p.relative_to(out_dir).as_posix()}": json.loads(p.read_text())
         for p in sorted(out_dir.rglob("*.json"))
-        # fiches des communes, loyers et prix par commune (≈ 100 fichiers chacun, chargés à la
-        # demande) : hors du bundle hors ligne
-        if p.relative_to(out_dir).parts[0] not in ("communes", "loyers", "prix")
+        # fichiers par département (communes, loyers, prix, contours ; ≈ 100 chacun, chargés à
+        # la demande) : hors du bundle hors ligne
+        if p.relative_to(out_dir).parts[0] not in ("communes", "loyers", "prix", "contours")
     }
     tmp = out_dir / "bundle.js.tmp"
     tmp.write_text(

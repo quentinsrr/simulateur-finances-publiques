@@ -73,6 +73,51 @@
     const ecart = (I, s, de, a) => (s?.[de] == null || s?.[a] == null ? null : I.points ? s[a] - s[de] : (s[a] / s[de] - 1) * 100);
     const fmtEcart = (I, v) => (v == null ? "–" : I.points ? `${signe(v)}${nf(Math.abs(v), 1)} pt` : pct(v));
 
+    // classes de couleur adaptées aux valeurs : quintiles (niveau) ou écarts symétriques
+    // autour de zéro, par tiers de l'écart absolu (évolution)
+    function echelle(pool, evol, I) {
+      const b = pool.filter((x) => x != null);
+      if (!b.length) return { remplir: () => 'fill="url(#l-hach)"', legende: "" };
+      if (!evol) {
+        const s = seuils(b, 5), bornes = [Math.min(...b), ...s, Math.max(...b)];
+        return {
+          remplir: (x) => `fill="var(--c1)" fill-opacity="${OPAC[classe(x, s)]}"`,
+          legende: OPAC.map((o, i) => `<span><i class="key" style="background:var(--c1);opacity:${o}"></i>${I.unite(bornes[i])} – ${I.unite(bornes[i + 1])}</span>`).join(""),
+        };
+      }
+      const [t1, t2] = seuils(b.map(Math.abs), 3);
+      const s = [-t2, -t1, t1, t2], f = (x) => fmtEcart(I, x);
+      return {
+        remplir: (x) => { const [c, o] = DIV[classe(x, s)]; return `fill="${c}" fill-opacity="${o}"`; },
+        legende: [`moins de ${f(-t2)}`, `${f(-t2)} à ${f(-t1)}`, `${f(-t1)} à ${f(t1)}`, `${f(t1)} à ${f(t2)}`, `plus de ${f(t2)}`]
+          .map((l, i) => `<span><i class="key" style="background:${DIV[i][0]};opacity:${DIV[i][1]}"></i>${l}</span>`).join(""),
+      };
+    }
+
+    // Paris et petite couronne agrandis à gauche, au-dessus des outre-mer (trop petits pour
+    // être cliqués sur la carte de France)
+    const IDF = ["75", "92", "93", "94"];
+    function encartIdf(svg) {
+      const ps = IDF.map((c) => svg.querySelector(`path[data-c="${c}"]`)).filter(Boolean);
+      if (!ps.length) return;
+      const bb = ps.map((p) => p.getBBox()).reduce((a, b) => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), x2: Math.max(a.x2, b.x + b.width), y2: Math.max(a.y2, b.y + b.height) }), { x: Infinity, y: Infinity, x2: -Infinity, y2: -Infinity });
+      if (!(bb.x2 > bb.x)) return;
+      const L = 150, k = L / (bb.x2 - bb.x), H = (bb.y2 - bb.y) * k, x0 = 4, y0 = 430 - H;
+      const ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "encart-idf");
+      g.innerHTML = `<rect x="${x0 - 2}" y="${y0 - 16}" width="${L + 4}" height="${H + 18}" rx="4" fill="none" stroke="var(--border, #ccc)" stroke-width="0.8"/><text x="${x0}" y="${y0 - 5}" font-size="10" fill="var(--text-secondary)">Paris et petite couronne</text>`;
+      const gg = document.createElementNS(ns, "g");
+      gg.setAttribute("transform", `translate(${x0} ${y0}) scale(${k}) translate(${-bb.x} ${-bb.y})`);
+      for (const p of ps) {
+        const q = p.cloneNode(true);
+        q.setAttribute("vector-effect", "non-scaling-stroke");
+        q.style.strokeWidth = "0.8";
+        gg.append(q);
+      }
+      g.append(gg);
+      svg.append(g);
+    }
+
     function rendre() {
       if ($("l-mode").value === "evol" && etat().ed <= $("l-depuis").value) $("l-edition").value = etat().I.eds.length - 1;
       const { I, ind, t, evol, ed, de } = etat();
@@ -85,20 +130,7 @@
       // échelle adaptée à l'édition, ou commune à toutes les éditions (curseur comparable)
       const pool = $("l-fixe").checked ? codes.flatMap((c) => I.eds.map((e) => valeur(c, e))) : Object.values(v);
       const fmt = (x) => (evol ? `${fmtEcart(I, x)} depuis ${de}` : I.unite(x));
-      let remplir, legende;
-      if (!evol) {
-        const s = seuils(pool, 5), b = pool.filter((x) => x != null);
-        const bornes = [Math.min(...b), ...s, Math.max(...b)];
-        remplir = (x) => `fill="var(--c1)" fill-opacity="${OPAC[classe(x, s)]}"`;
-        legende = OPAC.map((o, i) => `<span><i class="key" style="background:var(--c1);opacity:${o}"></i>${I.unite(bornes[i])} – ${I.unite(bornes[i + 1])}</span>`).join("");
-      } else {
-        // seuils symétriques autour de zéro, sur l'écart absolu (tiers des départements)
-        const [t1, t2] = seuils(pool.filter((x) => x != null).map(Math.abs), 3);
-        const s = [-t2, -t1, t1, t2], f = (x) => fmtEcart(I, x);
-        remplir = (x) => { const [c, o] = DIV[classe(x, s)]; return `fill="${c}" fill-opacity="${o}"`; };
-        legende = [`moins de ${f(-t2)}`, `${f(-t2)} à ${f(-t1)}`, `${f(-t1)} à ${f(t1)}`, `${f(t1)} à ${f(t2)}`, `plus de ${f(t2)}`]
-          .map((l, i) => `<span><i class="key" style="background:${DIV[i][0]};opacity:${DIV[i][1]}"></i>${l}</span>`).join("");
-      }
+      const { remplir, legende } = echelle(pool, evol, I);
       $("l-legende").innerHTML = legende;
       $("l-carte").innerHTML = `<svg viewBox="${carte.viewBox}" class="carte" role="group" aria-label="Carte, ${I.lib.toLowerCase()} par département, ${ed}">` +
         `<defs><pattern id="l-hach" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--surface-1)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--text-secondary)" stroke-width="1"/></pattern></defs>` +
@@ -106,6 +138,7 @@
           const x = v[c], lib = `${p.nom} (${c}) : ${x == null ? "non disponible" : fmt(x)}`;
           return `<path d="${p.d}" ${x == null ? 'fill="url(#l-hach)"' : remplir(x)} class="dep${c === choisi ? " choisi" : ""}" data-c="${c}" tabindex="0" role="img" aria-label="${esc(lib)}"><title>${esc(lib)}</title></path>`;
         }).join("") + "</svg>";
+      encartIdf($("l-carte").querySelector("svg"));
       $("l-carte").querySelectorAll("path").forEach((p) => {
         const ouvrir = () => { choisi = p.dataset.c; ville = null; rendre(); suivre("carte_logement", { ind, dep: choisi }); };
         p.addEventListener("click", ouvrir);
@@ -129,6 +162,27 @@
       if (choisi) detail(); else $("l-detail").hidden = true;
     }
 
+    // carte des communes du département, mêmes classes de couleur que la carte de France
+    async function carteVilles(dep, liste, I, t, ed, de) {
+      const geo = await fichier("contours", dep);
+      if (dep !== choisi || !geo.chemins) { $("l-carte-villes").innerHTML = ""; $("l-legende-villes").innerHTML = ""; return; }
+      const evol = $("l-mode").value === "evol";
+      const val = new Map(liste.map((c) => [c.code, evol ? (ed > de ? ecart(I, c.s[t], de, ed) : null) : c.s[t][ed] ?? null]));
+      const { remplir, legende } = echelle([...val.values()], evol, I);
+      $("l-legende-villes").innerHTML = legende;
+      $("l-carte-villes").innerHTML = `<svg viewBox="${geo.viewBox}" class="carte" role="group" aria-label="Carte des communes, ${esc(nom(dep))}">` +
+        `<defs><pattern id="l-hach-v" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--surface-1)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--text-secondary)" stroke-width="0.6"/></pattern></defs>` +
+        Object.entries(geo.chemins).map(([c, p]) => {
+          const x = val.get(c), lib = `${p.nom} : ${x == null ? "pas de donnée" : evol ? `${fmtEcart(I, x)} depuis ${de}` : I.unite(x)}`;
+          return `<path d="${p.d}" ${x == null ? 'fill="url(#l-hach-v)"' : remplir(x)} class="dep commune${c === ville ? " choisi" : ""}" data-code="${c}"${x == null ? "" : ' tabindex="0"'} role="img" aria-label="${esc(lib)}"><title>${esc(lib)}</title></path>`;
+        }).join("") + "</svg>";
+      $("l-carte-villes").querySelectorAll("path[tabindex]").forEach((p) => {
+        const choisir = () => { ville = p.dataset.code; rendre(); };
+        p.addEventListener("click", choisir);
+        p.addEventListener("keydown", (e) => { if (e.key === "Enter") choisir(); });
+      });
+    }
+
     async function detail() {
       const dep = choisi, { I, t, ed, de } = etat();
       const donnees = await Promise.all(I.fichiers.map((f) => fichier(f, dep)));
@@ -148,6 +202,7 @@
         tr.addEventListener("click", choisir);
         tr.addEventListener("keydown", (e) => { if (e.key === "Enter") choisir(); });
       });
+      carteVilles(dep, liste, I, t, ed, de);
       const sel = liste.find((c) => c.code === ville) ?? vues[0];
       if (sel) {
         lineChart($("l-graphe"), { annees: I.eds, fmt: I.uniteAxe, zero: false, height: 220, series: [
