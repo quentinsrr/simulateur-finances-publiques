@@ -435,7 +435,7 @@
   window.addEventListener("error", (e) => noter(e.message));
   window.addEventListener("unhandledrejection", (e) => noter(e.reason?.message ?? e.reason));
   // Mesure d'audience Umami Cloud : sans cookie, sur le site publié seulement (pas en local ni en test)
-  const UMAMI_ID = "";
+  const UMAMI_ID = "11a44d0d-35cf-48c7-bcc8-19682ba9cfa3";
   if (UMAMI_ID && location.hostname === "quentinsrr.github.io") {
     const sc = document.createElement("script");
     sc.defer = true; sc.src = "https://cloud.umami.is/script.js"; sc.dataset.websiteId = UMAMI_ID;
