@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prix des logements, salaires, loyers et taux de crédit depuis 2000 : ce qu'un salaire permet d'emprunter et d'acheter, avec un simulateur de capacité d'emprunt. Données Insee, Notaires et BCE">
+  <meta property="og:title" content="Logement : prix, salaires et crédit">
+  <meta property="og:description" content="Les prix des logements ont-ils augmenté plus vite que les salaires ? Ce qu'un salaire permet d'emprunter, hier et aujourd'hui">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/logement.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/logement.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Logement : prix, salaires et crédit</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Logement : prix, salaires et crédit</h1>
+      <p class="sub">Les prix des logements, comparés aux salaires et aux loyers, et ce qu'un salaire permet d'emprunter</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Réel</span> indices Notaires-Insee, salaires Insee, taux BCE</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2 id="titre-indices">Prix des logements, salaires et loyers</h2>
+      <div class="toolbar"><label>Base 100 en <select id="base"></select></label></div>
+      <div id="graphe-indices" class="chart"></div>
+      <p class="hint" id="note-indices"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-taux">Le taux des crédits immobiliers</h2>
+      <div id="graphe-taux" class="chart"></div>
+      <p class="hint">Taux moyen des nouveaux crédits à l'habitat accordés aux ménages en France, chaque mois, hors assurance et frais (Banque centrale européenne, d'après la Banque de France).</p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-pouvoir">Ce qu'un salaire médian permet d'acheter</h2>
+      <div id="graphe-pouvoir" class="chart"></div>
+      <p class="hint" id="note-pouvoir"></p>
+    </section>
+
+    <section class="card">
+      <h2>Combien puis-je emprunter ?</h2>
+      <div class="toolbar">
+        <label>Revenus nets du foyer (€ par mois) <input id="revenu" type="number" min="0" step="50" value="3500" style="width:7em"></label>
+        <label>Apport (€) <input id="apport" type="number" min="0" step="1000" value="20000" style="width:8em"></label>
+        <label>Durée <select id="duree"><option>15</option><option>20</option><option selected>25</option></select> ans</label>
+        <label>Taux (%) <input id="taux" type="number" min="0" max="15" step="0.05" style="width:5em"></label>
+        <label>Assurance (% par an) <input id="assurance" type="number" min="0" max="2" step="0.05" value="0.30" style="width:5em"></label>
+      </div>
+      <section class="kpis" id="kpis-credit"></section>
+      <div class="table-wrap"><table id="table-credit"></table></div>
+      <p class="hint">Règle des banques depuis 2022 (Haut Conseil de stabilité financière) : mensualités, assurance comprise, d'au plus 35 % des revenus nets, sur 25 ans au plus (27 ans dans le neuf). Les banques peuvent y déroger pour 20 % de leurs crédits. Budget hors frais de notaire (environ 7 à 8 % du prix dans l'ancien) et sans les autres crédits en cours. Le tableau garde la même mensualité et applique le taux moyen de chaque année : c'est ce que ces revenus permettaient d'emprunter alors, sans tenir compte de la hausse des salaires depuis.</p>
+    </section>
+
+    <section class="card">
+      <h2>Lecture</h2>
+      <ul class="hyp">
+        <li><b>Un indice, pas un prix au mètre carré</b> : l'indice Notaires-Insee suit l'évolution du prix des logements anciens à qualité constante, à partir des ventes enregistrées par les notaires. Il ne dit pas combien coûte un logement donné ; il dit de combien les prix ont varié.</li>
+        <li><b>Les prix des logements ne sont pas dans l'inflation</b> : l'indice des prix à la consommation ne retient que les loyers. Acheter un logement est un investissement, pas une consommation. C'est l'une des raisons pour lesquelles l'inflation mesurée paraît faible à ceux qui veulent acheter (voir <a href="inflation.html">Inflation du quotidien</a>).</li>
+        <li><b>Prix et taux vont ensemble</b> : de 2000 à 2021, la baisse des taux a permis d'emprunter beaucoup plus avec la même mensualité, et les prix ont suivi. La remontée des taux de 2022-2023 a fait baisser les prix, sans les ramener à leur niveau d'avant.</li>
+        <li><b>Des moyennes nationales</b> : Paris, les grandes métropoles et les zones rurales évoluent très différemment ; l'Insee publie aussi des indices par département d'Île-de-France et par grande agglomération.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul class="hyp">
+        <li><a href="https://www.insee.fr/fr/statistiques/serie/010567058" rel="noopener" target="_blank">Insee et notaires, indices des prix des logements anciens</a>, base 100 en 2015, trimestriels depuis 1996.</li>
+        <li><a href="https://www.insee.fr/fr/statistiques/serie/001665246" rel="noopener" target="_blank">Insee, salaire net moyen des postes à temps complet</a> et <a href="https://www.insee.fr/fr/statistiques/serie/010752342" rel="noopener" target="_blank">salaire net médian en équivalent temps plein</a> (secteur privé).</li>
+        <li>Insee, indices des prix à la consommation : ensemble et loyers (voir <a href="inflation.html">Inflation du quotidien</a>).</li>
+        <li><a href="https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.FR.B.A2C.A.R.A.2250.EUR.N" rel="noopener" target="_blank">Banque centrale européenne, taux des nouveaux crédits à l'habitat en France</a>.</li>
+        <li><a href="https://www.economie.gouv.fr/hcsf" rel="noopener" target="_blank">Haut Conseil de stabilité financière</a>, décision du 29 septembre 2021 sur les conditions d'octroi des crédits immobiliers.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Sources : Insee (indices Notaires-Insee, salaires, prix à la consommation), Banque centrale européenne. Licence Ouverte.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/inflation-calc.js"></script>
+  <script src="js/menages-calc.js"></script>
+  <script src="js/page-logement.js"></script>
+</body>
+</html>

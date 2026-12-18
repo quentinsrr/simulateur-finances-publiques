@@ -37,6 +37,7 @@ from finsim.inflation import exporter_inflation, ingerer_inflation
 from finsim.insee import exporter_insee, ingerer_insee
 from finsim.ircom import ingerer_ircom
 from finsim.log import get_logger, log_event
+from finsim.menages import exporter_menages, ingerer_menages
 from finsim.operateurs import exporter_operateurs, ingerer_operateurs
 from finsim.pensions import exporter_pensions, ingerer_pensions
 from finsim.programmes import base_estimations, exporter_programmes, ingerer_programmes
@@ -198,6 +199,15 @@ JEUX: tuple[Jeu, ...] = (
         lambda con, _c: _un("inflation.json", exporter_inflation(con)), ("inflation",),
         "Insee (indices des prix à la consommation, prix moyens, indice de référence des loyers)",
         "API SDMX (BDM)", "Licence Ouverte", "mensuelle", 60, ("inflation.html",)),
+    Jeu("logement", lambda ctx: ingerer_menages(ctx, "logement"),
+        lambda con, _c: _un("logement.json", exporter_menages(con, "logement")), ("menages",),
+        "Insee (indices Notaires-Insee des prix des logements anciens, salaires), Banque centrale "
+        "européenne (taux des crédits à l'habitat)", "API SDMX (BDM) et API de la BCE",
+        "Licence Ouverte, BCE", "trimestrielle", 200, ("logement.html",)),
+    Jeu("salaires", lambda ctx: ingerer_menages(ctx, "salaires"),
+        lambda con, _c: _un("salaires.json", exporter_menages(con, "salaires")), ("menages",),
+        "Insee (Smic, distribution des salaires du secteur privé)", "API SDMX (BDM)",
+        "Licence Ouverte", "annuelle", 400, ("salaires.html",)),
 )
 
 

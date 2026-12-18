@@ -539,6 +539,29 @@ def load_inflation(path: Path | None = None) -> InflationConfig:
     return InflationConfig.model_validate(_read_yaml(path or CONFIG_DIR / "inflation.yml"))
 
 
+class SerieId(_Strict):
+    id: str = Field(min_length=1)
+    lib: str = Field(min_length=1)
+
+
+class JeuMenages(_Strict):
+    insee: dict[str, SerieId] = {}
+    bce: dict[str, SerieId] = {}
+
+
+class MenagesConfig(_Strict):
+    """Séries Insee et BCE des pages logement et salaires (config/menages.yml)."""
+
+    insee_url: str = Field(pattern=r"^https://")
+    bce_url: str = Field(pattern=r"^https://")
+    depuis: int = Field(ge=1990)
+    jeux: dict[str, JeuMenages] = Field(min_length=1)
+
+
+def load_menages(path: Path | None = None) -> MenagesConfig:
+    return MenagesConfig.model_validate(_read_yaml(path or CONFIG_DIR / "menages.yml"))
+
+
 def load_presets(path: Path | None = None) -> dict[str, dict[str, Any]]:
     """Les presets sont validés par le moteur (Hypotheses) au moment de leur application."""
     return _read_yaml(path or CONFIG_DIR / "presets.yml")["presets"]

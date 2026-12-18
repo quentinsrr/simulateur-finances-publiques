@@ -1,0 +1,49 @@
+# Logement et salaires : séries lues par identifiant (idbank) dans la base de données
+# macroéconomiques de l'Insee (flux SERIES_BDM) et dans l'entrepôt de données de la BCE.
+# Une série en échec garde sa version précédente dans le lac.
+insee_url: https://bdm.insee.fr/series/sdmx
+bce_url: https://data-api.ecb.europa.eu/service
+depuis: 1996
+
+jeux:
+  logement:
+    insee:
+      # Indices Notaires-Insee des prix des logements anciens, base 100 en 2015, trimestriels,
+      # séries brutes (flux IPLA-IPLNA-2015)
+      france: {id: "010567058", lib: "France métropolitaine"}
+      maisons: {id: "010567060", lib: "Maisons, France métropolitaine"}
+      appartements: {id: "010567056", lib: "Appartements, France métropolitaine"}
+      paris: {id: "010567012", lib: "Paris, appartements"}
+      idf: {id: "010567078", lib: "Île-de-France"}
+      province: {id: "010567072", lib: "Province"}
+      # Salaire net mensuel moyen des postes à temps complet, indice base 100 en 2000, euros
+      # courants (flux SALAIRES-ANNUELS)
+      salaire: {id: "001665246", lib: "Salaire net moyen (temps complet)"}
+      # Salaire net annuel médian en équivalent temps plein, secteur privé, en euros
+      salaire_median: {id: "010752342", lib: "Salaire net médian (secteur privé)"}
+    bce:
+      # Taux d'intérêt des nouveaux crédits à l'habitat aux ménages, France, en % (MIR)
+      taux_credit: {id: "MIR/M.FR.B.A2C.A.R.A.2250.EUR.N", lib: "Taux des nouveaux crédits à l'habitat"}
+
+  salaires:
+    insee:
+      # Smic (flux SMIC-COTISATIONS), mensuel, en euros
+      smic_brut: {id: "000879877", lib: "Smic brut mensuel (35 h)"}
+      smic_net: {id: "000879878", lib: "Smic net mensuel (35 h)"}
+      smic_horaire: {id: "000822484", lib: "Smic brut horaire"}
+      # Distribution du salaire net annuel en équivalent temps plein, secteur privé, ensemble
+      # des salariés, en euros (flux SALAIRES-ANNUELS)
+      d1: {id: "010752336", lib: "10 % les moins payés gagnent moins de"}
+      q1: {id: "010752339", lib: "25 % gagnent moins de"}
+      d5: {id: "010752342", lib: "Salaire médian"}
+      q3: {id: "010752345", lib: "75 % gagnent moins de"}
+      d9: {id: "010752348", lib: "10 % les mieux payés gagnent plus de"}
+      c95: {id: "010752351", lib: "5 % les mieux payés gagnent plus de"}
+      c99: {id: "010752354", lib: "1 % les mieux payés gagnent plus de"}
+      moyen: {id: "010752333", lib: "Salaire moyen"}
+      hommes: {id: "010752331", lib: "Hommes"}
+      femmes: {id: "010752332", lib: "Femmes"}
+      cadres: {id: "010752321", lib: "Cadres"}
+      prof_inter: {id: "010752324", lib: "Professions intermédiaires"}
+      employes: {id: "010752327", lib: "Employés"}
+      ouvriers: {id: "010752330", lib: "Ouvriers"}

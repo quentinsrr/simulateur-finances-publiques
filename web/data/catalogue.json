@@ -435,6 +435,48 @@
    "maj": "2026-12-18T12:37:33+00:00",
    "statut": "ok",
    "detail": ""
+  },
+  {
+   "fichier": "logement.json",
+   "jeu": "logement",
+   "producteur": "Insee (indices Notaires-Insee des prix des logements anciens, salaires), Banque centrale européenne (taux des crédits à l'habitat)",
+   "acces": "API SDMX (BDM) et API de la BCE",
+   "licence": "Licence Ouverte, BCE",
+   "frequence": "trimestrielle",
+   "peremption_jours": 200,
+   "pages": [
+    "logement.html"
+   ],
+   "octets": 24606,
+   "annees": [
+    1996,
+    2026
+   ],
+   "source": "Insee (indices Notaires-Insee des prix des logements anciens, salaires), Banque centrale européenne (taux des crédits à l'habitat)",
+   "maj": "2026-12-18T13:50:50+00:00",
+   "statut": "ok",
+   "detail": ""
+  },
+  {
+   "fichier": "salaires.json",
+   "jeu": "salaires",
+   "producteur": "Insee (Smic, distribution des salaires du secteur privé)",
+   "acces": "API SDMX (BDM)",
+   "licence": "Licence Ouverte",
+   "frequence": "annuelle",
+   "peremption_jours": 400,
+   "pages": [
+    "salaires.html"
+   ],
+   "octets": 30259,
+   "annees": [
+    1996,
+    2026
+   ],
+   "source": "Insee (Smic, distribution des salaires du secteur privé en équivalent temps plein)",
+   "maj": "2026-12-18T13:50:50+00:00",
+   "statut": "ok",
+   "detail": ""
   }
  ]
 }

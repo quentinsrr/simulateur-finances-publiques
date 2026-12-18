@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Smic, salaire médian, salaires par catégorie depuis 1996, en euros constants : les salaires ont-ils suivi les prix ? Où se situe mon salaire ? Données Insee">
+  <meta property="og:title" content="Salaires et pouvoir d'achat">
+  <meta property="og:description" content="Smic, salaire médian, écarts de salaires : ce que valent les salaires une fois l'inflation déduite, et où se situe le vôtre">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/salaires.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/salaires.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Salaires et pouvoir d'achat</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Salaires et pouvoir d'achat</h1>
+      <p class="sub">Smic, salaire médian, écarts de salaires : ce qu'ils valent une fois l'inflation déduite</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Réel</span> salaires et Smic relevés par l'Insee</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2>Où se situe mon salaire ?</h2>
+      <div class="toolbar">
+        <label>Mon salaire net mensuel, à temps plein (€) <input id="net" type="number" min="0" step="50" value="2200" style="width:7em"></label>
+      </div>
+      <section class="kpis" id="kpis-moi"></section>
+      <div id="graphe-repartition" class="chart"></div>
+      <p class="hint" id="note-repartition"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-evolution">Les salaires depuis 1996</h2>
+      <div class="toolbar">
+        <label class="case"><input id="constants" type="checkbox" checked> en euros constants (inflation déduite)</label>
+      </div>
+      <div id="graphe-evolution" class="chart"></div>
+      <p class="hint" id="note-evolution"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-smic">Le Smic et le salaire médian</h2>
+      <div id="graphe-smic" class="chart"></div>
+      <p class="hint" id="note-smic"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-categories">Selon la catégorie et le sexe</h2>
+      <div id="graphe-categories" class="chart"></div>
+      <p class="hint" id="note-categories"></p>
+    </section>
+
+    <section class="card">
+      <h2>Lecture</h2>
+      <ul class="hyp">
+        <li><b>Salaire net</b> : après cotisations sociales, CSG et CRDS, avant impôt sur le revenu (prélevé à la source). Du brut au net et au coût pour l'employeur : voir <a href="cotisations.html">Cotisations et superbrut</a>.</li>
+        <li><b>En équivalent temps plein</b> : le salaire qu'aurait chaque salarié s'il travaillait à temps plein toute l'année. Il compare des taux de salaire, pas des revenus : un temps partiel ou une année incomplète gagne moins.</li>
+        <li><b>Secteur privé</b> : salariés des entreprises, hors agriculteurs, apprentis, stagiaires et particuliers employeurs. Les agents publics sont sur la page <a href="fonctionnaires.html">Fonction publique</a>.</li>
+        <li><b>Euros constants</b> : salaires ramenés aux prix de la dernière année connue, avec l'indice des prix à la consommation de l'Insee (voir <a href="inflation.html">Inflation du quotidien</a>).</li>
+        <li><b>Le salaire n'est pas tout le revenu</b> : la prime d'activité, les allocations et l'impôt sur le revenu changent le niveau de vie, surtout autour du Smic.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul class="hyp">
+        <li><a href="https://www.insee.fr/fr/statistiques/serie/000879878" rel="noopener" target="_blank">Insee, montant mensuel net du Smic</a> pour 35 heures par semaine, chaque mois depuis juillet 2005, et <a href="https://www.insee.fr/fr/statistiques/serie/000822484" rel="noopener" target="_blank">Smic brut horaire</a>.</li>
+        <li><a href="https://www.insee.fr/fr/statistiques/serie/010752342" rel="noopener" target="_blank">Insee, distribution des salaires nets annuels en équivalent temps plein dans le secteur privé</a> (déciles, moyennes par catégorie et par sexe), depuis 1996.</li>
+        <li>Insee, indices des prix à la consommation, pour les euros constants.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Sources : Insee (Smic, salaires du secteur privé, indices des prix à la consommation). Licence Ouverte.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/inflation-calc.js"></script>
+  <script src="js/menages-calc.js"></script>
+  <script src="js/page-salaires.js"></script>
+</body>
+</html>
