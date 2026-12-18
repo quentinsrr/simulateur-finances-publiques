@@ -517,6 +517,28 @@ def load_epargne(path: Path | None = None) -> EpargneConfig:
     return EpargneConfig.model_validate(_read_yaml(path or CONFIG_DIR / "epargne.yml"))
 
 
+class RequeteSdmx(_Strict):
+    nom: str
+    flux: str
+    cle: str
+    depuis: int | None = None
+
+
+class InflationConfig(_Strict):
+    """Requêtes SDMX de l'Insee sur les prix à la consommation (config/inflation.yml)."""
+
+    base_url: str = Field(pattern=r"^https://")
+    depuis: int = Field(ge=1990)
+    requetes: list[RequeteSdmx] = Field(min_length=1)
+    menages: dict[str, str]
+    regroupements: dict[str, str]
+    prix_libelles: dict[str, tuple[str, str]] = {}
+
+
+def load_inflation(path: Path | None = None) -> InflationConfig:
+    return InflationConfig.model_validate(_read_yaml(path or CONFIG_DIR / "inflation.yml"))
+
+
 def load_presets(path: Path | None = None) -> dict[str, dict[str, Any]]:
     """Les presets sont validés par le moteur (Hypotheses) au moment de leur application."""
     return _read_yaml(path or CONFIG_DIR / "presets.yml")["presets"]

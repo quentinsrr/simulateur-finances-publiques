@@ -33,6 +33,7 @@ from finsim.execution import exporter_execution, ingerer_execution
 from finsim.fiscalite_locale import ingerer_fiscalite_locale
 from finsim.fonctionnaires import exporter_fonctionnaires, ingerer_fonctionnaires
 from finsim.impots import exporter_impots, ingerer_impots
+from finsim.inflation import exporter_inflation, ingerer_inflation
 from finsim.insee import exporter_insee, ingerer_insee
 from finsim.ircom import ingerer_ircom
 from finsim.log import get_logger, log_event
@@ -193,6 +194,10 @@ JEUX: tuple[Jeu, ...] = (
         "(inflation), direction du Budget (coût des exonérations)",
         "relevé sourcé (config/epargne.yml) et API JSON-stat", "Licence Ouverte, Eurostat",
         "semestrielle", 200, ("epargne.html",)),
+    Jeu("inflation", ingerer_inflation,
+        lambda con, _c: _un("inflation.json", exporter_inflation(con)), ("inflation",),
+        "Insee (indices des prix à la consommation, prix moyens, indice de référence des loyers)",
+        "API SDMX (BDM)", "Licence Ouverte", "mensuelle", 60, ("inflation.html",)),
 )
 
 

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inflation des produits du quotidien : alimentation, énergie, carburants, loyers. Indices officiels de l'Insee par poste et par type de ménage, prix moyens en euros depuis 2000">
+  <meta property="og:title" content="Inflation du quotidien">
+  <meta property="og:description" content="Ce qui a vraiment augmenté : alimentation, énergie, carburants, loyers, selon les ménages">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/inflation.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/inflation.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Inflation du quotidien</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Inflation du quotidien</h1>
+      <p class="sub">Alimentation, énergie, carburants, loyers : ce qui a augmenté, de combien, et pour quels ménages</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Réel</span> indices et prix relevés par l'Insee</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2 id="titre-postes">Ce qui a le plus augmenté</h2>
+      <div class="toolbar"><label>Depuis <select id="base"></select></label><span class="hint" id="fin-postes"></span></div>
+      <div id="graphe-postes" class="chart"></div>
+      <p class="hint">Hausse des prix en moyenne annuelle, ensemble des ménages, France. Entre parenthèses : part du poste dans le budget des ménages l'année dernière (pondération de l'indice). Le tabac est compté à part : il pèse peu en moyenne mais beaucoup pour les fumeurs.</p>
+    </section>
+
+    <section class="card">
+      <h2>Mois après mois : hausse des prix sur un an</h2>
+      <div class="toolbar"><label>Depuis <select id="debut-mois"></select></label></div>
+      <div id="graphe-mois" class="chart"></div>
+      <p class="hint">Glissement annuel : prix du mois comparés à ceux du même mois un an plus tôt. Indices hors tabac pour l'ensemble des ménages et pour les 20 % les plus modestes (l'indice qui sert à revaloriser le SMIC).</p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-menages">Tous les ménages subissent-ils la même inflation ?</h2>
+      <div class="toolbar"><label>Depuis <select id="base-menages"></select></label></div>
+      <div id="graphe-menages" class="chart"></div>
+      <p class="hint" id="note-menages"></p>
+    </section>
+
+    <section class="card">
+      <h2>Des prix concrets, en euros</h2>
+      <div class="toolbar">
+        <label>Produit <select id="produit"></select></label>
+        <label class="case"><input id="constants" type="checkbox"> en euros constants (inflation déduite)</label>
+      </div>
+      <div id="graphe-prix" class="chart"></div>
+      <div class="table-wrap" style="max-height:520px"><table id="table-prix"></table></div>
+      <p class="hint">Prix moyens de vente au détail en métropole relevés par l'Insee, chaque mois. Euros constants : prix ramenés au niveau général des prix du dernier mois connu (indice hors tabac).</p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-budget">Où va le budget des ménages</h2>
+      <div id="graphe-budget" class="chart"></div>
+      <p class="hint">Pondération de l'indice des prix : part de chaque poste dans la consommation des ménages, ensemble des ménages. Les dépenses « contraintes » (logement, énergie, assurances) pèsent davantage chez les ménages modestes, mais l'Insee ne publie les pondérations que pour l'ensemble. Le logement ne compte que les loyers payés : les remboursements d'emprunt des propriétaires ne sont pas une consommation et ne font pas partie de l'indice.</p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-irl">Loyers : l'indice de référence</h2>
+      <div id="graphe-irl" class="chart"></div>
+      <p class="hint">Indice de référence des loyers (IRL) : hausse maximale d'un loyer en cours de bail, sur un an. Il suit l'inflation hors tabac et hors loyers des douze derniers mois ; il a été plafonné à 3,5 % de juillet 2022 à juin 2024 (« bouclier loyer »).</p>
+    </section>
+
+    <section class="card">
+      <h2>Pourquoi l'inflation ressentie dépasse souvent l'inflation mesurée</h2>
+      <ul class="hyp">
+        <li><b>On remarque les achats fréquents</b> : pain, carburant, courses. Ils ont souvent plus augmenté que les achats rares (télévision, téléphone), dont les prix baissent.</li>
+        <li><b>Chaque ménage a son propre panier</b> : un ménage qui roule beaucoup ou se chauffe au fioul subit davantage les hausses d'énergie. Les indices par type de ménage lissent ces écarts individuels.</li>
+        <li><b>L'indice corrige les améliorations de qualité</b> : un téléphone plus puissant au même prix compte comme une baisse de prix.</li>
+        <li><b>L'achat d'un logement n'est pas dans l'indice</b> : ni le prix des logements ni les mensualités d'emprunt. Seuls les loyers payés y figurent.</li>
+        <li><b>Les hausses s'additionnent</b> : quand l'inflation retombe, les prix ne baissent pas ; ils augmentent moins vite. La hausse cumulée depuis 2021 reste.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul class="hyp">
+        <li><a href="https://www.insee.fr/fr/metadonnees/source/indicateur/p1653/description" rel="noopener" target="_blank">Insee, indice des prix à la consommation</a> : base 100 en 2025, séries rétropolées depuis 1996 ; indices par type de ménage depuis 2010.</li>
+        <li><a href="https://www.insee.fr/fr/statistiques/series/103157792" rel="noopener" target="_blank">Insee, prix moyens de vente de détail</a> en métropole.</li>
+        <li><a href="https://www.insee.fr/fr/statistiques/serie/001515333" rel="noopener" target="_blank">Insee, indice de référence des loyers</a>.</li>
+        <li>Toutes les séries sont lues par l'API SDMX de la base de données macroéconomiques de l'Insee, chaque semaine.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Sources : Insee, indices des prix à la consommation (base 2025), prix moyens de vente de détail, indice de référence des loyers. Licence Ouverte.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/inflation-calc.js"></script>
+  <script src="js/page-inflation.js"></script>
+</body>
+</html>

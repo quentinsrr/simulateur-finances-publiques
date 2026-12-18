@@ -1,0 +1,76 @@
+# Inflation des ménages : requêtes SDMX sur la base de données macroéconomiques de l'Insee (BDM).
+# Clés : FREQ.INDICATEUR.FORME-VENTE.COICOP2018.PRIX_CONSO.NATURE.MENAGES_IPC.REF_AREA.UNIT_MEASURE.
+# CORRECTION.BASIND.SERIE_ARRETEE (flux IPC-2025, indices base 100 en 2025, rétropolés depuis
+# 1996) ; FREQ.INDICATEUR.PRIX_CONSO.NATURE.REF_AREA.UNIT_MEASURE.CORRECTION.SERIE_ARRETEE (flux
+# IPC-PM-2015, prix moyens en euros). Une requête en échec garde la version précédente.
+base_url: https://bdm.insee.fr/series/sdmx
+depuis: 1996
+
+requetes:
+  # Indices et pondérations par poste de consommation, ensemble des ménages, France
+  - {nom: postes, flux: IPC-2025, cle: "A.IPC..00+01+02+04+07+0111+0112+0113+0114+0115+0116+0117+0118+0122+0230+03+041+044+0451+0452+0453+05+06+0711+0722+073+08+09+10+11+12+13.SO.INDICE+POND.ENSEMBLE.FE...."}
+  # Regroupements (alimentation, énergie…) et ensemble hors tabac par type de ménage, France
+  - {nom: regroupements, flux: IPC-2025, cle: "A.IPC..SO.4000+4001+4007+4008+4009+4018.INDICE..FE...."}
+  - {nom: regroupements_mensuels, flux: IPC-2025, cle: "M.IPC..SO.4000+4001+4007+4008+4009+4018.INDICE..FE...."}
+  # Ensemble par type de ménage (niveau de vie, âge, statut d'occupation…), France métropolitaine
+  - {nom: menages, flux: IPC-2025, cle: "A.IPC..SO.4035.INDICE..FM...."}
+  # Prix moyens de vente au détail en métropole, en euros
+  - {nom: prix, flux: IPC-PM-2015, cle: "M..1223+1266+1272+3792+8944+8932+8942+8948+8953+8955+8959+8951+2803+3861+3862+3863+3860+4037+1873.....", depuis: 2000}
+  # Indice de référence des loyers (plafond de hausse des loyers en cours de bail)
+  - {nom: irl, flux: SERIES_BDM, cle: "001515333", depuis: 2006}
+
+# Libellés des types de ménages (MENAGES_IPC), dans l'ordre d'affichage
+menages:
+  INF-D1: "10 % les plus modestes"
+  D1-D2: "1er au 2e décile"
+  D2-D3: "2e au 3e décile"
+  D3-D4: "3e au 4e décile"
+  D4-D5: "4e au 5e décile"
+  D5-D6: "5e au 6e décile"
+  D6-D7: "6e au 7e décile"
+  D7-D8: "7e au 8e décile"
+  D8-D9: "8e au 9e décile"
+  D9-PLUS: "10 % les plus aisés"
+  LOCATAIRE: Locataires
+  PROPRIETAIRE: Propriétaires
+  ACCES-PROPRIETE: Accédants à la propriété
+  OUVRIER: Ouvriers
+  EMPLOYE: Employés
+  PROFESSION-INTERMEDIAIRE: Professions intermédiaires
+  CADRE: Cadres
+  ARTISAN-AUTRES: Artisans, commerçants, chefs d'entreprise
+  AGRICULTEUR: Agriculteurs
+  RETRAITE: Retraités
+  MOINS-29: Moins de 30 ans
+  30-44: 30 à 44 ans
+  45-59: 45 à 59 ans
+  60-74: 60 à 74 ans
+  PLUS-75: 75 ans et plus
+  PERSONNE-SEULE: Personnes seules
+  FAMILLE-MONOPARENTALE: Familles monoparentales
+  COUPLE-SANS-ENFANT: Couples sans enfant
+  COUPLE-1-ENFANT: Couples avec 1 enfant
+  COUPLE-2-ENFANTS: Couples avec 2 enfants
+  COUPLE-3-ENFANTS-PLUS: Couples avec 3 enfants ou plus
+  ENSEMBLE: Ensemble des ménages
+  PREMIERQUINTILE: 20 % les plus modestes (indice de revalorisation du SMIC)
+  URBAIN: Ménages urbains ouvriers ou employés
+
+# Libellés courts des regroupements (PRIX_CONSO)
+regroupements:
+  "4018": Ensemble hors tabac
+  "4000": Alimentation
+  "4001": Produits frais
+  "4007": Énergie
+  "4008": Produits pétroliers
+  "4009": Services
+
+# Libellés courts des prix moyens (PRIX_CONSO), à la place du titre Insee : [libellé, unité]
+prix_libelles:
+  "2803": ["Eau du robinet, 120 m³ par an", "abonnement et taxes compris"]
+  "4037": ["Fioul domestique", "1 000 litres livrés"]
+  "1873": ["Gaz butane", "bouteille de 13 kg"]
+  "3862": ["Sans-plomb 95-E10", "1 litre"]
+  "3861": ["Sans-plomb 95", "1 litre"]
+  "3860": ["Sans-plomb 98", "1 litre"]
+  "3792": ["Bœuf : bifteck dans la bavette", "1 kg"]

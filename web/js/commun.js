@@ -16,6 +16,7 @@
       { href: "fraude.html", lib: "Fraude sociale et fiscale", mots: "fraude sociale fiscale travail dissimulé rsa contrôle fiscal tva recouvrement" },
       { href: "baremes.html", lib: "Barèmes d'hier et d'aujourd'hui", mots: "barème impôt sur le revenu historique 1945 tranches taux marginal tva impôt sur les sociétés" },
       { href: "niches.html", lib: "Niches fiscales", mots: "dépenses fiscales crédit d impôt réduction exonération taux réduit cir emploi à domicile" },
+      { href: "inflation.html", lib: "Inflation du quotidien", mots: "inflation prix alimentation courses carburant gazole essence énergie électricité gaz fioul loyers irl smic pouvoir d achat ménages modestes baguette" },
       { href: "epargne.html", lib: "Épargne et flat tax", mots: "livret a ldds lep pel cel assurance-vie pea flat tax pfu prélèvement forfaitaire unique prélèvements sociaux csg intérêts inflation placement épargne réglementée" },
       { href: "succession.html", lib: "Droits de succession", mots: "héritage succession donation simulateur assurance-vie abattement" },
       { href: "cotisations.html", lib: "Cotisations et superbrut", mots: "salaire brut net urssaf employeur statut" },
