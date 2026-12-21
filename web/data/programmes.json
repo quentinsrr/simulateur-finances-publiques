@@ -1,6 +1,6 @@
 {
  "source": "chiffrage2027.fr, Nicolas Langlois d'Estaintot, CC BY 4.0 (site indépendant, non officiel)",
- "date": "2026-12-17",
+ "date": "2026-12-21",
  "depart": {
   "deficit_pct_pib": 5.1,
   "deficit_2026_prevision_pct_pib": 5.4,
@@ -1094,7 +1094,7 @@
    "programme_date": "2026-10-16",
    "resume": "Candidat de Nouvelle Énergie, déclaré le 31 mars 2026 après avoir quitté LR ; demande une primaire ouverte. Annonce 200 Md€ de baisse de la dépense par an en fin de quinquennat (80 Md€ la première année), dont la liste n'est pas publiée : 120 Md€ rendus en salaire net par la baisse des cotisations, 40 Md€ d'impôts de production en moins, 40 Md€ pour la dette. Pas de cible de déficit. Retraite à 65 ans avec une part de capitalisation, désindexation des pensions au-dessus d'environ 2 000 € par mois.",
    "solde_annonce": {
-    "solde_md": 4.8
+    "solde_md": 3.8
    },
    "trajectoire": [],
    "mesures": [
@@ -1707,7 +1707,7 @@
    "formation": "La Convention",
    "statut": "retiré",
    "programme_date": "2026-07-15",
-   "resume": "Candidat de La Convention, candidature annoncée mi-juillet 2026. Propose de baisser les impôts de production en réduisant les aides fiscales, de faire contribuer les très grandes fortunes et de rétablir les critères de pénibilité. Aides aux jeunes : au moins 2 000 € de plus par étudiant boursier et une avance jeunesse de 3 000 €. Aucun montant budgétaire, total ni cible de déficit.",
+   "resume": "Candidat de La Convention, candidature annoncée mi-juillet 2026 ; le 18 décembre 2026, il a annoncé son soutien à la candidature de Raphaël Glucksmann. Propose de baisser les impôts de production en réduisant les aides fiscales, de faire contribuer les très grandes fortunes et de rétablir les critères de pénibilité. Aides aux jeunes : au moins 2 000 € de plus par étudiant boursier et une avance jeunesse de 3 000 €. Aucun montant budgétaire, total ni cible de déficit.",
    "solde_annonce": {
     "solde_md": null
    },
@@ -1778,23 +1778,103 @@
    "ordre": 15,
    "nom": "Fabien Roussel",
    "formation": "PCF",
-   "statut": "liste à part",
-   "programme_date": null,
-   "resume": "Candidature validée par les adhérents du PCF le 06/09/2026. Aucun programme 2027 publié au 28/11/2026 : le site de campagne n'en publie pas. Document de campagne partiel : Plan Jeunesse 2027-2032 (90 000 enseignants ; volet scolaire de 8,5 Md€ par an une fois déployé, financé selon le document par 3,5 Md€ pris au budget de la défense et 5 Md€ repris sur les aides publiques aux entreprises). Le livre-programme de 2022, lu jusqu'au 28/11/2026 avec des résultats indicatifs, n'est plus compté : le programme est sur la liste à part en attendant un programme 2027.",
+   "statut": "grille",
+   "programme_date": "2026-12-14",
+   "resume": "Candidat du PCF, candidature validée par les adhérents le 06/09/2026. Il propose le SMIC à 2 200 € brut, une hausse de 30 % du point d'indice, la retraite à 60 ans à taux plein, le remboursement des soins à 100 %, 90 000 enseignants et 500 000 emplois publics, la nationalisation de sept grandes entreprises (BNP Paribas, Société Générale, AXA, EDF, Engie, TotalEnergies, Eiffage) payée en obligations d'État, et un pôle public bancaire. Son Plan Climat finance 73 Md€ de dépenses courantes par 144 Md€ de recettes nouvelles : fin de toutes les exonérations de cotisations (64 Md€), réduction d'un tiers des niches fiscales (20) et lutte contre la fraude (60, « à terme »). Aucun coût d'ensemble du programme ni cible de déficit.",
    "solde_annonce": {
-    "solde_md": null
+    "solde_md": 72.6
    },
    "trajectoire": [],
    "mesures": [
     {
-     "theme": "Retraites",
-     "intitule": "Retraite à 60 ans avec 40 annuités",
+     "theme": "Travail et salaires",
+     "intitule": "SMIC à 2 200 € brut par mois ; échelle mobile des salaires",
      "cout": null,
      "unite": null,
      "horizon": null,
      "origine": "aucun",
      "sources": [
-      "https://assets.nationbuilder.com/fabienroussel2022/pages/217/attachments/original/1643038967/exe_la_france_des_jours_heureux_LIVRE_stc.pdf?1643038967"
+      "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions"
+     ]
+    },
+    {
+     "theme": "Dépenses de l'État",
+     "intitule": "Point d'indice des fonctionnaires augmenté de 30 % ; 500 000 emplois publics",
+     "cout": 25.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://www.fabienroussel2027.fr/document/5zX77RBy3IXgDnzyrUW9Dy/tract-service-public.pdf",
+      "https://revue-progressistes.org/wp-content/uploads/2026/12/resume_plan_climat-2026.pdf"
+     ]
+    },
+    {
+     "theme": "Retraites",
+     "intitule": "Abrogation de la réforme de 2023 et retraite à 60 ans à taux plein",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions"
+     ]
+    },
+    {
+     "theme": "Protection sociale",
+     "intitule": "Soins prescrits remboursés à 100 % par la Sécurité sociale",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions"
+     ]
+    },
+    {
+     "theme": "Éducation",
+     "intitule": "90 000 enseignants en cinq ans, financés par 3,5 Md€ pris au budget de la défense",
+     "cout": 3.5,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://assets.nationbuilder.com/pcf/pages/44609/attachments/original/1791282014/Plan_Jeunesse_2027-2032.pdf"
+     ]
+    },
+    {
+     "theme": "Fiscalité des entreprises",
+     "intitule": "Fin de toutes les exonérations de cotisations sociales",
+     "cout": -64.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://revue-progressistes.org/wp-content/uploads/2026/12/resume_plan_climat-2026.pdf"
+     ]
+    },
+    {
+     "theme": "Transition écologique et énergie",
+     "intitule": "Nationalisation de sept grandes entreprises payée en obligations d'État ; pôle public bancaire ; TVA à 5,5 % sur le gaz et l'électricité",
+     "cout": null,
+     "unite": null,
+     "horizon": null,
+     "origine": "aucun",
+     "sources": [
+      "https://revue-progressistes.org/wp-content/uploads/2026/12/resume_plan_climat-2026.pdf",
+      "https://www.fabienroussel2027.fr/posts/4JnQjJgJZkg0O1LGocTFKi/invite-dans-la-matinale-de-bfmtv-et-rmc-fabien-roussel-a-defendu-les-salaires-et"
+     ]
+    },
+    {
+     "theme": "Logement et immobilier",
+     "intitule": "Budget de l'Anah porté à 30 Md€ par an ; 15 Md€ par an d'aides à la construction",
+     "cout": 15.0,
+     "unite": "Md€",
+     "horizon": null,
+     "origine": "candidat",
+     "sources": [
+      "https://revue-progressistes.org/wp-content/uploads/2026/12/resume_plan_climat-2026.pdf",
+      "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions"
      ]
     }
    ]

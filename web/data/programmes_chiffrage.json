@@ -6335,27 +6335,31 @@
     {
      "id": "retailleau.r-profs",
      "libelle": "Professeurs +135 à +300 € nets par mois"
+    },
+    {
+     "id": "retailleau.r-ase",
+     "libelle": "Aide sociale à l'enfance : 30 000 postes vacants pourvus (hausse de 20 % des salaires non chiffrée)"
     }
    ]
   },
   {
    "id": "lisnard",
    "nom": "David Lisnard",
-   "annonce": 4.8,
+   "annonce": 3.8,
    "statique": [
-    -273.6,
-    -188.0,
-    -4.3
+    -275.1,
+    -189.1,
+    -5.3
    ],
    "comportements": [
-    -258.5,
-    -153.2,
-    48.6
+    -260.0,
+    -154.2,
+    47.8
    ],
    "net": [
-    -247.2,
-    -127.8,
-    66.4
+    -248.3,
+    -128.4,
+    66.1
    ],
    "part_rechiffree": 0.025,
    "lignes": [
@@ -6633,6 +6637,29 @@
       0.41,
       1.03,
       1.95
+     ]
+    },
+    {
+     "id": "lisnard.l-ime",
+     "libelle": "Plan pour 20 000 enfants supplémentaires en structures spécialisées : « environ un milliard d'euros »",
+     "annonce": -1.0,
+     "famille": "fonctionnement",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -1.5,
+      -1.15,
+      -1.0
+     ],
+     "comportements": [
+      -1.5,
+      -1.03,
+      -0.8
+     ],
+     "net": [
+      -1.17,
+      -0.63,
+      -0.33
      ]
     },
     {
@@ -8717,6 +8744,492 @@
     {
      "id": "polony.np-f6",
      "libelle": "Économies sur les aides aux entreprises non conditionnées"
+    }
+   ]
+  },
+  {
+   "id": "roussel",
+   "nom": "Fabien Roussel",
+   "annonce": 72.6,
+   "statique": [
+    -95.0,
+    -40.8,
+    72.6
+   ],
+   "comportements": [
+    -99.7,
+    -36.6,
+    86.9
+   ],
+   "net": [
+    -82.5,
+    -10.6,
+    113.8
+   ],
+   "part_rechiffree": 0.0,
+   "lignes": [
+    {
+     "id": "roussel.fr-exo",
+     "libelle": "Fin de toutes les exonérations de cotisations sociales, « retour à la situation de 1992 »",
+     "annonce": 64.0,
+     "famille": "cotisations",
+     "methode": "regle:economie_annoncee",
+     "risque": null,
+     "statique": [
+      32.0,
+      48.0,
+      64.0
+     ],
+     "comportements": [
+      25.6,
+      42.0,
+      60.8
+     ],
+     "net": [
+      15.62,
+      31.92,
+      54.11
+     ]
+    },
+    {
+     "id": "roussel.fr-emplois",
+     "libelle": "500 000 emplois publics",
+     "annonce": -25.0,
+     "famille": "masse_salariale",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -37.5,
+      -28.75,
+      -25.0
+     ],
+     "comportements": [
+      -37.5,
+      -27.31,
+      -22.5
+     ],
+     "net": [
+      -27.19,
+      -15.02,
+      -7.87
+     ]
+    },
+    {
+     "id": "roussel.fr-fonds-climat",
+     "libelle": "Fonds international pour le climat",
+     "annonce": -20.0,
+     "famille": "investissement",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -30.0,
+      -23.0,
+      -20.0
+     ],
+     "comportements": [
+      -30.0,
+      -21.85,
+      -18.0
+     ],
+     "net": [
+      -21.75,
+      -10.71,
+      -3.96
+     ]
+    },
+    {
+     "id": "roussel.fr-logement",
+     "libelle": "15 Md€ par an d'aides de l'État à la construction de logements",
+     "annonce": -15.0,
+     "famille": "investissement",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -22.5,
+      -17.25,
+      -15.0
+     ],
+     "comportements": [
+      -22.5,
+      -16.39,
+      -13.5
+     ],
+     "net": [
+      -16.31,
+      -8.03,
+      -2.97
+     ]
+    },
+    {
+     "id": "roussel.fr-niches",
+     "libelle": "Réduction d'un tiers des exonérations fiscales",
+     "annonce": 20.0,
+     "famille": "cotisations",
+     "methode": "regle:economie_annoncee",
+     "risque": null,
+     "statique": [
+      10.0,
+      15.0,
+      20.0
+     ],
+     "comportements": [
+      8.0,
+      13.12,
+      19.0
+     ],
+     "net": [
+      4.88,
+      9.97,
+      16.91
+     ]
+    },
+    {
+     "id": "roussel.fr-fonds-emploi",
+     "libelle": "Fonds national pour l'emploi et la formation, versé en bonifications au pôle public bancaire",
+     "annonce": -13.0,
+     "famille": "impots_capital",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -19.5,
+      -14.95,
+      -13.0
+     ],
+     "comportements": [
+      -15.6,
+      -8.22,
+      -3.9
+     ],
+     "net": [
+      -15.6,
+      -7.73,
+      -3.39
+     ]
+    },
+    {
+     "id": "roussel.fr-transports",
+     "libelle": "Gratuité des transports publics et baisse des billets",
+     "annonce": -10.0,
+     "famille": "fonctionnement",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -15.0,
+      -11.5,
+      -10.0
+     ],
+     "comportements": [
+      -15.0,
+      -10.35,
+      -8.0
+     ],
+     "net": [
+      -11.7,
+      -6.31,
+      -3.32
+     ]
+    },
+    {
+     "id": "roussel.fr-prime",
+     "libelle": "Prime auto-social",
+     "annonce": -5.0,
+     "famille": "fonctionnement",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -7.5,
+      -5.75,
+      -5.0
+     ],
+     "comportements": [
+      -7.5,
+      -5.17,
+      -4.0
+     ],
+     "net": [
+      -5.85,
+      -3.16,
+      -1.66
+     ]
+    },
+    {
+     "id": "roussel.fr-ens",
+     "libelle": "90 000 enseignants en cinq ans",
+     "annonce": -3.5,
+     "famille": "masse_salariale",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -5.25,
+      -4.02,
+      -3.5
+     ],
+     "comportements": [
+      -5.25,
+      -3.82,
+      -3.15
+     ],
+     "net": [
+      -3.81,
+      -2.1,
+      -1.1
+     ]
+    },
+    {
+     "id": "roussel.fr-defense",
+     "libelle": "3,5 Md€ pris au budget de la défense pour l'école",
+     "annonce": 3.5,
+     "famille": "investissement",
+     "methode": "regle:economie_annoncee",
+     "risque": null,
+     "statique": [
+      1.75,
+      2.62,
+      3.5
+     ],
+     "comportements": [
+      1.57,
+      2.49,
+      3.5
+     ],
+     "net": [
+      0.35,
+      1.22,
+      2.54
+     ]
+    },
+    {
+     "id": "roussel.fr-police",
+     "libelle": "60 000 policiers, gendarmes et douaniers de proximité",
+     "annonce": -1.0,
+     "famille": "masse_salariale",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -1.5,
+      -1.15,
+      -1.0
+     ],
+     "comportements": [
+      -1.5,
+      -1.09,
+      -0.9
+     ],
+     "net": [
+      -1.09,
+      -0.6,
+      -0.32
+     ]
+    },
+    {
+     "id": "roussel.fr-fraude",
+     "libelle": "Lutte contre la fraude, « à terme »",
+     "annonce": 60.0,
+     "famille": "non_affecte",
+     "methode": "regle:sans_mesure_precise",
+     "risque": null,
+     "statique": [
+      0.0,
+      0.0,
+      60.0
+     ],
+     "comportements": [
+      0.0,
+      0.0,
+      60.0
+     ],
+     "net": [
+      0.0,
+      0.0,
+      50.1
+     ]
+    },
+    {
+     "id": "roussel.fr-lycees",
+     "libelle": "5 Md€ pour les lycées, par une loi de finances rectificative en 2027",
+     "annonce": 0.0,
+     "famille": "impots_capital",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "comportements": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "net": [
+      -0.0,
+      -0.0,
+      -0.0
+     ]
+    },
+    {
+     "id": "roussel.fr-national",
+     "libelle": "Nationalisation de BNP Paribas, Société Générale, AXA, EDF, Engie, TotalEnergies et Eiffage, payée en obligations d'État",
+     "annonce": 0.0,
+     "famille": "fonctionnement",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "comportements": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "net": [
+      -0.0,
+      -0.0,
+      -0.0
+     ]
+    },
+    {
+     "id": "roussel.fr-profits",
+     "libelle": "Profits des entreprises nationalisées affectés au remboursement des obligations",
+     "annonce": 17.6,
+     "famille": "non_affecte",
+     "methode": "regle:sans_mesure_precise",
+     "risque": null,
+     "statique": [
+      0.0,
+      0.0,
+      17.6
+     ],
+     "comportements": [
+      0.0,
+      0.0,
+      17.6
+     ],
+     "net": [
+      0.0,
+      0.0,
+      14.7
+     ]
+    }
+   ],
+   "non_chiffrees": [
+    {
+     "id": "roussel.fr-smic",
+     "libelle": "SMIC à 2 200 € brut par mois"
+    },
+    {
+     "id": "roussel.fr-indice",
+     "libelle": "Point d'indice des fonctionnaires augmenté de 30 %"
+    },
+    {
+     "id": "roussel.fr-echelle",
+     "libelle": "Échelle mobile des salaires : salaires publics indexés sur les prix"
+    },
+    {
+     "id": "roussel.fr-hopital",
+     "libelle": "100 000 emplois à l'hôpital public"
+    },
+    {
+     "id": "roussel.fr-recherche",
+     "libelle": "30 000 personnels de recherche"
+    },
+    {
+     "id": "roussel.fr-foret",
+     "libelle": "Service public forestier de 2 000 agents"
+    },
+    {
+     "id": "roussel.fr-pompiers",
+     "libelle": "21 000 sapeurs-pompiers professionnels"
+    },
+    {
+     "id": "roussel.fr-capital",
+     "libelle": "Cotisation des revenus financiers « égale à celle des salaires » et contribution des grandes fortunes"
+    },
+    {
+     "id": "roussel.fr-soins",
+     "libelle": "Soins prescrits remboursés à 100 % par la Sécurité sociale"
+    },
+    {
+     "id": "roussel.fr-abrog",
+     "libelle": "Abrogation de la réforme des retraites de 2023, retour à 62 ans"
+    },
+    {
+     "id": "roussel.fr-60ans",
+     "libelle": "Retraite à 60 ans à taux plein (au-delà du retour à 62 ans)"
+    },
+    {
+     "id": "roussel.fr-pensions",
+     "libelle": "Pensions indexées sur les prix, refus de leur gel et maintien de l'abattement de 10 %"
+    },
+    {
+     "id": "roussel.fr-reval",
+     "libelle": "Revalorisation « immédiate » des pensions, en commençant par les plus modestes"
+    },
+    {
+     "id": "roussel.fr-univ",
+     "libelle": "300 000 places dans le supérieur public"
+    },
+    {
+     "id": "roussel.fr-ecoles",
+     "libelle": "Part du Fonds vert pour la rénovation des écoles, collèges et lycées portée à 10 Md€ par an"
+    },
+    {
+     "id": "roussel.fr-aesh",
+     "libelle": "Un statut et un plan d'embauche pour les AESH"
+    },
+    {
+     "id": "roussel.fr-ecole-autres",
+     "libelle": "32 heures de cours par semaine, bac professionnel en quatre ans, un médecin scolaire pour 3 000 élèves du secondaire"
+    },
+    {
+     "id": "roussel.fr-autonomie",
+     "libelle": "Allocation d'autonomie pour les étudiants"
+    },
+    {
+     "id": "roussel.fr-anah",
+     "libelle": "Budget de l'Anah « progressivement porté à 30 Mds d'€ par an »"
+    },
+    {
+     "id": "roussel.fr-argiles",
+     "libelle": "Aides à l'adaptation au retrait-gonflement des argiles portées à 1 Md€ par an, au sein de l'Anah"
+    },
+    {
+     "id": "roussel.fr-tva",
+     "libelle": "TVA sur le gaz et l'électricité ramenée de 20 % à 5,5 %"
+    },
+    {
+     "id": "roussel.fr-carburant",
+     "libelle": "Carburant plafonné à 1,60 € le litre, taxes sur l'essence réduites"
+    },
+    {
+     "id": "roussel.fr-interets",
+     "libelle": "Intérêts des obligations émises pour les nationalisations"
+    },
+    {
+     "id": "roussel.fr-bonif",
+     "libelle": "Bonifications de 13 Md€ par an versées par l'État au pôle public bancaire"
+    },
+    {
+     "id": "roussel.fr-pole",
+     "libelle": "Pôle public bancaire : 58,5 à 95,5 Md€ de crédit par an"
+    },
+    {
+     "id": "roussel.fr-fonds500",
+     "libelle": "Fonds public de 500 Md€ sur cinq ans, en prêts à taux zéro, pour l'industrie et la transition"
+    },
+    {
+     "id": "roussel.fr-epr",
+     "libelle": "Nouveaux réacteurs nucléaires (20 EPR2 et 12 petits réacteurs d'ici 2050), « financée par l'État »"
+    },
+    {
+     "id": "roussel.fr-defense-gel",
+     "libelle": "Gel des budgets militaires ; sortie de l'OTAN"
+    },
+    {
+     "id": "roussel.fr-autres",
+     "libelle": "Audiovisuel public, communes, ministères des Seniors et du Tourisme, assurance climatique publique, relocalisation hors des zones inondables, autoroutes publiques et péages en baisse, véhicule électrique à moins de 10 000 €"
     }
    ]
   },
