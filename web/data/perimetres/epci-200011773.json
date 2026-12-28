@@ -20,7 +20,7 @@
   "membres_insee": []
  },
  "source": "ofgl:ofgl-base-gfp",
- "extrait_le": "2026-12-21T12:35:06+00:00",
+ "extrait_le": "2026-12-28T13:54:26+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -765,12 +765,12 @@
      "nb": 1
     },
     {
-     "nom": "Razel-BEC (Bianco)",
+     "nom": "Entreprise Bianco et Compagnie",
      "montant": 3500000.0,
      "nb": 1
     },
     {
-     "nom": "Entreprise Bianco et Compagnie",
+     "nom": "Razel-BEC (Bianco)",
      "montant": 3500000.0,
      "nb": 1
     },

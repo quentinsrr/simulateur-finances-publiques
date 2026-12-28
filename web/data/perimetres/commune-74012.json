@@ -22,7 +22,7 @@
   ]
  },
  "source": "ofgl:ofgl-base-communes",
- "extrait_le": "2026-12-21T12:35:06+00:00",
+ "extrait_le": "2026-12-28T13:54:26+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -774,12 +774,12 @@
      "nb": 2
     },
     {
-     "nom": "Atelier Catherine Boidevaix Architecte - en Abrege Atelier CAT. B",
+     "nom": "Groupe Delta",
      "montant": 302000.0,
      "nb": 2
     },
     {
-     "nom": "Opus Ingénierie",
+     "nom": "Fradet Ingénieries",
      "montant": 302000.0,
      "nb": 2
     }
@@ -948,28 +948,13 @@
    "mode": "download"
   },
   "2022": {
-   "montant_total": 32243381.18,
+   "montant_total": 32315755.73,
    "nb_marches": 84,
    "top_titulaires": [
     {
      "nom": "Tecta",
      "montant": 15419055.4,
      "nb": 7
-    },
-    {
-     "nom": "Campenon Bernard Dauphine Savoie",
-     "montant": 13666545.4,
-     "nb": 4
-    },
-    {
-     "nom": "Venathec",
-     "montant": 13666545.4,
-     "nb": 4
-    },
-    {
-     "nom": "Agence Vincent Rocques Architecte",
-     "montant": 13666545.4,
-     "nb": 4
     },
     {
      "nom": "Dauphine Savoie Maintenance Services (Dsms)",
@@ -982,7 +967,22 @@
      "nb": 4
     },
     {
+     "nom": "Venathec",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Campenon Bernard Dauphine Savoie",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
      "nom": "SARL E.D.S. (E.D.S.)",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Agence Vincent Rocques Architecte",
      "montant": 13666545.4,
      "nb": 4
     },
@@ -1005,7 +1005,7 @@
    "top_cpv": [
     {
      "nom": "45",
-     "montant": 123669732.51,
+     "montant": 123737107.06,
      "nb": 101
     },
     {
@@ -1081,12 +1081,17 @@
      "nb": 4
     },
     {
-     "nom": "Dauphine Savoie Maintenance Services (Dsms)",
+     "nom": "Annecy Structures",
      "montant": 6833272.7,
      "nb": 2
     },
     {
      "nom": "Venathec",
+     "montant": 6833272.7,
+     "nb": 2
+    },
+    {
+     "nom": "Campenon Bernard Dauphine Savoie",
      "montant": 6833272.7,
      "nb": 2
     },
@@ -1102,11 +1107,6 @@
     },
     {
      "nom": "Agence Vincent Rocques Architecte",
-     "montant": 6833272.7,
-     "nb": 2
-    },
-    {
-     "nom": "Campenon Bernard Dauphine Savoie",
      "montant": 6833272.7,
      "nb": 2
     }
@@ -1185,22 +1185,22 @@
      "nb": 19
     },
     {
-     "nom": "SARL E.D.S. (E.D.S.)",
-     "montant": 62052609.0,
-     "nb": 18
-    },
-    {
      "nom": "Thermi Fluides",
      "montant": 62052609.0,
      "nb": 18
     },
     {
-     "nom": "Agence Vincent Rocques Architecte",
+     "nom": "Annecy Structures",
      "montant": 62052609.0,
      "nb": 18
     },
     {
-     "nom": "Annecy Structures",
+     "nom": "SARL E.D.S. (E.D.S.)",
+     "montant": 62052609.0,
+     "nb": 18
+    },
+    {
+     "nom": "Agence Vincent Rocques Architecte",
      "montant": 62052609.0,
      "nb": 18
     },

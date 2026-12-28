@@ -8015,18 +8015,6 @@
     }
    },
    {
-    "lib": "Tarif réduit pour l’électricité consommée par les transports collectifs ferroviaires et routiers (train, métro, tramway, câble, autobus hybride rechargeable et électrique, trolleybus)",
-    "code": "820204",
-    "impot": "Accise sur les énergies",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "",
-    "m": {
-     "2024": 139000000,
-     "2025": 219000000,
-     "2026": 209000000
-    }
-   },
-   {
     "lib": "Exonération des allocations, indemnités et prestations d'assistance et d'assurance",
     "code": "120203",
     "impot": "Impôt sur le revenu",
@@ -8036,6 +8024,18 @@
      "2024": 139000000,
      "2025": 140000000,
      "2026": 140000000
+    }
+   },
+   {
+    "lib": "Tarif réduit pour l’électricité consommée par les transports collectifs ferroviaires et routiers (train, métro, tramway, câble, autobus hybride rechargeable et électrique, trolleybus)",
+    "code": "820204",
+    "impot": "Accise sur les énergies",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "",
+    "m": {
+     "2024": 139000000,
+     "2025": 219000000,
+     "2026": 209000000
     }
    },
    {
@@ -8409,18 +8409,6 @@
     }
    },
    {
-    "lib": "Taux de 5,5 % applicable aux prestations de collecte séparée, de collecte en déchetterie, de tri et de valorisation matière des déchets des ménages et assimilés",
-    "code": "730226",
-    "impot": "Taxe sur la valeur ajoutée",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "",
-    "m": {
-     "2024": 78000000,
-     "2025": 78000000,
-     "2026": 88000000
-    }
-   },
-   {
     "lib": "Taxation à taux réduit de certains revenus mobiliers perçus par des organismes sans but lucratif",
     "code": "320105",
     "impot": "Impôt sur les sociétés",
@@ -8442,6 +8430,18 @@
      "2024": 78000000,
      "2025": 84000000,
      "2026": 94000000
+    }
+   },
+   {
+    "lib": "Taux de 5,5 % applicable aux prestations de collecte séparée, de collecte en déchetterie, de tri et de valorisation matière des déchets des ménages et assimilés",
+    "code": "730226",
+    "impot": "Taxe sur la valeur ajoutée",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "",
+    "m": {
+     "2024": 78000000,
+     "2025": 78000000,
+     "2026": 88000000
     }
    },
    {
@@ -8983,6 +8983,18 @@
     }
    },
    {
+    "lib": "Exonération en faveur des personnes âgées ou de condition modeste",
+    "code": "50101",
+    "impot": "Impôts locaux",
+    "mission": "Solidarité, insertion et égalité des chances",
+    "note": "",
+    "m": {
+     "2024": 31000000,
+     "2025": 31000000,
+     "2026": 31000000
+    }
+   },
+   {
     "lib": "Réduction d’impôt sur les sociétés à raison des investissements productifs neufs et des investissements dans le secteur du logement intermédiaire et social réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie",
     "code": "320146",
     "impot": "Impôt sur les sociétés",
@@ -9004,18 +9016,6 @@
      "2024": 31000000,
      "2025": 37000000,
      "2026": 37000000
-    }
-   },
-   {
-    "lib": "Exonération en faveur des personnes âgées ou de condition modeste",
-    "code": "50101",
-    "impot": "Impôts locaux",
-    "mission": "Solidarité, insertion et égalité des chances",
-    "note": "",
-    "m": {
-     "2024": 31000000,
-     "2025": 31000000,
-     "2026": 31000000
     }
    },
    {
@@ -9151,18 +9151,6 @@
     }
    },
    {
-    "lib": "Tarifs réduits de la composante « déchets » pour les collectivités d'outre-mer relevant de l'article 73 de la Constitution",
-    "code": "990202",
-    "impot": "Autres droits",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "",
-    "m": {
-     "2024": 21000000,
-     "2025": 20000000,
-     "2026": 22000000
-    }
-   },
-   {
     "lib": "Abattement sur la base nette imposable des établissements situés dans les départements d'outre-mer",
     "code": "90108",
     "impot": "Impôts locaux",
@@ -9171,6 +9159,18 @@
     "m": {
      "2024": 21000000,
      "2025": 22000000,
+     "2026": 22000000
+    }
+   },
+   {
+    "lib": "Tarifs réduits de la composante « déchets » pour les collectivités d'outre-mer relevant de l'article 73 de la Constitution",
+    "code": "990202",
+    "impot": "Autres droits",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "",
+    "m": {
+     "2024": 21000000,
+     "2025": 20000000,
      "2026": 22000000
     }
    },
@@ -9400,18 +9400,6 @@
     }
    },
    {
-    "lib": "Crédit d’impôt en faveur de la recherche collaborative",
-    "code": "200311",
-    "impot": "Impôt sur le revenu et impôt sur les sociétés",
-    "mission": "Recherche et enseignement supérieur",
-    "note": "",
-    "m": {
-     "2024": 13000000,
-     "2025": 13000000,
-     "2026": 14000000
-    }
-   },
-   {
     "lib": "Crédit d’impôt destiné à l’acquisition et à la pose de systèmes de charge pour véhicule électrique",
     "code": "110268",
     "impot": "Impôt sur le revenu",
@@ -9421,6 +9409,18 @@
      "2024": 13000000,
      "2025": 23000000,
      "2026": 23000000
+    }
+   },
+   {
+    "lib": "Crédit d’impôt en faveur de la recherche collaborative",
+    "code": "200311",
+    "impot": "Impôt sur le revenu et impôt sur les sociétés",
+    "mission": "Recherche et enseignement supérieur",
+    "note": "",
+    "m": {
+     "2024": 13000000,
+     "2025": 13000000,
+     "2026": 14000000
     }
    },
    {
@@ -9472,6 +9472,18 @@
     }
    },
    {
+    "lib": "Exonération partielle des terres agricoles situées dans les départements d'outre-mer",
+    "code": "60108",
+    "impot": "Impôts locaux",
+    "mission": "Outre-mer",
+    "note": "",
+    "m": {
+     "2024": 11000000,
+     "2025": 11000000,
+     "2026": 11000000
+    }
+   },
+   {
     "lib": "Taux de 10% pour les prestations de soins dispensées par les établissements thermaux autorisés",
     "code": "730208",
     "impot": "Taxe sur la valeur ajoutée",
@@ -9488,18 +9500,6 @@
     "code": "170306",
     "impot": "Impôt sur le revenu",
     "mission": "Agriculture, alimentation, forêt et affaires rurales",
-    "note": "",
-    "m": {
-     "2024": 11000000,
-     "2025": 11000000,
-     "2026": 11000000
-    }
-   },
-   {
-    "lib": "Exonération partielle des terres agricoles situées dans les départements d'outre-mer",
-    "code": "60108",
-    "impot": "Impôts locaux",
-    "mission": "Outre-mer",
     "note": "",
     "m": {
      "2024": 11000000,
@@ -9544,8 +9544,8 @@
     }
    },
    {
-    "lib": "Déduction dégressive sur les revenus des logements loués à usage d'habitation principale pour les investissements réalisés entre le 3 avril 2003 et le 31 décembre 2009 : Dispositifs ROBIEN classique et ROBIEN recentré",
-    "code": "130208",
+    "lib": "Exonération des plus-values immobilières au titre des cessions d’immeubles, sous conditions, au profit d’organismes en charge du logement social et de tout cessionnaire prenant l’engagement de construire des logements sociaux, réalisées jusqu’au 31 décembre 2022",
+    "code": "150118",
     "impot": "Impôt sur le revenu",
     "mission": "Cohésion des territoires",
     "note": "",
@@ -9556,8 +9556,8 @@
     }
    },
    {
-    "lib": "Exonération des plus-values immobilières au titre des cessions d’immeubles, sous conditions, au profit d’organismes en charge du logement social et de tout cessionnaire prenant l’engagement de construire des logements sociaux, réalisées jusqu’au 31 décembre 2022",
-    "code": "150118",
+    "lib": "Déduction dégressive sur les revenus des logements loués à usage d'habitation principale pour les investissements réalisés entre le 3 avril 2003 et le 31 décembre 2009 : Dispositifs ROBIEN classique et ROBIEN recentré",
+    "code": "130208",
     "impot": "Impôt sur le revenu",
     "mission": "Cohésion des territoires",
     "note": "",
@@ -9759,6 +9759,18 @@
     }
    },
    {
+    "lib": "Abattement en faveur des contribuables ayant des enfants mariés ou chargés de famille rattachés à leur foyer fiscal",
+    "code": "100202",
+    "impot": "Impôt sur le revenu",
+    "mission": "Solidarité, insertion et égalité des chances",
+    "note": "",
+    "m": {
+     "2024": 6000000,
+     "2025": 7000000,
+     "2026": 8000000
+    }
+   },
+   {
     "lib": "Déduction exceptionnelle de 40% en faveur des entreprises investissant dans des équipements de réfrigération et de traitement de l’air utilisant des fluides autres que les hydrofluorocarbures (HFC)",
     "code": "200403",
     "impot": "Impôt sur le revenu et impôt sur les sociétés",
@@ -9795,18 +9807,6 @@
     }
    },
    {
-    "lib": "Abattement en faveur des contribuables ayant des enfants mariés ou chargés de famille rattachés à leur foyer fiscal",
-    "code": "100202",
-    "impot": "Impôt sur le revenu",
-    "mission": "Solidarité, insertion et égalité des chances",
-    "note": "",
-    "m": {
-     "2024": 6000000,
-     "2025": 7000000,
-     "2026": 8000000
-    }
-   },
-   {
     "lib": "Tarif particulier (nul) de l'usage combustible du biogaz non injecté dans le réseau de gaz naturel",
     "code": "830101",
     "impot": "Accise sur les énergies",
@@ -9815,18 +9815,6 @@
     "m": {
      "2024": 6000000,
      "2025": 10000000,
-     "2026": 7000000
-    }
-   },
-   {
-    "lib": "Mécanisme d’imputation de la perte en capital subie en cas de non-remboursement de prêts participatifs ou de minibons exclusivement sur les intérêts d’autres prêts participatifs ou d’autres minibons",
-    "code": "140309",
-    "impot": "Impôt sur le revenu",
-    "mission": "Engagements financiers de l'État",
-    "note": "",
-    "m": {
-     "2024": 6000000,
-     "2025": 6000000,
      "2026": 7000000
     }
    },
@@ -9840,6 +9828,18 @@
      "2024": 6000000,
      "2025": 10000000,
      "2026": 10000000
+    }
+   },
+   {
+    "lib": "Mécanisme d’imputation de la perte en capital subie en cas de non-remboursement de prêts participatifs ou de minibons exclusivement sur les intérêts d’autres prêts participatifs ou d’autres minibons",
+    "code": "140309",
+    "impot": "Impôt sur le revenu",
+    "mission": "Engagements financiers de l'État",
+    "note": "",
+    "m": {
+     "2024": 6000000,
+     "2025": 6000000,
+     "2026": 7000000
     }
    },
    {
@@ -9878,18 +9878,6 @@
     }
    },
    {
-    "lib": "Déduction sur les revenus des logements loués à usage d'habitation principale dans les zones de revitalisation rurale : Dispositif ROBIEN ZRR jusqu'en 2009 et SCELLIER ZRR à compter de 2009",
-    "code": "130211",
-    "impot": "Impôt sur le revenu",
-    "mission": "Cohésion des territoires",
-    "note": "",
-    "m": {
-     "2024": 5000000,
-     "2025": 5000000,
-     "2026": 5000000
-    }
-   },
-   {
     "lib": "Réduction d’impôt sur le revenu en faveur des logements donnés en location dans le cadre d’une convention ANAH (dispositif Loc’Avantages)",
     "code": "110269",
     "impot": "Impôt sur le revenu",
@@ -9924,8 +9912,8 @@
     }
    },
    {
-    "lib": "Imputation sur le revenu global des déficits commerciaux supportés par les loueurs en meublé qui réalisent un montant de recettes annuelles excédant 23 000 € et le montant de leurs autres revenus d'activité",
-    "code": "180309",
+    "lib": "Déduction sur les revenus des logements loués à usage d'habitation principale dans les zones de revitalisation rurale : Dispositif ROBIEN ZRR jusqu'en 2009 et SCELLIER ZRR à compter de 2009",
+    "code": "130211",
     "impot": "Impôt sur le revenu",
     "mission": "Cohésion des territoires",
     "note": "",
@@ -9957,6 +9945,18 @@
      "2024": 5000000,
      "2025": 5000000,
      "2026": 3000000
+    }
+   },
+   {
+    "lib": "Imputation sur le revenu global des déficits commerciaux supportés par les loueurs en meublé qui réalisent un montant de recettes annuelles excédant 23 000 € et le montant de leurs autres revenus d'activité",
+    "code": "180309",
+    "impot": "Impôt sur le revenu",
+    "mission": "Cohésion des territoires",
+    "note": "",
+    "m": {
+     "2024": 5000000,
+     "2025": 5000000,
+     "2026": 5000000
     }
    },
    {
@@ -10031,15 +10031,15 @@
     }
    },
    {
-    "lib": "Taux de 5,5 % pour les prestations de pose, d’installation et d’entretien d’infrastructures de recharge pour véhicules électriques",
-    "code": "730234",
-    "impot": "Taxe sur la valeur ajoutée",
-    "mission": "Écologie, développement et mobilité durables",
+    "lib": "Exonération des unions d'économie sociale",
+    "code": "300110",
+    "impot": "Impôt sur les sociétés",
+    "mission": "Cohésion des territoires",
     "note": "",
     "m": {
      "2024": 4000000,
-     "2025": 5000000,
-     "2026": 5000000
+     "2025": 4000000,
+     "2026": 4000000
     }
    },
    {
@@ -10067,15 +10067,15 @@
     }
    },
    {
-    "lib": "Exonération des unions d'économie sociale",
-    "code": "300110",
-    "impot": "Impôt sur les sociétés",
-    "mission": "Cohésion des territoires",
+    "lib": "Taux de 5,5 % pour les prestations de pose, d’installation et d’entretien d’infrastructures de recharge pour véhicules électriques",
+    "code": "730234",
+    "impot": "Taxe sur la valeur ajoutée",
+    "mission": "Écologie, développement et mobilité durables",
     "note": "",
     "m": {
      "2024": 4000000,
-     "2025": 4000000,
-     "2026": 4000000
+     "2025": 5000000,
+     "2026": 5000000
     }
    },
    {
@@ -10099,18 +10099,6 @@
      "2024": 4000000,
      "2025": 4000000,
      "2026": 4000000
-    }
-   },
-   {
-    "lib": "Exonération d’impôt sur les bénéfices pour les entreprises créées dans les bassins urbains à dynamiser (BUD)",
-    "code": "230608",
-    "impot": "Impôt sur le revenu et impôt sur les sociétés",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "",
-    "m": {
-     "2024": 3000000,
-     "2025": 2000000,
-     "2026": 2000000
     }
    },
    {
@@ -10150,10 +10138,34 @@
     }
    },
    {
+    "lib": "Exonération d’impôt sur les bénéfices pour les entreprises créées dans les bassins urbains à dynamiser (BUD)",
+    "code": "230608",
+    "impot": "Impôt sur le revenu et impôt sur les sociétés",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "",
+    "m": {
+     "2024": 3000000,
+     "2025": 2000000,
+     "2026": 2000000
+    }
+   },
+   {
     "lib": "Déduction des intérêts d'emprunt supportés par les nus-propriétaires de logements dont l'usufruit est détenu temporairement par un bailleur social (opérations \"d'usufruit locatif social\")",
     "code": "130217",
     "impot": "Impôt sur le revenu",
     "mission": "Cohésion des territoires",
+    "note": "",
+    "m": {
+     "2024": 3000000,
+     "2025": 3000000,
+     "2026": 3000000
+    }
+   },
+   {
+    "lib": "Exonération partielle des indemnités journalières versées aux exploitants agricoles au titre d'un régime d'assurance obligatoire contre les accidents du travail et les maladies professionnelles",
+    "code": "120147",
+    "impot": "Impôt sur le revenu",
+    "mission": "Agriculture, alimentation, forêt et affaires rurales",
     "note": "",
     "m": {
      "2024": 3000000,
@@ -10174,15 +10186,15 @@
     }
    },
    {
-    "lib": "Exonération partielle des indemnités journalières versées aux exploitants agricoles au titre d'un régime d'assurance obligatoire contre les accidents du travail et les maladies professionnelles",
-    "code": "120147",
+    "lib": "Réduction d’impôt au titre de la souscription de parts de fonds d’investissement de proximité investis dans des sociétés qui exercent leurs activités dans les départements et collectivités d’outre-mer (FIPOM)",
+    "code": "110260",
     "impot": "Impôt sur le revenu",
-    "mission": "Agriculture, alimentation, forêt et affaires rurales",
+    "mission": "Outre-mer",
     "note": "",
     "m": {
      "2024": 3000000,
-     "2025": 3000000,
-     "2026": 3000000
+     "2025": 5000000,
+     "2026": 5000000
     }
    },
    {
@@ -10195,18 +10207,6 @@
      "2024": 3000000,
      "2025": 3000000,
      "2026": 3000000
-    }
-   },
-   {
-    "lib": "Réduction d’impôt au titre de la souscription de parts de fonds d’investissement de proximité investis dans des sociétés qui exercent leurs activités dans les départements et collectivités d’outre-mer (FIPOM)",
-    "code": "110260",
-    "impot": "Impôt sur le revenu",
-    "mission": "Outre-mer",
-    "note": "",
-    "m": {
-     "2024": 3000000,
-     "2025": 5000000,
-     "2026": 5000000
     }
    },
    {
@@ -10270,14 +10270,14 @@
     }
    },
    {
-    "lib": "Exonération de TVA sur les objets d'art, de collection et d'antiquité, importés par les établissements agréés par le ministre chargé des affaires culturelles",
-    "code": "720207",
-    "impot": "Taxe sur la valeur ajoutée",
-    "mission": "Culture",
+    "lib": "Exonération totale en faveur des terres agricoles situées en Corse",
+    "code": "60104",
+    "impot": "Impôts locaux",
+    "mission": "Agriculture, alimentation, forêt et affaires rurales",
     "note": "",
     "m": {
      "2024": 2000000,
-     "2025": 1000000,
+     "2025": 2000000,
      "2026": 2000000
     }
    },
@@ -10318,30 +10318,6 @@
     }
    },
    {
-    "lib": "Exonération totale en faveur des terres agricoles situées en Corse",
-    "code": "60104",
-    "impot": "Impôts locaux",
-    "mission": "Agriculture, alimentation, forêt et affaires rurales",
-    "note": "",
-    "m": {
-     "2024": 2000000,
-     "2025": 2000000,
-     "2026": 2000000
-    }
-   },
-   {
-    "lib": "Tarif réduit pour l’électricité consommée par les exploitants d'aérodromes électro-intensifs ouverts à la circulation aérienne publique (niveau d'électro-intensivité au moins égal à 0,5%)",
-    "code": "820205",
-    "impot": "Accise sur les énergies",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "",
-    "m": {
-     "2024": 2000000,
-     "2025": 3000000,
-     "2026": 2000000
-    }
-   },
-   {
     "lib": "Exonération du bénéfice réalisé par les entreprises créées en zones de restructuration de la défense (ZRD)",
     "code": "230605",
     "impot": "Impôt sur le revenu et impôt sur les sociétés",
@@ -10374,6 +10350,30 @@
     "m": {
      "2024": 2000000,
      "2025": 3000000,
+     "2026": 2000000
+    }
+   },
+   {
+    "lib": "Tarif réduit pour l’électricité consommée par les exploitants d'aérodromes électro-intensifs ouverts à la circulation aérienne publique (niveau d'électro-intensivité au moins égal à 0,5%)",
+    "code": "820205",
+    "impot": "Accise sur les énergies",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "",
+    "m": {
+     "2024": 2000000,
+     "2025": 3000000,
+     "2026": 2000000
+    }
+   },
+   {
+    "lib": "Exonération de TVA sur les objets d'art, de collection et d'antiquité, importés par les établissements agréés par le ministre chargé des affaires culturelles",
+    "code": "720207",
+    "impot": "Taxe sur la valeur ajoutée",
+    "mission": "Culture",
+    "note": "",
+    "m": {
+     "2024": 2000000,
+     "2025": 1000000,
      "2026": 2000000
     }
    },
@@ -10436,18 +10436,6 @@
     }
    },
    {
-    "lib": "Abattement sur la part nette de l'héritier à concurrence du montant des dons effectués au profit de fondations, de certaines associations, de certains organismes reconnus d'utilité publique, des organismes mentionnés à l'article 794 du C.G.I., de l'Etat et de ses établissements publics",
-    "code": "520114",
-    "impot": "Droits d'enregistrement et de timbre",
-    "mission": "Sport, jeunesse et vie associative",
-    "note": "",
-    "m": {
-     "2024": 1000000,
-     "2025": 1000000,
-     "2026": 1000000
-    }
-   },
-   {
     "lib": "Abattement de 50 % sur le bénéfice imposable des jeunes artistes de la création plastique",
     "code": "160406",
     "impot": "Impôt sur le revenu",
@@ -10484,41 +10472,6 @@
     }
    },
    {
-    "lib": "Réduction de la masse en ordre de marche, prise en compte dans le tarif de la taxe, à hauteur de 200 kg par enfant à charge ou accueilli au titre de l’aide sociale, lorsque le nombre d’enfants au sein du foyer fiscal est d’au moins trois",
-    "code": "940201",
-    "impot": "Autres droits",
-    "mission": "Solidarité, insertion et égalité des chances",
-    "note": "",
-    "m": {
-     "2024": 1000000,
-     "2025": 2000000,
-     "2026": 2000000
-    }
-   },
-   {
-    "lib": "Réduction d'impôt sur les sociétés pour les entreprises ayant effectué des versements en faveur de l'achat de Trésors Nationaux et autres biens culturels spécifiques",
-    "code": "320118",
-    "impot": "Impôt sur les sociétés",
-    "mission": "Culture",
-    "note": "",
-    "m": {
-     "2024": 1000000,
-     "2025": 14000000
-    }
-   },
-   {
-    "lib": "Exonération en faveur des parcelles NATURA 2000",
-    "code": "60106",
-    "impot": "Impôts locaux",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "",
-    "m": {
-     "2024": 1000000,
-     "2025": 1000000,
-     "2026": 1000000
-    }
-   },
-   {
     "lib": "Réduction d'impôt sur le revenu au titre des travaux de conservation ou de restauration d'objets mobiliers classés monuments historiques",
     "code": "110248",
     "impot": "Impôt sur le revenu",
@@ -10543,10 +10496,22 @@
     }
    },
    {
-    "lib": "Déduction des travaux de grosses réparations supportés par les nus-propriétaires dans le cas de démembrements de propriété consécutifs à une succession ou une donation",
-    "code": "100114",
-    "impot": "Impôt sur le revenu",
-    "mission": "Cohésion des territoires",
+    "lib": "Réduction de la masse en ordre de marche, prise en compte dans le tarif de la taxe, à hauteur de 200 kg par enfant à charge ou accueilli au titre de l’aide sociale, lorsque le nombre d’enfants au sein du foyer fiscal est d’au moins trois",
+    "code": "940201",
+    "impot": "Autres droits",
+    "mission": "Solidarité, insertion et égalité des chances",
+    "note": "",
+    "m": {
+     "2024": 1000000,
+     "2025": 2000000,
+     "2026": 2000000
+    }
+   },
+   {
+    "lib": "Abattement sur la part nette de l'héritier à concurrence du montant des dons effectués au profit de fondations, de certaines associations, de certains organismes reconnus d'utilité publique, des organismes mentionnés à l'article 794 du C.G.I., de l'Etat et de ses établissements publics",
+    "code": "520114",
+    "impot": "Droits d'enregistrement et de timbre",
+    "mission": "Sport, jeunesse et vie associative",
     "note": "",
     "m": {
      "2024": 1000000,
@@ -10555,27 +10520,26 @@
     }
    },
    {
-    "lib": "Déduction des dépenses d'amélioration afférentes aux propriétés non bâties",
-    "code": "130213",
-    "impot": "Impôt sur le revenu",
+    "lib": "Réduction d'impôt sur les sociétés pour les entreprises ayant effectué des versements en faveur de l'achat de Trésors Nationaux et autres biens culturels spécifiques",
+    "code": "320118",
+    "impot": "Impôt sur les sociétés",
+    "mission": "Culture",
+    "note": "",
+    "m": {
+     "2024": 1000000,
+     "2025": 14000000
+    }
+   },
+   {
+    "lib": "Exonération en faveur des parcelles NATURA 2000",
+    "code": "60106",
+    "impot": "Impôts locaux",
     "mission": "Écologie, développement et mobilité durables",
     "note": "",
     "m": {
      "2024": 1000000,
      "2025": 1000000,
      "2026": 1000000
-    }
-   },
-   {
-    "lib": "Crédit d’impôt pour dépenses d’édition d’œuvres musicales",
-    "code": "320148",
-    "impot": "Impôt sur les sociétés",
-    "mission": "Médias, livre et industries culturelles",
-    "note": "",
-    "m": {
-     "2024": 1000000,
-     "2025": 2000000,
-     "2026": 2000000
     }
    },
    {
@@ -10622,6 +10586,42 @@
      "2024": 1000000,
      "2025": 3000000,
      "2026": 3000000
+    }
+   },
+   {
+    "lib": "Déduction des travaux de grosses réparations supportés par les nus-propriétaires dans le cas de démembrements de propriété consécutifs à une succession ou une donation",
+    "code": "100114",
+    "impot": "Impôt sur le revenu",
+    "mission": "Cohésion des territoires",
+    "note": "",
+    "m": {
+     "2024": 1000000,
+     "2025": 1000000,
+     "2026": 1000000
+    }
+   },
+   {
+    "lib": "Déduction des dépenses d'amélioration afférentes aux propriétés non bâties",
+    "code": "130213",
+    "impot": "Impôt sur le revenu",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "",
+    "m": {
+     "2024": 1000000,
+     "2025": 1000000,
+     "2026": 1000000
+    }
+   },
+   {
+    "lib": "Crédit d’impôt pour dépenses d’édition d’œuvres musicales",
+    "code": "320148",
+    "impot": "Impôt sur les sociétés",
+    "mission": "Médias, livre et industries culturelles",
+    "note": "",
+    "m": {
+     "2024": 1000000,
+     "2025": 2000000,
+     "2026": 2000000
     }
    },
    {
@@ -10817,38 +10817,6 @@
     "m": {}
    },
    {
-    "lib": "Exonération temporaire de droits de mutation à titre gratuit (DMTG) dans la limite de 100 000 euros pour les dons de sommes d’argent effectués entre le 1er juillet 2020 et le 30 juin 2021 sous condition d’affectation des sommes reçues par le bénéficiaire à la souscription  au capital d’une petite entreprise, à des travaux de rénovation énergétique ou à la construction de sa résidence principale.",
-    "code": "520129",
-    "impot": "Droits d'enregistrement et de timbre",
-    "mission": "Économie",
-    "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Déduction de la part des excédents mis en réserves impartageables par les sociétés coopératives d'intérêt collectif",
-    "code": "320138",
-    "impot": "Impôt sur les sociétés",
-    "mission": "Économie",
-    "note": "ε",
-    "m": {}
-   },
-   {
-    "lib": "Application du taux réduit d'imposition aux distributions d'actifs effectués, directement ou indirectement, par certaines sociétés de capital-risque",
-    "code": "230601",
-    "impot": "Impôt sur le revenu et impôt sur les sociétés",
-    "mission": "Économie",
-    "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Exonération des dons reçus par une entreprise ayant subi un sinistre survenu à la suite d'une catastrophe naturelle ou d'un événement ayant des conséquences dommageables",
-    "code": "210307",
-    "impot": "Impôt sur le revenu et impôt sur les sociétés",
-    "mission": "Économie",
-    "note": "ε",
-    "m": {}
-   },
-   {
     "lib": "Exonération en faveur des établissements exerçant une activité commerciale dans une zone de revitalisation des commerces en milieu rural (ZoRCoMiR)",
     "code": "90114",
     "impot": "Impôts locaux",
@@ -10956,23 +10924,44 @@
     "m": {}
    },
    {
-    "lib": "Exonération des acquisitions de droits sociaux réalisées dans le cadre du rachat de ses propres titres par une société destinés à être cédés aux adhérents d’un plan d’épargne entreprise",
-    "code": "530214",
-    "impot": "Droits d'enregistrement et de timbre",
-    "mission": "Engagements financiers de l'État",
+    "lib": "Abattement en faveur des immeubles anti-sismiques des départements d'outre-mer",
+    "code": "50107",
+    "impot": "Impôts locaux",
+    "mission": "Outre-mer",
+    "note": "ε",
+    "m": {}
+   },
+   {
+    "lib": "Exonération pour les véhicules exclusivement affectés aux missions de protection des services d’incendie et de secours et des associations agréées de protection civile",
+    "code": "940104",
+    "impot": "Autres droits",
+    "mission": "Sécurités",
     "note": "nc",
     "m": {}
    },
    {
-    "lib": "Réduction d'impôt au titre des cotisations versées aux associations syndicales autorisées ayant pour objet la réalisation de travaux de prévention en vue de la défense des forêts contre les incendies sur des terrains inclus dans les bois classés",
-    "code": "110241",
+    "lib": "Exonérations de taxe d’archéologie préventive",
+    "code": "590101",
+    "impot": "Taxe d'archéologie préventive",
+    "mission": "Culture",
+    "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Exonération en faveur de certaines opérations réalisées dans les ZRR",
+    "code": "90101",
+    "impot": "Impôts locaux",
+    "mission": "Cohésion des territoires",
+    "note": "ε",
+    "m": {}
+   },
+   {
+    "lib": "Exonération de l'indemnité de départ volontaire versée dans le cadre d'une restructuration ou d'une réorganisation du ministère de la défense",
+    "code": "120141",
     "impot": "Impôt sur le revenu",
-    "mission": "Agriculture, alimentation, forêt et affaires rurales",
-    "note": "",
-    "m": {
-     "2025": 1000000,
-     "2026": 1000000
-    }
+    "mission": "Défense",
+    "note": "ε",
+    "m": {}
    },
    {
     "lib": "Exonération des immeubles situés dans un quartier prioritaire de la politique de la ville (QPV) et rattachés à un établissement implanté dans un QPV pouvant bénéficier de l'exonération de cotisation foncière des entreprises",
@@ -11012,22 +11001,6 @@
     "impot": "Impôt sur le revenu",
     "mission": "Engagements financiers de l'État",
     "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Exonération en faveur de certaines opérations réalisées dans les ZRR",
-    "code": "90101",
-    "impot": "Impôts locaux",
-    "mission": "Cohésion des territoires",
-    "note": "ε",
-    "m": {}
-   },
-   {
-    "lib": "Exonération de l'indemnité de départ volontaire versée dans le cadre d'une restructuration ou d'une réorganisation du ministère de la défense",
-    "code": "120141",
-    "impot": "Impôt sur le revenu",
-    "mission": "Défense",
-    "note": "ε",
     "m": {}
    },
    {
@@ -11076,6 +11049,38 @@
     "impot": "Droits d'enregistrement et de timbre",
     "mission": "Économie",
     "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Exonération temporaire de droits de mutation à titre gratuit (DMTG) dans la limite de 100 000 euros pour les dons de sommes d’argent effectués entre le 1er juillet 2020 et le 30 juin 2021 sous condition d’affectation des sommes reçues par le bénéficiaire à la souscription  au capital d’une petite entreprise, à des travaux de rénovation énergétique ou à la construction de sa résidence principale.",
+    "code": "520129",
+    "impot": "Droits d'enregistrement et de timbre",
+    "mission": "Économie",
+    "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Déduction de la part des excédents mis en réserves impartageables par les sociétés coopératives d'intérêt collectif",
+    "code": "320138",
+    "impot": "Impôt sur les sociétés",
+    "mission": "Économie",
+    "note": "ε",
+    "m": {}
+   },
+   {
+    "lib": "Application du taux réduit d'imposition aux distributions d'actifs effectués, directement ou indirectement, par certaines sociétés de capital-risque",
+    "code": "230601",
+    "impot": "Impôt sur le revenu et impôt sur les sociétés",
+    "mission": "Économie",
+    "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Exonération des dons reçus par une entreprise ayant subi un sinistre survenu à la suite d'une catastrophe naturelle ou d'un événement ayant des conséquences dommageables",
+    "code": "210307",
+    "impot": "Impôt sur le revenu et impôt sur les sociétés",
+    "mission": "Économie",
+    "note": "ε",
     "m": {}
    },
    {
@@ -11240,92 +11245,6 @@
     }
    },
    {
-    "lib": "Abattement en faveur des immeubles anti-sismiques des départements d'outre-mer",
-    "code": "50107",
-    "impot": "Impôts locaux",
-    "mission": "Outre-mer",
-    "note": "ε",
-    "m": {}
-   },
-   {
-    "lib": "Exonération pour les véhicules exclusivement affectés aux missions de protection des services d’incendie et de secours et des associations agréées de protection civile",
-    "code": "940104",
-    "impot": "Autres droits",
-    "mission": "Sécurités",
-    "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Exonérations de taxe d’archéologie préventive",
-    "code": "590101",
-    "impot": "Taxe d'archéologie préventive",
-    "mission": "Culture",
-    "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Exonération pour les véhicules accessibles en fauteuil roulant et pour les véhicules acquis par les personnes titulaires d'une carte d'invalidité",
-    "code": "940101",
-    "impot": "Autres droits",
-    "mission": "Solidarité, insertion et égalité des chances",
-    "note": "ε",
-    "m": {}
-   },
-   {
-    "lib": "Réduction d’impôt « Prêt à taux zéro » pour l’acquisition de véhicules légers peu polluants",
-    "code": "210331",
-    "impot": "Impôt sur le revenu et impôt sur les sociétés",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "",
-    "m": {
-     "2025": 32000000,
-     "2026": 32000000
-    }
-   },
-   {
-    "lib": "Exonération d’impôt sur le revenu des gains de cession de valeurs mobilières réalisés dans le cadre d’un plan d’épargne avenir climat (PEAC)",
-    "code": "150714",
-    "impot": "Impôt sur le revenu",
-    "mission": "Engagements financiers de l'État",
-    "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Exonération des cessions de droits sociaux résultant des opérations de pension portant sur des titres financiers",
-    "code": "530213",
-    "impot": "Droits d'enregistrement et de timbre",
-    "mission": "Engagements financiers de l'État",
-    "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Exonération de droits de mutation des successions des policiers, des gendarmes et des agents des douanes décédés dans l'accomplissement de leur mission",
-    "code": "520122",
-    "impot": "Droits d'enregistrement et de timbre",
-    "mission": "Sécurités",
-    "note": "ε",
-    "m": {}
-   },
-   {
-    "lib": "Exonération des plus-values de cession de bateaux affectés au transport fluvial de marchandises",
-    "code": "230510",
-    "impot": "Impôt sur le revenu et impôt sur les sociétés",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "ε",
-    "m": {}
-   },
-   {
-    "lib": "Taux de 5,5 % pour la livraison et l’installation, dans les logements, d’équipements de production d’électricité utilisant l’énergie radiative du soleil d’une puissance inférieure ou égale à 9 kilowatts-crête respectant des critères environnementaux fixés par arrêté",
-    "code": "730236",
-    "impot": "Taxe sur la valeur ajoutée",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "",
-    "m": {
-     "2025": 22000000,
-     "2026": 22000000
-    }
-   },
-   {
     "lib": "Crédit d'impôt au titre des investissements dans l'industrie verte (C3IV)",
     "code": "210333",
     "impot": "Impôt sur le revenu et impôt sur les sociétés",
@@ -11387,55 +11306,50 @@
     "m": {}
    },
    {
-    "lib": "Déduction de la valeur déclarée d'immeubles ou de droits immobiliers transmis par donation, des frais de reconstitution des titres de propriété y afférents engagés dans les vingt-quatre mois précédant la donation et mis à la charge du donateur par le notaire, sous condition de reconstitution des titres de propriété.",
-    "code": "520403",
-    "impot": "Droits d'enregistrement et de timbre",
-    "mission": "Cohésion des territoires",
-    "note": "nc",
+    "lib": "Exonération pour les véhicules accessibles en fauteuil roulant et pour les véhicules acquis par les personnes titulaires d'une carte d'invalidité",
+    "code": "940101",
+    "impot": "Autres droits",
+    "mission": "Solidarité, insertion et égalité des chances",
+    "note": "ε",
     "m": {}
    },
    {
-    "lib": "Exonération du droit de partage de 2,5 % pour les actes de partage de succession et les licitations de biens héréditaires survenus entre le 1er janvier 2017 et le 31 décembre 2027 à hauteur de la valeur des immeubles situés en Corse",
-    "code": "550104",
-    "impot": "Droits d'enregistrement et de timbre",
-    "mission": "Cohésion des territoires",
-    "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Réduction d’impôt sur le revenu au titre des souscriptions au capital de jeunes entreprises innovantes",
-    "code": "110270",
-    "impot": "Impôt sur le revenu",
-    "mission": "Recherche et enseignement supérieur",
+    "lib": "Réduction d’impôt « Prêt à taux zéro » pour l’acquisition de véhicules légers peu polluants",
+    "code": "210331",
+    "impot": "Impôt sur le revenu et impôt sur les sociétés",
+    "mission": "Écologie, développement et mobilité durables",
     "note": "",
     "m": {
-     "2025": 7000000,
-     "2026": 10000000
+     "2025": 32000000,
+     "2026": 32000000
     }
    },
    {
-    "lib": "Déduction fiscale pour valorisation du cheptel",
-    "code": "170107",
+    "lib": "Exonération d’impôt sur le revenu des gains de cession de valeurs mobilières réalisés dans le cadre d’un plan d’épargne avenir climat (PEAC)",
+    "code": "150714",
+    "impot": "Impôt sur le revenu",
+    "mission": "Engagements financiers de l'État",
+    "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Exonération des acquisitions de droits sociaux réalisées dans le cadre du rachat de ses propres titres par une société destinés à être cédés aux adhérents d’un plan d’épargne entreprise",
+    "code": "530214",
+    "impot": "Droits d'enregistrement et de timbre",
+    "mission": "Engagements financiers de l'État",
+    "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Réduction d'impôt au titre des cotisations versées aux associations syndicales autorisées ayant pour objet la réalisation de travaux de prévention en vue de la défense des forêts contre les incendies sur des terrains inclus dans les bois classés",
+    "code": "110241",
     "impot": "Impôt sur le revenu",
     "mission": "Agriculture, alimentation, forêt et affaires rurales",
     "note": "",
-    "m": {}
-   },
-   {
-    "lib": "Tarif particulier d’accise sur l’électricité d’origine renouvelable produite par de petites installations pour la part consommée par le producteur ou par les consommateurs participant à une opération d'autoconsommation collective",
-    "code": "820210",
-    "impot": "Accise sur les énergies",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Abattement pour les véhicules dont la source d’énergie est exclusivement l'électricité qui ne sont pas à faible empreinte carbone",
-    "code": "940205",
-    "impot": "Autres droits",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "nc",
-    "m": {}
+    "m": {
+     "2025": 1000000,
+     "2026": 1000000
+    }
    },
    {
     "lib": "Déduction exceptionnelle en faveur des simulateurs d'apprentissage de la conduite",
@@ -11468,6 +11382,41 @@
     "mission": "Économie",
     "note": "nc",
     "m": {}
+   },
+   {
+    "lib": "Exonération des cessions de droits sociaux résultant des opérations de pension portant sur des titres financiers",
+    "code": "530213",
+    "impot": "Droits d'enregistrement et de timbre",
+    "mission": "Engagements financiers de l'État",
+    "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Exonération de droits de mutation des successions des policiers, des gendarmes et des agents des douanes décédés dans l'accomplissement de leur mission",
+    "code": "520122",
+    "impot": "Droits d'enregistrement et de timbre",
+    "mission": "Sécurités",
+    "note": "ε",
+    "m": {}
+   },
+   {
+    "lib": "Exonération des plus-values de cession de bateaux affectés au transport fluvial de marchandises",
+    "code": "230510",
+    "impot": "Impôt sur le revenu et impôt sur les sociétés",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "ε",
+    "m": {}
+   },
+   {
+    "lib": "Taux de 5,5 % pour la livraison et l’installation, dans les logements, d’équipements de production d’électricité utilisant l’énergie radiative du soleil d’une puissance inférieure ou égale à 9 kilowatts-crête respectant des critères environnementaux fixés par arrêté",
+    "code": "730236",
+    "impot": "Taxe sur la valeur ajoutée",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "",
+    "m": {
+     "2025": 22000000,
+     "2026": 22000000
+    }
    },
    {
     "lib": "Exonération de droits de mutation des dons en numéraires reçus par les victimes d'actes terroristes ou, en cas de décès, par leurs proches et des dons numéraires reçus par les militaires, policiers, gendarmes, sapeurs-pompiers ou agents des douanes blessés en opération ou, en cas de décès, par leurs proches",
@@ -11576,6 +11525,57 @@
     }
    },
    {
+    "lib": "Déduction de la valeur déclarée d'immeubles ou de droits immobiliers transmis par donation, des frais de reconstitution des titres de propriété y afférents engagés dans les vingt-quatre mois précédant la donation et mis à la charge du donateur par le notaire, sous condition de reconstitution des titres de propriété.",
+    "code": "520403",
+    "impot": "Droits d'enregistrement et de timbre",
+    "mission": "Cohésion des territoires",
+    "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Exonération du droit de partage de 2,5 % pour les actes de partage de succession et les licitations de biens héréditaires survenus entre le 1er janvier 2017 et le 31 décembre 2027 à hauteur de la valeur des immeubles situés en Corse",
+    "code": "550104",
+    "impot": "Droits d'enregistrement et de timbre",
+    "mission": "Cohésion des territoires",
+    "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Réduction d’impôt sur le revenu au titre des souscriptions au capital de jeunes entreprises innovantes",
+    "code": "110270",
+    "impot": "Impôt sur le revenu",
+    "mission": "Recherche et enseignement supérieur",
+    "note": "",
+    "m": {
+     "2025": 7000000,
+     "2026": 10000000
+    }
+   },
+   {
+    "lib": "Déduction fiscale pour valorisation du cheptel",
+    "code": "170107",
+    "impot": "Impôt sur le revenu",
+    "mission": "Agriculture, alimentation, forêt et affaires rurales",
+    "note": "",
+    "m": {}
+   },
+   {
+    "lib": "Tarif particulier d’accise sur l’électricité d’origine renouvelable produite par de petites installations pour la part consommée par le producteur ou par les consommateurs participant à une opération d'autoconsommation collective",
+    "code": "820210",
+    "impot": "Accise sur les énergies",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Abattement pour les véhicules dont la source d’énergie est exclusivement l'électricité qui ne sont pas à faible empreinte carbone",
+    "code": "940205",
+    "impot": "Autres droits",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "nc",
+    "m": {}
+   },
+   {
     "lib": "Exonération des immeubles situés dans une zone de revitalisation des commerces en milieu rural (ZoRCoMiR) et rattachés à un établissement implanté dans une ZoRCoMiR pouvant bénéficier de l'exonération de cotisation foncière des entreprises",
     "code": "50113",
     "impot": "Impôts locaux",
@@ -11614,41 +11614,6 @@
     "mission": "Agriculture, alimentation, forêt et affaires rurales",
     "note": "nc",
     "m": {}
-   },
-   {
-    "lib": "Imposition des salaires ou des bénéfices des écrivains, des artistes et des sportifs selon une moyenne triennale ou quinquennale",
-    "code": "110307",
-    "impot": "Impôt sur le revenu",
-    "mission": "Culture",
-    "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Exonération des plus-values immobilières réalisées par les personnes âgées ou handicapées à l'occasion de la cession de leur ancienne résidence principale avant leur entrée dans un établissement médicalisé",
-    "code": "150121",
-    "impot": "Impôt sur le revenu",
-    "mission": "Solidarité, insertion et égalité des chances",
-    "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Exonération en faveur des établissements créés dans un bassin urbain à dynamiser (BUD) pouvant bénéficier de l’exonération de CFE",
-    "code": "40111",
-    "impot": "Impôts locaux",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "ε",
-    "m": {}
-   },
-   {
-    "lib": "Tarif réduit (remboursement) pour les gazoles utilisés dans les massifs montagneux pour le damage des pistes et le déneigement des voies ouvertes à la circulation publique",
-    "code": "800224",
-    "impot": "Accise sur les énergies",
-    "mission": "Écologie, développement et mobilité durables",
-    "note": "",
-    "m": {
-     "2025": 10000000,
-     "2026": 10000000
-    }
    },
    {
     "lib": "Décharge de paiement d'impôt sur le revenu en cas de décès du fait d'actes de terrorisme, de la participation à une opération extérieure ou de sécurité intérieure ou dans des circonstances ayant entraîné une citation à l'ordre de la Nation",
@@ -11729,6 +11694,41 @@
     "m": {
      "2025": 17000000,
      "2026": 20000000
+    }
+   },
+   {
+    "lib": "Imposition des salaires ou des bénéfices des écrivains, des artistes et des sportifs selon une moyenne triennale ou quinquennale",
+    "code": "110307",
+    "impot": "Impôt sur le revenu",
+    "mission": "Culture",
+    "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Exonération des plus-values immobilières réalisées par les personnes âgées ou handicapées à l'occasion de la cession de leur ancienne résidence principale avant leur entrée dans un établissement médicalisé",
+    "code": "150121",
+    "impot": "Impôt sur le revenu",
+    "mission": "Solidarité, insertion et égalité des chances",
+    "note": "nc",
+    "m": {}
+   },
+   {
+    "lib": "Exonération en faveur des établissements créés dans un bassin urbain à dynamiser (BUD) pouvant bénéficier de l’exonération de CFE",
+    "code": "40111",
+    "impot": "Impôts locaux",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "ε",
+    "m": {}
+   },
+   {
+    "lib": "Tarif réduit (remboursement) pour les gazoles utilisés dans les massifs montagneux pour le damage des pistes et le déneigement des voies ouvertes à la circulation publique",
+    "code": "800224",
+    "impot": "Accise sur les énergies",
+    "mission": "Écologie, développement et mobilité durables",
+    "note": "",
+    "m": {
+     "2025": 10000000,
+     "2026": 10000000
     }
    },
    {

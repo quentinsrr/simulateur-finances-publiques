@@ -1,6 +1,6 @@
 {
  "source": "chiffrage2027.fr, Nicolas Langlois d'Estaintot, CC BY 4.0 (site indépendant, non officiel)",
- "date": "2026-12-21",
+ "date": "2026-12-27",
  "depart": {
   "deficit_pct_pib": 5.1,
   "deficit_2026_prevision_pct_pib": 5.4,
@@ -685,7 +685,7 @@
    "programme_date": "2026-11-18",
    "resume": "Candidat d'Horizons, déclaré depuis septembre 2024. Depuis le 18 novembre 2026, son site vise un déficit sous 2,5 % de la richesse nationale à la fin du quinquennat, « soit près de 150 milliards d'économies » ; il visait auparavant environ 2 % du PIB, sans total en euros. L'effort est réparti entre dépenses sociales (moitié), État et collectivités (un quart) et croissance (un quart), sans montant par mesure. Mesures : retraite à 65 ans avec 45 annuités (30 Md€ « en moins de dix ans »), 250 000 postes de fonctionnaires en moins, 50 Md€ d'aides aux entreprises en moins contre 50 Md€ d'impôts de production en moins, service national obligatoire et universel, allocation familiale unique de 350 € dès le premier enfant.",
    "solde_annonce": {
-    "solde_md": 148.0
+    "solde_md": 145.0
    },
    "trajectoire": [
     {
@@ -794,9 +794,9 @@
    "formation": "Renaissance",
    "statut": "grille",
    "programme_date": "2026-12-02",
-   "resume": "Candidat de Renaissance, déclaré le 22 mai 2026 ; propose une primaire depuis le 28 octobre. Sa brochure du 2 décembre 2026, « Un temps d'avance », détaille « 150 Md€ d'économies sur le quinquennat » en trois étages : 20 Md€ dès l'été 2027, 32 Md€ au budget 2028, puis 98 Md€ de réformes structurelles, « économies cumulées sur la période 2029-2032 ». Il vise un déficit sous 3 % avant 2032 et l'équilibre en 2037, sans hausse d'impôts pendant cinq ans. Mesures : 100 000 postes de fonctionnaires en moins, année blanche en 2028 pour l'État et pour les prestations sociales, réforme de l'assurance chômage, « droit au brut ». Cette dernière mesure a changé trois fois : baisse de cotisations en juillet 2026 ; suppression de la CSG de tous les salariés, « en moyenne 270 euros », le 16 novembre ; puis, dans la brochure, « jusqu'à 270 € d'augmentation nette par mois pour tous les salariés » et une suppression « sur les salaires inférieurs à 3 000 € bruts », chiffrée par lui à « environ 40 Mds€ ». Il propose aussi 1 000 € placés par l'État à la naissance de chaque enfant sur un plan d'épargne retraite.",
+   "resume": "Candidat de Renaissance, déclaré le 22 mai 2026 ; propose une primaire depuis le 28 octobre. Sa brochure du 2 décembre 2026, « Un temps d'avance », détaille « 150 Md€ d'économies sur le quinquennat » en trois étages : 20 Md€ dès l'été 2027, 32 Md€ au budget 2028, puis 98 Md€ de réformes structurelles, « économies cumulées sur la période 2029-2032 ». Il vise un déficit sous 3 % avant 2032 et l'équilibre en 2037, sans hausse d'impôts pendant cinq ans. Mesures : 100 000 postes de fonctionnaires en moins, année blanche en 2028 pour l'État et pour les prestations sociales, réforme de l'assurance chômage, « droit au brut ». Cette dernière mesure a changé trois fois : baisse de cotisations en juillet 2026 ; suppression de la CSG de tous les salariés, « en moyenne 270 euros », le 16 novembre ; puis, dans la brochure, « jusqu'à 270 € d'augmentation nette par mois pour tous les salariés » et une suppression « sur les salaires inférieurs à 3 000 € bruts », chiffrée par lui à « environ 40 Mds€ » ; son site précise depuis qu'elle porte sur les 3 000 premiers euros bruts du salaire de tous. Il propose aussi 1 000 € placés par l'État à la naissance de chaque enfant sur un plan d'épargne retraite.",
    "solde_annonce": {
-    "solde_md": 23.34
+    "solde_md": 29.65
    },
    "trajectoire": [
     {
@@ -829,7 +829,7 @@
      "intitule": "Droit au brut : suppression de la CSG sur les salaires, jusqu'à 270 € nets de plus par mois",
      "cout": 40.0,
      "unite": "Md€",
-     "horizon": "« environ 40 Mds€ » pour les salaires inférieurs à 3 000 € bruts",
+     "horizon": "« environ 40 Mds€ » ; sur les 3 000 premiers euros bruts du salaire",
      "origine": "candidat",
      "sources": [
       "https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"
@@ -892,13 +892,13 @@
     },
     {
      "theme": "Dépenses de l'État",
-     "intitule": "Investir 200 Md€ dans l'IA et l'innovation d'ici dix ans (moitié publique)",
+     "intitule": "Investir 200 Md€ dans l'IA d'ici 2040 (moitié publique)",
      "cout": null,
      "unite": null,
      "horizon": null,
      "origine": "aucun",
      "sources": [
-      "https://attalpresident.fr/programme/dette-de-letat"
+      "https://doc.parti.re/2026/Un%20temps%20d'avance.pdf"
      ]
     },
     {
@@ -923,7 +923,7 @@
    "programme_date": "2026-10-12",
    "resume": "Candidat des Républicains, désigné le 19 avril 2026 ; accepte le principe d'une primaire de la droite et du centre. Son livret détaille 197 Md€ d'économies par an en 2032 : 146 Md€ pour le déficit, 51 Md€ rendus en baisses d'impôts et de cotisations, 14 Md€ de mesures dites autofinancées. Il vise un déficit de 2,8 % en 2031 et de 2,2 % en 2032, avec une croissance de 0,8 % en 2027 puis 1,0 %. Mesures : 400 000 départs à la retraite non remplacés, revenu familial de 240 € par enfant, revenu d'incitation à l'activité.",
    "solde_annonce": {
-    "solde_md": 141.54
+    "solde_md": 141.34
    },
    "trajectoire": [
     {
@@ -1782,7 +1782,7 @@
    "programme_date": "2026-12-14",
    "resume": "Candidat du PCF, candidature validée par les adhérents le 06/09/2026. Il propose le SMIC à 2 200 € brut, une hausse de 30 % du point d'indice, la retraite à 60 ans à taux plein, le remboursement des soins à 100 %, 90 000 enseignants et 500 000 emplois publics, la nationalisation de sept grandes entreprises (BNP Paribas, Société Générale, AXA, EDF, Engie, TotalEnergies, Eiffage) payée en obligations d'État, et un pôle public bancaire. Son Plan Climat finance 73 Md€ de dépenses courantes par 144 Md€ de recettes nouvelles : fin de toutes les exonérations de cotisations (64 Md€), réduction d'un tiers des niches fiscales (20) et lutte contre la fraude (60, « à terme »). Aucun coût d'ensemble du programme ni cible de déficit.",
    "solde_annonce": {
-    "solde_md": 72.6
+    "solde_md": 12.6
    },
    "trajectoire": [],
    "mesures": [
@@ -1902,7 +1902,7 @@
    "programme_date": "2026-11-16",
    "resume": "Candidat de Debout la France, candidature annoncée le 8 mars 2025. Son plan du 16 novembre 2026 annonce 100 Md€ d'économies et 40 Md€ de recettes par an en 2032, qui financent 90 Md€ de dépenses nouvelles et de baisses d'impôts, soit 50 Md€ de déficit en moins, puis 50 Md€ de plus attendus de la croissance. Il propose la sortie de l'Union européenne, un SMIC à 1 600 € net par une baisse des cotisations salariales, un capital de 10 000 € à chaque naissance, la défense à 2,3 % puis 2,5 % du PIB et 40 000 places de prison. Cible : un déficit de 2,0 % du PIB en 2032.",
    "solde_annonce": {
-    "solde_md": 104.0
+    "solde_md": 102.0
    },
    "trajectoire": [
     {

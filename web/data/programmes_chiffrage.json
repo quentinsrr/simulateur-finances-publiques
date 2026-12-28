@@ -3661,6 +3661,18 @@
     {
      "id": "le-pen.rn26-18",
      "libelle": "Sécurité sociale : Retraite : mesures de réparation du système actuel"
+    },
+    {
+     "id": "le-pen.vote-defense",
+     "libelle": "Déjà voté : hausse du budget de la défense"
+    },
+    {
+     "id": "le-pen.lp-salaires10",
+     "libelle": "Hausses de salaire de 10 % exonérées de cotisations patronales pendant cinq ans, jusqu'à 3 SMIC"
+    },
+    {
+     "id": "le-pen.lp-logements-sociaux",
+     "libelle": "100 000 logements sociaux par an"
     }
    ]
   },
@@ -4602,6 +4614,50 @@
     {
      "id": "melenchon.m-concordat",
      "libelle": "Abrogation du concordat d'Alsace-Moselle (régime des cultes)"
+    },
+    {
+     "id": "melenchon.vote-defense",
+     "libelle": "Déjà voté : hausse du budget de la défense"
+    },
+    {
+     "id": "melenchon.m-apd",
+     "libelle": "Aide publique au développement portée à 0,7 % du revenu national brut"
+    },
+    {
+     "id": "melenchon.m-service-citoyen",
+     "libelle": "Service citoyen obligatoire de neuf mois, rémunéré au SMIC du candidat"
+    },
+    {
+     "id": "melenchon.m-recherche",
+     "libelle": "Recherche : part publique portée à 1,5 % du PIB en 2032"
+    },
+    {
+     "id": "melenchon.m-cir",
+     "libelle": "Suppression du crédit d'impôt recherche"
+    },
+    {
+     "id": "melenchon.m-garantie-emploi",
+     "libelle": "Garantie d'emploi au SMIC pour les chômeurs de longue durée"
+    },
+    {
+     "id": "melenchon.m-sixieme-semaine",
+     "libelle": "Sixième semaine de congés payés pour tous les salariés (part des employeurs publics)"
+    },
+    {
+     "id": "melenchon.m-superieur-gratuit",
+     "libelle": "Gratuité de l'enseignement supérieur, de la licence au doctorat (droits d'inscription)"
+    },
+    {
+     "id": "melenchon.m-cantines-bio",
+     "libelle": "Restauration collective et scolaire 100 % biologique et locale (part scolaire et universitaire)"
+    },
+    {
+     "id": "melenchon.m-garantie-loyers",
+     "libelle": "Garantie universelle des loyers"
+    },
+    {
+     "id": "melenchon.m-decote",
+     "libelle": "Suppression de la décote"
     }
    ]
   },
@@ -4789,29 +4845,33 @@
     {
      "id": "glucksmann.g-csg",
      "libelle": "Baisse de la CSG sur les salaires jusqu'à 4 000 € net par mois (barème du simulateur)"
+    },
+    {
+     "id": "glucksmann.vote-defense",
+     "libelle": "Déjà voté : hausse du budget de la défense"
     }
    ]
   },
   {
    "id": "philippe",
    "nom": "Édouard Philippe",
-   "annonce": 148.0,
+   "annonce": 145.0,
    "statique": [
-    -53.7,
-    -22.6,
-    169.6
+    -58.2,
+    -26.0,
+    166.6
    ],
    "comportements": [
-    -49.5,
-    -10.6,
-    189.8
+    -53.7,
+    -13.4,
+    187.7
    ],
    "net": [
-    -56.7,
-    -15.7,
-    160.8
+    -60.5,
+    -17.8,
+    159.5
    ],
-   "part_rechiffree": 0.054,
+   "part_rechiffree": 0.053,
    "lignes": [
     {
      "id": "philippe.a2",
@@ -4903,6 +4963,29 @@
       0.94,
       2.61,
       5.44
+     ]
+    },
+    {
+     "id": "philippe.p-naissance",
+     "libelle": "Impôt sur le revenu nul pendant les trois premières années de l'enfant (réduction de 3 000 € au-delà)",
+     "annonce": -3.0,
+     "famille": "impots_menages",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -4.5,
+      -3.45,
+      -3.0
+     ],
+     "comportements": [
+      -4.27,
+      -2.85,
+      -2.1
+     ],
+     "net": [
+      -3.8,
+      -2.16,
+      -1.28
      ]
     },
     {
@@ -5015,29 +5098,37 @@
     {
      "id": "philippe.p-rls",
      "libelle": "Suppression intégrale de la réduction de loyer de solidarité"
+    },
+    {
+     "id": "philippe.vote-defense",
+     "libelle": "Déjà voté : hausse du budget de la défense"
+    },
+    {
+     "id": "philippe.p-assistants",
+     "libelle": "20 000 assistants médicaux recrutés"
     }
    ]
   },
   {
    "id": "attal",
    "nom": "Gabriel Attal",
-   "annonce": 23.3,
+   "annonce": 29.6,
    "statique": [
-    -86.8,
-    -56.6,
-    23.7
+    -81.4,
+    -51.0,
+    30.0
    ],
    "comportements": [
-    -84.6,
-    -49.7,
-    33.3
+    -79.4,
+    -44.3,
+    39.4
    ],
    "net": [
-    -76.5,
-    -36.2,
-    41.0
+    -73.4,
+    -33.4,
+    44.3
    ],
-   "part_rechiffree": 0.39,
+   "part_rechiffree": 0.386,
    "lignes": [
     {
      "id": "attal.a-brut",
@@ -5064,25 +5155,25 @@
     },
     {
      "id": "attal.a-ia",
-     "libelle": "Part publique du plan IA (100 Md€ d'ici dix ans)",
-     "annonce": -10.0,
+     "libelle": "Part publique du plan IA (100 Md€ d'ici 2040)",
+     "annonce": -7.692,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
      "risque": null,
      "statique": [
-      -15.0,
-      -11.5,
-      -10.0
+      -11.54,
+      -8.85,
+      -7.69
      ],
      "comportements": [
-      -15.0,
-      -10.92,
-      -9.0
+      -11.54,
+      -8.4,
+      -6.92
      ],
      "net": [
-      -10.88,
-      -5.35,
-      -1.98
+      -8.37,
+      -4.12,
+      -1.52
      ]
     },
     {
@@ -5152,6 +5243,29 @@
       0.82,
       1.86,
       3.34
+     ]
+    },
+    {
+     "id": "attal.a-eleves",
+     "libelle": "Baisse du nombre d'élèves, dite financer la hausse des professeurs : 4 Md€ d'économies",
+     "annonce": 4.0,
+     "famille": "masse_salariale",
+     "methode": "regle:economie_annoncee",
+     "risque": null,
+     "statique": [
+      2.0,
+      3.0,
+      4.0
+     ],
+     "comportements": [
+      1.8,
+      2.85,
+      4.0
+     ],
+     "net": [
+      0.63,
+      1.57,
+      2.9
      ]
     },
     {
@@ -5291,6 +5405,29 @@
       -0.0,
       -0.0
      ]
+    },
+    {
+     "id": "attal.a-ase",
+     "libelle": "Allocations des enfants placés : environ 500 M€ versés à l'aide sociale à l'enfance au lieu des parents",
+     "annonce": 0.0,
+     "famille": "transferts",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "comportements": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "net": [
+      -0.0,
+      -0.0,
+      -0.0
+     ]
     }
    ],
    "non_chiffrees": [
@@ -5313,27 +5450,63 @@
     {
      "id": "attal.a-cvae",
      "libelle": "Suppression de la CVAE menée à terme"
+    },
+    {
+     "id": "attal.vote-defense",
+     "libelle": "Déjà voté : hausse du budget de la défense"
+    },
+    {
+     "id": "attal.a-defense",
+     "libelle": "Défense portée à 3 % du PIB d'ici 2032 : part au-delà de la hausse déjà votée"
+    },
+    {
+     "id": "attal.a-creches",
+     "libelle": "90 000 places de crèche en cinq ans"
+    },
+    {
+     "id": "attal.a-donations",
+     "libelle": "Petits-enfants : 100 000 € transmis sans impôt par chaque grand-parent, comme pour les enfants"
+    },
+    {
+     "id": "attal.a-avion",
+     "libelle": "Hausse de 2025 de la taxe sur les billets d'avion annulée"
+    },
+    {
+     "id": "attal.a-retention",
+     "libelle": "3 000 places de rétention administrative en plus d'ici 2030"
+    },
+    {
+     "id": "attal.a-assistants",
+     "libelle": "Plus de 20 000 assistants médicaux"
+    },
+    {
+     "id": "attal.a-parl",
+     "libelle": "Parlementaires : 350 députés et 200 sénateurs"
+    },
+    {
+     "id": "attal.a-plusvalue",
+     "libelle": "Deux ans sans impôt sur la plus-value à la vente d'un logement"
     }
    ]
   },
   {
    "id": "retailleau",
    "nom": "Bruno Retailleau",
-   "annonce": 141.5,
+   "annonce": 141.3,
    "statique": [
-    -33.0,
-    11.7,
-    140.6
+    -33.3,
+    11.5,
+    140.4
    ],
    "comportements": [
-    -34.1,
-    20.0,
-    160.8
+    -34.4,
+    19.8,
+    160.7
    ],
    "net": [
-    -50.2,
-    5.9,
-    138.4
+    -50.4,
+    5.7,
+    138.3
    ],
    "part_rechiffree": 0.096,
    "lignes": [
@@ -5477,25 +5650,25 @@
     },
     {
      "id": "retailleau.r-hors",
-     "libelle": "Coûts chiffrés hors totaux : IA 9,8 sur 5 ans (1,96/an), Fonds France Production 0,2, éloignements 2,4",
-     "annonce": -4.56,
+     "libelle": "Coûts chiffrés hors totaux : IA 9,8 sur 5 ans (1,96/an), Fonds France Production 0,4, éloignements 2,4",
+     "annonce": -4.76,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
      "risque": null,
      "statique": [
-      -6.84,
-      -5.24,
-      -4.56
+      -7.14,
+      -5.47,
+      -4.76
      ],
      "comportements": [
-      -6.84,
-      -4.72,
-      -3.65
+      -7.14,
+      -4.93,
+      -3.81
      ],
      "net": [
-      -5.34,
-      -2.88,
-      -1.51
+      -5.57,
+      -3.01,
+      -1.58
      ]
     },
     {
@@ -6325,6 +6498,29 @@
       -0.0,
       -0.0
      ]
+    },
+    {
+     "id": "retailleau.r-jeunes",
+     "libelle": "Jeunes sans activité : revenu d'engagement, sas de pré-apprentissage, prime à l'embauche (dits financés)",
+     "annonce": 0.0,
+     "famille": "impots_entreprises",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "comportements": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "net": [
+      -0.0,
+      -0.0,
+      -0.0
+     ]
     }
    ],
    "non_chiffrees": [
@@ -6339,6 +6535,10 @@
     {
      "id": "retailleau.r-ase",
      "libelle": "Aide sociale à l'enfance : 30 000 postes vacants pourvus (hausse de 20 % des salaires non chiffrée)"
+    },
+    {
+     "id": "retailleau.vote-defense",
+     "libelle": "Déjà voté : hausse du budget de la défense"
     }
    ]
   },
@@ -6347,19 +6547,19 @@
    "nom": "David Lisnard",
    "annonce": 3.8,
    "statique": [
-    -275.1,
-    -189.1,
+    -258.9,
+    -164.8,
     -5.3
    ],
    "comportements": [
-    -260.0,
-    -154.2,
+    -247.0,
+    -132.3,
     47.8
    ],
    "net": [
-    -248.3,
-    -128.4,
-    66.1
+    -242.9,
+    -115.0,
+    64.3
    ],
    "part_rechiffree": 0.025,
    "lignes": [
@@ -6433,6 +6633,29 @@
      ]
     },
     {
+     "id": "lisnard.l-agences",
+     "libelle": "Organismes d'État : suppression et fusion des agences et opérateurs",
+     "annonce": 45.0,
+     "famille": "fonctionnement",
+     "methode": "regle:economie_annoncee",
+     "risque": null,
+     "statique": [
+      22.5,
+      33.75,
+      45.0
+     ],
+     "comportements": [
+      18.0,
+      30.38,
+      45.0
+     ],
+     "net": [
+      7.47,
+      18.53,
+      35.1
+     ]
+    },
+    {
      "id": "lisnard.l-fonct",
      "libelle": "450 000 agents publics en moins à la fin du quinquennat",
      "annonce": 30.0,
@@ -6453,29 +6676,6 @@
       4.72,
       11.76,
       21.75
-     ]
-    },
-    {
-     "id": "lisnard.l-agences",
-     "libelle": "Suppression et fusion des agences et opérateurs",
-     "annonce": 12.5,
-     "famille": "fonctionnement",
-     "methode": "regle:economie_annoncee",
-     "risque": null,
-     "statique": [
-      6.25,
-      9.38,
-      12.5
-     ],
-     "comportements": [
-      5.0,
-      8.44,
-      12.5
-     ],
-     "net": [
-      2.07,
-      5.15,
-      9.75
      ]
     },
     {
@@ -6688,24 +6888,24 @@
     {
      "id": "lisnard.a1",
      "libelle": "200 Md€ d'économies « documentées » : part sans mesure nommée (hors lignes comptées à part)",
-     "annonce": 128.0,
+     "annonce": 95.5,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
      "risque": null,
      "statique": [
       0.0,
       0.0,
-      128.0
+      95.5
      ],
      "comportements": [
       0.0,
       0.0,
-      128.0
+      95.5
      ],
      "net": [
       0.0,
       0.0,
-      106.88
+      79.74
      ]
     },
     {
@@ -6845,6 +7045,18 @@
     {
      "id": "lisnard.l-csg3",
      "libelle": "CSG des actifs ramenée de 9,2 % à 6,2 %"
+    },
+    {
+     "id": "lisnard.vote-defense",
+     "libelle": "Déjà voté : hausse du budget de la défense"
+    },
+    {
+     "id": "lisnard.l-65",
+     "libelle": "Retraites : âge légal de départ porté à 65 ans"
+    },
+    {
+     "id": "lisnard.l-defense",
+     "libelle": "Défense portée à 3 % du PIB en trois ans : part au-delà de la hausse déjà votée"
     }
    ]
   },
@@ -7636,6 +7848,10 @@
     {
      "id": "zemmour.z-planchers",
      "libelle": "Peines plancher pour les crimes et délits"
+    },
+    {
+     "id": "zemmour.vote-defense",
+     "libelle": "Déjà voté : hausse du budget de la défense"
     }
    ]
   },
@@ -8443,6 +8659,10 @@
     {
      "id": "villepin.v-indice",
      "libelle": "Point d'indice indexé sur l'inflation"
+    },
+    {
+     "id": "villepin.vote-defense",
+     "libelle": "Déjà voté : hausse du budget de la défense"
     }
    ]
   },
@@ -8744,27 +8964,31 @@
     {
      "id": "polony.np-f6",
      "libelle": "Économies sur les aides aux entreprises non conditionnées"
+    },
+    {
+     "id": "polony.vote-defense",
+     "libelle": "Déjà voté : hausse du budget de la défense"
     }
    ]
   },
   {
    "id": "roussel",
    "nom": "Fabien Roussel",
-   "annonce": 72.6,
+   "annonce": 12.6,
    "statique": [
     -95.0,
     -40.8,
-    72.6
+    12.6
    ],
    "comportements": [
     -99.7,
     -36.6,
-    86.9
+    27.0
    ],
    "net": [
     -82.5,
     -10.6,
-    113.8
+    63.7
    ],
    "part_rechiffree": 0.0,
    "lignes": [
@@ -9024,24 +9248,24 @@
     {
      "id": "roussel.fr-fraude",
      "libelle": "Lutte contre la fraude, « à terme »",
-     "annonce": 60.0,
+     "annonce": 0.0,
      "famille": "non_affecte",
-     "methode": "regle:sans_mesure_precise",
+     "methode": "regle:cout_annonce",
      "risque": null,
      "statique": [
-      0.0,
-      0.0,
-      60.0
+      -0.0,
+      -0.0,
+      -0.0
      ],
      "comportements": [
-      0.0,
-      0.0,
-      60.0
+      -0.0,
+      -0.0,
+      -0.0
      ],
      "net": [
-      0.0,
-      0.0,
-      50.1
+      -0.0,
+      -0.0,
+      -0.0
      ]
     },
     {
@@ -9236,23 +9460,23 @@
   {
    "id": "dupont-aignan",
    "nom": "Nicolas Dupont-Aignan",
-   "annonce": 104.0,
+   "annonce": 102.0,
    "statique": [
-    -126.5,
-    -85.2,
-    98.5
+    -129.5,
+    -87.5,
+    96.5
    ],
    "comportements": [
-    -124.4,
-    -72.7,
-    121.1
+    -127.4,
+    -74.8,
+    119.5
    ],
    "net": [
-    -106.2,
-    -47.6,
-    127.2
+    -108.6,
+    -48.9,
+    126.5
    ],
-   "part_rechiffree": 0.049,
+   "part_rechiffree": 0.048,
    "lignes": [
     {
      "id": "dupont-aignan.nda-d49",
@@ -9671,6 +9895,29 @@
     {
      "id": "dupont-aignan.nda-d50",
      "libelle": "EHPAD : moyens de fonctionnement",
+     "annonce": -2.0,
+     "famille": "fonctionnement",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -3.0,
+      -2.3,
+      -2.0
+     ],
+     "comportements": [
+      -3.0,
+      -2.07,
+      -1.6
+     ],
+     "net": [
+      -2.34,
+      -1.26,
+      -0.66
+     ]
+    },
+    {
+     "id": "dupont-aignan.nda-s1",
+     "libelle": "Industrie pharmaceutique : enveloppe « pouvant atteindre deux milliards d'euros par an »",
      "annonce": -2.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10863,12 +11110,35 @@
       0.0,
       41.75
      ]
+    },
+    {
+     "id": "dupont-aignan.nda-s3",
+     "libelle": "Administration de l'hôpital : « au moins un milliard d'euros d'économies annuelles », réinvesti dans les soins",
+     "annonce": 0.0,
+     "famille": "investissement",
+     "methode": "regle:cout_annonce",
+     "risque": null,
+     "statique": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "comportements": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "net": [
+      -0.0,
+      -0.0,
+      -0.0
+     ]
     }
    ],
    "non_chiffrees": [
     {
      "id": "dupont-aignan.nda-e2a",
-     "libelle": "Suppression de l'aide médicale de l'État (AME)"
+     "libelle": "Aide médicale de l'État (AME) recentrée sur les urgences et les maladies contagieuses"
     },
     {
      "id": "dupont-aignan.nda-parl",
@@ -10945,6 +11215,22 @@
     {
      "id": "dupont-aignan.nda-x9",
      "libelle": "Billets d'avion vers l'outre-mer divisés par deux"
+    },
+    {
+     "id": "dupont-aignan.vote-defense",
+     "libelle": "Déjà voté : hausse du budget de la défense"
+    },
+    {
+     "id": "dupont-aignan.nda-s2",
+     "libelle": "13 000 nouveaux médecins diplômés par an au lieu de 8 500"
+    },
+    {
+     "id": "dupont-aignan.nda-s4",
+     "libelle": "Dette des hôpitaux publics reprise par l'État"
+    },
+    {
+     "id": "dupont-aignan.nda-x10",
+     "libelle": "Fermetures de lits suspendues cinq ans, réserve sanitaire, IRM en vingt jours, médicaments mieux payés, soignants revalorisés"
     }
    ]
   }

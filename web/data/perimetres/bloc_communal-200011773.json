@@ -45,7 +45,7 @@
   ]
  },
  "source": "ofgl:ofgl-base-gfp+ofgl-base-communes",
- "extrait_le": "2026-12-21T12:35:06+00:00",
+ "extrait_le": "2026-12-28T13:54:26+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -971,7 +971,7 @@
    "mode": "download"
   },
   "2022": {
-   "montant_total": 69188783.36,
+   "montant_total": 69261157.91,
    "nb_marches": 194,
    "top_titulaires": [
     {
@@ -990,7 +990,7 @@
      "nb": 5
     },
     {
-     "nom": "Dauphine Savoie Maintenance Services (Dsms)",
+     "nom": "Campenon Bernard Dauphine Savoie",
      "montant": 13666545.4,
      "nb": 4
     },
@@ -1000,7 +1000,7 @@
      "nb": 4
     },
     {
-     "nom": "Annecy Structures",
+     "nom": "Dauphine Savoie Maintenance Services (Dsms)",
      "montant": 13666545.4,
      "nb": 4
     },
@@ -1010,7 +1010,7 @@
      "nb": 4
     },
     {
-     "nom": "Campenon Bernard Dauphine Savoie",
+     "nom": "Annecy Structures",
      "montant": 13666545.4,
      "nb": 4
     },
@@ -1028,7 +1028,7 @@
    "top_cpv": [
     {
      "nom": "45",
-     "montant": 149205606.47,
+     "montant": 149272981.02,
      "nb": 178
     },
     {
@@ -1119,12 +1119,12 @@
      "nb": 9
     },
     {
-     "nom": "SARL E.D.S. (E.D.S.)",
+     "nom": "Thermi Fluides",
      "montant": 7611818.59,
      "nb": 3
     },
     {
-     "nom": "Thermi Fluides",
+     "nom": "SARL E.D.S. (E.D.S.)",
      "montant": 7611818.59,
      "nb": 3
     },
@@ -1238,7 +1238,7 @@
      "nb": 19
     },
     {
-     "nom": "Dauphine Savoie Maintenance Services (Dsms)",
+     "nom": "Agence Vincent Rocques Architecte",
      "montant": 62052609.0,
      "nb": 18
     }
