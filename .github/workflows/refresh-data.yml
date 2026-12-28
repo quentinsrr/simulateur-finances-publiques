@@ -28,10 +28,14 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev]"
       - run: pytest
-      - name: Cache du fichier DECP (revalidé par ETag au téléchargement)
+      # Cache des téléchargements (DECP, DVF… revalidés par ETag) et du lac : une source en échec
+      # garde ainsi ses données de la semaine précédente au lieu de disparaître de l'export.
+      - name: Cache des téléchargements et du lac
         uses: actions/cache@v6
         with:
-          path: data/cache
+          path: |
+            data/cache
+            data/lake
           key: decp-${{ github.run_id }}
           restore-keys: decp-
       # Une source en échec ne doit pas bloquer les autres : on exporte et on commite ce qui a

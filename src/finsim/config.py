@@ -14,6 +14,18 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_DIR = ROOT / "config"
+WEB_DATA = ROOT / "web" / "data"
+
+
+def publie(nom: str) -> dict | None:
+    """Dernière version publiée de web/data/<nom> (celle du dépôt), ou None : sert à garder
+    une partie d'un jeu quand la source la retire ou échoue."""
+    import json
+
+    try:
+        return json.loads((WEB_DATA / nom).read_text())
+    except (OSError, ValueError):
+        return None
 
 PerimetreType = Literal["etat", "commune", "epci", "departement", "region", "bloc_communal"]
 Indexation = Literal["fiscal", "inflation", "personnel", "dotations", "constant", "dette"]

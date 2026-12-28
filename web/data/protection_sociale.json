@@ -4,21 +4,20 @@
  "libelles": {
   "E11-0": "Prestations de protection sociale",
   "E11-3": "Famille",
+  "E11-4": "Emploi",
   "E11-6": "Pauvreté et exclusion sociale",
   "E11-1": "Santé",
   "E11-2": "Vieillesse-survie",
-  "E11-4": "Emploi",
   "E11-5": "Logement",
   "E11-11": "Maladie",
   "E11-11.1": "Remplacement de revenu temporaire",
-  "E11-11.1.01": "Indemnités journalières (maladie)",
+  "E11-11.1.02": "Congés maladie de longue durée des agents de l'État",
   "E11-11.1.03": "Maintien de salaire / complément d'IJ des organismes d'assurance",
   "E11-11.1.11": "Indemnités journalières accidents du travail et maladies professionnelles (AT-MP)",
   "E11-11.1.13": "Maintien de salaire / complément d'IJ des organismes d'assurance (AT-MP)",
   "E11-11.1.14": "Maintien de salaire pour les personnes vulnérables arrêtées durant le Covid (via IJ dérogatoires/chômage partiel)",
   "E11-11.2": "Prestations de santé maladie pris en charge par les administrations de sécurité sociale",
   "E11-11.2.11": "Soins de ville - Prestations (maladie)",
-  "E11-11.2.12": "Soins de ville - Médicaments (maladie)",
   "E11-11.2.13": "Soins de ville - Matériel (maladie)",
   "E11-11.2.15": "Soins de ville - Contrats divers (maladie)",
   "E11-11.2.16": "Soins de ville - Cures thermales (maladie)",
@@ -27,30 +26,24 @@
   "E11-11.2.21": "Prestations de soins du secteur public hospitalier",
   "E11-11.2.22": "Prestations de soins en USLD du secteur public hospitalier",
   "E11-11.2.28": "Transferts aux hôpitaux militaires",
-  "E11-11.2.39": "Soins en clinique privée (maladie) [non ventilés]",
   "E11-11.2.41": "Prestations de santé de la Camieg",
-  "E11-11.2.52": "Soins de ville - Médicaments (AT-MP)",
-  "E11-11.2.56": "Soins de ville - Cures thermales (AT-MP)",
   "E11-11.2.59": "Soins de ville - Autres (AT-MP)",
   "E11-11.2.69": "Soins en clinique privée (AT-MP) [non ventilés]",
   "E11-11.2.72": "Soins de ville - Médicaments (maternité)",
   "E11-11.2.73": "Soins de ville - Matériel (maternité)",
   "E11-11.2.79": "Soins de ville - Autres (maternité)",
   "E11-11.2.89": "Soins en clinique privée (maternité) [non ventilés]",
-  "E11-11.2.99": "Autres prestations de santé nca",
   "E11-11.3": "Prestations de santé complémentaires",
   "E11-11.3.01": "Prestations maladie prises en charge par le Fonds C2S",
   "E11-11.3.09": "Remboursements des organismes d'assurance - Prestations connexes à la santé",
   "E11-11.3.11": "Prestations de santé des organismes d'assurance - Hôpital",
-  "E11-11.3.13": "Prestations de santé des organismes d'assurance - Médicaments",
+  "E11-11.3.12": "Prestations de santé des organismes d'assurance - Soins de ville",
   "E11-11.4": "Prestations médico-sociales (hors personnes handicapées)",
-  "E11-11.4.01": "Établissement d'hébergement pour personnes âgées, Établissement d'hébergement pour personnes âgées dépendantes",
   "E11-11.4.02": "Services de soins infirmiers à domicile (Ssiad)",
   "E11-11.4.81": "Prestations médico-sociales diverses (alcoologie, toxicomanie…)",
-  "E11-11.4.99": "Autres prestations médico-sociales",
-  "E11-11.9": "Autres prestations santé",
   "E11-12": "Invalidité",
   "E11-12.1": "Remplacement de revenu (pensions et rentes)",
+  "E11-12.1.10": "Allocations temporaires d'invalidité",
   "E11-12.1.21": "Pensions d'invalidité (y compris majorations enfant et tierce personne)",
   "E11-12.1.22": "Rentes d'invalidité des organismes d'assurance (y compris majorations enfant et tierce personne)",
   "E11-12.1.23": "Allocation temporaire d'invalidité (Fonction publique)",
@@ -58,27 +51,26 @@
   "E11-12.2.11": "Allocation aux adultes handicapés (AAH)",
   "E11-12.2.12": "Garantie de ressources s'adressant aux travailleurs handicapés (GRTH)",
   "E11-12.2.13": "Allocation supplémentaire d'invalidité (ASI)",
-  "E11-12.3": "Prestations de compensation du handicap",
   "E11-12.3.21": "Prestation de compensation du handicap (PCH) moins de 60 ans",
   "E11-12.3.22": "Allocation compensatrice pour tierce personne (ACTP) moins de 60 ans",
+  "E11-12.3.31": "Allocation journalière de présence parentale (AJPP)",
+  "E11-12.3.33": "Allocation d'éducation de l'enfant handicapé (AEEH)",
   "E11-12.3.35": "Crédit d'impôt pour dépenses d'équipement de l'habitation principale (aide aux personnes de moins de 60 ans)",
   "E11-12.3.36": "Crédit d'impôt au titre de l'emploi salarié à domicile (assistance aux personnes handicapées)",
   "E11-12.3.99": "Autres allocations liées au handicap",
   "E11-12.4": "Accueil et hébergement des personnes handicapées (y compris prestations médico-sociales)",
-  "E11-12.4.01": "Ssiad personnes handicapées et ajustement des prestations médico-sociales",
   "E11-12.4.02": "Hébergement des enfants handicapés",
-  "E11-12.4.05": "Accueil et accompagnement sans hébergement des adultes handicapés",
-  "E11-12.5": "Aide par le travail (Établissement et service d'aide par le travail, etc.)",
-  "E11-12.5.01": "Aide par le travail (Établissement et service d'aide par le travail, etc.)",
+  "E11-12.4.03": "Hébergement des adultes handicapés",
+  "E11-12.4.04": "Accueil et accompagnement sans hébergement des enfants handicapés",
   "E11-12.9": "Autres prestations invalidité (y compris organismes d'assurance)",
   "E11-13": "AT-MP",
   "E11-13.2": "Remplacement de revenu définitif",
   "E11-13.2.11": "Rentes AT-MP",
-  "E11-13.2.12": "Pensions militaires d'invalidité - victimes militaires",
   "E11-13.2.19": "Pensions d'invalidité diverses, suite à accident",
   "E11-13.2.32": "Indemnisations du Fiva",
   "E11-13.2.33": "Allocation de cessation anticipée d'activité des travailleurs de l'amiante (Acaata)",
   "E11-13.2.34": "Allocation spécifique de cessation d'activité au titre de l'amiante (Ascaa)",
+  "E11-13.2.35": "Prestations du Fonds d'indemnisation des victimes de pesticides",
   "E11-13.9": "Autres prestations AT-MP",
   "E11-21": "Vieillesse",
   "E11-21.1": "Pensions de droit direct",
@@ -86,59 +78,50 @@
   "E11-21.1.12": "Pensions d'inaptitude",
   "E11-21.1.13": "Pensions d'invalidité (y compris ATI définitive aux retraités et rentes viagères d'invalidité après 60 ans)",
   "E11-21.1.14": "Retraites du combattant",
-  "E11-21.1.21": "Indemnités temporaires de la Fonction publique",
   "E11-21.1.31": "Pensions de vieillesse complémentaires",
   "E11-21.1.32": "Pensions de vieillesse supplémentaires",
   "E11-21.1.41": "Majorations sur pensions de base - enfant",
-  "E11-21.1.42": "Majorations sur pensions de base - tierce personne",
-  "E11-21.1.43": "Majorations sur pensions de base - conjoint à charge",
   "E11-21.1.44": "Majorations sur pensions de base - assurés handicapés",
-  "E11-21.1.45": "Majorations sur pensions de base - autres",
   "E11-21.1.99": "Autres pensions vieillesse",
   "E11-21.2": "Minimum vieillesse",
   "E11-21.2.01": "Allocation de solidarité aux personnes âgées (Aspa)",
   "E11-21.2.02": "Majorations L814-2 ancien",
   "E11-21.2.03": "Majorations L815-2 ancien (allocation supplémentaire)",
+  "E11-21.2.04": "Allocations spéciales",
   "E11-21.2.06": "Minimum vieillesse associé au versement d'une pension de droit dérivé",
+  "E11-21.2.99": "Autres composantes du minimum vieillesse nca",
   "E11-21.3": "Indemnités de départ à la retraite (organismes d'assurance…)",
   "E11-21.3.01": "Indemnités de départ à la retraite des organismes d'assurance",
   "E11-21.4": "Prestations liées à la dépendance",
   "E11-21.4.11": "Allocation compensatrice pour tierce personne (ACTP) plus de 60 ans",
   "E11-21.4.13": "Allocation personnalisée d'autonomie (APA)",
-  "E11-21.4.14": "Prestation de compensation du handicap (PCH) plus de 60 ans",
   "E11-21.4.15": "Prestations dépendance des organismes d'assurance",
   "E11-21.4.16": "Crédit d'impôt pour dépenses d'équipement de l'habitation principale (aide aux personnes de plus de 60 ans)",
   "E11-21.4.17": "Crédit d'impôt au titre de l'emploi salarié à domicile (assistance aux personnes âgées)",
+  "E11-21.4.20": "Hébergement des personnes âgées dépendantes",
   "E11-21.9": "Autres prestations vieillesse",
   "E11-22": "Survie",
   "E11-22.1": "Pensions de droit dérivé",
-  "E11-22.1.11": "Pensions de réversion sans condition de ressources",
   "E11-22.1.12": "Pensions de réversion avec condition de ressources",
   "E11-22.1.14": "Pensions d'invalidité (ayants droit)",
   "E11-22.1.15": "Pensions militaires d'invalidité (ayants droit)",
   "E11-22.1.16": "Pensions de conjoint survivant, d'orphelins, d'ascendants au titre des retraites et de l'invalidité",
   "E11-22.1.19": "Autres droits dérivés",
   "E11-22.1.20": "Majorations sur pensions de réversion de base",
-  "E11-22.1.31": "Pensions complémentaires obligatoires",
   "E11-22.9": "Autres prestations survie",
   "E11-30": "Famille",
   "E11-30.1": "Prestations en faveur de la famille",
   "E11-30.1.01": "Allocations familiales (AF)",
   "E11-30.1.02": "Complément familial (CF)",
-  "E11-30.1.03": "Allocation de soutien familial (ASF)",
   "E11-30.1.06": "Paje - Prime d'adoption",
-  "E11-30.1.07": "Paje - Base",
   "E11-30.1.08": "Paje - Allocation d'adoption",
-  "E11-30.1.09": "Allocation différentielle",
   "E11-30.1.10": "Allocation jeune enfant « longue » (APJE longue)",
   "E11-30.2": "Prestations liées à la scolarité",
   "E11-30.2.02": "Allocation de rentrée scolaire (ARS)",
-  "E11-30.2.03": "Bourses de l'enseignement primaire et secondaire",
   "E11-30.2.99": "Autres prestations liées à l'éducation nca",
   "E11-30.3": "Prestations liées à la garde d'enfants",
   "E11-30.3.03": "Paje - CLCA et Colca",
   "E11-30.3.04": "Paje - Assistante maternelle",
-  "E11-30.3.05": "Paje - Employée à domicile",
   "E11-30.3.07": "Crédit d'impôt frais de garde d'enfants de moins de 6 ans",
   "E11-30.3.08": "Paje - Prepare",
   "E11-30.3.09": "Crédit d'impôt au titre de l'emploi salarié à domicile (garde d'enfant à domicile)",
@@ -154,89 +137,109 @@
   "E11-30.5.12": "Majorations familiales",
   "E11-30.6": "Prestations liées à la maternité",
   "E11-30.6.01": "Indemnités journalières",
-  "E11-30.6.02": "Congés de naissance",
   "E11-30.6.03": "Maintien de salaire / complément d'IJ des organismes d'assurance",
-  "E11-30.6.05": "Paje - Prime de naissance",
   "E11-30.9": "Autres prestations famille",
-  "E11-41": "Insertion et réinsertion professionnelles",
   "E11-41.1": "Formation professionnelle",
   "E11-41.1.01": "Allocation d'aide au retour à l'emploi - Formation (ARE-F)",
   "E11-41.1.02": "Stages de formation professionnelle des régions",
-  "E11-41.1.99": "Autres dépenses de formation",
+  "E11-41.1.04": "Rémunération de fin de formation (RFF)",
   "E11-41.2": "Insertion professionnelle",
-  "E11-41.2.04": "Bourses et subventions diverses",
+  "E11-41.2.01": "Aide à la reprise ou à la création d'entreprise",
   "E11-41.2.06": "Insertion professionnelle des jeunes",
   "E11-41.2.99": "Autres prestations liées à l'insertion professionnelle",
+  "E11-41.9": "Insertion et réinsertion professionnelles nca",
   "E11-42": "Chômage",
   "E11-42.1": "Allocation chômage",
   "E11-42.1.01": "Allocation d'aide au retour à l'emploi (ARE)",
   "E11-42.1.05": "ASS, AER, ASS-F, ASS-ACCRE (anciennement prestations versées par le Fonds de solidarité)",
   "E11-42.1.06": "Dépenses de placement de Pôle emploi",
   "E11-42.1.07": "Aides de Pôle emploi et de l'Unedic",
-  "E11-42.1.08": "Prestations chômage versées par les organismes d'assurance",
-  "E11-42.1.09": "Allocation de sécurisation professionnelle (ASP)",
+  "E11-42.1.10": "Aide exceptionnelle de fin d'année (Prime de noël) des bénéficiaires de l'ASS, l'AER et l'ATS (comptabilisée dans les prestations du Fonds de solidarité avant 2013)",
   "E11-42.1.20": "Prestations de chômage partiel",
+  "E11-42.1.99": "Autres prestations chômage nca",
   "E11-42.2": "Préretraites",
-  "E11-42.2.03": "Préretraites d'entreprises",
   "E11-42.2.04": "Allocations financées par l'État (Allocation spéciale du fonds national de l'emploi, etc.)",
-  "E11-42.2.99": "Autres préretraites",
+  "E11-42.9": "Autres prestations chômage",
   "E11-50": "Logement",
-  "E11-50.1.01": "ALF location",
+  "E11-50.1": "Allocation de logement familiale (ALF)",
   "E11-50.1.02": "ALF accédants",
   "E11-50.2": "Aide personnalisée au logement (APL)",
-  "E11-50.2.01": "APL location HLM + foyers",
   "E11-50.2.02": "APL location hors HLM + foyers",
   "E11-50.2.03": "APL accédants",
-  "E11-50.3.01": "ALS location",
-  "E11-50.3.02": "ALS accédants",
+  "E11-50.3": "Allocation de logement sociale (ALS)",
   "E11-50.9": "Autres prestations logement",
   "E11-60": "Pauvreté et exclusion sociale",
   "E11-60.1": "Revenu minimum",
+  "E11-60.1.01": "Revenu minimum d'insertion (RMI)",
   "E11-60.1.02": "RSA socle",
   "E11-60.1.03": "Prime de solidarité active (avril 2009) et aide exceptionnelle de fin d'année (Prime de noël)",
   "E11-60.2": "Prime liée à l'activité",
   "E11-60.2.01": "Prime d'activité",
+  "E11-60.3.01": "Aide exceptionnelle de solidarité",
   "E11-60.4": "Prestations liées à l'hébergement",
   "E11-60.4.01": "Prestations liées à l'hébergement",
   "E11-60.5": "Chèque-Énergie",
+  "E11-60.5.01": "Chèque-Énergie",
   "E11-60.6": "Bourses de l'enseignement supérieur",
-  "E11-60.6.01": "Bourses de l'enseignement supérieur",
   "E11-60.9": "Autres prestations pauvreté-exclusion",
-  "E11-11.1.02": "Congés maladie de longue durée des agents de l'État",
+  "E11-11.1.01": "Indemnités journalières (maladie)",
   "E11-11.2.14": "Soins de ville - Transports (maladie)",
-  "E11-11.3.12": "Prestations de santé des organismes d'assurance - Soins de ville",
-  "E11-12.1.10": "Allocations temporaires d'invalidité",
+  "E11-11.2.39": "Soins en clinique privée (maladie) [non ventilés]",
+  "E11-11.2.52": "Soins de ville - Médicaments (AT-MP)",
+  "E11-11.2.56": "Soins de ville - Cures thermales (AT-MP)",
+  "E11-11.2.99": "Autres prestations de santé nca",
+  "E11-11.3.13": "Prestations de santé des organismes d'assurance - Médicaments",
+  "E11-11.4.01": "Établissement d'hébergement pour personnes âgées, Établissement d'hébergement pour personnes âgées dépendantes",
+  "E11-11.4.99": "Autres prestations médico-sociales",
+  "E11-11.9": "Autres prestations santé",
   "E11-12.1.31": "Pensions militaires d'invalidité - victimes civiles",
-  "E11-12.3.31": "Allocation journalière de présence parentale (AJPP)",
-  "E11-12.3.33": "Allocation d'éducation de l'enfant handicapé (AEEH)",
-  "E11-12.4.03": "Hébergement des adultes handicapés",
-  "E11-12.4.04": "Accueil et accompagnement sans hébergement des enfants handicapés",
-  "E11-13.2.35": "Prestations du Fonds d'indemnisation des victimes de pesticides",
-  "E11-21.2.04": "Allocations spéciales",
-  "E11-21.2.99": "Autres composantes du minimum vieillesse nca",
-  "E11-21.4.20": "Hébergement des personnes âgées dépendantes",
+  "E11-12.3": "Prestations de compensation du handicap",
+  "E11-12.4.01": "Ssiad personnes handicapées et ajustement des prestations médico-sociales",
+  "E11-12.4.05": "Accueil et accompagnement sans hébergement des adultes handicapés",
+  "E11-12.5": "Aide par le travail (Établissement et service d'aide par le travail, etc.)",
+  "E11-13.2.12": "Pensions militaires d'invalidité - victimes militaires",
+  "E11-21.1.21": "Indemnités temporaires de la Fonction publique",
+  "E11-21.1.42": "Majorations sur pensions de base - tierce personne",
+  "E11-21.1.45": "Majorations sur pensions de base - autres",
+  "E11-21.4.14": "Prestation de compensation du handicap (PCH) plus de 60 ans",
+  "E11-22.1.11": "Pensions de réversion sans condition de ressources",
   "E11-22.1.13": "Pensions d'accidents du travail (ayants droit)",
   "E11-22.1.21": "Indemnités temporaires de la Fonction publique (ayants cause)",
+  "E11-22.1.31": "Pensions complémentaires obligatoires",
+  "E11-30.1.03": "Allocation de soutien familial (ASF)",
+  "E11-30.1.07": "Paje - Base",
+  "E11-30.1.09": "Allocation différentielle",
+  "E11-30.2.03": "Bourses de l'enseignement primaire et secondaire",
+  "E11-30.3.05": "Paje - Employée à domicile",
+  "E11-30.6.02": "Congés de naissance",
+  "E11-30.6.05": "Paje - Prime de naissance",
   "E11-30.6.06": "Prestations nuptialité/natalité versées par les organismes d'assurance",
-  "E11-41.1.04": "Rémunération de fin de formation (RFF)",
-  "E11-41.2.01": "Aide à la reprise ou à la création d'entreprise",
-  "E11-41.9": "Insertion et réinsertion professionnelles nca",
-  "E11-42.1.10": "Aide exceptionnelle de fin d'année (Prime de noël) des bénéficiaires de l'ASS, l'AER et l'ATS (comptabilisée dans les prestations du Fonds de solidarité avant 2013)",
-  "E11-42.1.99": "Autres prestations chômage nca",
-  "E11-42.9": "Autres prestations chômage",
-  "E11-50.1": "Allocation de logement familiale (ALF)",
-  "E11-50.3": "Allocation de logement sociale (ALS)",
-  "E11-60.1.01": "Revenu minimum d'insertion (RMI)",
+  "E11-41": "Insertion et réinsertion professionnelles",
+  "E11-41.1.99": "Autres dépenses de formation",
+  "E11-41.2.04": "Bourses et subventions diverses",
+  "E11-42.1.09": "Allocation de sécurisation professionnelle (ASP)",
+  "E11-42.2.03": "Préretraites d'entreprises",
+  "E11-42.2.99": "Autres préretraites",
+  "E11-50.1.01": "ALF location",
+  "E11-50.2.01": "APL location HLM + foyers",
+  "E11-50.3.01": "ALS location",
+  "E11-50.3.02": "ALS accédants",
   "E11-60.3": "Prestations versées à titre exceptionnel",
-  "E11-60.3.01": "Aide exceptionnelle de solidarité",
-  "E11-60.5.01": "Chèque-Énergie",
+  "E11-60.6.01": "Bourses de l'enseignement supérieur",
+  "E11-11.2.12": "Soins de ville - Médicaments (maladie)",
+  "E11-12.5.01": "Aide par le travail (Établissement et service d'aide par le travail, etc.)",
+  "E11-21.1.43": "Majorations sur pensions de base - conjoint à charge",
+  "E11-42.1.08": "Prestations chômage versées par les organismes d'assurance",
   "E11-21.4.18": "Allocation journalière de proche aidant (AJPA)",
   "E11-30.3.02": "Aide à la famille pour l'emploi d'une assistante maternelle (AFEAMA)",
   "E11-30.3.06": "Allocation parentale d'éducation (APE)",
   "E11-42.1.02": "Allocation spécifique de reclassement (ASR)",
   "E11-60.3.02": "Indemnité inflation",
   "E11-60.3.04": "Mesure exceptionnelle d’aide à l’acquisition du carburant",
-  "E11-12.3.32": "Allocation de présence parentale (APP)"
+  "E11-12.3.32": "Allocation de présence parentale (APP)",
+  "E11-50.1.00": "Allocation de logement familiale (ALF) - ventilation non disponible",
+  "E11-50.2.00": "Aide personnalisée au logement (APL) - ventilation non disponible",
+  "E11-50.3.00": "Allocation de logement sociale (ALS) - ventilation non disponible"
  },
  "regimes": {
   "Régime des crédits d'impôt de l'État": "S13111",
@@ -276,1526 +279,983 @@
  },
  "totaux": {
   "E11-0": {
-   "1959": 6242.74725541816,
-   "1960": 6871.52343857675,
-   "1961": 7731.40720704051,
-   "1962": 9159.02337256997,
-   "1963": 10845.0446145931,
-   "1964": 12317.9772641722,
-   "1965": 13601.6434471999,
-   "1966": 14811.7701204506,
-   "1967": 16156.450720781,
-   "1968": 17826.686283822,
-   "1969": 20393.3768796728,
-   "1970": 22659.4938909129,
-   "1971": 25389.529002354,
-   "1972": 28861.1810030942,
-   "1973": 33282.502863378,
-   "1974": 39379.202955454,
-   "1975": 49924.5629722645,
-   "1976": 57994.8129014525,
-   "1977": 67417.137446778,
-   "1978": 79901.1709454628,
-   "1979": 92285.9263345733,
-   "1980": 106856.733947783,
-   "1981": 127410.853321814,
-   "1982": 151525.748648164,
-   "1983": 169427.746140504,
-   "1984": 186573.083594425,
-   "1985": 201680.982691579,
-   "1986": 214500.001154322,
-   "1987": 223050.792706268,
-   "1988": 236780.272737522,
-   "1989": 254562.570244221,
-   "1990": 270794.207554605,
-   "1991": 286672.15142259,
-   "1992": 305529.492472492,
-   "1993": 323790.94074501,
-   "1994": 333399.245606162,
-   "1995": 346689.093669469,
-   "1996": 357176.890550136,
-   "1997": 367190.721652593,
-   "1998": 378808.100425398,
-   "1999": 392071.029381452,
-   "2000": 405691.069669082,
-   "2001": 425849.976068914,
-   "2002": 449804.971491824,
-   "2003": 472282.314249325,
-   "2004": 495134.348069912,
-   "2005": 514421.910425402,
-   "2006": 532268.167269185,
-   "2007": 554861.776133407,
-   "2008": 574508.711770459,
-   "2009": 603660.467551136,
-   "2010": 621410.015033806,
-   "2011": 638683.69523129,
-   "2012": 659904.240522729,
-   "2013": 678987.015666753,
-   "2014": 693923.924449003,
-   "2015": 706812.007758635,
-   "2016": 721460.151599348,
-   "2017": 734593.94583068,
-   "2018": 749155.793590056,
-   "2019": 769052.856384305,
+   "1959": 6242.75,
+   "1960": 6871.52,
+   "1961": 7731.41,
+   "1962": 9159.02,
+   "1963": 10845.04,
+   "1964": 12317.98,
+   "1965": 13601.64,
+   "1966": 14811.77,
+   "1967": 16156.45,
+   "1968": 17826.69,
+   "1969": 20393.38,
+   "1970": 22659.49,
+   "1971": 25389.53,
+   "1972": 28861.18,
+   "1973": 33282.5,
+   "1974": 39379.2,
+   "1975": 49924.56,
+   "1976": 57994.81,
+   "1977": 67417.14,
+   "1978": 79901.17,
+   "1979": 92285.93,
+   "1980": 106856.73,
+   "1981": 126816.98,
+   "1982": 150826.32,
+   "1983": 168647.7,
+   "1984": 185661.51,
+   "1985": 200686.24,
+   "1986": 213402.66,
+   "1987": 221953.28,
+   "1988": 235590.63,
+   "1989": 253280.26,
+   "1990": 270794.21,
+   "1991": 286672.15,
+   "1992": 305529.49,
+   "1993": 323790.94,
+   "1994": 333399.25,
+   "1995": 346689.09,
+   "1996": 357176.89,
+   "1997": 367190.72,
+   "1998": 378808.1,
+   "1999": 392071.03,
+   "2000": 405691.07,
+   "2001": 425849.98,
+   "2002": 449804.97,
+   "2003": 472282.31,
+   "2004": 495134.35,
+   "2005": 514421.91,
+   "2006": 532268.17,
+   "2007": 554861.78,
+   "2008": 574508.71,
+   "2009": 603660.47,
+   "2010": 621410.02,
+   "2011": 638683.7,
+   "2012": 659904.24,
+   "2013": 678987.02,
+   "2014": 693923.92,
+   "2015": 706812.01,
+   "2016": 721460.15,
+   "2017": 734593.95,
+   "2018": 749155.79,
+   "2019": 769052.86,
    "2020": 821883.22,
    "2021": 841639.74,
    "2022": 854228.61,
    "2023": 890797.08,
-   "2024": 933160.53
+   "2024": 933160.53,
+   "2025": 960618.04
   },
   "E11-3": {
-   "1959": 1805.16788177818,
-   "1960": 1968.87718181852,
-   "1961": 2118.39834252203,
-   "1962": 2394.52136192341,
-   "1963": 2732.85391534012,
-   "1964": 2917.29972671891,
-   "1965": 3121.39065410253,
-   "1966": 3223.98181546115,
-   "1967": 3402.97065017192,
-   "1968": 3597.23901955313,
-   "1969": 3907.19529429618,
-   "1970": 4032.70575766044,
-   "1971": 4461.62412376614,
-   "1972": 4905.82202454227,
-   "1973": 5754.92759408485,
-   "1974": 6346.46386489729,
-   "1975": 7647.40710255121,
-   "1976": 7766.36919391386,
-   "1977": 9040.02754822772,
-   "1978": 10846.2868253395,
-   "1979": 12434.2670357308,
-   "1980": 14274.3595681843,
-   "1981": 16174.6425532859,
-   "1982": 18909.5477439695,
-   "1983": 21463.7488712948,
-   "1984": 23135.8467749149,
-   "1985": 24247.2256683988,
-   "1986": 24824.2508066684,
-   "1987": 25582.9141424523,
-   "1988": 26969.3805824153,
-   "1989": 28104.5930240628,
-   "1990": 28756.6969288102,
-   "1991": 29972.8863871801,
-   "1992": 31226.5054728374,
-   "1993": 33380.284882073,
-   "1994": 34293.6522718127,
-   "1995": 35246.051021904,
-   "1996": 35849.0806162598,
-   "1997": 37513.9960916642,
-   "1998": 37716.1602558739,
-   "1999": 38912.7190924016,
-   "2000": 38818.830920262,
-   "2001": 40000.5716503603,
-   "2002": 41367.1210391977,
-   "2003": 42579.0524954091,
-   "2004": 44940.0442684479,
-   "2005": 46957.6597306255,
-   "2006": 47986.5820253145,
-   "2007": 49644.567626338,
-   "2008": 50940.298743504,
-   "2009": 52057.1837235332,
-   "2010": 51590.9018087143,
-   "2011": 51680.11444796,
-   "2012": 52786.6059152414,
-   "2013": 54038.1749763407,
-   "2014": 54960.4549159221,
-   "2015": 55252.3142886723,
-   "2016": 55226.2574826828,
-   "2017": 55869.6711355622,
-   "2018": 56365.0833136273,
-   "2019": 56782.4059956954,
+   "1959": 1805.17,
+   "1960": 1968.88,
+   "1961": 2118.4,
+   "1962": 2394.52,
+   "1963": 2732.85,
+   "1964": 2917.3,
+   "1965": 3121.39,
+   "1966": 3223.98,
+   "1967": 3402.97,
+   "1968": 3597.24,
+   "1969": 3907.2,
+   "1970": 4032.71,
+   "1971": 4461.62,
+   "1972": 4905.82,
+   "1973": 5754.93,
+   "1974": 6346.46,
+   "1975": 7647.41,
+   "1976": 7766.37,
+   "1977": 9040.03,
+   "1978": 10846.29,
+   "1979": 12434.27,
+   "1980": 14274.36,
+   "1981": 16174.64,
+   "1982": 18909.55,
+   "1983": 21463.75,
+   "1984": 23135.85,
+   "1985": 24247.23,
+   "1986": 24824.25,
+   "1987": 25582.91,
+   "1988": 26969.38,
+   "1989": 28104.59,
+   "1990": 28756.7,
+   "1991": 29972.89,
+   "1992": 31226.51,
+   "1993": 33380.28,
+   "1994": 34293.65,
+   "1995": 35246.05,
+   "1996": 35849.08,
+   "1997": 37514.0,
+   "1998": 37716.16,
+   "1999": 38912.72,
+   "2000": 38818.83,
+   "2001": 40000.57,
+   "2002": 41367.12,
+   "2003": 42579.05,
+   "2004": 44940.04,
+   "2005": 46957.66,
+   "2006": 47986.58,
+   "2007": 49644.57,
+   "2008": 50940.3,
+   "2009": 52057.18,
+   "2010": 51590.9,
+   "2011": 51680.11,
+   "2012": 52786.61,
+   "2013": 54038.17,
+   "2014": 54960.45,
+   "2015": 55252.31,
+   "2016": 55226.26,
+   "2017": 55869.67,
+   "2018": 56365.08,
+   "2019": 56782.41,
    "2020": 58469.0,
    "2021": 57193.14,
    "2022": 59369.82,
    "2023": 62925.46,
-   "2024": 65476.73
-  },
-  "E11-6": {
-   "1959": 31.5819092305296,
-   "1960": 27.5068241685258,
-   "1961": 25.4692816375239,
-   "1962": 166.059716276656,
-   "1963": 251.636502578736,
-   "1964": 209.866880693197,
-   "1965": 135.496578311627,
-   "1966": 91.6894138950859,
-   "1967": 52.9761058060497,
-   "1968": 47.8822494785449,
-   "1969": 71.3139885850668,
-   "1970": 82.5204725055773,
-   "1971": 97.8020414880917,
-   "1972": 107.989754143101,
-   "1973": 117.15869553261,
-   "1974": 127.346408187619,
-   "1975": 201.716710569189,
-   "1976": 242.467561189227,
-   "1977": 311.744007243292,
-   "1978": 359.626256721837,
-   "1979": 385.095538359361,
-   "1980": 443.165500492915,
-   "1981": 514.275734824882,
-   "1982": 560.096083889867,
-   "1983": 564.204188503517,
-   "1984": 686.778554446127,
-   "1985": 708.155434608439,
-   "1986": 738.885705570143,
-   "1987": 752.381000323074,
-   "1988": 818.548780861253,
-   "1989": 2252.51674164728,
-   "1990": 3287.16468486643,
-   "1991": 3779.91482607714,
-   "1992": 4333.79285208663,
-   "1993": 4953.4731935172,
-   "1994": 5723.12694100576,
-   "1995": 6391.21796822802,
-   "1996": 6727.17048460069,
-   "1997": 7042.60539388668,
-   "1998": 7701.20742576719,
-   "1999": 8385.89407729725,
-   "2000": 8562.83344642523,
-   "2001": 11229.5365016302,
-   "2002": 11346.9473954426,
-   "2003": 11911.6074672954,
-   "2004": 12849.0075701118,
-   "2005": 13782.0538424802,
-   "2006": 14699.0249167958,
-   "2007": 16189.5539994957,
-   "2008": 16198.8601963754,
-   "2009": 19684.3623152056,
-   "2010": 19484.0634454082,
-   "2011": 19833.5918067123,
-   "2012": 20302.6428065382,
-   "2013": 20938.4309014477,
-   "2014": 22106.4793133715,
-   "2015": 22837.3116093118,
-   "2016": 23794.315434616,
-   "2017": 25062.5560337204,
-   "2018": 26240.0235471189,
-   "2019": 30843.1424152602,
-   "2020": 34879.71,
-   "2021": 36748.19,
-   "2022": 34906.48,
-   "2023": 35211.15,
-   "2024": 34186.45
-  },
-  "E11-1": {
-   "1959": 2059.54210705948,
-   "1960": 2337.21788829767,
-   "1961": 2727.11529284124,
-   "1962": 3225.03519386097,
-   "1963": 3833.01493465716,
-   "1964": 4520.83354725755,
-   "1965": 4997.27941192196,
-   "1966": 5395.27467013355,
-   "1967": 5970.88132527185,
-   "1968": 6356.08226724079,
-   "1969": 7517.74734829343,
-   "1970": 8600.46992831844,
-   "1971": 9758.6972747039,
-   "1972": 11234.1838478733,
-   "1973": 12784.7053968094,
-   "1974": 14976.9498116477,
-   "1975": 18791.0874247099,
-   "1976": 22143.002367357,
-   "1977": 25118.2190471393,
-   "1978": 29298.8555449727,
-   "1979": 33608.8200305581,
-   "1980": 38382.3132242345,
-   "1981": 44683.7022511762,
-   "1982": 52144.8445166537,
-   "1983": 57434.8278409976,
-   "1984": 62857.9419805031,
-   "1985": 67581.0505352372,
-   "1986": 72493.5365953777,
-   "1987": 74888.4673898147,
-   "1988": 79548.2020100023,
-   "1989": 86364.0414942026,
-   "1990": 92544.2247859053,
-   "1991": 97134.1782284032,
-   "1992": 103491.548375565,
-   "1993": 108664.306122455,
-   "1994": 111399.243278484,
-   "1995": 116772.435414211,
-   "1996": 120553.574454928,
-   "1997": 122141.199242086,
-   "1998": 126606.580001573,
-   "1999": 131298.830683707,
-   "2000": 138139.774976254,
-   "2001": 145597.917367707,
-   "2002": 155815.219854419,
-   "2003": 165236.958204456,
-   "2004": 173682.357100631,
-   "2005": 180551.920290357,
-   "2006": 186613.410798729,
-   "2007": 194151.095160836,
-   "2008": 199541.102075238,
-   "2009": 206442.726050601,
-   "2010": 212341.780886991,
-   "2011": 217968.556669094,
-   "2012": 224751.860601477,
-   "2013": 230397.519219548,
-   "2014": 235889.273292806,
-   "2015": 241494.972721772,
-   "2016": 248309.943720684,
-   "2017": 253743.794936809,
-   "2018": 259168.088115665,
-   "2019": 265540.143474538,
-   "2020": 278096.36,
-   "2021": 305027.75,
-   "2022": 314981.6,
-   "2023": 326241.59,
-   "2024": 339438.64
-  },
-  "E11-2": {
-   "1959": 2208.62884328533,
-   "1960": 2379.8403815245,
-   "1961": 2671.90712322662,
-   "1962": 3137.19965655896,
-   "1963": 3712.26899970347,
-   "1964": 4323.59490388687,
-   "1965": 4941.97069493894,
-   "1966": 5618.75983433144,
-   "1967": 6183.75791052071,
-   "1968": 7157.64942509294,
-   "1969": 8142.61933331594,
-   "1970": 9092.33980719559,
-   "1971": 10105.1047490939,
-   "1972": 11517.4438375283,
-   "1973": 13332.6508848823,
-   "1974": 16124.9287769151,
-   "1975": 20366.2526442545,
-   "1976": 24159.6090989031,
-   "1977": 28314.8694265827,
-   "1978": 33104.470116806,
-   "1979": 38278.7304473518,
-   "1980": 44295.5194775461,
-   "1981": 52440.5873555198,
-   "1982": 61616.7987821752,
-   "1983": 68941.6705993992,
-   "1984": 77492.7228593952,
-   "1985": 85397.7718831655,
-   "1986": 91321.416357794,
-   "1987": 95907.873108824,
-   "1988": 102609.712070469,
-   "1989": 109801.8940859,
-   "1990": 115897.771382333,
-   "1991": 123024.70102163,
-   "1992": 131067.791497495,
-   "1993": 138215.173797581,
-   "1994": 143893.395558861,
-   "1995": 150682.568732453,
-   "1996": 154640.543870203,
-   "1997": 161157.617827255,
-   "1998": 166696.745695243,
-   "1999": 172655.998314335,
-   "2000": 178101.968630174,
-   "2001": 185465.337144711,
-   "2002": 194067.012532295,
-   "2003": 202420.021091869,
-   "2004": 212748.019047705,
-   "2005": 223260.377797331,
-   "2006": 236200.23691963,
-   "2007": 249010.685620859,
-   "2008": 261310.905712404,
-   "2009": 272500.312302671,
-   "2010": 282139.489055455,
-   "2011": 293189.247223326,
-   "2012": 303129.143271888,
-   "2013": 312717.96920551,
-   "2014": 318997.334077622,
-   "2015": 324565.846863286,
-   "2016": 330392.387579636,
-   "2017": 336132.406590123,
-   "2018": 344552.24790266,
-   "2019": 351899.675013778,
-   "2020": 359529.38,
-   "2021": 365400.17,
-   "2022": 381681.09,
-   "2023": 401435.45,
-   "2024": 426698.85
+   "2024": 65476.73,
+   "2025": 66494.6
   },
   "E11-4": {
-   "1959": 80.8193774447165,
-   "1960": 88.0723984974474,
-   "1961": 100.506148873558,
-   "1962": 120.192920302399,
-   "1963": 179.253234588922,
-   "1964": 182.36167218295,
-   "1965": 214.482193987901,
-   "1966": 259.036466168963,
-   "1967": 281.831675191832,
-   "1968": 366.795636095252,
-   "1969": 414.458345870341,
-   "1970": 470.410222562837,
-   "1971": 557.249604923951,
-   "1972": 656.686574513344,
-   "1973": 776.995686878035,
-   "1974": 1070.42231937813,
-   "1975": 2047.99016282294,
-   "1976": 2663.23697215385,
-   "1977": 3510.13693885594,
-   "1978": 5051.77694883842,
-   "1979": 6097.82785565912,
-   "1980": 7581.14079407162,
-   "1981": 11228.8488816691,
-   "1982": 14657.2183761557,
-   "1983": 16776.0133677311,
-   "1984": 17559.5782616922,
-   "1985": 18340.0301157992,
-   "1986": 19154.7626345422,
-   "1987": 19567.982592312,
-   "1988": 20318.3294030602,
-   "1989": 20823.7656986273,
-   "1990": 22392.4524456505,
-   "1991": 24324.7219415845,
-   "1992": 26219.0562688196,
-   "1993": 28458.9190277874,
-   "1994": 27266.6744266388,
-   "1995": 26293.810949109,
-   "1996": 27867.6516866395,
-   "1997": 27454.2050920123,
-   "1998": 27849.115143693,
-   "1999": 28229.7436197876,
-   "2000": 29329.0888587241,
-   "2001": 30604.4521118799,
-   "2002": 33630.7889913117,
-   "2003": 36608.7307728788,
-   "2004": 36884.5751904645,
-   "2005": 35732.7014063144,
-   "2006": 32355.2560716149,
-   "2007": 31161.1301835971,
-   "2008": 30765.5199560378,
-   "2009": 36821.8330462429,
-   "2010": 39438.3933172065,
-   "2011": 39150.535171279,
-   "2012": 41775.712340092,
-   "2013": 43132.4456850399,
-   "2014": 43872.8231531078,
-   "2015": 44394.692212885,
-   "2016": 45442.8809736557,
-   "2017": 45621.8653002588,
-   "2018": 45656.7858036976,
-   "2019": 47129.2448498548,
+   "1959": 80.82,
+   "1960": 88.07,
+   "1961": 100.51,
+   "1962": 120.19,
+   "1963": 179.25,
+   "1964": 182.36,
+   "1965": 214.48,
+   "1966": 259.04,
+   "1967": 281.83,
+   "1968": 366.8,
+   "1969": 414.46,
+   "1970": 470.41,
+   "1971": 557.25,
+   "1972": 656.69,
+   "1973": 777.0,
+   "1974": 1070.42,
+   "1975": 2047.99,
+   "1976": 2663.24,
+   "1977": 3510.14,
+   "1978": 5051.78,
+   "1979": 6097.83,
+   "1980": 7581.14,
+   "1981": 11228.85,
+   "1982": 14657.22,
+   "1983": 16776.01,
+   "1984": 17559.58,
+   "1985": 18340.03,
+   "1986": 19154.76,
+   "1987": 19567.98,
+   "1988": 20318.33,
+   "1989": 20823.77,
+   "1990": 22392.45,
+   "1991": 24324.72,
+   "1992": 26219.06,
+   "1993": 28458.92,
+   "1994": 27266.67,
+   "1995": 26293.81,
+   "1996": 27867.65,
+   "1997": 27454.21,
+   "1998": 27849.12,
+   "1999": 28229.74,
+   "2000": 29329.09,
+   "2001": 30604.45,
+   "2002": 33630.79,
+   "2003": 36608.73,
+   "2004": 36884.58,
+   "2005": 35732.7,
+   "2006": 32355.26,
+   "2007": 31161.13,
+   "2008": 30765.52,
+   "2009": 36821.83,
+   "2010": 39438.39,
+   "2011": 39150.54,
+   "2012": 41775.71,
+   "2013": 43132.45,
+   "2014": 43872.82,
+   "2015": 44394.69,
+   "2016": 45442.88,
+   "2017": 45621.87,
+   "2018": 45656.79,
+   "2019": 47129.24,
    "2020": 74099.5,
    "2021": 61424.45,
    "2022": 47719.09,
    "2023": 49231.61,
-   "2024": 51301.31
+   "2024": 51301.31,
+   "2025": 51381.43
+  },
+  "E11-6": {
+   "1959": 31.58,
+   "1960": 27.51,
+   "1961": 25.47,
+   "1962": 166.06,
+   "1963": 251.64,
+   "1964": 209.87,
+   "1965": 135.5,
+   "1966": 91.69,
+   "1967": 52.98,
+   "1968": 47.88,
+   "1969": 71.31,
+   "1970": 82.52,
+   "1971": 97.8,
+   "1972": 107.99,
+   "1973": 117.16,
+   "1974": 127.35,
+   "1975": 201.72,
+   "1976": 242.47,
+   "1977": 311.74,
+   "1978": 359.63,
+   "1979": 385.1,
+   "1980": 443.17,
+   "1981": 514.28,
+   "1982": 560.1,
+   "1983": 564.2,
+   "1984": 686.78,
+   "1985": 708.16,
+   "1986": 738.89,
+   "1987": 752.38,
+   "1988": 818.55,
+   "1989": 2252.52,
+   "1990": 3287.16,
+   "1991": 3779.91,
+   "1992": 4333.79,
+   "1993": 4953.47,
+   "1994": 5723.13,
+   "1995": 6391.22,
+   "1996": 6727.17,
+   "1997": 7042.61,
+   "1998": 7701.21,
+   "1999": 8385.89,
+   "2000": 8562.83,
+   "2001": 11229.54,
+   "2002": 11346.95,
+   "2003": 11911.61,
+   "2004": 12849.01,
+   "2005": 13782.05,
+   "2006": 14699.02,
+   "2007": 16189.55,
+   "2008": 16198.86,
+   "2009": 19684.36,
+   "2010": 19484.06,
+   "2011": 19833.59,
+   "2012": 20302.64,
+   "2013": 20938.43,
+   "2014": 22106.48,
+   "2015": 22837.31,
+   "2016": 23794.32,
+   "2017": 25062.56,
+   "2018": 26240.02,
+   "2019": 30843.14,
+   "2020": 34879.71,
+   "2021": 36748.19,
+   "2022": 34906.48,
+   "2023": 35211.15,
+   "2024": 34186.45,
+   "2025": 34174.68
+  },
+  "E11-1": {
+   "1959": 2059.54,
+   "1960": 2337.22,
+   "1961": 2727.12,
+   "1962": 3225.04,
+   "1963": 3833.01,
+   "1964": 4520.83,
+   "1965": 4997.28,
+   "1966": 5395.27,
+   "1967": 5970.88,
+   "1968": 6356.08,
+   "1969": 7517.75,
+   "1970": 8600.47,
+   "1971": 9758.7,
+   "1972": 11234.18,
+   "1973": 12784.71,
+   "1974": 14976.95,
+   "1975": 18791.09,
+   "1976": 22143.0,
+   "1977": 25118.22,
+   "1978": 29298.86,
+   "1979": 33608.82,
+   "1980": 38382.31,
+   "1981": 44683.7,
+   "1982": 52144.84,
+   "1983": 57434.83,
+   "1984": 62857.94,
+   "1985": 67581.05,
+   "1986": 72493.54,
+   "1987": 74888.47,
+   "1988": 79548.2,
+   "1989": 86364.04,
+   "1990": 92544.22,
+   "1991": 97134.18,
+   "1992": 103491.55,
+   "1993": 108664.31,
+   "1994": 111399.24,
+   "1995": 116772.44,
+   "1996": 120553.57,
+   "1997": 122141.2,
+   "1998": 126606.58,
+   "1999": 131298.83,
+   "2000": 138139.77,
+   "2001": 145597.92,
+   "2002": 155815.22,
+   "2003": 165236.96,
+   "2004": 173682.36,
+   "2005": 180551.92,
+   "2006": 186613.41,
+   "2007": 194151.1,
+   "2008": 199541.1,
+   "2009": 206442.73,
+   "2010": 212341.78,
+   "2011": 217968.56,
+   "2012": 224751.86,
+   "2013": 230397.52,
+   "2014": 235889.27,
+   "2015": 241494.97,
+   "2016": 248309.94,
+   "2017": 253743.79,
+   "2018": 259168.09,
+   "2019": 265540.14,
+   "2020": 278096.36,
+   "2021": 305027.75,
+   "2022": 314981.6,
+   "2023": 326241.59,
+   "2024": 339438.64,
+   "2025": 351603.78
+  },
+  "E11-2": {
+   "1959": 2208.63,
+   "1960": 2379.84,
+   "1961": 2671.91,
+   "1962": 3137.2,
+   "1963": 3712.27,
+   "1964": 4323.59,
+   "1965": 4941.97,
+   "1966": 5618.76,
+   "1967": 6183.76,
+   "1968": 7157.65,
+   "1969": 8142.62,
+   "1970": 9092.34,
+   "1971": 10105.1,
+   "1972": 11517.44,
+   "1973": 13332.65,
+   "1974": 16124.93,
+   "1975": 20366.25,
+   "1976": 24159.61,
+   "1977": 28314.87,
+   "1978": 33104.47,
+   "1979": 38278.73,
+   "1980": 44295.52,
+   "1981": 51846.71,
+   "1982": 60917.37,
+   "1983": 68161.63,
+   "1984": 76581.14,
+   "1985": 84403.03,
+   "1986": 90224.08,
+   "1987": 94810.36,
+   "1988": 101420.07,
+   "1989": 108519.58,
+   "1990": 115897.77,
+   "1991": 123024.7,
+   "1992": 131067.79,
+   "1993": 138215.17,
+   "1994": 143893.4,
+   "1995": 150682.57,
+   "1996": 154640.54,
+   "1997": 161157.62,
+   "1998": 166696.75,
+   "1999": 172656.0,
+   "2000": 178101.97,
+   "2001": 185465.34,
+   "2002": 194067.01,
+   "2003": 202420.02,
+   "2004": 212748.02,
+   "2005": 223260.38,
+   "2006": 236200.24,
+   "2007": 249010.69,
+   "2008": 261310.91,
+   "2009": 272500.31,
+   "2010": 282139.49,
+   "2011": 293189.25,
+   "2012": 303129.14,
+   "2013": 312717.97,
+   "2014": 318997.33,
+   "2015": 324565.85,
+   "2016": 330392.39,
+   "2017": 336132.41,
+   "2018": 344552.25,
+   "2019": 351899.68,
+   "2020": 359529.38,
+   "2021": 365400.17,
+   "2022": 381681.09,
+   "2023": 401435.45,
+   "2024": 426698.85,
+   "2025": 440425.57
   },
   "E11-5": {
-   "1959": 57.0071366199252,
-   "1960": 70.0087642700836,
-   "1961": 88.0110179395337,
-   "1962": 116.014523647567,
-   "1963": 136.017027724734,
-   "1964": 164.020533432767,
-   "1965": 191.023913936943,
-   "1966": 223.027920460409,
-   "1967": 264.033053818601,
-   "1968": 301.03768636136,
-   "1969": 340.042569311835,
-   "1970": 381.047702670027,
-   "1971": 409.05120837806,
-   "1972": 439.05496449381,
-   "1973": 516.064605190902,
-   "1974": 733.091774428162,
-   "1975": 870.108927356754,
-   "1976": 1020.1277079355,
-   "1977": 1122.14047872905,
-   "1978": 1240.15525278434,
-   "1979": 1481.1854269142,
-   "1980": 1880.23538325367,
-   "1981": 2368.79654533847,
-   "1982": 3637.24314532023,
-   "1983": 4247.28127257804,
-   "1984": 4840.21516347386,
-   "1985": 5406.74905436969,
-   "1986": 5967.14905436969,
-   "1987": 6351.17447254156,
-   "1988": 6516.09989071343,
-   "1989": 7215.75919978112,
-   "1990": 7915.89732703892,
-   "1991": 8435.74901771519,
-   "1992": 9190.79800568876,
-   "1993": 10118.7837215967,
-   "1994": 10823.1531293599,
-   "1995": 11303.0095835632,
-   "1996": 11538.8694375047,
-   "1997": 11881.0980056888,
-   "1998": 12238.2919032478,
-   "1999": 12587.8435939241,
-   "2000": 12738.572837243,
-   "2001": 12952.1612926252,
-   "2002": 13577.8816791581,
-   "2003": 13525.9442174167,
-   "2004": 14030.3448925516,
-   "2005": 14137.1973582947,
-   "2006": 14413.6565371013,
-   "2007": 14704.7435422818,
-   "2008": 15752.0250868996,
-   "2009": 16154.050112883,
-   "2010": 16415.3865200315,
-   "2011": 16861.6499129186,
-   "2012": 17158.2755874919,
-   "2013": 17762.475678867,
-   "2014": 18097.5596961738,
-   "2015": 18266.870062708,
-   "2016": 18294.3664080739,
-   "2017": 18163.6518342068,
-   "2018": 17173.5649072872,
-   "2019": 16858.2446351784,
+   "1959": 57.01,
+   "1960": 70.01,
+   "1961": 88.01,
+   "1962": 116.01,
+   "1963": 136.02,
+   "1964": 164.02,
+   "1965": 191.02,
+   "1966": 223.03,
+   "1967": 264.03,
+   "1968": 301.04,
+   "1969": 340.04,
+   "1970": 381.05,
+   "1971": 409.05,
+   "1972": 439.05,
+   "1973": 516.06,
+   "1974": 733.09,
+   "1975": 870.11,
+   "1976": 1020.13,
+   "1977": 1122.14,
+   "1978": 1240.16,
+   "1979": 1481.19,
+   "1980": 1880.24,
+   "1981": 2368.8,
+   "1982": 3637.24,
+   "1983": 4247.28,
+   "1984": 4840.22,
+   "1985": 5406.75,
+   "1986": 5967.15,
+   "1987": 6351.17,
+   "1988": 6516.1,
+   "1989": 7215.76,
+   "1990": 7915.9,
+   "1991": 8435.75,
+   "1992": 9190.8,
+   "1993": 10118.78,
+   "1994": 10823.15,
+   "1995": 11303.01,
+   "1996": 11538.87,
+   "1997": 11881.1,
+   "1998": 12238.29,
+   "1999": 12587.84,
+   "2000": 12738.57,
+   "2001": 12952.16,
+   "2002": 13577.88,
+   "2003": 13525.94,
+   "2004": 14030.34,
+   "2005": 14137.2,
+   "2006": 14413.66,
+   "2007": 14704.74,
+   "2008": 15752.03,
+   "2009": 16154.05,
+   "2010": 16415.39,
+   "2011": 16861.65,
+   "2012": 17158.28,
+   "2013": 17762.48,
+   "2014": 18097.56,
+   "2015": 18266.87,
+   "2016": 18294.37,
+   "2017": 18163.65,
+   "2018": 17173.56,
+   "2019": 16858.24,
    "2020": 16809.27,
    "2021": 15846.04,
    "2022": 15570.53,
    "2023": 15751.82,
-   "2024": 16058.55
-  },
-  "E11-11.1.11": {
-   "2020": 3408.56,
-   "2021": 3586.82,
-   "2022": 3970.23,
-   "2023": 4286.36,
-   "2024": 4725.29
-  },
-  "E11-11.2.12": {
-   "2020": 23067.87,
-   "2021": 26360.12,
-   "2022": 27951.73,
-   "2023": 27581.49,
-   "2024": 29594.7
-  },
-  "E11-11.2.13": {
-   "2020": 7420.83,
-   "2021": 7893.95,
-   "2022": 8194.47,
-   "2023": 8491.07,
-   "2024": 9117.99
-  },
-  "E11-11.2.17": {
-   "2020": 0.07,
-   "2021": 0.06,
-   "2022": 10.66,
-   "2023": 31.64,
-   "2024": 32.37
-  },
-  "E11-11.2.19": {
-   "2020": 1207.93,
-   "2021": 1270.78,
-   "2022": 1108.44,
-   "2023": 1069.42,
-   "2024": 1062.08
-  },
-  "E11-11.2.22": {
-   "2020": 1105.01,
-   "2021": 1189.68,
-   "2022": 1272.89,
-   "2023": 1336.91,
-   "2024": 1363.76
-  },
-  "E11-11.2.28": {
-   "2020": 417.92,
-   "2021": 492.63,
-   "2022": 400.95,
-   "2023": 435.94,
-   "2024": 442.09
-  },
-  "E11-11.2.41": {
-   "2020": 225.93,
-   "2021": 260.21,
-   "2022": 271.93,
-   "2023": 288.64,
-   "2024": 293.49
-  },
-  "E11-11.2.69": {
-   "2020": 112.71,
-   "2021": 93.56,
-   "2022": 104.28,
-   "2023": 114.44,
-   "2024": 103.14
-  },
-  "E11-11.2.72": {
-   "2020": 16.53,
-   "2021": 15.23,
-   "2022": 14.09,
-   "2023": 14.13,
-   "2024": 15.07
-  },
-  "E11-11.2.73": {
-   "2020": 5.05,
-   "2021": 4.31,
-   "2022": 2.54,
-   "2023": 3.04,
-   "2024": 2.84
-  },
-  "E11-11.2.99": {
-   "2020": 0.05,
-   "2021": 0.04,
-   "2022": 0.06,
-   "2023": 0.07,
-   "2024": 0.04
-  },
-  "E11-11.3.09": {
-   "2020": 1169.09,
-   "2021": 1449.6,
-   "2022": 1663.49,
-   "2023": 1826.42,
-   "2024": 2043.58
-  },
-  "E11-11.3.11": {
-   "2020": 1386.29,
-   "2021": 1523.35,
-   "2022": 1717.91,
-   "2023": 1788.31,
-   "2024": 2006.6
-  },
-  "E11-11.4": {
-   "2020": 12096.08,
-   "2021": 13929.51,
-   "2022": 14566.25,
-   "2023": 15350.34,
-   "2024": 16119.97
-  },
-  "E11-11.4.81": {
-   "2020": 0.98,
-   "2021": 1.07,
-   "2022": 1.28,
-   "2023": 1.47,
-   "2024": 1.5
-  },
-  "E11-11.4.99": {
-   "2020": 105.25,
-   "2021": 71.22,
-   "2022": 72.28,
-   "2023": 82.62,
-   "2024": 80.12
-  },
-  "E11-12": {
-   "2020": 44883.66,
-   "2021": 45766.02,
-   "2022": 48211.88,
-   "2023": 51198.87,
-   "2024": 54101.71
-  },
-  "E11-12.1.21": {
-   "2020": 8091.32,
-   "2021": 8103.75,
-   "2022": 8528.22,
-   "2023": 8969.15,
-   "2024": 9550.34
-  },
-  "E11-12.1.22": {
-   "2020": 2626.36,
-   "2021": 2760.28,
-   "2022": 2280.06,
-   "2023": 2490.46,
-   "2024": 2392.46
-  },
-  "E11-12.2.12": {
-   "2020": 1511.04,
-   "2021": 1388.45,
-   "2022": 1436.6,
-   "2023": 1499.09,
-   "2024": 1566.23
-  },
-  "E11-12.2.13": {
-   "2020": 274.13,
-   "2021": 300.87,
-   "2022": 301.86,
-   "2023": 308.69,
-   "2024": 322.86
-  },
-  "E11-12.3.22": {
-   "2020": 215.87,
-   "2021": 196.88,
-   "2022": 186.07,
-   "2023": 183.41,
-   "2024": 178.57
-  },
-  "E11-12.3.35": {
-   "2020": 7.03,
-   "2021": 7.86,
-   "2022": 8.97,
-   "2023": 5.83,
-   "2024": 5.89
-  },
-  "E11-12.4": {
-   "2020": 15819.78,
-   "2021": 16456.69,
-   "2022": 17758.71,
-   "2023": 18709.41,
-   "2024": 19396.34
-  },
-  "E11-12.4.05": {
-   "2020": 1265.9,
-   "2021": 1288.9,
-   "2022": 1371.9,
-   "2023": 1446.1,
-   "2024": 1621.7
-  },
-  "E11-12.5.01": {
-   "2020": 1827.3,
-   "2021": 1684.2,
-   "2022": 1772.4,
-   "2023": 1818.4,
-   "2024": 1956.4
-  },
-  "E11-13.2.33": {
-   "2020": 258.14,
-   "2021": 229.58,
-   "2022": 210.8,
-   "2023": 204.88,
-   "2024": 222.5
-  },
-  "E11-21": {
-   "2020": 319638.29,
-   "2021": 325221.91,
-   "2022": 340292.81,
-   "2023": 358374.44,
-   "2024": 381614.81
-  },
-  "E11-21.1": {
-   "2020": 301626.34,
-   "2021": 306379.81,
-   "2022": 320272.39,
-   "2023": 336926.87,
-   "2024": 359371.1
-  },
-  "E11-21.1.13": {
-   "2020": 11399.59,
-   "2021": 11686.25,
-   "2022": 12317.36,
-   "2023": 12941.94,
-   "2024": 13909.37
-  },
-  "E11-21.1.14": {
-   "2020": 641.59,
-   "2021": 593.75,
-   "2022": 560.75,
-   "2023": 491.73,
-   "2024": 504.28
-  },
-  "E11-21.1.42": {
-   "2020": 306.78,
-   "2021": 300.54,
-   "2022": 302.59,
-   "2023": 303.35,
-   "2024": 307.76
-  },
-  "E11-21.1.43": {
-   "2020": 109.76,
-   "2021": 95.26,
-   "2022": 84.71,
-   "2023": 75.54,
-   "2024": 69.23
-  },
-  "E11-21.1.45": {
-   "2020": 65.1,
-   "2021": 68.31,
-   "2022": 72.32,
-   "2023": 77.87,
-   "2024": 86.25
-  },
-  "E11-21.2": {
-   "2020": 4008.21,
-   "2021": 4058.47,
-   "2022": 4261.78,
-   "2023": 4521.08,
-   "2024": 4941.39
-  },
-  "E11-21.2.01": {
-   "2020": 2618.0,
-   "2021": 2827.9,
-   "2022": 3148.26,
-   "2023": 3505.84,
-   "2024": 3994.28
-  },
-  "E11-21.2.03": {
-   "2020": 871.72,
-   "2021": 770.18,
-   "2022": 691.84,
-   "2023": 622.54,
-   "2024": 571.44
-  },
-  "E11-21.3": {
-   "2020": 1081.84,
-   "2021": 1505.65,
-   "2022": 1695.02,
-   "2023": 1609.86,
-   "2024": 1384.49
-  },
-  "E11-21.4": {
-   "2020": 9537.23,
-   "2021": 9667.94,
-   "2022": 10212.68,
-   "2023": 11251.62,
-   "2024": 11805.82
-  },
-  "E11-21.4.11": {
-   "2020": 130.17,
-   "2021": 132.11,
-   "2022": 131.55,
-   "2023": 129.08,
-   "2024": 129.72
-  },
-  "E11-21.4.14": {
-   "2020": 594.88,
-   "2021": 692.26,
-   "2022": 836.93,
-   "2023": 970.45,
-   "2024": 1081.98
-  },
-  "E11-21.4.16": {
-   "2020": 43.97,
-   "2021": 49.14,
-   "2022": 56.03,
-   "2023": 46.17,
-   "2024": 46.11
-  },
-  "E11-22.1.14": {
-   "2020": 697.92,
-   "2021": 695.82,
-   "2022": 713.58,
-   "2023": 737.0,
-   "2024": 771.53
-  },
-  "E11-22.1.15": {
-   "2020": 372.97,
-   "2021": 344.26,
-   "2022": 320.7,
-   "2023": 303.86,
-   "2024": 281.48
-  },
-  "E11-22.1.16": {
-   "2020": 5707.47,
-   "2021": 5769.48,
-   "2022": 5992.66,
-   "2023": 6209.69,
-   "2024": 6446.25
-  },
-  "E11-30.1.01": {
-   "2020": 12731.92,
-   "2021": 12790.75,
-   "2022": 13082.26,
-   "2023": 13321.28,
-   "2024": 13732.5
-  },
-  "E11-30.1.06": {
-   "2020": 0.83,
-   "2021": 0.91,
-   "2022": 0.98,
-   "2023": 0.93,
-   "2024": 0.96
-  },
-  "E11-30.1.08": {
-   "2020": 3.46,
-   "2021": 2.9,
-   "2022": 2.77,
-   "2023": 2.85,
-   "2024": 3.03
-  },
-  "E11-30.1.09": {
-   "2020": 26.27,
-   "2021": 24.69,
-   "2022": 24.68,
-   "2023": 26.2,
-   "2024": 29.65
-  },
-  "E11-30.1.10": {
-   "2020": 4.1,
-   "2021": 3.81,
-   "2022": 3.65,
-   "2023": 3.88,
-   "2024": 3.89
-  },
-  "E11-30.2": {
-   "2020": 3632.27,
-   "2021": 3148.11,
-   "2022": 3240.66,
-   "2023": 3200.76,
-   "2024": 3442.72
-  },
-  "E11-30.2.02": {
-   "2020": 2576.77,
-   "2021": 2066.89,
-   "2022": 2136.76,
-   "2023": 2098.01,
-   "2024": 2190.29
-  },
-  "E11-30.2.03": {
-   "2020": 1054.98,
-   "2021": 1080.7,
-   "2022": 1103.4,
-   "2023": 1102.29,
-   "2024": 1251.99
-  },
-  "E11-30.2.99": {
-   "2020": 0.52,
-   "2021": 0.52,
-   "2022": 0.5,
-   "2023": 0.46,
-   "2024": 0.44
-  },
-  "E11-30.3": {
-   "2020": 16757.2,
-   "2021": 15099.62,
-   "2022": 15998.64,
-   "2023": 16884.94,
-   "2024": 17432.33
-  },
-  "E11-30.3.05": {
-   "2020": 775.1,
-   "2021": 941.61,
-   "2022": 1091.47,
-   "2023": 1221.8,
-   "2024": 1334.31
-  },
-  "E11-30.3.08": {
-   "2020": 865.08,
-   "2021": 775.05,
-   "2022": 759.19,
-   "2023": 739.68,
-   "2024": 710.94
-  },
-  "E11-30.3.20": {
-   "2020": 6185.0,
-   "2021": 6246.0,
-   "2022": 6710.0,
-   "2023": 6995.0,
-   "2024": 7259.0
-  },
-  "E11-30.3.30": {
-   "2020": 2192.87,
-   "2021": 79.02,
-   "2022": 8.0
-  },
-  "E11-30.4": {
-   "2020": 8517.83,
-   "2021": 8741.49,
-   "2022": 9340.74,
-   "2023": 10512.22,
-   "2024": 11261.68
-  },
-  "E11-30.5": {
-   "2020": 3102.33,
-   "2021": 3168.46,
-   "2022": 3247.37,
-   "2023": 3350.5,
-   "2024": 3455.56
-  },
-  "E11-41": {
-   "2020": 4885.3,
-   "2021": 6151.45,
-   "2022": 6173.89,
-   "2023": 5919.59,
-   "2024": 5718.44
-  },
-  "E11-41.1": {
-   "2020": 2679.45,
-   "2021": 3263.42,
-   "2022": 3225.06,
-   "2023": 3156.08,
-   "2024": 3005.1
-  },
-  "E11-41.1.99": {
-   "2020": 0.17,
-   "2021": 0.32,
-   "2022": 1.76,
-   "2023": 0.45,
-   "2024": 0.28
-  },
-  "E11-41.2": {
-   "2020": 2091.42,
-   "2021": 2794.7,
-   "2022": 2865.31,
-   "2023": 2655.39,
-   "2024": 2605.42
-  },
-  "E11-42": {
-   "2020": 69214.2,
-   "2021": 55273.0,
-   "2022": 41545.2,
-   "2023": 43312.02,
-   "2024": 45582.87
-  },
-  "E11-42.1.08": {
-   "2020": 49.4,
-   "2021": 54.43,
-   "2022": 51.33,
-   "2023": 54.16,
-   "2024": 52.34
-  },
-  "E11-42.1.20": {
-   "2020": 22716.52,
-   "2021": 9243.28,
-   "2022": 628.34,
-   "2023": 234.79,
-   "2024": 315.16
-  },
-  "E11-42.2.03": {
-   "2020": 296.28,
-   "2021": 315.65,
-   "2022": 326.07,
-   "2023": 349.85,
-   "2024": 344.19
-  },
-  "E11-42.2.04": {
-   "2020": 3.28,
-   "2021": 2.29,
-   "2022": 0.93,
-   "2023": 0.03
-  },
-  "E11-50": {
-   "2020": 16809.27,
-   "2021": 15846.04,
-   "2022": 15570.53,
-   "2023": 15751.82,
-   "2024": 16058.55
-  },
-  "E11-50.1.02": {
-   "2020": 314.98,
-   "2021": 250.97,
-   "2022": 201.37,
-   "2023": 175.96,
-   "2024": 131.96
-  },
-  "E11-50.2": {
-   "2020": 7291.98,
-   "2021": 6892.85,
-   "2022": 6844.32,
-   "2023": 6949.21,
-   "2024": 7111.39
-  },
-  "E11-50.2.01": {
-   "2020": 6309.75,
-   "2021": 6012.67,
-   "2022": 5976.95,
-   "2023": 6084.03,
-   "2024": 6320.87
-  },
-  "E11-50.3.01": {
-   "2020": 5279.33,
-   "2021": 5113.85,
-   "2022": 5152.13,
-   "2023": 5287.39,
-   "2024": 5479.76
-  },
-  "E11-50.3.02": {
-   "2020": 73.16,
-   "2021": 62.93,
-   "2022": 54.37,
-   "2023": 60.13,
-   "2024": 45.1
-  },
-  "E11-60.1": {
-   "2020": 12586.45,
-   "2021": 12523.47,
-   "2022": 12155.85,
-   "2023": 12307.91,
-   "2024": 12403.08
-  },
-  "E11-60.2.01": {
-   "2020": 9915.73,
-   "2021": 9835.55,
-   "2022": 10330.19,
-   "2023": 10656.86,
-   "2024": 10557.17
-  },
-  "E11-60.4.01": {
-   "2020": 2946.97,
-   "2021": 3236.28,
-   "2022": 2985.33,
-   "2023": 3173.93,
-   "2024": 3240.21
-  },
-  "E11-60.9": {
-   "2020": 4254.89,
-   "2021": 3958.98,
-   "2022": 4325.09,
-   "2023": 4562.69,
-   "2024": 4593.54
-  },
-  "E11-11": {
-   "2020": 226711.5,
-   "2021": 252756.27,
-   "2022": 260175.86,
-   "2023": 268134.63,
-   "2024": 278116.65
+   "2024": 16058.55,
+   "2025": 16537.98
   },
   "E11-11.1": {
    "2020": 19590.17,
    "2021": 19104.6,
    "2022": 21768.33,
    "2023": 20915.2,
-   "2024": 22542.84
+   "2024": 22542.84,
+   "2025": 23459.3
   },
   "E11-11.1.02": {
    "2020": 281.89,
    "2021": 289.65,
    "2022": 302.27,
    "2023": 317.88,
-   "2024": 331.49
+   "2024": 331.49,
+   "2025": 367.5
   },
-  "E11-11.1.14": {
-   "2020": 898.4,
-   "2021": 101.01,
-   "2022": 38.0,
-   "2023": 3.55
+  "E11-11.1.03": {
+   "2020": 4437.66,
+   "2021": 4483.52,
+   "2022": 4836.03,
+   "2023": 4793.4,
+   "2024": 5077.06,
+   "2025": 5329.19
   },
-  "E11-11.2": {
-   "2020": 172800.13,
-   "2021": 190185.15,
-   "2022": 195799.03,
-   "2023": 202342.39,
-   "2024": 209159.76
+  "E11-11.1.11": {
+   "2020": 3408.56,
+   "2021": 3586.82,
+   "2022": 3970.23,
+   "2023": 4286.36,
+   "2024": 4725.29,
+   "2025": 5148.48
+  },
+  "E11-11.1.13": {
+   "2020": 252.28,
+   "2021": 259.86,
+   "2022": 283.03,
+   "2023": 429.76,
+   "2024": 537.56,
+   "2025": 575.66
   },
   "E11-11.2.11": {
    "2020": 39251.38,
    "2021": 44653.05,
    "2022": 44354.55,
    "2023": 43742.36,
-   "2024": 45491.19
+   "2024": 45491.19,
+   "2025": 47123.72
   },
-  "E11-11.2.16": {
-   "2020": 82.06,
-   "2021": 138.77,
-   "2022": 186.23,
-   "2023": 212.73,
-   "2024": 226.79
+  "E11-11.2.13": {
+   "2020": 7420.83,
+   "2021": 7893.95,
+   "2022": 8194.47,
+   "2023": 8491.07,
+   "2024": 9117.99,
+   "2025": 9457.92
+  },
+  "E11-11.2.17": {
+   "2020": 0.07,
+   "2021": 0.06,
+   "2022": 10.66,
+   "2023": 31.64,
+   "2024": 32.37,
+   "2025": 39.1
+  },
+  "E11-11.2.19": {
+   "2020": 1207.93,
+   "2021": 1270.78,
+   "2022": 1108.44,
+   "2023": 1069.42,
+   "2024": 1062.08,
+   "2025": 1136.99
   },
   "E11-11.2.21": {
    "2020": 76744.59,
    "2021": 81150.38,
    "2022": 84422.69,
    "2023": 89674.57,
-   "2024": 90929.27
+   "2024": 90929.27,
+   "2025": 92864.2
   },
-  "E11-11.2.56": {
-   "2020": 1.55,
-   "2021": 2.48,
-   "2022": 3.29,
-   "2023": 4.96,
-   "2024": 4.3
+  "E11-11.2.41": {
+   "2020": 225.93,
+   "2021": 260.21,
+   "2022": 271.93,
+   "2023": 288.64,
+   "2024": 293.49,
+   "2025": 312.53
   },
-  "E11-11.3": {
-   "2020": 16727.49,
-   "2021": 19288.22,
-   "2022": 20030.35,
-   "2023": 21581.99,
-   "2024": 23002.64
+  "E11-11.2.69": {
+   "2020": 112.71,
+   "2021": 93.56,
+   "2022": 104.28,
+   "2023": 114.44,
+   "2024": 103.14,
+   "2025": 101.55
+  },
+  "E11-11.2.72": {
+   "2020": 16.53,
+   "2021": 15.23,
+   "2022": 14.09,
+   "2023": 14.13,
+   "2024": 15.07,
+   "2025": 17.13
+  },
+  "E11-11.2.73": {
+   "2020": 5.05,
+   "2021": 4.31,
+   "2022": 2.54,
+   "2023": 3.04,
+   "2024": 2.84,
+   "2025": 2.48
+  },
+  "E11-11.2.79": {
+   "2020": 858.66,
+   "2021": 882.56,
+   "2022": 833.24,
+   "2023": 851.95,
+   "2024": 912.03,
+   "2025": 855.04
+  },
+  "E11-11.2.89": {
+   "2020": 432.37,
+   "2021": 445.13,
+   "2022": 432.38,
+   "2023": 394.11,
+   "2024": 378.08,
+   "2025": 376.56
   },
   "E11-11.3.01": {
    "2020": 2230.96,
    "2021": 2496.0,
    "2022": 2298.0,
    "2023": 2774.0,
-   "2024": 2959.0
-  },
-  "E11-11.3.12": {
-   "2020": 10359.31,
-   "2021": 12227.32,
-   "2022": 12571.6,
-   "2023": 13378.82,
-   "2024": 14052.53
-  },
-  "E11-11.3.13": {
-   "2020": 1581.84,
-   "2021": 1591.95,
-   "2022": 1779.35,
-   "2023": 1814.44,
-   "2024": 1940.93
-  },
-  "E11-11.4.01": {
-   "2020": 10310.63,
-   "2021": 12078.16,
-   "2022": 12583.57,
-   "2023": 13217.52,
-   "2024": 13920.09
+   "2024": 2959.0,
+   "2025": 3198.72
   },
   "E11-11.4.02": {
    "2020": 1679.22,
    "2021": 1779.06,
    "2022": 1909.12,
    "2023": 2048.73,
-   "2024": 2118.26
+   "2024": 2118.26,
+   "2025": 2308.37
   },
-  "E11-12.1": {
-   "2020": 10924.08,
-   "2021": 11068.13,
-   "2022": 11021.83,
-   "2023": 11679.76,
-   "2024": 12149.08
+  "E11-11.4.81": {
+   "2020": 0.98,
+   "2021": 1.07,
+   "2022": 1.28,
+   "2023": 1.47,
+   "2024": 1.5,
+   "2025": 1.69
   },
-  "E11-12.1.10": {
-   "2020": 143.37,
-   "2021": 147.38,
-   "2022": 162.32,
-   "2023": 172.51,
-   "2024": 162.73
+  "E11-12.3.35": {
+   "2020": 7.03,
+   "2021": 7.86,
+   "2022": 8.97,
+   "2023": 5.83,
+   "2024": 5.89,
+   "2025": 1.69
   },
-  "E11-12.1.23": {
-   "2020": 5.63,
-   "2021": 5.85,
-   "2022": 5.04,
-   "2023": 5.1,
-   "2024": 5.57
-  },
-  "E11-12.2": {
-   "2020": 12878.83,
-   "2021": 12912.21,
-   "2022": 13676.06,
-   "2023": 14487.38,
-   "2024": 15686.14
-  },
-  "E11-12.3.31": {
-   "2020": 96.73,
-   "2021": 104.14,
-   "2022": 148.01,
-   "2023": 209.46,
-   "2024": 260.37
-  },
-  "E11-12.3.33": {
-   "2020": 1162.79,
-   "2021": 1213.21,
-   "2022": 1333.44,
-   "2023": 1471.66,
-   "2024": 1593.42
-  },
-  "E11-12.4.01": {
-   "2020": 102.52,
-   "2021": 118.49,
-   "2022": 101.01,
-   "2023": 102.21,
-   "2024": 104.34
-  },
-  "E11-12.4.02": {
-   "2020": 2598.2,
-   "2021": 2751.8,
-   "2022": 3031.3,
-   "2023": 3192.9,
-   "2024": 3058.0
-  },
-  "E11-12.9": {
-   "2020": 135.26,
-   "2021": 246.26,
-   "2022": 178.64,
-   "2023": 235.85,
-   "2024": 246.34
-  },
-  "E11-13": {
-   "2020": 6501.2,
-   "2021": 6505.46,
-   "2022": 6593.86,
-   "2023": 6908.09,
-   "2024": 7220.28
-  },
-  "E11-13.2": {
-   "2020": 6473.18,
-   "2021": 6470.32,
-   "2022": 6557.18,
-   "2023": 6863.09,
-   "2024": 7166.83
-  },
-  "E11-13.2.11": {
-   "2020": 5298.02,
-   "2021": 5310.83,
-   "2022": 5426.52,
-   "2023": 5658.29,
-   "2024": 5903.14
+  "E11-12.3.36": {
+   "2020": 52.31,
+   "2021": 45.39,
+   "2022": 61.87,
+   "2023": 126.74,
+   "2024": 137.02,
+   "2025": 135.22
   },
   "E11-13.2.19": {
    "2020": 71.07,
    "2021": 67.07,
    "2022": 65.65,
    "2023": 62.98,
-   "2024": 63.55
+   "2024": 63.55,
+   "2025": 62.19
   },
   "E11-13.2.32": {
    "2020": 234.0,
    "2021": 274.0,
    "2022": 265.0,
    "2023": 336.0,
-   "2024": 377.0
+   "2024": 377.0,
+   "2025": 398.0
+  },
+  "E11-13.2.34": {
+   "2020": 198.96,
+   "2021": 200.76,
+   "2022": 209.89,
+   "2023": 223.82,
+   "2024": 231.19,
+   "2025": 230.02
   },
   "E11-13.2.35": {
    "2020": 0.02,
    "2021": 2.47,
    "2022": 8.16,
    "2023": 14.74,
-   "2024": 20.77
+   "2024": 20.77,
+   "2025": 29.63
   },
-  "E11-21.1.21": {
-   "2020": 150.0,
-   "2021": 149.62,
-   "2022": 148.84,
-   "2023": 247.1,
-   "2024": 239.82
+  "E11-21.1": {
+   "2020": 301626.34,
+   "2021": 306379.81,
+   "2022": 320272.39,
+   "2023": 336926.87,
+   "2024": 359371.1,
+   "2025": 371643.67
   },
-  "E11-21.1.31": {
-   "2020": 82302.35,
-   "2021": 83783.39,
-   "2022": 87147.34,
-   "2023": 93134.25,
-   "2024": 99129.79
+  "E11-21.1.12": {
+   "2020": 7713.57,
+   "2021": 7638.15,
+   "2022": 7787.27,
+   "2023": 7919.57,
+   "2024": 8290.63,
+   "2025": 8461.7
+  },
+  "E11-21.1.13": {
+   "2020": 11399.59,
+   "2021": 11686.25,
+   "2022": 12317.36,
+   "2023": 12941.94,
+   "2024": 13909.37,
+   "2025": 14526.87
+  },
+  "E11-21.1.14": {
+   "2020": 641.59,
+   "2021": 593.75,
+   "2022": 560.75,
+   "2023": 491.73,
+   "2024": 504.28,
+   "2025": 464.7
+  },
+  "E11-21.1.32": {
+   "2020": 6210.57,
+   "2021": 5251.71,
+   "2022": 5052.83,
+   "2023": 5165.43,
+   "2024": 4743.51,
+   "2025": 4743.18
   },
   "E11-21.1.41": {
    "2020": 6732.09,
    "2021": 6800.31,
    "2022": 7067.88,
    "2023": 7335.2,
-   "2024": 7777.78
+   "2024": 7777.78,
+   "2025": 8003.4
   },
-  "E11-21.1.44": {
-   "2020": 24.53,
-   "2021": 25.11,
-   "2022": 26.4,
-   "2023": 28.8,
-   "2024": 31.84
+  "E11-21.1.99": {
+   "2020": 750.32,
+   "2021": 710.64,
+   "2022": 693.56,
+   "2023": 672.59,
+   "2024": 672.67,
+   "2025": 653.03
   },
-  "E11-21.2.02": {
-   "2020": 256.38,
-   "2021": 218.91,
-   "2022": 192.39,
-   "2023": 173.64,
-   "2024": 159.35
+  "E11-21.2.01": {
+   "2020": 2618.0,
+   "2021": 2827.9,
+   "2022": 3148.26,
+   "2023": 3505.84,
+   "2024": 3994.28,
+   "2025": 4365.3
   },
-  "E11-21.2.06": {
-   "2020": 181.44,
-   "2021": 169.42,
-   "2022": 164.16,
-   "2023": 159.93,
-   "2024": 162.03
+  "E11-21.2.99": {
+   "2020": 8.66,
+   "2021": 8.34,
+   "2022": 7.88,
+   "2023": 7.3,
+   "2024": 6.98,
+   "2025": 6.64
+  },
+  "E11-21.3": {
+   "2020": 1081.84,
+   "2021": 1505.65,
+   "2022": 1695.02,
+   "2023": 1609.86,
+   "2024": 1384.49,
+   "2025": 1337.38
+  },
+  "E11-21.4.13": {
+   "2020": 6210.89,
+   "2021": 6347.72,
+   "2022": 6629.65,
+   "2023": 7018.37,
+   "2024": 7329.83,
+   "2025": 7260.88
+  },
+  "E11-21.4.16": {
+   "2020": 43.97,
+   "2021": 49.14,
+   "2022": 56.03,
+   "2023": 46.17,
+   "2024": 46.11,
+   "2025": 13.31
   },
   "E11-21.4.17": {
    "2020": 420.92,
    "2021": 363.24,
    "2022": 494.72,
    "2023": 1003.38,
-   "2024": 1073.26
+   "2024": 1073.26,
+   "2025": 1066.47
+  },
+  "E11-21.4.20": {
+   "2020": 2054.81,
+   "2021": 2011.16,
+   "2022": 1979.65,
+   "2023": 2010.98,
+   "2024": 2069.48,
+   "2025": 2113.18
   },
   "E11-22": {
    "2020": 39891.09,
    "2021": 40178.26,
    "2022": 41388.28,
    "2023": 43061.01,
-   "2024": 45084.04
+   "2024": 45084.04,
+   "2025": 46166.91
   },
-  "E11-22.1": {
-   "2020": 37289.98,
-   "2021": 37400.69,
-   "2022": 38392.98,
-   "2023": 39874.9,
-   "2024": 41703.48
+  "E11-22.1.12": {
+   "2020": 9093.01,
+   "2021": 9435.48,
+   "2022": 10000.04,
+   "2023": 10616.62,
+   "2024": 11434.55,
+   "2025": 11905.77
+  },
+  "E11-22.1.14": {
+   "2020": 697.92,
+   "2021": 695.82,
+   "2022": 713.58,
+   "2023": 737.0,
+   "2024": 771.53,
+   "2025": 782.37
   },
   "E11-22.1.19": {
    "2020": 142.41,
    "2021": 132.27,
    "2022": 126.12,
    "2023": 121.09,
-   "2024": 118.9
+   "2024": 118.9,
+   "2025": 117.53
   },
-  "E11-22.1.21": {
-   "2020": 9.96,
-   "2021": 10.11,
-   "2022": 10.21,
-   "2023": 19.83,
-   "2024": 19.15
+  "E11-22.1.20": {
+   "2020": 1134.77,
+   "2021": 1124.77,
+   "2022": 1148.38,
+   "2023": 1169.93,
+   "2024": 1216.45,
+   "2025": 1227.88
   },
-  "E11-22.9": {
-   "2020": 2601.11,
-   "2021": 2777.57,
-   "2022": 2995.3,
-   "2023": 3186.11,
-   "2024": 3380.56
+  "E11-30.1.08": {
+   "2020": 3.46,
+   "2021": 2.9,
+   "2022": 2.77,
+   "2023": 2.85,
+   "2024": 3.03,
+   "2025": 2.92
   },
-  "E11-30": {
-   "2020": 58469.0,
-   "2021": 57193.14,
-   "2022": 59369.82,
-   "2023": 62925.46,
-   "2024": 65476.73
+  "E11-30.1.10": {
+   "2020": 4.1,
+   "2021": 3.81,
+   "2022": 3.65,
+   "2023": 3.88,
+   "2024": 3.89,
+   "2025": 3.58
   },
-  "E11-30.1": {
-   "2020": 20046.13,
-   "2021": 20008.99,
-   "2022": 20548.11,
-   "2023": 21788.92,
-   "2024": 22562.38
+  "E11-30.2.02": {
+   "2020": 2576.77,
+   "2021": 2066.89,
+   "2022": 2136.76,
+   "2023": 2098.01,
+   "2024": 2190.29,
+   "2025": 2202.2
   },
-  "E11-30.1.02": {
-   "2020": 2350.62,
-   "2021": 2384.49,
-   "2022": 2408.59,
-   "2023": 2427.07,
-   "2024": 2523.67
+  "E11-30.2.99": {
+   "2020": 0.52,
+   "2021": 0.52,
+   "2022": 0.5,
+   "2023": 0.46,
+   "2024": 0.44,
+   "2025": 0.39
   },
-  "E11-30.1.03": {
-   "2020": 1793.25,
-   "2021": 1790.75,
-   "2022": 2016.78,
-   "2023": 3030.28,
-   "2024": 3252.91
-  },
-  "E11-30.1.07": {
-   "2020": 3135.68,
-   "2021": 3010.69,
-   "2022": 3008.4,
-   "2023": 2976.43,
-   "2024": 3015.77
+  "E11-30.3": {
+   "2020": 16757.2,
+   "2021": 15099.62,
+   "2022": 15998.64,
+   "2023": 16884.94,
+   "2024": 17432.33,
+   "2025": 17666.38
   },
   "E11-30.3.09": {
    "2020": 440.55,
    "2021": 463.87,
    "2022": 488.43,
    "2023": 453.89,
-   "2024": 450.53
+   "2024": 450.53,
+   "2025": 447.34
   },
   "E11-30.4.01": {
    "2020": 6922.5,
    "2021": 7233.12,
    "2022": 7445.7,
    "2023": 8445.65,
-   "2024": 9089.1
+   "2024": 9089.1,
+   "2025": 11506.81
   },
-  "E11-30.4.03": {
-   "2020": 199.78,
-   "2021": 216.36,
-   "2022": 211.69,
-   "2023": 229.5,
-   "2024": 234.53
+  "E11-30.4.04": {
+   "2020": 899.34,
+   "2021": 749.66,
+   "2022": 1131.97,
+   "2023": 1226.35,
+   "2024": 1259.14,
+   "2025": 215.53
   },
-  "E11-30.5.12": {
-   "2020": 935.98,
-   "2021": 956.03,
-   "2022": 989.68,
-   "2023": 1034.84,
-   "2024": 1097.36
-  },
-  "E11-30.6": {
-   "2020": 3956.91,
-   "2021": 4435.83,
-   "2022": 4516.28,
-   "2023": 4439.89,
-   "2024": 4512.55
-  },
-  "E11-30.6.01": {
-   "2020": 3115.05,
-   "2021": 3314.71,
-   "2022": 3368.16,
-   "2023": 3307.71,
-   "2024": 3338.59
-  },
-  "E11-30.6.02": {
-   "2020": 226.75,
-   "2021": 319.31,
-   "2022": 555.53,
-   "2023": 586.09,
-   "2024": 611.08
-  },
-  "E11-30.6.05": {
-   "2020": 541.01,
-   "2021": 737.15,
-   "2022": 534.48,
-   "2023": 511.12,
-   "2024": 516.23
+  "E11-30.6.03": {
+   "2020": 70.2,
+   "2021": 60.68,
+   "2022": 47.66,
+   "2023": 29.15,
+   "2024": 33.81,
+   "2025": 41.01
   },
   "E11-41.1.01": {
    "2020": 1631.18,
    "2021": 2121.21,
    "2022": 2032.08,
    "2023": 2003.63,
-   "2024": 1936.48
+   "2024": 1936.48,
+   "2025": 1898.44
   },
   "E11-41.1.02": {
    "2020": 935.91,
    "2021": 1045.95,
    "2022": 1061.86,
    "2023": 1043.59,
-   "2024": 966.41
+   "2024": 966.41,
+   "2025": 916.2
   },
   "E11-41.2.01": {
    "2020": 453.16,
    "2021": 486.24,
    "2022": 596.44,
    "2023": 622.99,
-   "2024": 832.94
+   "2024": 832.94,
+   "2025": 975.04
   },
-  "E11-41.2.99": {
-   "2020": 1004.22,
-   "2021": 1472.99,
-   "2022": 1298.53,
-   "2023": 1279.06,
-   "2024": 890.33
+  "E11-41.9": {
+   "2020": 114.43,
+   "2021": 93.33,
+   "2022": 83.52,
+   "2023": 108.12,
+   "2024": 107.92,
+   "2025": 81.94
   },
-  "E11-42.1": {
-   "2020": 62821.3,
-   "2021": 48349.44,
-   "2022": 34075.6,
-   "2023": 35403.32,
-   "2024": 37485.98
-  },
-  "E11-42.1.01": {
-   "2020": 35923.97,
-   "2021": 34035.87,
-   "2022": 29847.08,
-   "2023": 31414.27,
-   "2024": 32913.29
-  },
-  "E11-42.1.06": {
-   "2020": 231.85,
-   "2021": 412.98,
-   "2022": 539.76,
-   "2023": 633.55,
-   "2024": 688.43
-  },
-  "E11-42.1.07": {
-   "2020": 37.55,
-   "2021": 44.59,
-   "2022": 52.51,
-   "2023": 50.79,
-   "2024": 58.21
-  },
-  "E11-42.1.09": {
-   "2020": 1337.74,
-   "2021": 1442.3,
-   "2022": 942.99,
-   "2023": 1291.93,
-   "2024": 1731.38
-  },
-  "E11-42.1.10": {
-   "2020": 75.56,
-   "2021": 75.59,
-   "2022": 74.44,
-   "2023": 51.1,
-   "2024": 45.0
+  "E11-42.1.20": {
+   "2020": 22716.52,
+   "2021": 9243.28,
+   "2022": 628.34,
+   "2023": 234.79,
+   "2024": 315.16,
+   "2025": 206.78
   },
   "E11-42.1.99": {
    "2020": 293.23,
    "2021": 1023.3,
    "2022": 13.1,
    "2023": 5.2,
-   "2024": 1.79
+   "2024": 1.79,
+   "2025": 1.01
   },
-  "E11-42.2": {
-   "2020": 409.38,
-   "2021": 445.9,
-   "2022": 501.89,
-   "2023": 520.82,
-   "2024": 495.93
-  },
-  "E11-42.9": {
-   "2020": 5983.52,
-   "2021": 6477.66,
-   "2022": 6967.71,
-   "2023": 7387.88,
-   "2024": 7600.96
+  "E11-50": {
+   "2020": 16809.27,
+   "2021": 15846.04,
+   "2022": 15570.53,
+   "2023": 15751.82,
+   "2024": 16058.55,
+   "2025": 16537.98
   },
   "E11-50.1": {
    "2020": 3986.26,
    "2021": 3617.32,
    "2022": 3375.13,
    "2023": 3326.39,
-   "2024": 3323.48
+   "2024": 3323.48,
+   "2025": 3299.51
+  },
+  "E11-50.2": {
+   "2020": 7291.98,
+   "2021": 6892.85,
+   "2022": 6844.32,
+   "2023": 6949.21,
+   "2024": 7111.39,
+   "2025": 7521.57
   },
   "E11-50.2.02": {
    "2020": 818.33,
@@ -1803,450 +1263,6 @@
    "2022": 759.59,
    "2023": 766.27,
    "2024": 715.6
-  },
-  "E11-50.9": {
-   "2020": 178.54,
-   "2021": 159.09,
-   "2022": 144.58,
-   "2023": 128.7,
-   "2024": 98.82
-  },
-  "E11-60": {
-   "2020": 34879.71,
-   "2021": 36748.19,
-   "2022": 34906.48,
-   "2023": 35211.15,
-   "2024": 34186.45
-  },
-  "E11-60.1.01": {
-   "2020": 0.14,
-   "2022": 0.04,
-   "2023": 0.36,
-   "2024": 0.5
-  },
-  "E11-60.2": {
-   "2020": 9915.73,
-   "2021": 9835.55,
-   "2022": 10330.19,
-   "2023": 10656.86,
-   "2024": 10557.17
-  },
-  "E11-60.3.01": {
-   "2020": 2017.72,
-   "2022": 1130.04
-  },
-  "E11-60.4": {
-   "2020": 2946.97,
-   "2021": 3236.28,
-   "2022": 2985.33,
-   "2023": 3173.93,
-   "2024": 3240.21
-  },
-  "E11-60.5": {
-   "2020": 683.73,
-   "2021": 956.13,
-   "2022": 1595.83,
-   "2023": 1632.55,
-   "2024": 789.03
-  },
-  "E11-60.5.01": {
-   "2020": 683.73,
-   "2021": 956.13,
-   "2022": 1595.83,
-   "2023": 1632.55,
-   "2024": 789.03
-  },
-  "E11-60.6": {
-   "2020": 2474.22,
-   "2021": 2437.67,
-   "2022": 2384.15,
-   "2023": 2443.82,
-   "2024": 2603.4
-  },
-  "E11-11.1.01": {
-   "2020": 10311.38,
-   "2021": 10383.74,
-   "2022": 12338.77,
-   "2023": 11084.25,
-   "2024": 11871.44
-  },
-  "E11-11.1.03": {
-   "2020": 4437.66,
-   "2021": 4483.52,
-   "2022": 4836.03,
-   "2023": 4793.4,
-   "2024": 5077.06
-  },
-  "E11-11.1.13": {
-   "2020": 252.28,
-   "2021": 259.86,
-   "2022": 283.03,
-   "2023": 429.76,
-   "2024": 537.56
-  },
-  "E11-11.2.14": {
-   "2020": 4379.63,
-   "2021": 5160.1,
-   "2022": 5576.61,
-   "2023": 5986.05,
-   "2024": 6330.09
-  },
-  "E11-11.2.15": {
-   "2020": 2173.44,
-   "2021": 2282.43,
-   "2022": 2513.15,
-   "2023": 2817.68,
-   "2024": 2973.93
-  },
-  "E11-11.2.39": {
-   "2020": 14414.84,
-   "2021": 16957.17,
-   "2022": 17311.68,
-   "2023": 18388.06,
-   "2024": 18892.81
-  },
-  "E11-11.2.52": {
-   "2020": 9.55,
-   "2021": 8.79,
-   "2022": 8.23,
-   "2023": 8.38,
-   "2024": 7.59
-  },
-  "E11-11.2.59": {
-   "2020": 872.16,
-   "2021": 923.72,
-   "2022": 824.94,
-   "2023": 894.75,
-   "2024": 986.11
-  },
-  "E11-11.2.79": {
-   "2020": 858.66,
-   "2021": 882.56,
-   "2022": 833.24,
-   "2023": 851.95,
-   "2024": 912.03
-  },
-  "E11-11.2.89": {
-   "2020": 432.37,
-   "2021": 445.13,
-   "2022": 432.38,
-   "2023": 394.11,
-   "2024": 378.08
-  },
-  "E11-11.9": {
-   "2020": 5497.63,
-   "2021": 10248.79,
-   "2022": 8011.9,
-   "2023": 7944.71,
-   "2024": 7291.44
-  },
-  "E11-12.1.31": {
-   "2020": 57.4,
-   "2021": 50.87,
-   "2022": 46.19,
-   "2023": 42.54,
-   "2024": 37.98
-  },
-  "E11-12.2.11": {
-   "2020": 11093.66,
-   "2021": 11222.89,
-   "2022": 11937.6,
-   "2023": 12679.6,
-   "2024": 13797.05
-  },
-  "E11-12.3": {
-   "2020": 3298.41,
-   "2021": 3398.53,
-   "2022": 3804.24,
-   "2023": 4268.07,
-   "2024": 4667.41
-  },
-  "E11-12.3.21": {
-   "2020": 1648.89,
-   "2021": 1704.86,
-   "2022": 1870.13,
-   "2023": 2055.47,
-   "2024": 2252.29
-  },
-  "E11-12.3.36": {
-   "2020": 52.31,
-   "2021": 45.39,
-   "2022": 61.87,
-   "2023": 126.74,
-   "2024": 137.02
-  },
-  "E11-12.3.99": {
-   "2020": 114.79,
-   "2021": 126.19,
-   "2022": 195.75,
-   "2023": 215.5,
-   "2024": 239.84
-  },
-  "E11-12.4.03": {
-   "2020": 7737.46,
-   "2021": 7952.0,
-   "2022": 8466.8,
-   "2023": 8925.3,
-   "2024": 9190.2
-  },
-  "E11-12.4.04": {
-   "2020": 4115.7,
-   "2021": 4345.5,
-   "2022": 4787.7,
-   "2023": 5042.9,
-   "2024": 5422.1
-  },
-  "E11-12.5": {
-   "2020": 1827.3,
-   "2021": 1684.2,
-   "2022": 1772.4,
-   "2023": 1818.4,
-   "2024": 1956.4
-  },
-  "E11-13.2.12": {
-   "2020": 412.97,
-   "2021": 385.61,
-   "2022": 371.16,
-   "2023": 362.38,
-   "2024": 348.68
-  },
-  "E11-13.2.34": {
-   "2020": 198.96,
-   "2021": 200.76,
-   "2022": 209.89,
-   "2023": 223.82,
-   "2024": 231.19
-  },
-  "E11-13.9": {
-   "2020": 28.02,
-   "2021": 35.14,
-   "2022": 36.68,
-   "2023": 45.0,
-   "2024": 53.45
-  },
-  "E11-21.1.11": {
-   "2020": 185220.09,
-   "2021": 189276.77,
-   "2022": 199010.54,
-   "2023": 208533.5,
-   "2024": 223608.17
-  },
-  "E11-21.1.12": {
-   "2020": 7713.57,
-   "2021": 7638.15,
-   "2022": 7787.27,
-   "2023": 7919.57,
-   "2024": 8290.63
-  },
-  "E11-21.1.32": {
-   "2020": 6210.57,
-   "2021": 5251.71,
-   "2022": 5052.83,
-   "2023": 5165.43,
-   "2024": 4743.51
-  },
-  "E11-21.1.99": {
-   "2020": 750.32,
-   "2021": 710.64,
-   "2022": 693.56,
-   "2023": 672.59,
-   "2024": 672.67
-  },
-  "E11-21.2.04": {
-   "2020": 72.01,
-   "2021": 63.72,
-   "2022": 57.25,
-   "2023": 51.83,
-   "2024": 47.31
-  },
-  "E11-21.2.99": {
-   "2020": 8.66,
-   "2021": 8.34,
-   "2022": 7.88,
-   "2023": 7.3,
-   "2024": 6.98
-  },
-  "E11-21.3.01": {
-   "2020": 1081.84,
-   "2021": 1505.65,
-   "2022": 1695.02,
-   "2023": 1609.86,
-   "2024": 1384.49
-  },
-  "E11-21.4.13": {
-   "2020": 6210.89,
-   "2021": 6347.72,
-   "2022": 6629.65,
-   "2023": 7018.37,
-   "2024": 7329.83
-  },
-  "E11-21.4.15": {
-   "2020": 81.59,
-   "2021": 61.93,
-   "2022": 75.51,
-   "2023": 61.31,
-   "2024": 62.55
-  },
-  "E11-21.4.20": {
-   "2020": 2054.81,
-   "2021": 2011.16,
-   "2022": 1979.65,
-   "2023": 2010.98,
-   "2024": 2069.48
-  },
-  "E11-21.9": {
-   "2020": 3384.67,
-   "2021": 3610.04,
-   "2022": 3850.94,
-   "2023": 4065.01,
-   "2024": 4112.01
-  },
-  "E11-22.1.11": {
-   "2020": 7010.25,
-   "2021": 6688.59,
-   "2022": 6560.39,
-   "2023": 6413.66,
-   "2024": 6437.01
-  },
-  "E11-22.1.12": {
-   "2020": 9093.01,
-   "2021": 9435.48,
-   "2022": 10000.04,
-   "2023": 10616.62,
-   "2024": 11434.55
-  },
-  "E11-22.1.13": {
-   "2020": 33.78,
-   "2021": 33.25,
-   "2022": 33.67,
-   "2023": 34.36,
-   "2024": 35.04
-  },
-  "E11-22.1.20": {
-   "2020": 1134.77,
-   "2021": 1124.77,
-   "2022": 1148.38,
-   "2023": 1169.93,
-   "2024": 1216.45
-  },
-  "E11-22.1.31": {
-   "2020": 13087.44,
-   "2021": 13166.66,
-   "2022": 13487.23,
-   "2023": 14248.86,
-   "2024": 14943.12
-  },
-  "E11-30.3.03": {
-   "2020": 3.14,
-   "2021": 2.2,
-   "2022": 2.1,
-   "2023": 1.63,
-   "2024": 1.45
-  },
-  "E11-30.3.04": {
-   "2020": 5132.46,
-   "2021": 5473.85,
-   "2022": 5679.45,
-   "2023": 5858.94,
-   "2024": 5939.1
-  },
-  "E11-30.3.07": {
-   "2020": 1163.0,
-   "2021": 1118.0,
-   "2022": 1260.0,
-   "2023": 1614.0,
-   "2024": 1737.0
-  },
-  "E11-30.4.02": {
-   "2020": 496.21,
-   "2021": 542.35,
-   "2022": 551.38,
-   "2023": 610.72,
-   "2024": 678.91
-  },
-  "E11-30.4.04": {
-   "2020": 899.34,
-   "2021": 749.66,
-   "2022": 1131.97,
-   "2023": 1226.35,
-   "2024": 1259.14
-  },
-  "E11-30.5.11": {
-   "2020": 2166.35,
-   "2021": 2212.43,
-   "2022": 2257.69,
-   "2023": 2315.66,
-   "2024": 2358.2
-  },
-  "E11-30.6.03": {
-   "2020": 70.2,
-   "2021": 60.68,
-   "2022": 47.66,
-   "2023": 29.15,
-   "2024": 33.81
-  },
-  "E11-30.6.06": {
-   "2020": 3.9,
-   "2021": 3.98,
-   "2022": 10.45,
-   "2023": 5.82,
-   "2024": 12.84
-  },
-  "E11-30.9": {
-   "2020": 2456.33,
-   "2021": 2590.64,
-   "2022": 2478.02,
-   "2023": 2748.23,
-   "2024": 2809.51
-  },
-  "E11-41.1.04": {
-   "2020": 112.19,
-   "2021": 95.94,
-   "2022": 129.36,
-   "2023": 108.41,
-   "2024": 101.93
-  },
-  "E11-41.2.04": {
-   "2020": 2.85,
-   "2021": 2.79,
-   "2022": 2.63,
-   "2023": 1.53,
-   "2024": 0.33
-  },
-  "E11-41.2.06": {
-   "2020": 631.19,
-   "2021": 832.68,
-   "2022": 967.71,
-   "2023": 751.81,
-   "2024": 881.82
-  },
-  "E11-41.9": {
-   "2020": 114.43,
-   "2021": 93.33,
-   "2022": 83.52,
-   "2023": 108.12,
-   "2024": 107.92
-  },
-  "E11-42.1.05": {
-   "2020": 2155.48,
-   "2021": 2017.09,
-   "2022": 1926.03,
-   "2023": 1667.52,
-   "2024": 1680.37
-  },
-  "E11-42.2.99": {
-   "2020": 109.82,
-   "2021": 127.96,
-   "2022": 174.89,
-   "2023": 170.94,
-   "2024": 151.74
-  },
-  "E11-50.1.01": {
-   "2020": 3671.28,
-   "2021": 3366.35,
-   "2022": 3173.76,
-   "2023": 3150.43,
-   "2024": 3191.52
   },
   "E11-50.2.03": {
    "2020": 163.9,
@@ -2260,21 +1276,1228 @@
    "2021": 5176.78,
    "2022": 5206.5,
    "2023": 5347.52,
-   "2024": 5524.86
+   "2024": 5524.86,
+   "2025": 5623.05
+  },
+  "E11-50.9": {
+   "2020": 178.54,
+   "2021": 159.09,
+   "2022": 144.58,
+   "2023": 128.7,
+   "2024": 98.82,
+   "2025": 93.85
+  },
+  "E11-60.1": {
+   "2020": 12586.45,
+   "2021": 12523.47,
+   "2022": 12155.85,
+   "2023": 12307.91,
+   "2024": 12403.08,
+   "2025": 12680.27
   },
   "E11-60.1.02": {
    "2020": 12176.17,
    "2021": 12113.16,
    "2022": 11751.75,
    "2023": 11822.64,
-   "2024": 11983.57
+   "2024": 11983.57,
+   "2025": 12259.27
   },
   "E11-60.1.03": {
    "2020": 410.14,
    "2021": 410.31,
    "2022": 404.06,
    "2023": 484.91,
-   "2024": 419.01
+   "2024": 419.01,
+   "2025": 421.0
+  },
+  "E11-60.2.01": {
+   "2020": 9915.73,
+   "2021": 9835.55,
+   "2022": 10330.19,
+   "2023": 10656.86,
+   "2024": 10557.17,
+   "2025": 10634.31
+  },
+  "E11-60.3.01": {
+   "2020": 2017.72,
+   "2022": 1130.04
+  },
+  "E11-60.4": {
+   "2020": 2946.97,
+   "2021": 3236.28,
+   "2022": 2985.33,
+   "2023": 3173.93,
+   "2024": 3240.21,
+   "2025": 3285.72
+  },
+  "E11-60.5": {
+   "2020": 683.73,
+   "2021": 956.13,
+   "2022": 1595.83,
+   "2023": 1632.55,
+   "2024": 789.03,
+   "2025": 478.13
+  },
+  "E11-11.1.01": {
+   "2020": 10311.38,
+   "2021": 10383.74,
+   "2022": 12338.77,
+   "2023": 11084.25,
+   "2024": 11871.44,
+   "2025": 12038.47
+  },
+  "E11-11.1.14": {
+   "2020": 898.4,
+   "2021": 101.01,
+   "2022": 38.0,
+   "2023": 3.55
+  },
+  "E11-11.2.14": {
+   "2020": 4379.63,
+   "2021": 5160.1,
+   "2022": 5576.61,
+   "2023": 5986.05,
+   "2024": 6330.09,
+   "2025": 6309.13
+  },
+  "E11-11.2.15": {
+   "2020": 2173.44,
+   "2021": 2282.43,
+   "2022": 2513.15,
+   "2023": 2817.68,
+   "2024": 2973.93,
+   "2025": 3311.4
+  },
+  "E11-11.2.16": {
+   "2020": 82.06,
+   "2021": 138.77,
+   "2022": 186.23,
+   "2023": 212.73,
+   "2024": 226.79,
+   "2025": 223.64
+  },
+  "E11-11.2.22": {
+   "2020": 1105.01,
+   "2021": 1189.68,
+   "2022": 1272.89,
+   "2023": 1336.91,
+   "2024": 1363.76,
+   "2025": 1407.17
+  },
+  "E11-11.2.52": {
+   "2020": 9.55,
+   "2021": 8.79,
+   "2022": 8.23,
+   "2023": 8.38,
+   "2024": 7.59,
+   "2025": 7.52
+  },
+  "E11-11.2.56": {
+   "2020": 1.55,
+   "2021": 2.48,
+   "2022": 3.29,
+   "2023": 4.96,
+   "2024": 4.3,
+   "2025": 4.31
+  },
+  "E11-11.2.59": {
+   "2020": 872.16,
+   "2021": 923.72,
+   "2022": 824.94,
+   "2023": 894.75,
+   "2024": 986.11,
+   "2025": 1011.23
+  },
+  "E11-11.2.99": {
+   "2020": 0.05,
+   "2021": 0.04,
+   "2022": 0.06,
+   "2023": 0.07,
+   "2024": 0.04,
+   "2025": 0.08
+  },
+  "E11-11.3": {
+   "2020": 16727.49,
+   "2021": 19288.22,
+   "2022": 20030.35,
+   "2023": 21581.99,
+   "2024": 23002.64,
+   "2025": 24561.19
+  },
+  "E11-11.3.11": {
+   "2020": 1386.29,
+   "2021": 1523.35,
+   "2022": 1717.91,
+   "2023": 1788.31,
+   "2024": 2006.6,
+   "2025": 2243.3
+  },
+  "E11-11.3.12": {
+   "2020": 10359.31,
+   "2021": 12227.32,
+   "2022": 12571.6,
+   "2023": 13378.82,
+   "2024": 14052.53,
+   "2025": 14773.9
+  },
+  "E11-12": {
+   "2020": 44883.66,
+   "2021": 45766.02,
+   "2022": 48211.88,
+   "2023": 51198.87,
+   "2024": 54101.71,
+   "2025": 55794.0
+  },
+  "E11-12.1": {
+   "2020": 10924.08,
+   "2021": 11068.13,
+   "2022": 11021.83,
+   "2023": 11679.76,
+   "2024": 12149.08,
+   "2025": 12580.61
+  },
+  "E11-12.1.21": {
+   "2020": 8091.32,
+   "2021": 8103.75,
+   "2022": 8528.22,
+   "2023": 8969.15,
+   "2024": 9550.34,
+   "2025": 9881.26
+  },
+  "E11-12.1.22": {
+   "2020": 2626.36,
+   "2021": 2760.28,
+   "2022": 2280.06,
+   "2023": 2490.46,
+   "2024": 2392.46,
+   "2025": 2516.17
+  },
+  "E11-12.1.23": {
+   "2020": 5.63,
+   "2021": 5.85,
+   "2022": 5.04,
+   "2023": 5.1,
+   "2024": 5.57,
+   "2025": 5.23
+  },
+  "E11-12.1.31": {
+   "2020": 57.4,
+   "2021": 50.87,
+   "2022": 46.19,
+   "2023": 42.54,
+   "2024": 37.98,
+   "2025": 35.63
+  },
+  "E11-12.2.12": {
+   "2020": 1511.04,
+   "2021": 1388.45,
+   "2022": 1436.6,
+   "2023": 1499.09,
+   "2024": 1566.23,
+   "2025": 1576.81
+  },
+  "E11-12.2.13": {
+   "2020": 274.13,
+   "2021": 300.87,
+   "2022": 301.86,
+   "2023": 308.69,
+   "2024": 322.86,
+   "2025": 320.51
+  },
+  "E11-12.3": {
+   "2020": 3298.41,
+   "2021": 3398.53,
+   "2022": 3804.24,
+   "2023": 4268.07,
+   "2024": 4667.41,
+   "2025": 4886.13
+  },
+  "E11-12.3.21": {
+   "2020": 1648.89,
+   "2021": 1704.86,
+   "2022": 1870.13,
+   "2023": 2055.47,
+   "2024": 2252.29,
+   "2025": 2443.2
+  },
+  "E11-12.3.31": {
+   "2020": 96.73,
+   "2021": 104.14,
+   "2022": 148.01,
+   "2023": 209.46,
+   "2024": 260.37,
+   "2025": 297.99
+  },
+  "E11-12.4": {
+   "2020": 15819.78,
+   "2021": 16456.69,
+   "2022": 17758.71,
+   "2023": 18709.41,
+   "2024": 19396.34,
+   "2025": 19658.13
+  },
+  "E11-12.4.03": {
+   "2020": 7737.46,
+   "2021": 7952.0,
+   "2022": 8466.8,
+   "2023": 8925.3,
+   "2024": 9190.2,
+   "2025": 9120.61
+  },
+  "E11-12.4.05": {
+   "2020": 1265.9,
+   "2021": 1288.9,
+   "2022": 1371.9,
+   "2023": 1446.1,
+   "2024": 1621.7,
+   "2025": 1609.5
+  },
+  "E11-12.9": {
+   "2020": 135.26,
+   "2021": 246.26,
+   "2022": 178.64,
+   "2023": 235.85,
+   "2024": 246.34,
+   "2025": 323.78
+  },
+  "E11-13": {
+   "2020": 6501.2,
+   "2021": 6505.46,
+   "2022": 6593.86,
+   "2023": 6908.09,
+   "2024": 7220.28,
+   "2025": 7312.17
+  },
+  "E11-13.2": {
+   "2020": 6473.18,
+   "2021": 6470.32,
+   "2022": 6557.18,
+   "2023": 6863.09,
+   "2024": 7166.83,
+   "2025": 7245.58
+  },
+  "E11-13.2.33": {
+   "2020": 258.14,
+   "2021": 229.58,
+   "2022": 210.8,
+   "2023": 204.88,
+   "2024": 222.5,
+   "2025": 231.55
+  },
+  "E11-13.9": {
+   "2020": 28.02,
+   "2021": 35.14,
+   "2022": 36.68,
+   "2023": 45.0,
+   "2024": 53.45,
+   "2025": 66.59
+  },
+  "E11-21.1.31": {
+   "2020": 82302.35,
+   "2021": 83783.39,
+   "2022": 87147.34,
+   "2023": 93134.25,
+   "2024": 99129.79,
+   "2025": 102418.89
+  },
+  "E11-21.1.42": {
+   "2020": 306.78,
+   "2021": 300.54,
+   "2022": 302.59,
+   "2023": 303.35,
+   "2024": 307.76,
+   "2025": 305.95
+  },
+  "E11-21.2.04": {
+   "2020": 72.01,
+   "2021": 63.72,
+   "2022": 57.25,
+   "2023": 51.83,
+   "2024": 47.31,
+   "2025": 41.64
+  },
+  "E11-21.2.06": {
+   "2020": 181.44,
+   "2021": 169.42,
+   "2022": 164.16,
+   "2023": 159.93,
+   "2024": 162.03,
+   "2025": 164.14
+  },
+  "E11-21.4": {
+   "2020": 9537.23,
+   "2021": 9667.94,
+   "2022": 10212.68,
+   "2023": 11251.62,
+   "2024": 11805.82,
+   "2025": 11842.32
+  },
+  "E11-21.4.14": {
+   "2020": 594.88,
+   "2021": 692.26,
+   "2022": 836.93,
+   "2023": 970.45,
+   "2024": 1081.98,
+   "2025": 1174.78
+  },
+  "E11-21.4.15": {
+   "2020": 81.59,
+   "2021": 61.93,
+   "2022": 75.51,
+   "2023": 61.31,
+   "2024": 62.55,
+   "2025": 73.75
+  },
+  "E11-22.1.11": {
+   "2020": 7010.25,
+   "2021": 6688.59,
+   "2022": 6560.39,
+   "2023": 6413.66,
+   "2024": 6437.01,
+   "2025": 6298.99
+  },
+  "E11-22.1.15": {
+   "2020": 372.97,
+   "2021": 344.26,
+   "2022": 320.7,
+   "2023": 303.86,
+   "2024": 281.48,
+   "2025": 258.3
+  },
+  "E11-22.1.21": {
+   "2020": 9.96,
+   "2021": 10.11,
+   "2022": 10.21,
+   "2023": 19.83,
+   "2024": 19.15,
+   "2025": 18.43
+  },
+  "E11-22.1.31": {
+   "2020": 13087.44,
+   "2021": 13166.66,
+   "2022": 13487.23,
+   "2023": 14248.86,
+   "2024": 14943.12,
+   "2025": 15252.88
+  },
+  "E11-30.1": {
+   "2020": 20046.13,
+   "2021": 20008.99,
+   "2022": 20548.11,
+   "2023": 21788.92,
+   "2024": 22562.38,
+   "2025": 22787.24
+  },
+  "E11-30.1.02": {
+   "2020": 2350.62,
+   "2021": 2384.49,
+   "2022": 2408.59,
+   "2023": 2427.07,
+   "2024": 2523.67,
+   "2025": 2579.44
+  },
+  "E11-30.1.06": {
+   "2020": 0.83,
+   "2021": 0.91,
+   "2022": 0.98,
+   "2023": 0.93,
+   "2024": 0.96,
+   "2025": 0.88
+  },
+  "E11-30.1.09": {
+   "2020": 26.27,
+   "2021": 24.69,
+   "2022": 24.68,
+   "2023": 26.2,
+   "2024": 29.65,
+   "2025": 29.95
+  },
+  "E11-30.2.03": {
+   "2020": 1054.98,
+   "2021": 1080.7,
+   "2022": 1103.4,
+   "2023": 1102.29,
+   "2024": 1251.99,
+   "2025": 1209.85
+  },
+  "E11-30.3.03": {
+   "2020": 3.14,
+   "2021": 2.2,
+   "2022": 2.1,
+   "2023": 1.63,
+   "2024": 1.45,
+   "2025": 1.38
+  },
+  "E11-30.3.04": {
+   "2020": 5132.46,
+   "2021": 5473.85,
+   "2022": 5679.45,
+   "2023": 5858.94,
+   "2024": 5939.1,
+   "2025": 6206.82
+  },
+  "E11-30.3.20": {
+   "2020": 6185.0,
+   "2021": 6246.0,
+   "2022": 6710.0,
+   "2023": 6995.0,
+   "2024": 7259.0,
+   "2025": 7411.33
+  },
+  "E11-30.3.30": {
+   "2020": 2192.87,
+   "2021": 79.02,
+   "2022": 8.0
+  },
+  "E11-30.4": {
+   "2020": 8517.83,
+   "2021": 8741.49,
+   "2022": 9340.74,
+   "2023": 10512.22,
+   "2024": 11261.68,
+   "2025": 11725.92
+  },
+  "E11-30.4.03": {
+   "2020": 199.78,
+   "2021": 216.36,
+   "2022": 211.69,
+   "2023": 229.5,
+   "2024": 234.53
+  },
+  "E11-30.5.11": {
+   "2020": 2166.35,
+   "2021": 2212.43,
+   "2022": 2257.69,
+   "2023": 2315.66,
+   "2024": 2358.2,
+   "2025": 2356.4
+  },
+  "E11-30.6": {
+   "2020": 3956.91,
+   "2021": 4435.83,
+   "2022": 4516.28,
+   "2023": 4439.89,
+   "2024": 4512.55,
+   "2025": 4611.83
+  },
+  "E11-30.6.01": {
+   "2020": 3115.05,
+   "2021": 3314.71,
+   "2022": 3368.16,
+   "2023": 3307.71,
+   "2024": 3338.59,
+   "2025": 3426.3
+  },
+  "E11-30.9": {
+   "2020": 2456.33,
+   "2021": 2590.64,
+   "2022": 2478.02,
+   "2023": 2748.23,
+   "2024": 2809.51,
+   "2025": 2823.04
+  },
+  "E11-41.1.99": {
+   "2020": 0.17,
+   "2021": 0.32,
+   "2022": 1.76,
+   "2023": 0.45,
+   "2024": 0.28
+  },
+  "E11-42": {
+   "2020": 69214.2,
+   "2021": 55273.0,
+   "2022": 41545.2,
+   "2023": 43312.02,
+   "2024": 45582.87,
+   "2025": 45866.05
+  },
+  "E11-42.1": {
+   "2020": 62821.3,
+   "2021": 48349.44,
+   "2022": 34075.6,
+   "2023": 35403.32,
+   "2024": 37485.98,
+   "2025": 37454.34
+  },
+  "E11-42.1.05": {
+   "2020": 2155.48,
+   "2021": 2017.09,
+   "2022": 1926.03,
+   "2023": 1667.52,
+   "2024": 1680.37,
+   "2025": 1914.42
+  },
+  "E11-42.1.07": {
+   "2020": 37.55,
+   "2021": 44.59,
+   "2022": 52.51,
+   "2023": 50.79,
+   "2024": 58.21,
+   "2025": 100.94
+  },
+  "E11-42.1.09": {
+   "2020": 1337.74,
+   "2021": 1442.3,
+   "2022": 942.99,
+   "2023": 1291.93,
+   "2024": 1731.38,
+   "2025": 1998.02
+  },
+  "E11-42.2": {
+   "2020": 409.38,
+   "2021": 445.9,
+   "2022": 501.89,
+   "2023": 520.82,
+   "2024": 495.93,
+   "2025": 512.95
+  },
+  "E11-42.2.03": {
+   "2020": 296.28,
+   "2021": 315.65,
+   "2022": 326.07,
+   "2023": 349.85,
+   "2024": 344.19,
+   "2025": 361.29
+  },
+  "E11-42.2.99": {
+   "2020": 109.82,
+   "2021": 127.96,
+   "2022": 174.89,
+   "2023": 170.94,
+   "2024": 151.74,
+   "2025": 151.66
+  },
+  "E11-42.9": {
+   "2020": 5983.52,
+   "2021": 6477.66,
+   "2022": 6967.71,
+   "2023": 7387.88,
+   "2024": 7600.96,
+   "2025": 7898.76
+  },
+  "E11-50.1.02": {
+   "2020": 314.98,
+   "2021": 250.97,
+   "2022": 201.37,
+   "2023": 175.96,
+   "2024": 131.96
+  },
+  "E11-50.3.01": {
+   "2020": 5279.33,
+   "2021": 5113.85,
+   "2022": 5152.13,
+   "2023": 5287.39,
+   "2024": 5479.76
+  },
+  "E11-60": {
+   "2020": 34879.71,
+   "2021": 36748.19,
+   "2022": 34906.48,
+   "2023": 35211.15,
+   "2024": 34186.45,
+   "2025": 34174.68
+  },
+  "E11-60.1.01": {
+   "2020": 0.14,
+   "2022": 0.04,
+   "2023": 0.36,
+   "2024": 0.5
+  },
+  "E11-60.4.01": {
+   "2020": 2946.97,
+   "2021": 3236.28,
+   "2022": 2985.33,
+   "2023": 3173.93,
+   "2024": 3240.21,
+   "2025": 3285.72
+  },
+  "E11-60.5.01": {
+   "2020": 683.73,
+   "2021": 956.13,
+   "2022": 1595.83,
+   "2023": 1632.55,
+   "2024": 789.03,
+   "2025": 478.13
+  },
+  "E11-60.6": {
+   "2020": 2474.22,
+   "2021": 2437.67,
+   "2022": 2384.15,
+   "2023": 2443.82,
+   "2024": 2603.4,
+   "2025": 2538.45
+  },
+  "E11-60.6.01": {
+   "2020": 2474.22,
+   "2021": 2437.67,
+   "2022": 2384.15,
+   "2023": 2443.82,
+   "2024": 2603.4,
+   "2025": 2538.45
+  },
+  "E11-60.9": {
+   "2020": 4254.89,
+   "2021": 3958.98,
+   "2022": 4325.09,
+   "2023": 4562.69,
+   "2024": 4593.54,
+   "2025": 4557.8
+  },
+  "E11-11": {
+   "2020": 226711.5,
+   "2021": 252756.27,
+   "2022": 260175.86,
+   "2023": 268134.63,
+   "2024": 278116.65,
+   "2025": 288497.61
+  },
+  "E11-11.2": {
+   "2020": 172800.13,
+   "2021": 190185.15,
+   "2022": 195799.03,
+   "2023": 202342.39,
+   "2024": 209159.76,
+   "2025": 215326.89
+  },
+  "E11-11.2.12": {
+   "2020": 23067.87,
+   "2021": 26360.12,
+   "2022": 27951.73,
+   "2023": 27581.49,
+   "2024": 29594.7,
+   "2025": 31262.48
+  },
+  "E11-11.2.28": {
+   "2020": 417.92,
+   "2021": 492.63,
+   "2022": 400.95,
+   "2023": 435.94,
+   "2024": 442.09,
+   "2025": 430.09
+  },
+  "E11-11.2.39": {
+   "2020": 14414.84,
+   "2021": 16957.17,
+   "2022": 17311.68,
+   "2023": 18388.06,
+   "2024": 18892.81,
+   "2025": 19072.62
+  },
+  "E11-11.3.09": {
+   "2020": 1169.09,
+   "2021": 1449.6,
+   "2022": 1663.49,
+   "2023": 1826.42,
+   "2024": 2043.58,
+   "2025": 2239.58
+  },
+  "E11-11.3.13": {
+   "2020": 1581.84,
+   "2021": 1591.95,
+   "2022": 1779.35,
+   "2023": 1814.44,
+   "2024": 1940.93,
+   "2025": 2105.69
+  },
+  "E11-11.4": {
+   "2020": 12096.08,
+   "2021": 13929.51,
+   "2022": 14566.25,
+   "2023": 15350.34,
+   "2024": 16119.97,
+   "2025": 17441.36
+  },
+  "E11-11.4.01": {
+   "2020": 10310.63,
+   "2021": 12078.16,
+   "2022": 12583.57,
+   "2023": 13217.52,
+   "2024": 13920.09,
+   "2025": 15043.29
+  },
+  "E11-11.4.99": {
+   "2020": 105.25,
+   "2021": 71.22,
+   "2022": 72.28,
+   "2023": 82.62,
+   "2024": 80.12,
+   "2025": 88.01
+  },
+  "E11-11.9": {
+   "2020": 5497.63,
+   "2021": 10248.79,
+   "2022": 8011.9,
+   "2023": 7944.71,
+   "2024": 7291.44,
+   "2025": 7708.87
+  },
+  "E11-12.1.10": {
+   "2020": 143.37,
+   "2021": 147.38,
+   "2022": 162.32,
+   "2023": 172.51,
+   "2024": 162.73,
+   "2025": 142.32
+  },
+  "E11-12.2": {
+   "2020": 12878.83,
+   "2021": 12912.21,
+   "2022": 13676.06,
+   "2023": 14487.38,
+   "2024": 15686.14,
+   "2025": 16412.05
+  },
+  "E11-12.2.11": {
+   "2020": 11093.66,
+   "2021": 11222.89,
+   "2022": 11937.6,
+   "2023": 12679.6,
+   "2024": 13797.05,
+   "2025": 14514.73
+  },
+  "E11-12.3.22": {
+   "2020": 215.87,
+   "2021": 196.88,
+   "2022": 186.07,
+   "2023": 183.41,
+   "2024": 178.57,
+   "2025": 171.36
+  },
+  "E11-12.3.33": {
+   "2020": 1162.79,
+   "2021": 1213.21,
+   "2022": 1333.44,
+   "2023": 1471.66,
+   "2024": 1593.42,
+   "2025": 1633.14
+  },
+  "E11-12.3.99": {
+   "2020": 114.79,
+   "2021": 126.19,
+   "2022": 195.75,
+   "2023": 215.5,
+   "2024": 239.84,
+   "2025": 203.53
+  },
+  "E11-12.4.01": {
+   "2020": 102.52,
+   "2021": 118.49,
+   "2022": 101.01,
+   "2023": 102.21,
+   "2024": 104.34,
+   "2025": 112.12
+  },
+  "E11-12.4.02": {
+   "2020": 2598.2,
+   "2021": 2751.8,
+   "2022": 3031.3,
+   "2023": 3192.9,
+   "2024": 3058.0,
+   "2025": 3091.9
+  },
+  "E11-12.4.04": {
+   "2020": 4115.7,
+   "2021": 4345.5,
+   "2022": 4787.7,
+   "2023": 5042.9,
+   "2024": 5422.1,
+   "2025": 5724.0
+  },
+  "E11-12.5": {
+   "2020": 1827.3,
+   "2021": 1684.2,
+   "2022": 1772.4,
+   "2023": 1818.4,
+   "2024": 1956.4,
+   "2025": 1933.3
+  },
+  "E11-12.5.01": {
+   "2020": 1827.3,
+   "2021": 1684.2,
+   "2022": 1772.4,
+   "2023": 1818.4,
+   "2024": 1956.4,
+   "2025": 1933.3
+  },
+  "E11-13.2.11": {
+   "2020": 5298.02,
+   "2021": 5310.83,
+   "2022": 5426.52,
+   "2023": 5658.29,
+   "2024": 5903.14,
+   "2025": 5963.24
+  },
+  "E11-13.2.12": {
+   "2020": 412.97,
+   "2021": 385.61,
+   "2022": 371.16,
+   "2023": 362.38,
+   "2024": 348.68,
+   "2025": 330.95
+  },
+  "E11-21": {
+   "2020": 319638.29,
+   "2021": 325221.91,
+   "2022": 340292.81,
+   "2023": 358374.44,
+   "2024": 381614.81,
+   "2025": 394258.66
+  },
+  "E11-21.1.11": {
+   "2020": 185220.09,
+   "2021": 189276.77,
+   "2022": 199010.54,
+   "2023": 208533.5,
+   "2024": 223608.17,
+   "2025": 231645.5
+  },
+  "E11-21.1.21": {
+   "2020": 150.0,
+   "2021": 149.62,
+   "2022": 148.84,
+   "2023": 247.1,
+   "2024": 239.82,
+   "2025": 232.18
+  },
+  "E11-21.1.43": {
+   "2020": 109.76,
+   "2021": 95.26,
+   "2022": 84.71,
+   "2023": 75.54,
+   "2024": 69.23,
+   "2025": 61.77
+  },
+  "E11-21.1.44": {
+   "2020": 24.53,
+   "2021": 25.11,
+   "2022": 26.4,
+   "2023": 28.8,
+   "2024": 31.84,
+   "2025": 34.8
+  },
+  "E11-21.1.45": {
+   "2020": 65.1,
+   "2021": 68.31,
+   "2022": 72.32,
+   "2023": 77.87,
+   "2024": 86.25,
+   "2025": 91.7
+  },
+  "E11-21.2": {
+   "2020": 4008.21,
+   "2021": 4058.47,
+   "2022": 4261.78,
+   "2023": 4521.08,
+   "2024": 4941.39,
+   "2025": 5227.69
+  },
+  "E11-21.2.02": {
+   "2020": 256.38,
+   "2021": 218.91,
+   "2022": 192.39,
+   "2023": 173.64,
+   "2024": 159.35,
+   "2025": 142.0
+  },
+  "E11-21.2.03": {
+   "2020": 871.72,
+   "2021": 770.18,
+   "2022": 691.84,
+   "2023": 622.54,
+   "2024": 571.44,
+   "2025": 507.97
+  },
+  "E11-21.3.01": {
+   "2020": 1081.84,
+   "2021": 1505.65,
+   "2022": 1695.02,
+   "2023": 1609.86,
+   "2024": 1384.49,
+   "2025": 1337.38
+  },
+  "E11-21.4.11": {
+   "2020": 130.17,
+   "2021": 132.11,
+   "2022": 131.55,
+   "2023": 129.08,
+   "2024": 129.72,
+   "2025": 125.02
+  },
+  "E11-21.9": {
+   "2020": 3384.67,
+   "2021": 3610.04,
+   "2022": 3850.94,
+   "2023": 4065.01,
+   "2024": 4112.01,
+   "2025": 4207.6
+  },
+  "E11-22.1": {
+   "2020": 37289.98,
+   "2021": 37400.69,
+   "2022": 38392.98,
+   "2023": 39874.9,
+   "2024": 41703.48,
+   "2025": 42551.26
+  },
+  "E11-22.1.13": {
+   "2020": 33.78,
+   "2021": 33.25,
+   "2022": 33.67,
+   "2023": 34.36,
+   "2024": 35.04,
+   "2025": 35.49
+  },
+  "E11-22.1.16": {
+   "2020": 5707.47,
+   "2021": 5769.48,
+   "2022": 5992.66,
+   "2023": 6209.69,
+   "2024": 6446.25,
+   "2025": 6653.62
+  },
+  "E11-22.9": {
+   "2020": 2601.11,
+   "2021": 2777.57,
+   "2022": 2995.3,
+   "2023": 3186.11,
+   "2024": 3380.56,
+   "2025": 3615.65
+  },
+  "E11-30": {
+   "2020": 58469.0,
+   "2021": 57193.14,
+   "2022": 59369.82,
+   "2023": 62925.46,
+   "2024": 65476.73,
+   "2025": 66494.6
+  },
+  "E11-30.1.01": {
+   "2020": 12731.92,
+   "2021": 12790.75,
+   "2022": 13082.26,
+   "2023": 13321.28,
+   "2024": 13732.5,
+   "2025": 13839.41
+  },
+  "E11-30.1.03": {
+   "2020": 1793.25,
+   "2021": 1790.75,
+   "2022": 2016.78,
+   "2023": 3030.28,
+   "2024": 3252.91,
+   "2025": 3417.6
+  },
+  "E11-30.1.07": {
+   "2020": 3135.68,
+   "2021": 3010.69,
+   "2022": 3008.4,
+   "2023": 2976.43,
+   "2024": 3015.77,
+   "2025": 2913.46
+  },
+  "E11-30.2": {
+   "2020": 3632.27,
+   "2021": 3148.11,
+   "2022": 3240.66,
+   "2023": 3200.76,
+   "2024": 3442.72,
+   "2025": 3412.44
+  },
+  "E11-30.3.05": {
+   "2020": 775.1,
+   "2021": 941.61,
+   "2022": 1091.47,
+   "2023": 1221.8,
+   "2024": 1334.31,
+   "2025": 1119.05
+  },
+  "E11-30.3.07": {
+   "2020": 1163.0,
+   "2021": 1118.0,
+   "2022": 1260.0,
+   "2023": 1614.0,
+   "2024": 1737.0,
+   "2025": 1799.0
+  },
+  "E11-30.3.08": {
+   "2020": 865.08,
+   "2021": 775.05,
+   "2022": 759.19,
+   "2023": 739.68,
+   "2024": 710.94,
+   "2025": 681.46
+  },
+  "E11-30.4.02": {
+   "2020": 496.21,
+   "2021": 542.35,
+   "2022": 551.38,
+   "2023": 610.72,
+   "2024": 678.91,
+   "2025": 3.58
+  },
+  "E11-30.5": {
+   "2020": 3102.33,
+   "2021": 3168.46,
+   "2022": 3247.37,
+   "2023": 3350.5,
+   "2024": 3455.56,
+   "2025": 3467.75
+  },
+  "E11-30.5.12": {
+   "2020": 935.98,
+   "2021": 956.03,
+   "2022": 989.68,
+   "2023": 1034.84,
+   "2024": 1097.36,
+   "2025": 1111.35
+  },
+  "E11-30.6.02": {
+   "2020": 226.75,
+   "2021": 319.31,
+   "2022": 555.53,
+   "2023": 586.09,
+   "2024": 611.08,
+   "2025": 619.56
+  },
+  "E11-30.6.05": {
+   "2020": 541.01,
+   "2021": 737.15,
+   "2022": 534.48,
+   "2023": 511.12,
+   "2024": 516.23,
+   "2025": 515.76
+  },
+  "E11-30.6.06": {
+   "2020": 3.9,
+   "2021": 3.98,
+   "2022": 10.45,
+   "2023": 5.82,
+   "2024": 12.84,
+   "2025": 9.2
+  },
+  "E11-41": {
+   "2020": 4885.3,
+   "2021": 6151.45,
+   "2022": 6173.89,
+   "2023": 5919.59,
+   "2024": 5718.44,
+   "2025": 5515.38
+  },
+  "E11-41.1": {
+   "2020": 2679.45,
+   "2021": 3263.42,
+   "2022": 3225.06,
+   "2023": 3156.08,
+   "2024": 3005.1,
+   "2025": 2902.35
+  },
+  "E11-41.1.04": {
+   "2020": 112.19,
+   "2021": 95.94,
+   "2022": 129.36,
+   "2023": 108.41,
+   "2024": 101.93,
+   "2025": 87.71
+  },
+  "E11-41.2": {
+   "2020": 2091.42,
+   "2021": 2794.7,
+   "2022": 2865.31,
+   "2023": 2655.39,
+   "2024": 2605.42,
+   "2025": 2531.09
+  },
+  "E11-41.2.04": {
+   "2020": 2.85,
+   "2021": 2.79,
+   "2022": 2.63,
+   "2023": 1.53,
+   "2024": 0.33,
+   "2025": 16.03
+  },
+  "E11-41.2.06": {
+   "2020": 631.19,
+   "2021": 832.68,
+   "2022": 967.71,
+   "2023": 751.81,
+   "2024": 881.82,
+   "2025": 817.49
+  },
+  "E11-41.2.99": {
+   "2020": 1004.22,
+   "2021": 1472.99,
+   "2022": 1298.53,
+   "2023": 1279.06,
+   "2024": 890.33,
+   "2025": 722.53
+  },
+  "E11-42.1.01": {
+   "2020": 35923.97,
+   "2021": 34035.87,
+   "2022": 29847.08,
+   "2023": 31414.27,
+   "2024": 32913.29,
+   "2025": 32402.93
+  },
+  "E11-42.1.06": {
+   "2020": 231.85,
+   "2021": 412.98,
+   "2022": 539.76,
+   "2023": 633.55,
+   "2024": 688.43,
+   "2025": 662.1
+  },
+  "E11-42.1.08": {
+   "2020": 49.4,
+   "2021": 54.43,
+   "2022": 51.33,
+   "2023": 54.16,
+   "2024": 52.34,
+   "2025": 115.13
+  },
+  "E11-42.1.10": {
+   "2020": 75.56,
+   "2021": 75.59,
+   "2022": 74.44,
+   "2023": 51.1,
+   "2024": 45.0,
+   "2025": 53.0
+  },
+  "E11-42.2.04": {
+   "2020": 3.28,
+   "2021": 2.29,
+   "2022": 0.93,
+   "2023": 0.03
+  },
+  "E11-50.1.01": {
+   "2020": 3671.28,
+   "2021": 3366.35,
+   "2022": 3173.76,
+   "2023": 3150.43,
+   "2024": 3191.52
+  },
+  "E11-50.2.01": {
+   "2020": 6309.75,
+   "2021": 6012.67,
+   "2022": 5976.95,
+   "2023": 6084.03,
+   "2024": 6320.87
+  },
+  "E11-50.3.02": {
+   "2020": 73.16,
+   "2021": 62.93,
+   "2022": 54.37,
+   "2023": 60.13,
+   "2024": 45.1
+  },
+  "E11-60.2": {
+   "2020": 9915.73,
+   "2021": 9835.55,
+   "2022": 10330.19,
+   "2023": 10656.86,
+   "2024": 10557.17,
+   "2025": 10634.31
   },
   "E11-60.3": {
    "2020": 2017.72,
@@ -2283,30 +2506,25 @@
    "2023": 433.39,
    "2024": 0.02
   },
-  "E11-60.6.01": {
-   "2020": 2474.22,
-   "2021": 2437.67,
-   "2022": 2384.15,
-   "2023": 2443.82,
-   "2024": 2603.4
-  },
-  "E11-42.1.02": {
-   "2021": 0.01,
-   "2022": 0.02,
-   "2023": 0.01,
-   "2024": 0.01
-  },
-  "E11-21.4.18": {
-   "2021": 10.38,
-   "2022": 8.64,
-   "2023": 11.88,
-   "2024": 12.89
-  },
   "E11-30.3.02": {
    "2021": 0.01
   },
   "E11-30.3.06": {
    "2021": 0.01
+  },
+  "E11-42.1.02": {
+   "2021": 0.01,
+   "2022": 0.02,
+   "2023": 0.01,
+   "2024": 0.01,
+   "2025": 0.01
+  },
+  "E11-21.4.18": {
+   "2021": 10.38,
+   "2022": 8.64,
+   "2023": 11.88,
+   "2024": 12.89,
+   "2025": 14.93
   },
   "E11-60.3.02": {
    "2021": 3800.11
@@ -2317,6 +2535,15 @@
   },
   "E11-12.3.32": {
    "2024": 0.01
+  },
+  "E11-50.1.00": {
+   "2025": 3299.51
+  },
+  "E11-50.3.00": {
+   "2025": 5623.05
+  },
+  "E11-50.2.00": {
+   "2025": 7521.57
   }
  },
  "detail": {

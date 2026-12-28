@@ -15,8 +15,9 @@ from collections import defaultdict
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
-from pydantic import BaseModel, ConfigDict, field_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, field_validator
 
+from finsim.config import publie
 from finsim.connectors.ods import OdsClient, odsql_any
 from finsim.log import get_logger, log_event
 from finsim.storage import lake
@@ -40,7 +41,8 @@ class PrestationCPS(_Rec):
     ps_lib: str
     si_niveau: int
     si_code: str
-    regime_nom: str
+    # « si_nom » depuis la diffusion de décembre 2026, « regime_nom » avant
+    regime_nom: str = Field(validation_alias=AliasChoices("regime_nom", "si_nom"))
     val: float  # millions d'euros
 
 
@@ -199,6 +201,11 @@ def exporter_complements(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
             elif sin == 2:
                 detail[str(annee)][ps][regime] = val
                 regimes[regime] = si
+        # Détail par régime : la DREES ne le diffuse plus depuis décembre 2026 (secteurs
+        # seulement) ; on garde celui de la dernière version publiée, années comprises.
+        if not detail:
+            avant = publie("protection_sociale.json") or {}
+            detail, regimes = avant.get("detail", {}), avant.get("regimes", {})
         out["protection_sociale.json"] = {
             "source": "DREES, comptes de la protection sociale "
             "(305_les-comptes-de-la-protection-sociale)",

@@ -19,6 +19,7 @@ import logging
 from collections import defaultdict
 from typing import TYPE_CHECKING, Any
 
+from finsim.config import publie
 from finsim.connectors.ods import OdsClient, odsql_any
 from finsim.log import get_logger, log_event
 from finsim.storage import lake
@@ -41,6 +42,30 @@ INDICATEURS_DREES = {
     "ase_depenses_brutes_placement_hab": ("Aide sociale à l'enfance, placements", "€/hab"),
     "cont_depenses_brutes_aide_sociale_hab": ("Aide sociale, total des dépenses brutes", "€/hab"),
 }
+
+# Codes de la nouvelle diffusion des ISD (décembre 2026 : code_isd, dep, valeur) -> nos clés
+CODES_ISD = {
+    "FI01": "ms_depenses_brutes_rsa_hab", "FI02": "ms_depenses_brutes_rsa_benef_new",
+    "FI03": "pa_depenses_brutes_apa_hab", "FI04": "pa_depenses_brutes_apa_benef",
+    "FI05": "ph_depenses_brutes_pch_actp_hab", "FI06": "ph_depenses_brutes_pch_actp_benef",
+    "FI07": "ase_depenses_brutes_placement_hab", "FI11": "cont_depenses_brutes_aide_sociale_hab",
+}
+
+
+def lignes_drees(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Lignes ISD au format ancien (id_indicateur, code_dep, value) ou nouveau (code_isd, dep,
+    valeur) ; les indicateurs hors de INDICATEURS_DREES sont ignorés."""
+    rows = []
+    for r in records:
+        ind = r.get("id_indicateur") or CODES_ISD.get(str(r.get("code_isd")))
+        dep = _dep(r.get("code_dep") if "code_dep" in r else r.get("dep"))
+        val = _nombre(r.get("value") if "value" in r else r.get("valeur"))
+        if ind in INDICATEURS_DREES and dep and val is not None \
+                and str(r.get("annee", "")).isdigit():
+            rows.append({"source": "drees", "indicateur": ind, "annee": int(r["annee"]),
+                         "mois": 0, "dep": dep, "valeur": val})
+    return rows
+
 
 # Poste OFGL de la carte -> indicateur DREES comparable (€/hab)
 CORRESPONDANCES = {
@@ -77,13 +102,17 @@ def ingerer_croisements(ctx: Context) -> list[str]:
     echecs = []
     try:
         ods = OdsClient(ctx.http, src.drees_base_url)
-        rows = []
-        filtre = odsql_any("id_indicateur", list(INDICATEURS_DREES))
-        for r in ods.records(src.drees_isd, where=filtre):
-            dep, val = _dep(r.get("code_dep")), _nombre(r.get("value"))
-            if dep and val is not None and str(r.get("annee", "")).isdigit():
-                rows.append({"source": "drees", "indicateur": r["id_indicateur"],
-                             "annee": int(r["annee"]), "mois": 0, "dep": dep, "valeur": val})
+        # la DREES a changé le format des ISD en décembre 2026 : on lit l'un ou l'autre
+        champs = {f["name"] for f in ctx.http.get_json(
+            f"{src.drees_base_url}/catalog/datasets/{src.drees_isd}").get("fields", [])}
+        if "code_isd" in champs:
+            if not {"dep", "valeur"} <= champs:
+                raise ValueError(f"DREES : {src.drees_isd} publié sans colonnes dep et valeur "
+                                 f"(champs : {sorted(champs)}) ; données précédentes conservées")
+            filtre = odsql_any("code_isd", list(CODES_ISD))
+        else:
+            filtre = odsql_any("id_indicateur", list(INDICATEURS_DREES))
+        rows = lignes_drees(list(ods.records(src.drees_isd, where=filtre)))
         if not rows:
             raise ValueError("DREES : aucun indicateur")
         lake.write_partition(ctx.lake_root, "croisements", {"jeu": "drees"}, rows)
@@ -125,6 +154,13 @@ def exporter_croisements(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | Non
     ).fetchall():
         if dep not in HORS_CARTE_DREES:
             valeurs[ind][str(annee)][ALIAS_DREES.get(dep, dep)] = round(val, 2)
+    # DREES absente du lac (source en échec, ou jeu republié sans valeurs) : on garde les
+    # valeurs DREES de la dernière version publiée plutôt que de vider la colonne de la carte
+    if not any(k in valeurs for k in INDICATEURS_DREES):
+        avant = (publie("croisements.json") or {}).get("valeurs", {})
+        for k in INDICATEURS_DREES:
+            if k in avant:
+                valeurs[k] = avant[k]
     # CNAF : année civile complète seulement ; montant = somme des 12 mois, foyers = moyenne
     for annee, dep, montant, foyers in con.execute(
         "SELECT annee, dep, "
