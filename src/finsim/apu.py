@@ -166,6 +166,11 @@ def ingerer_europe(ctx: Context) -> bool:
                     "PIB_PPS_HAB"),
         # Taux d'emprunt public à 10 ans (critère de convergence de Maastricht), moyenne annuelle
         "taux": ("irt_lt_mcby_a", {"int_rt": "MCBY"}, "TAUX10"),
+        # Dépense par élève ou étudiant (établissements publics et privés), en standard de
+        # pouvoir d'achat, par niveau d'enseignement
+        "educ": ("educ_uoe_fini04", {"unit": "PPS", "sector": "TOT_SEC",
+                                     "isced11": ["ED02", "ED1", "ED2", "ED3_4", "ED5-8",
+                                                 "ED02-8"]}, "isced11"),
     }
     ok = True
     for jeu, (dataset, filtres, dim) in jeux.items():
@@ -181,7 +186,9 @@ def ingerer_europe(ctx: Context) -> bool:
         def poste(o: Any, dim: str = dim, fixe: bool = fixe, jeu: str = jeu) -> str:
             if fixe:
                 return dim
-            return f"PENS_EXP_{o.dims[dim]}" if jeu == "pens_exp" else o.dims[dim]
+            if jeu in ("pens_exp", "educ"):
+                return f"{jeu.upper()}_{o.dims[dim]}"
+            return o.dims[dim]
 
         rows = [
             {"geo": o.dims["geo"], "pays": labels["geo"].get(o.dims["geo"], o.dims["geo"]),
@@ -207,7 +214,7 @@ def ingerer_europe(ctx: Context) -> bool:
 
 UNITES_EUROPE = {
     "PENS_BEN": "personnes", "PENS_EXP": "M€", "OLDDEP1": "%", "PIB_PPS_HAB": "SPA par habitant",
-    "TAUX10": "%",
+    "TAUX10": "%", "EDUC": "SPA par élève",
 }
 
 
@@ -229,7 +236,7 @@ def exporter_europe(con: duckdb.DuckDBPyConnection) -> dict[str, Any] | None:
         taux = dict(con.execute(sql).fetchall())
     return {
         "source": "Eurostat gov_10a_exp, gov_10a_main, gov_10dd_edpt1, spr_pns_ben, spr_exp_pens, "
-        "demo_pjanind, nama_10_pc, irt_lt_mcby_a, irt_lt_mcby_m",
+        "demo_pjanind, nama_10_pc, irt_lt_mcby_a, irt_lt_mcby_m, educ_uoe_fini04",
         "unite": "% du PIB, sauf postes listés dans unites", "unites": UNITES_EUROPE,
         "pays": pays, "libelles": libelles, "valeurs": valeurs, "taux_10ans_mensuel_fr": taux,
     }

@@ -97,7 +97,8 @@ def test_comparaison_europeenne(tmp_path, sources, mapping, http):
     respx.get(f"{BASE}/gov_10a_main").mock(return_value=pays("na_item", "TE"))
     respx.get(f"{BASE}/gov_10dd_edpt1").mock(return_value=pays("na_item", "GD"))
     vide = httpx.Response(200, json=jsonstat({"time": ["2024"]}, {}))
-    for jeu in ("spr_pns_ben", "spr_exp_pens", "demo_pjanind", "nama_10_pc", "irt_lt_mcby_a"):
+    for jeu in ("spr_pns_ben", "spr_exp_pens", "demo_pjanind", "nama_10_pc", "irt_lt_mcby_a",
+                "educ_uoe_fini04"):
         respx.get(f"{BASE}/{jeu}").mock(return_value=vide)
     respx.get(f"{BASE}/irt_lt_mcby_m").mock(return_value=httpx.Response(200, json=jsonstat(
         {"geo": ["FR"], "time": ["2026-10", "2026-11"]}, {"0": 3.4, "1": 3.5})))
