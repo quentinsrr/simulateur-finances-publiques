@@ -22,7 +22,7 @@
   const SURF = 70;
   const rdt = (loyer, prix) => (loyer && prix ? (1200 * loyer) / prix : null);
 
-  Promise.all([getJSON("data/loyers.json"), getJSON("data/prix.json"), getJSON("data/carte_departements.json"), getJSON("data/revenus.json").catch(() => null), getJSON("data/foncier.json").catch(() => null)]).then(([L, P, carte, R, T]) => {
+  Promise.all([getJSON("data/loyers.json"), getJSON("data/prix.json"), getJSON("data/carte_departements.json"), getJSON("data/revenus.json").catch(() => null), getJSON("data/foncier.json").catch(() => null), getJSON("data/caf.json").catch(() => null)]).then(([L, P, carte, R, T, A]) => {
     const nom = (c) => carte.chemins[c]?.nom ?? c;
     const communs = L.editions.filter((e) => P.annees.includes(e));
     const serieRdt = (l, p) => Object.fromEntries(communs.map((e) => [e, rdt(l?.[e], p?.[e])]).filter(([, v]) => v != null));
@@ -71,16 +71,23 @@
         },
       };
     } else for (const o of [...$("l-ind").options]) if (["revenu", "pauvrete", "effort"].includes(o.value)) o.remove();
-    // taxe foncière et TEOM (REI) : taux votés, 2021 et suivants, évolution en points
+    // séries annuelles en %, sans type de logement, évolution en points : taxe foncière et TEOM
+    // (REI, 2021 et suivantes), foyers allocataires Caf pour 100 habitants
+    const taux = (D, f, i, lib, haut, bas, d = 2) => ({
+      lib, eds: D.annees, unite: (v) => `${nf(v, d)} %`, uniteAxe: (v) => `${nf(v, 0)} %`, sansType: true, points: true, haut, bas,
+      fr: () => D.france[i], dep: (c) => D.departements[c]?.[i], fichiers: [f, "contours"],
+      communes: ([x, g]) => x.communes.map((c) => { const v = aligne(c[1 + Object.keys(D.france).indexOf(i)], x.annees); return { code: c[0], nom: g.chemins?.[c[0]]?.nom ?? c[0], s: { appartement: v, maison: v }, n: null }; }),
+    });
+    const retirer = (vs) => { for (const o of [...$("l-ind").options]) if (vs.includes(o.value)) o.remove(); };
     if (T) {
-      const taux = (i, lib, haut, bas) => ({
-        lib, eds: T.annees, unite: (v) => `${nf(v, 2)} %`, uniteAxe: (v) => `${nf(v, 0)} %`, sansType: true, points: true, haut, bas,
-        fr: () => T.france[i], dep: (c) => T.departements[c]?.[i], fichiers: ["foncier", "contours"],
-        communes: ([f, g]) => f.communes.map((c) => { const v = aligne(c[i === "tfb" ? 1 : 2], f.annees); return { code: c[0], nom: g.chemins?.[c[0]]?.nom ?? c[0], s: { appartement: v, maison: v }, n: null }; }),
-      });
-      IND.tfb = taux("tfb", "Taux de taxe foncière (bâti)", "Le plus taxé", "Le moins taxé");
-      IND.teom = taux("teom", "Taux de taxe d'ordures ménagères", "Le plus taxé", "Le moins taxé");
-    } else for (const o of [...$("l-ind").options]) if (["tfb", "teom"].includes(o.value)) o.remove();
+      IND.tfb = taux(T, "foncier", "tfb", "Taux de taxe foncière (bâti)", "Le plus taxé", "Le moins taxé");
+      IND.teom = taux(T, "foncier", "teom", "Taux de taxe d'ordures ménagères", "Le plus taxé", "Le moins taxé");
+    } else retirer(["tfb", "teom"]);
+    if (A) {
+      IND.al = taux(A, "caf", "al", "Foyers aidés pour le logement, pour 100 habitants", "Le plus aidé", "Le moins aidé", 1);
+      IND.rsa = taux(A, "caf", "rsa", "Foyers au RSA, pour 100 habitants", "Le plus touché", "Le moins touché", 1);
+      IND.ppa = taux(A, "caf", "ppa", "Foyers à la prime d'activité, pour 100 habitants", "Le plus touché", "Le moins touché", 1);
+    } else retirer(["al", "rsa", "ppa"]);
     function aligne(valeurs, eds) { return Object.fromEntries(eds.map((e, i) => [e, valeurs[i]]).filter(([, v]) => v != null)); }
     const cache = {};
     const fichier = (f, d) => (cache[`${f}/${d}`] ??= getJSON(`data/${f}/${d}.json`).catch(() => ({ communes: [], editions: [], annees: [] })));

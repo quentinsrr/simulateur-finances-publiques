@@ -72,6 +72,17 @@
       <p class="hint">Indice de référence des loyers (IRL) : hausse maximale d'un loyer en cours de bail, sur un an. Il suit l'inflation hors tabac et hors loyers des douze derniers mois ; sa hausse a été plafonnée à 3,5 % sur un an pour les indices du 3e trimestre 2022 au 1er trimestre 2024 (« bouclier loyer », loi du 16 août 2022, article 12).</p>
     </section>
 
+    <section class="card" id="electricite">
+      <h2>Facture d'électricité au tarif réglementé</h2>
+      <div class="toolbar">
+        <label>Puissance <select id="e-kva"></select></label>
+        <label>Consommation <input id="e-conso" type="number" min="0" step="100" value="4500" style="width:6em"> kWh par an</label>
+      </div>
+      <section class="kpis" id="e-kpis"></section>
+      <div id="e-graphe" class="chart"></div>
+      <p class="hint">Tarif bleu résidentiel d'EDF, option Base, toutes taxes comprises : abonnement annuel plus consommation au prix du kWh en vigueur chaque mois. Un logement de 70 m² chauffé au gaz consomme environ 2 500 kWh d'électricité par an ; chauffé à l'électricité, 8 000 à 10 000 kWh. Le « bouclier tarifaire » a limité la hausse à 4 % en février 2022 et 15 % en février 2023 ; la taxe sur l'électricité (accise), abaissée au minimum en 2022, a été relevée en 2024 et 2025.</p>
+    </section>
+
     <section class="card">
       <h2>Pourquoi l'inflation ressentie dépasse souvent l'inflation mesurée</h2>
       <ul class="hyp">
@@ -87,6 +98,7 @@
       <h2>Sources</h2>
       <ul class="hyp">
         <li><a href="https://www.insee.fr/fr/metadonnees/source/indicateur/p1653/description" rel="noopener" target="_blank">Insee, indice des prix à la consommation</a> : base 100 en 2025, séries rétropolées depuis 1996 ; indices par type de ménage depuis 2010.</li>
+        <li><a href="https://www.data.gouv.fr/datasets/historique-des-tarifs-reglementes-de-vente-delectricite-pour-les-consommateurs-residentiels" rel="noopener" target="_blank">Commission de régulation de l'énergie, historique des tarifs réglementés de vente d'électricité</a>, option Base, depuis août 2012.</li>
         <li><a href="https://www.insee.fr/fr/statistiques/series/103157792" rel="noopener" target="_blank">Insee, prix moyens de vente de détail</a> en métropole.</li>
         <li><a href="https://www.insee.fr/fr/statistiques/serie/001515333" rel="noopener" target="_blank">Insee, indice de référence des loyers</a>.</li>
         <li>Toutes les séries sont lues par l'API SDMX de la base de données macroéconomiques de l'Insee, chaque semaine.</li>
@@ -101,5 +113,6 @@
   <script src="js/charts.js"></script>
   <script src="js/inflation-calc.js"></script>
   <script src="js/page-inflation.js"></script>
+  <script src="js/page-electricite.js"></script>
 </body>
 </html>

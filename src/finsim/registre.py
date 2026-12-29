@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING, Any
 
 from finsim.apu import exporter_apu, exporter_europe, ingerer_apu, ingerer_europe
 from finsim.baremes import exporter_baremes, ingerer_baremes
+from finsim.caf import exporter_caf, ingerer_caf
 from finsim.carte import exporter_carte, ingerer_carte
 from finsim.chiffrage import chiffrer_programmes, exporter_regles
 from finsim.collectivites import exporter_collectivites, ingerer_collectivites
@@ -30,6 +31,7 @@ from finsim.config import load_estimations, load_hors_po
 from finsim.contours_communes import exporter_contours, ingerer_contours
 from finsim.croisements import exporter_croisements, ingerer_croisements
 from finsim.dvf import exporter_dvf, ingerer_dvf
+from finsim.electricite import exporter_electricite, ingerer_electricite
 from finsim.epargne import exporter_epargne, ingerer_epargne
 from finsim.execution import exporter_execution, ingerer_execution
 from finsim.fiscalite_locale import ingerer_fiscalite_locale
@@ -229,6 +231,13 @@ JEUX: tuple[Jeu, ...] = (
         "DGFiP (recensement des éléments d'imposition : taxe foncière, TEOM)",
         "API Opendatasoft (data.economie.gouv.fr)", "Licence Ouverte", "annuelle", 400,
         ("logement.html",)),
+    Jeu("caf", ingerer_caf, lambda con, _c: exporter_caf(con), ("caf",),
+        "Caisses d'allocations familiales (allocataires par commune)",
+        "API Opendatasoft (data.caf.fr)", "Licence Ouverte", "annuelle", 400, ("logement.html",)),
+    Jeu("electricite", ingerer_electricite,
+        lambda con, _c: exporter_electricite(con), ("electricite",),
+        "Commission de régulation de l'énergie (tarifs réglementés d'électricité)",
+        "fichier CSV (cre.fr)", "Licence Ouverte", "semestrielle", 250, ("inflation.html",)),
 )
 
 
