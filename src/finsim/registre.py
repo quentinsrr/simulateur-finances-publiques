@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from finsim.apu import exporter_apu, exporter_europe, ingerer_apu, ingerer_europe
+from finsim.associations import exporter_associations, ingerer_associations
 from finsim.baremes import exporter_baremes, ingerer_baremes
 from finsim.caf import exporter_caf, ingerer_caf
 from finsim.carte import exporter_carte, ingerer_carte
@@ -247,6 +248,10 @@ JEUX: tuple[Jeu, ...] = (
         "Urssaf (effectifs salariés du secteur privé par commune)",
         "API Opendatasoft (open.urssaf.fr)", "Licence Ouverte", "annuelle", 400,
         ("logement.html",)),
+    Jeu("associations", ingerer_associations, lambda con, _c: exporter_associations(con),
+        ("associations",), "Direction du Budget (annexe « jaune » associations du PLF)",
+        "API Opendatasoft (data.economie.gouv.fr)", "Licence Ouverte", "annuelle", 500,
+        ("associations.html",)),
 )
 
 

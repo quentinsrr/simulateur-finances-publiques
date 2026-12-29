@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Subventions de l'État aux associations : 11,8 milliards d'euros, par programme budgétaire, par département et par bénéficiaire. Données de l'annexe « jaune » au projet de loi de finances">
+  <meta property="og:title" content="Subventions de l'État aux associations">
+  <meta property="og:description" content="Qui reçoit les subventions de l'État aux associations, pour quoi faire, et combien">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/associations.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/associations.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Subventions de l'État aux associations</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Subventions de l'État aux associations</h1>
+      <p class="sub" id="sous-titre">Qui reçoit les subventions de l'État, pour quoi faire, et combien</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Réel</span> subventions versées, déclarées par les ministères</div>
+  </header>
+
+  <main class="page">
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2 id="titre-programmes">Par programme budgétaire</h2>
+      <div id="graphe-programmes" class="chart"></div>
+      <p class="hint">Les 20 programmes qui versent le plus. Le premier, « Hébergement, parcours vers le logement et insertion », finance l'hébergement d'urgence, souvent géré par des associations (Samu social, centres d'hébergement). Voir le détail des programmes dans <a href="budget-etat.html">Budget de l'État</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Beaucoup de petites subventions, l'argent chez quelques-unes</h2>
+      <div class="table-wrap"><table id="table-tranches"></table></div>
+      <p class="hint">Associations classées selon le total reçu dans l'année, tous programmes confondus.</p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-top">Les principaux bénéficiaires</h2>
+      <div class="toolbar"><label>Chercher <input id="cherche" type="search" placeholder="nom, ville ou objet" style="width:16em"></label><span class="hint" id="compte"></span></div>
+      <div class="table-wrap" style="max-height:520px"><table id="table-top"></table></div>
+      <p class="hint" id="note-top"></p>
+    </section>
+
+    <section class="card">
+      <h2>Par département du siège</h2>
+      <div id="graphe-deps" class="chart"></div>
+      <p class="hint">Département du siège de l'association, pas du lieu de l'action : les têtes de réseau nationales, souvent à Paris, reçoivent des fonds qu'elles redistribuent en région.</p>
+    </section>
+
+    <section class="card">
+      <h2>À savoir</h2>
+      <ul class="hyp">
+        <li><b>Le « jaune » associations</b> est une annexe au projet de loi de finances : chaque ministère y déclare les subventions versées deux ans plus tôt. Les données du projet de loi de finances pour 2025 décrivent les versements de 2023.</li>
+        <li><b>Ce n'est pas tout l'argent public</b> : les collectivités locales et la Sécurité sociale subventionnent aussi les associations, et l'État les aide par des niches fiscales (réductions d'impôt pour les dons et le mécénat, voir <a href="niches.html">Niches fiscales</a>).</li>
+        <li><b>« Association » au sens large</b> : des organismes de forme associative mais d'une autre nature y figurent, comme l'Association internationale de développement (Banque mondiale), les caisses des avocats pour l'aide juridictionnelle (CARPA) ou les organismes de formation des salariés.</li>
+        <li><b>Déclarations parfois imparfaites</b> : certains bénéficiaires n'ont pas de numéro SIREN, et un même organisme peut apparaître sous plusieurs noms.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul class="hyp">
+        <li><a href="https://data.economie.gouv.fr/explore/dataset/plf25-donnees-de-l-annexe-jaune-effort-financier-de-l-etat-en-faveur-des-associations/" rel="noopener" target="_blank">Direction du Budget, données de l'annexe « jaune » Effort financier de l'État en faveur des associations</a>, projet de loi de finances pour 2025.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Sources : direction du Budget (annexe « jaune » associations). Licence Ouverte.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-associations.js"></script>
+</body>
+</html>
