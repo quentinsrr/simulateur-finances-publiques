@@ -1,0 +1,1409 @@
+{
+ "source": "Assemblée nationale, données ouvertes : amendements déposés sur les projets de loi de finances et de financement de la sécurité sociale (XVIIe législature)",
+ "groupes": {
+  "DR": "Droite Républicaine",
+  "LFI-NFP": "La France insoumise - Nouveau Front Populaire",
+  "AD": "À Droite",
+  "EPR": "Ensemble pour la République",
+  "UDR": "Union des droites pour la République",
+  "SOC": "Socialistes et apparentés",
+  "GDR": "Gauche Démocrate et Républicaine",
+  "DEM": "Les Démocrates",
+  "LIOT": "Libertés, Indépendants, Outre-mer et Territoires",
+  "ECOS": "Écologiste et Social",
+  "NI": "Non inscrit",
+  "HOR": "Horizons & Indépendants",
+  "RN": "Rassemblement National"
+ },
+ "textes": [
+  {
+   "uid": "DLR5L17N54629",
+   "titre": "Projet de loi de finances pour 2027",
+   "n": 15834,
+   "sorts": {
+    "Irrecevable": 639,
+    "Sans décision": 4526,
+    "Irrecevable (article 40)": 1135,
+    "Retiré": 773,
+    "Rejeté": 3639,
+    "Non soutenu": 1875,
+    "Adopté": 2012,
+    "Tombé": 1235
+   },
+   "groupes": [
+    {
+     "nom": "SOC",
+     "n": 2548,
+     "adoptes": 371,
+     "art40": 222
+    },
+    {
+     "nom": "RN",
+     "n": 1868,
+     "adoptes": 94,
+     "art40": 133
+    },
+    {
+     "nom": "EPR",
+     "n": 1769,
+     "adoptes": 285,
+     "art40": 141
+    },
+    {
+     "nom": "LFI-NFP",
+     "n": 1696,
+     "adoptes": 226,
+     "art40": 44
+    },
+    {
+     "nom": "DR",
+     "n": 1562,
+     "adoptes": 166,
+     "art40": 113
+    },
+    {
+     "nom": "ECOS",
+     "n": 1291,
+     "adoptes": 169,
+     "art40": 102
+    },
+    {
+     "nom": "Rapporteurs",
+     "n": 1240,
+     "adoptes": 312,
+     "art40": 20
+    },
+    {
+     "nom": "LIOT",
+     "n": 852,
+     "adoptes": 96,
+     "art40": 113
+    },
+    {
+     "nom": "GDR",
+     "n": 807,
+     "adoptes": 120,
+     "art40": 51
+    },
+    {
+     "nom": "DEM",
+     "n": 663,
+     "adoptes": 70,
+     "art40": 71
+    },
+    {
+     "nom": "HOR",
+     "n": 589,
+     "adoptes": 58,
+     "art40": 66
+    },
+    {
+     "nom": "UDR",
+     "n": 454,
+     "adoptes": 20,
+     "art40": 40
+    },
+    {
+     "nom": "NI",
+     "n": 345,
+     "adoptes": 17,
+     "art40": 19
+    },
+    {
+     "nom": "Gouvernement",
+     "n": 150,
+     "adoptes": 8,
+     "art40": 0
+    }
+   ],
+   "missions": [
+    {
+     "nom": "Écologie, développement et mobilité durables",
+     "n": 1061,
+     "adoptes": 182,
+     "art40": 99
+    },
+    {
+     "nom": "Outre-mer",
+     "n": 798,
+     "adoptes": 199,
+     "art40": 62
+    },
+    {
+     "nom": "Enseignement scolaire",
+     "n": 601,
+     "adoptes": 57,
+     "art40": 30
+    },
+    {
+     "nom": "Cohésion des territoires",
+     "n": 530,
+     "adoptes": 50,
+     "art40": 29
+    },
+    {
+     "nom": "Recherche et enseignement supérieur",
+     "n": 516,
+     "adoptes": 53,
+     "art40": 22
+    },
+    {
+     "nom": "Travail, emploi et administration des ministères sociaux",
+     "n": 512,
+     "adoptes": 53,
+     "art40": 80
+    },
+    {
+     "nom": "Agriculture et alimentation",
+     "n": 462,
+     "adoptes": 56,
+     "art40": 43
+    },
+    {
+     "nom": "Justice",
+     "n": 404,
+     "adoptes": 77,
+     "art40": 14
+    },
+    {
+     "nom": "Solidarité, insertion et égalité des chances",
+     "n": 372,
+     "adoptes": 51,
+     "art40": 31
+    },
+    {
+     "nom": "Aide publique au développement",
+     "n": 342,
+     "adoptes": 15,
+     "art40": 35
+    },
+    {
+     "nom": "Sécurités",
+     "n": 334,
+     "adoptes": 61,
+     "art40": 25
+    },
+    {
+     "nom": "Culture",
+     "n": 333,
+     "adoptes": 27,
+     "art40": 9
+    },
+    {
+     "nom": "Sport, jeunesse et vie associative",
+     "n": 311,
+     "adoptes": 60,
+     "art40": 13
+    },
+    {
+     "nom": "Économie",
+     "n": 306,
+     "adoptes": 35,
+     "art40": 15
+    },
+    {
+     "nom": "Relations avec les collectivités territoriales",
+     "n": 220,
+     "adoptes": 32,
+     "art40": 24
+    },
+    {
+     "nom": "Action extérieure de l'État",
+     "n": 200,
+     "adoptes": 21,
+     "art40": 4
+    },
+    {
+     "nom": "Défense",
+     "n": 167,
+     "adoptes": 20,
+     "art40": 10
+    },
+    {
+     "nom": "Santé",
+     "n": 165,
+     "adoptes": 14,
+     "art40": 10
+    },
+    {
+     "nom": "Médias, livre et industries culturelles",
+     "n": 162,
+     "adoptes": 28,
+     "art40": 2
+    },
+    {
+     "nom": "Immigration, asile et intégration",
+     "n": 150,
+     "adoptes": 9,
+     "art40": 6
+    },
+    {
+     "nom": "Avances à l'audiovisuel public",
+     "n": 119,
+     "adoptes": 10,
+     "art40": 1
+    },
+    {
+     "nom": "Direction de l'action du Gouvernement",
+     "n": 103,
+     "adoptes": 9,
+     "art40": 6
+    },
+    {
+     "nom": "Administration générale et territoriale de l'État",
+     "n": 85,
+     "adoptes": 12,
+     "art40": 1
+    },
+    {
+     "nom": "Gestion des finances publiques et lutte contre les fraudes",
+     "n": 77,
+     "adoptes": 11,
+     "art40": 3
+    },
+    {
+     "nom": "Pouvoirs publics",
+     "n": 52,
+     "adoptes": 9,
+     "art40": 1
+    },
+    {
+     "nom": "Monde combattant, mémoire et liens avec la Nation",
+     "n": 47,
+     "adoptes": 10,
+     "art40": 1
+    },
+    {
+     "nom": "Conseil et contrôle de l'État",
+     "n": 42,
+     "adoptes": 4,
+     "art40": 5
+    },
+    {
+     "nom": "Transformation et fonction publiques",
+     "n": 32,
+     "adoptes": 6,
+     "art40": 0
+    },
+    {
+     "nom": "Investir pour la France de 2030",
+     "n": 28,
+     "adoptes": 3,
+     "art40": 6
+    },
+    {
+     "nom": "Pensions",
+     "n": 20,
+     "adoptes": 1,
+     "art40": 5
+    },
+    {
+     "nom": "Engagements financiers de l'État",
+     "n": 17,
+     "adoptes": 2,
+     "art40": 1
+    },
+    {
+     "nom": "Participations financières de l'État",
+     "n": 13,
+     "adoptes": 3,
+     "art40": 0
+    },
+    {
+     "nom": "Contrôle et exploitation aériens",
+     "n": 13,
+     "adoptes": 4,
+     "art40": 0
+    },
+    {
+     "nom": "Remboursements et dégrèvements",
+     "n": 11,
+     "adoptes": 4,
+     "art40": 0
+    },
+    {
+     "nom": "Financement des aides aux collectivités pour l'électrification rurale",
+     "n": 9,
+     "adoptes": 2,
+     "art40": 0
+    },
+    {
+     "nom": "Contrôle de la circulation et du stationnement routiers",
+     "n": 7,
+     "adoptes": 0,
+     "art40": 0
+    },
+    {
+     "nom": "Développement agricole et rural",
+     "n": 4,
+     "adoptes": 1,
+     "art40": 0
+    },
+    {
+     "nom": "Prêts et avances à des particuliers ou à des organismes privés",
+     "n": 2,
+     "adoptes": 1,
+     "art40": 0
+    },
+    {
+     "nom": "Régimes sociaux et de retraite",
+     "n": 2,
+     "adoptes": 1,
+     "art40": 0
+    },
+    {
+     "nom": "Crédits non répartis",
+     "n": 1,
+     "adoptes": 0,
+     "art40": 0
+    }
+   ],
+   "debut": "2026-10-02"
+  },
+  {
+   "uid": "DLR5L17N54951",
+   "titre": "Projet de loi de financement de la sécurité sociale pour 2027",
+   "n": 7029,
+   "sorts": {
+    "Sans décision": 2824,
+    "Irrecevable (article 40)": 820,
+    "Irrecevable": 374,
+    "Non soutenu": 420,
+    "Tombé": 829,
+    "Retiré": 232,
+    "Rejeté": 994,
+    "Adopté": 536
+   },
+   "groupes": [
+    {
+     "nom": "LFI-NFP",
+     "n": 1184,
+     "adoptes": 101,
+     "art40": 93
+    },
+    {
+     "nom": "DR",
+     "n": 1058,
+     "adoptes": 36,
+     "art40": 103
+    },
+    {
+     "nom": "SOC",
+     "n": 950,
+     "adoptes": 65,
+     "art40": 125
+    },
+    {
+     "nom": "ECOS",
+     "n": 659,
+     "adoptes": 68,
+     "art40": 94
+    },
+    {
+     "nom": "EPR",
+     "n": 560,
+     "adoptes": 28,
+     "art40": 69
+    },
+    {
+     "nom": "RN",
+     "n": 536,
+     "adoptes": 52,
+     "art40": 45
+    },
+    {
+     "nom": "LIOT",
+     "n": 496,
+     "adoptes": 23,
+     "art40": 110
+    },
+    {
+     "nom": "GDR",
+     "n": 414,
+     "adoptes": 47,
+     "art40": 49
+    },
+    {
+     "nom": "HOR",
+     "n": 392,
+     "adoptes": 16,
+     "art40": 59
+    },
+    {
+     "nom": "DEM",
+     "n": 325,
+     "adoptes": 18,
+     "art40": 40
+    },
+    {
+     "nom": "UDR",
+     "n": 169,
+     "adoptes": 8,
+     "art40": 19
+    },
+    {
+     "nom": "NI",
+     "n": 115,
+     "adoptes": 3,
+     "art40": 14
+    },
+    {
+     "nom": "Rapporteurs",
+     "n": 112,
+     "adoptes": 71,
+     "art40": 0
+    },
+    {
+     "nom": "Gouvernement",
+     "n": 59,
+     "adoptes": 0,
+     "art40": 0
+    }
+   ],
+   "missions": [],
+   "debut": "2026-10-02"
+  },
+  {
+   "uid": "DLR5L17N52428",
+   "titre": "Projet de loi de finances pour 2026",
+   "n": 19508,
+   "sorts": {
+    "Sans décision": 5332,
+    "Rejeté": 4665,
+    "Retiré": 1388,
+    "Non soutenu": 1676,
+    "Irrecevable": 1179,
+    "Tombé": 1473,
+    "Irrecevable (article 40)": 1563,
+    "Adopté": 2232
+   },
+   "groupes": [
+    {
+     "nom": "RN",
+     "n": 2778,
+     "adoptes": 92,
+     "art40": 261
+    },
+    {
+     "nom": "DR",
+     "n": 2374,
+     "adoptes": 316,
+     "art40": 232
+    },
+    {
+     "nom": "LFI-NFP",
+     "n": 2360,
+     "adoptes": 225,
+     "art40": 73
+    },
+    {
+     "nom": "EPR",
+     "n": 2260,
+     "adoptes": 306,
+     "art40": 216
+    },
+    {
+     "nom": "ECOS",
+     "n": 2119,
+     "adoptes": 249,
+     "art40": 141
+    },
+    {
+     "nom": "SOC",
+     "n": 2093,
+     "adoptes": 292,
+     "art40": 124
+    },
+    {
+     "nom": "LIOT",
+     "n": 1273,
+     "adoptes": 120,
+     "art40": 133
+    },
+    {
+     "nom": "Rapporteurs",
+     "n": 1195,
+     "adoptes": 344,
+     "art40": 25
+    },
+    {
+     "nom": "GDR",
+     "n": 959,
+     "adoptes": 76,
+     "art40": 102
+    },
+    {
+     "nom": "DEM",
+     "n": 848,
+     "adoptes": 91,
+     "art40": 130
+    },
+    {
+     "nom": "HOR",
+     "n": 648,
+     "adoptes": 55,
+     "art40": 77
+    },
+    {
+     "nom": "UDR",
+     "n": 251,
+     "adoptes": 15,
+     "art40": 21
+    },
+    {
+     "nom": "Gouvernement",
+     "n": 199,
+     "adoptes": 50,
+     "art40": 0
+    },
+    {
+     "nom": "NI",
+     "n": 151,
+     "adoptes": 1,
+     "art40": 28
+    }
+   ],
+   "missions": [
+    {
+     "nom": "Écologie, développement et mobilité durables",
+     "n": 1165,
+     "adoptes": 90,
+     "art40": 125
+    },
+    {
+     "nom": "Outre-mer",
+     "n": 839,
+     "adoptes": 134,
+     "art40": 37
+    },
+    {
+     "nom": "Travail, emploi et administration des ministères sociaux",
+     "n": 785,
+     "adoptes": 66,
+     "art40": 37
+    },
+    {
+     "nom": "Agriculture, alimentation, forêt et affaires rurales",
+     "n": 682,
+     "adoptes": 72,
+     "art40": 98
+    },
+    {
+     "nom": "Enseignement scolaire",
+     "n": 672,
+     "adoptes": 72,
+     "art40": 48
+    },
+    {
+     "nom": "Cohésion des territoires",
+     "n": 581,
+     "adoptes": 31,
+     "art40": 50
+    },
+    {
+     "nom": "Justice",
+     "n": 514,
+     "adoptes": 37,
+     "art40": 35
+    },
+    {
+     "nom": "Solidarité, insertion et égalité des chances",
+     "n": 497,
+     "adoptes": 64,
+     "art40": 23
+    },
+    {
+     "nom": "Recherche et enseignement supérieur",
+     "n": 492,
+     "adoptes": 39,
+     "art40": 24
+    },
+    {
+     "nom": "Économie",
+     "n": 419,
+     "adoptes": 63,
+     "art40": 38
+    },
+    {
+     "nom": "Relations avec les collectivités territoriales",
+     "n": 408,
+     "adoptes": 40,
+     "art40": 22
+    },
+    {
+     "nom": "Sécurités",
+     "n": 406,
+     "adoptes": 46,
+     "art40": 29
+    },
+    {
+     "nom": "Sport, jeunesse et vie associative",
+     "n": 397,
+     "adoptes": 37,
+     "art40": 33
+    },
+    {
+     "nom": "Culture",
+     "n": 383,
+     "adoptes": 33,
+     "art40": 36
+    },
+    {
+     "nom": "Aide publique au développement",
+     "n": 376,
+     "adoptes": 33,
+     "art40": 34
+    },
+    {
+     "nom": "Défense",
+     "n": 360,
+     "adoptes": 30,
+     "art40": 22
+    },
+    {
+     "nom": "Action extérieure de l'État",
+     "n": 317,
+     "adoptes": 43,
+     "art40": 11
+    },
+    {
+     "nom": "Médias, livre et industries culturelles",
+     "n": 265,
+     "adoptes": 20,
+     "art40": 10
+    },
+    {
+     "nom": "Immigration, asile et intégration",
+     "n": 260,
+     "adoptes": 7,
+     "art40": 5
+    },
+    {
+     "nom": "Santé",
+     "n": 235,
+     "adoptes": 27,
+     "art40": 27
+    },
+    {
+     "nom": "Direction de l'action du Gouvernement",
+     "n": 178,
+     "adoptes": 6,
+     "art40": 16
+    },
+    {
+     "nom": "Monde combattant, mémoire et liens avec la Nation",
+     "n": 126,
+     "adoptes": 17,
+     "art40": 9
+    },
+    {
+     "nom": "Gestion des finances publiques",
+     "n": 122,
+     "adoptes": 15,
+     "art40": 11
+    },
+    {
+     "nom": "Administration générale et territoriale de l'État",
+     "n": 111,
+     "adoptes": 13,
+     "art40": 7
+    },
+    {
+     "nom": "Avances à l'audiovisuel public",
+     "n": 101,
+     "adoptes": 4,
+     "art40": 7
+    },
+    {
+     "nom": "Pouvoirs publics",
+     "n": 85,
+     "adoptes": 11,
+     "art40": 6
+    },
+    {
+     "nom": "Transformation et fonction publiques",
+     "n": 78,
+     "adoptes": 14,
+     "art40": 8
+    },
+    {
+     "nom": "Conseil et contrôle de l'État",
+     "n": 67,
+     "adoptes": 4,
+     "art40": 10
+    },
+    {
+     "nom": "Investir pour la France de 2030",
+     "n": 52,
+     "adoptes": 8,
+     "art40": 19
+    },
+    {
+     "nom": "Participations financières de l'État",
+     "n": 29,
+     "adoptes": 4,
+     "art40": 5
+    },
+    {
+     "nom": "Pensions",
+     "n": 24,
+     "adoptes": 3,
+     "art40": 7
+    },
+    {
+     "nom": "Engagements financiers de l'État",
+     "n": 17,
+     "adoptes": 2,
+     "art40": 3
+    },
+    {
+     "nom": "Contrôle de la circulation et du stationnement routiers",
+     "n": 15,
+     "adoptes": 0,
+     "art40": 1
+    },
+    {
+     "nom": "Contrôle et exploitation aériens",
+     "n": 13,
+     "adoptes": 0,
+     "art40": 3
+    },
+    {
+     "nom": "Régimes sociaux et de retraite",
+     "n": 8,
+     "adoptes": 2,
+     "art40": 0
+    },
+    {
+     "nom": "Remboursements et dégrèvements",
+     "n": 7,
+     "adoptes": 1,
+     "art40": 1
+    },
+    {
+     "nom": "Financement des aides aux collectivités pour l'électrification rurale",
+     "n": 7,
+     "adoptes": 2,
+     "art40": 0
+    },
+    {
+     "nom": "Crédits non répartis",
+     "n": 6,
+     "adoptes": 0,
+     "art40": 2
+    },
+    {
+     "nom": "Développement agricole et rural",
+     "n": 5,
+     "adoptes": 0,
+     "art40": 0
+    },
+    {
+     "nom": "Gestion du patrimoine immobilier de l'État",
+     "n": 4,
+     "adoptes": 0,
+     "art40": 0
+    },
+    {
+     "nom": "Avances aux collectivités territoriales",
+     "n": 4,
+     "adoptes": 1,
+     "art40": 0
+    },
+    {
+     "nom": "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution",
+     "n": 3,
+     "adoptes": 1,
+     "art40": 0
+    },
+    {
+     "nom": "Prêts et avances à des particuliers ou à des organismes privés",
+     "n": 1,
+     "adoptes": 0,
+     "art40": 0
+    },
+    {
+     "nom": "Publications officielles et information administrative",
+     "n": 1,
+     "adoptes": 0,
+     "art40": 0
+    }
+   ],
+   "debut": "2025-10-14"
+  },
+  {
+   "uid": "DLR5L17N52922",
+   "titre": "Projet de loi de financement de la sécurité sociale pour 2026",
+   "n": 6208,
+   "sorts": {
+    "Adopté": 1099,
+    "Rejeté": 1349,
+    "Tombé": 799,
+    "Irrecevable": 384,
+    "Irrecevable (article 40)": 1476,
+    "Retiré": 584,
+    "Non soutenu": 250,
+    "Sans décision": 267
+   },
+   "groupes": [
+    {
+     "nom": "LFI-NFP",
+     "n": 1047,
+     "adoptes": 125,
+     "art40": 203
+    },
+    {
+     "nom": "DR",
+     "n": 1043,
+     "adoptes": 316,
+     "art40": 243
+    },
+    {
+     "nom": "EPR",
+     "n": 655,
+     "adoptes": 98,
+     "art40": 238
+    },
+    {
+     "nom": "SOC",
+     "n": 634,
+     "adoptes": 109,
+     "art40": 93
+    },
+    {
+     "nom": "ECOS",
+     "n": 551,
+     "adoptes": 61,
+     "art40": 91
+    },
+    {
+     "nom": "GDR",
+     "n": 421,
+     "adoptes": 70,
+     "art40": 69
+    },
+    {
+     "nom": "RN",
+     "n": 388,
+     "adoptes": 50,
+     "art40": 82
+    },
+    {
+     "nom": "LIOT",
+     "n": 349,
+     "adoptes": 50,
+     "art40": 103
+    },
+    {
+     "nom": "HOR",
+     "n": 338,
+     "adoptes": 34,
+     "art40": 147
+    },
+    {
+     "nom": "DEM",
+     "n": 313,
+     "adoptes": 29,
+     "art40": 117
+    },
+    {
+     "nom": "Rapporteurs",
+     "n": 250,
+     "adoptes": 99,
+     "art40": 42
+    },
+    {
+     "nom": "UDR",
+     "n": 96,
+     "adoptes": 12,
+     "art40": 19
+    },
+    {
+     "nom": "Gouvernement",
+     "n": 72,
+     "adoptes": 42,
+     "art40": 1
+    },
+    {
+     "nom": "NI",
+     "n": 51,
+     "adoptes": 4,
+     "art40": 28
+    }
+   ],
+   "missions": [],
+   "debut": "2025-10-15"
+  },
+  {
+   "uid": "DLR5L17N50198",
+   "titre": "Projet de loi de finances pour 2025",
+   "n": 14522,
+   "sorts": {
+    "Rejeté": 3533,
+    "Sans décision": 3586,
+    "Adopté": 1908,
+    "Retiré": 1930,
+    "Irrecevable": 297,
+    "Non soutenu": 1272,
+    "Tombé": 987,
+    "Irrecevable (article 40)": 1009
+   },
+   "groupes": [
+    {
+     "nom": "LFI-NFP",
+     "n": 2313,
+     "adoptes": 379,
+     "art40": 90
+    },
+    {
+     "nom": "SOC",
+     "n": 2054,
+     "adoptes": 334,
+     "art40": 144
+    },
+    {
+     "nom": "DR",
+     "n": 1717,
+     "adoptes": 86,
+     "art40": 136
+    },
+    {
+     "nom": "ECOS",
+     "n": 1694,
+     "adoptes": 233,
+     "art40": 129
+    },
+    {
+     "nom": "RN",
+     "n": 1663,
+     "adoptes": 111,
+     "art40": 133
+    },
+    {
+     "nom": "EPR",
+     "n": 1342,
+     "adoptes": 143,
+     "art40": 129
+    },
+    {
+     "nom": "Rapporteurs",
+     "n": 1254,
+     "adoptes": 313,
+     "art40": 31
+    },
+    {
+     "nom": "LIOT",
+     "n": 807,
+     "adoptes": 119,
+     "art40": 67
+    },
+    {
+     "nom": "GDR",
+     "n": 597,
+     "adoptes": 55,
+     "art40": 68
+    },
+    {
+     "nom": "DEM",
+     "n": 360,
+     "adoptes": 60,
+     "art40": 33
+    },
+    {
+     "nom": "HOR",
+     "n": 345,
+     "adoptes": 32,
+     "art40": 30
+    },
+    {
+     "nom": "UDR",
+     "n": 161,
+     "adoptes": 9,
+     "art40": 7
+    },
+    {
+     "nom": "Gouvernement",
+     "n": 128,
+     "adoptes": 25,
+     "art40": 4
+    },
+    {
+     "nom": "NI",
+     "n": 87,
+     "adoptes": 9,
+     "art40": 8
+    }
+   ],
+   "missions": [
+    {
+     "nom": "Écologie, développement et mobilité durables",
+     "n": 888,
+     "adoptes": 108,
+     "art40": 46
+    },
+    {
+     "nom": "Enseignement scolaire",
+     "n": 611,
+     "adoptes": 75,
+     "art40": 36
+    },
+    {
+     "nom": "Outre-mer",
+     "n": 604,
+     "adoptes": 115,
+     "art40": 68
+    },
+    {
+     "nom": "Cohésion des territoires",
+     "n": 579,
+     "adoptes": 97,
+     "art40": 41
+    },
+    {
+     "nom": "Recherche et enseignement supérieur",
+     "n": 515,
+     "adoptes": 51,
+     "art40": 9
+    },
+    {
+     "nom": "Justice",
+     "n": 501,
+     "adoptes": 54,
+     "art40": 31
+    },
+    {
+     "nom": "Agriculture, alimentation, forêt et affaires rurales",
+     "n": 499,
+     "adoptes": 71,
+     "art40": 16
+    },
+    {
+     "nom": "Travail, emploi et administration des ministères sociaux",
+     "n": 486,
+     "adoptes": 42,
+     "art40": 25
+    },
+    {
+     "nom": "Culture",
+     "n": 348,
+     "adoptes": 36,
+     "art40": 17
+    },
+    {
+     "nom": "Sport, jeunesse et vie associative",
+     "n": 340,
+     "adoptes": 61,
+     "art40": 10
+    },
+    {
+     "nom": "Relations avec les collectivités territoriales",
+     "n": 323,
+     "adoptes": 47,
+     "art40": 25
+    },
+    {
+     "nom": "Sécurités",
+     "n": 295,
+     "adoptes": 29,
+     "art40": 16
+    },
+    {
+     "nom": "Solidarité, insertion et égalité des chances",
+     "n": 293,
+     "adoptes": 42,
+     "art40": 19
+    },
+    {
+     "nom": "Défense",
+     "n": 263,
+     "adoptes": 82,
+     "art40": 10
+    },
+    {
+     "nom": "Économie",
+     "n": 256,
+     "adoptes": 30,
+     "art40": 18
+    },
+    {
+     "nom": "Immigration, asile et intégration",
+     "n": 248,
+     "adoptes": 33,
+     "art40": 14
+    },
+    {
+     "nom": "Aide publique au développement",
+     "n": 236,
+     "adoptes": 40,
+     "art40": 11
+    },
+    {
+     "nom": "Action extérieure de l'État",
+     "n": 231,
+     "adoptes": 48,
+     "art40": 7
+    },
+    {
+     "nom": "Santé",
+     "n": 218,
+     "adoptes": 27,
+     "art40": 5
+    },
+    {
+     "nom": "Médias, livre et industries culturelles",
+     "n": 197,
+     "adoptes": 22,
+     "art40": 13
+    },
+    {
+     "nom": "Anciens combattants, mémoire et liens avec la Nation",
+     "n": 107,
+     "adoptes": 30,
+     "art40": 2
+    },
+    {
+     "nom": "Audiovisuel public",
+     "n": 105,
+     "adoptes": 5,
+     "art40": 6
+    },
+    {
+     "nom": "Administration générale et territoriale de l'État",
+     "n": 103,
+     "adoptes": 17,
+     "art40": 4
+    },
+    {
+     "nom": "Pouvoirs publics",
+     "n": 88,
+     "adoptes": 17,
+     "art40": 8
+    },
+    {
+     "nom": "Direction de l'action du Gouvernement",
+     "n": 84,
+     "adoptes": 1,
+     "art40": 10
+    },
+    {
+     "nom": "Gestion des finances publiques",
+     "n": 78,
+     "adoptes": 11,
+     "art40": 8
+    },
+    {
+     "nom": "Investir pour la France de 2030",
+     "n": 51,
+     "adoptes": 8,
+     "art40": 8
+    },
+    {
+     "nom": "Transformation et fonction publiques",
+     "n": 48,
+     "adoptes": 3,
+     "art40": 12
+    },
+    {
+     "nom": "Conseil et contrôle de l'État",
+     "n": 28,
+     "adoptes": 0,
+     "art40": 3
+    },
+    {
+     "nom": "Développement agricole et rural",
+     "n": 21,
+     "adoptes": 3,
+     "art40": 0
+    },
+    {
+     "nom": "Engagements financiers de l'État",
+     "n": 20,
+     "adoptes": 5,
+     "art40": 1
+    },
+    {
+     "nom": "Participations financières de l'État",
+     "n": 18,
+     "adoptes": 7,
+     "art40": 0
+    },
+    {
+     "nom": "Contrôle de la circulation et du stationnement routiers",
+     "n": 13,
+     "adoptes": 0,
+     "art40": 1
+    },
+    {
+     "nom": "Remboursements et dégrèvements",
+     "n": 13,
+     "adoptes": 3,
+     "art40": 1
+    },
+    {
+     "nom": "Crédits non répartis",
+     "n": 6,
+     "adoptes": 0,
+     "art40": 3
+    },
+    {
+     "nom": "Régimes sociaux et de retraite",
+     "n": 5,
+     "adoptes": 0,
+     "art40": 1
+    },
+    {
+     "nom": "Avances aux collectivités territoriales et aux collectivités régies par les articles 73, 74 et 76 de la Constitution",
+     "n": 5,
+     "adoptes": 0,
+     "art40": 0
+    },
+    {
+     "nom": "Pensions",
+     "n": 5,
+     "adoptes": 1,
+     "art40": 0
+    },
+    {
+     "nom": "Contrôle et exploitation aériens",
+     "n": 4,
+     "adoptes": 2,
+     "art40": 0
+    },
+    {
+     "nom": "Prêts à des États étrangers",
+     "n": 3,
+     "adoptes": 0,
+     "art40": 2
+    },
+    {
+     "nom": "Publications officielles et information administrative",
+     "n": 2,
+     "adoptes": 0,
+     "art40": 0
+    },
+    {
+     "nom": "Avances à l'audiovisuel public",
+     "n": 2,
+     "adoptes": 1,
+     "art40": 0
+    },
+    {
+     "nom": "Plan de relance",
+     "n": 1,
+     "adoptes": 0,
+     "art40": 1
+    },
+    {
+     "nom": "Financement des aides aux collectivités pour l'électrification rurale",
+     "n": 1,
+     "adoptes": 0,
+     "art40": 1
+    }
+   ],
+   "debut": "2024-10-10"
+  },
+  {
+   "uid": "DLR5L17N50588",
+   "titre": "Projet de loi de financement de la sécurité sociale pour 2025",
+   "n": 5892,
+   "sorts": {
+    "Irrecevable (article 40)": 1584,
+    "Sans décision": 1224,
+    "Tombé": 694,
+    "Rejeté": 615,
+    "Retiré": 642,
+    "Adopté": 585,
+    "Irrecevable": 280,
+    "Non soutenu": 268
+   },
+   "groupes": [
+    {
+     "nom": "DR",
+     "n": 1374,
+     "adoptes": 75,
+     "art40": 456
+    },
+    {
+     "nom": "LFI-NFP",
+     "n": 999,
+     "adoptes": 55,
+     "art40": 206
+    },
+    {
+     "nom": "EPR",
+     "n": 634,
+     "adoptes": 69,
+     "art40": 229
+    },
+    {
+     "nom": "SOC",
+     "n": 598,
+     "adoptes": 91,
+     "art40": 115
+    },
+    {
+     "nom": "ECOS",
+     "n": 501,
+     "adoptes": 46,
+     "art40": 154
+    },
+    {
+     "nom": "GDR",
+     "n": 375,
+     "adoptes": 46,
+     "art40": 49
+    },
+    {
+     "nom": "RN",
+     "n": 360,
+     "adoptes": 21,
+     "art40": 90
+    },
+    {
+     "nom": "LIOT",
+     "n": 323,
+     "adoptes": 24,
+     "art40": 68
+    },
+    {
+     "nom": "DEM",
+     "n": 244,
+     "adoptes": 21,
+     "art40": 110
+    },
+    {
+     "nom": "HOR",
+     "n": 192,
+     "adoptes": 24,
+     "art40": 74
+    },
+    {
+     "nom": "Rapporteurs",
+     "n": 136,
+     "adoptes": 86,
+     "art40": 10
+    },
+    {
+     "nom": "Gouvernement",
+     "n": 79,
+     "adoptes": 20,
+     "art40": 2
+    },
+    {
+     "nom": "UDR",
+     "n": 53,
+     "adoptes": 5,
+     "art40": 13
+    },
+    {
+     "nom": "NI",
+     "n": 24,
+     "adoptes": 2,
+     "art40": 8
+    }
+   ],
+   "missions": [],
+   "debut": "2024-10-11"
+  }
+ ]
+}

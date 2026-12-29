@@ -20,6 +20,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from finsim.amendements import exporter_amendements, ingerer_amendements
 from finsim.apu import exporter_apu, exporter_europe, ingerer_apu, ingerer_europe
 from finsim.associations import exporter_associations, ingerer_associations
 from finsim.baremes import exporter_baremes, ingerer_baremes
@@ -252,6 +253,10 @@ JEUX: tuple[Jeu, ...] = (
         ("associations",), "Direction du Budget (annexe « jaune » associations du PLF)",
         "API Opendatasoft (data.economie.gouv.fr)", "Licence Ouverte", "annuelle", 500,
         ("associations.html",)),
+    Jeu("amendements", ingerer_amendements, lambda con, _c: exporter_amendements(con),
+        ("amendements", "an_groupes"), "Assemblée nationale (amendements, dossiers, organes)",
+        "archives JSON (data.assemblee-nationale.fr)", "Licence Ouverte", "hebdomadaire", 30,
+        ("amendements.html",)),
 )
 
 

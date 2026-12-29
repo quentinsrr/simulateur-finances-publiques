@@ -35,6 +35,7 @@
       { href: "execution.html", lib: "Comptes et performance de l'État", mots: "bilan charges produits comptabilité générale cge balance performance indicateurs objectifs rap" },
       { href: "associations.html", lib: "Subventions aux associations", mots: "associations subventions jaune bénéficiaires hébergement aide juridictionnelle siren" },
       { href: "operateurs.html", lib: "Opérateurs de l'État", mots: "agences france travail universités cnrs établissements publics emplois etpt" },
+      { href: "amendements.html", lib: "Amendements au budget", mots: "amendements assemblée nationale députés groupes plf plfss article 40 49.3 adoptés rejetés" },
       { href: "dette.html", lib: "Dette et déficits", mots: "maastricht intérêts taux" },
       { href: "dette-simulateur.html", lib: "Simuler la dette", mots: "projection scénario soutenabilité" },
       { href: "programmes.html", lib: "Programmes 2027 : maintenant ou demain", mots: "présidentielle candidats élection programme chiffrage le pen mélenchon philippe retailleau attal glucksmann zemmour lisnard" },

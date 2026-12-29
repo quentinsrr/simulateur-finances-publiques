@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Amendements aux budgets de l'État et de la Sécurité sociale à l'Assemblée nationale : combien sont déposés, par quels groupes, combien sont adoptés, sur quelles missions">
+  <meta property="og:title" content="Amendements au budget : qui dépose, qu'est-ce qui passe ?">
+  <meta property="og:description" content="Projets de loi de finances et de financement de la Sécurité sociale : les amendements des groupes politiques et leur sort">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/amendements.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/amendements.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Amendements au budget : qui dépose, qu'est-ce qui passe ?</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Amendements au budget</h1>
+      <p class="sub">Projets de loi de finances et de financement de la Sécurité sociale à l'Assemblée nationale : qui dépose, qu'est-ce qui passe ?</p>
+    </div>
+    <div class="legend-nature"><span class="badge reel">Réel</span> amendements publiés par l'Assemblée nationale</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar"><label>Texte <select id="texte"></select></label></div>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="card">
+      <h2 id="titre-sorts">Ce que deviennent les amendements</h2>
+      <div id="graphe-sorts" class="chart"></div>
+      <p class="hint">« Irrecevable (article 40) » : l'amendement aurait diminué les recettes ou augmenté les dépenses publiques, ce que la Constitution interdit aux parlementaires (article 40). « Tombé » : devenu sans objet après l'adoption d'un autre amendement ou la suppression de l'article. « Non soutenu » : son auteur était absent lors de l'examen. « Sans décision » : pas examiné, souvent parce que le gouvernement a engagé sa responsabilité (article 49, alinéa 3) ou que les délais d'examen ont expiré.</p>
+    </section>
+
+    <section class="card">
+      <h2 id="titre-groupes">Par groupe politique</h2>
+      <div id="graphe-groupes" class="chart"></div>
+      <div class="table-wrap"><table id="table-groupes"></table></div>
+      <p class="hint">Auteur principal de chaque amendement (les cosignataires ne sont pas comptés). Un amendement adopté en commission puis repris en séance peut compter deux fois : un par lecture et par lieu d'examen.</p>
+    </section>
+
+    <section class="card" id="bloc-missions">
+      <h2 id="titre-missions">Par mission du budget de l'État</h2>
+      <div class="table-wrap" style="max-height:480px"><table id="table-missions"></table></div>
+      <p class="hint">Amendements de crédits seulement (deuxième partie du projet de loi de finances) : ils déplacent de l'argent d'un programme à l'autre au sein d'une mission. Voir les missions dans <a href="budget-etat.html">Budget de l'État</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Sources</h2>
+      <ul class="hyp">
+        <li><a href="https://data.assemblee-nationale.fr/travaux-parlementaires/amendements/tous-les-amendements" rel="noopener" target="_blank">Assemblée nationale, données ouvertes : amendements</a>, <a href="https://data.assemblee-nationale.fr/travaux-parlementaires/dossiers-legislatifs" rel="noopener" target="_blank">dossiers législatifs</a> et <a href="https://data.assemblee-nationale.fr/acteurs/historique-des-deputes" rel="noopener" target="_blank">organes</a> (groupes politiques), XVIIe législature, toutes lectures confondues à l'Assemblée. Les amendements déposés au Sénat ne sont pas compris.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Sources : Assemblée nationale, données ouvertes. Licence Ouverte.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/page-amendements.js"></script>
+</body>
+</html>
