@@ -299,7 +299,8 @@ def exporter(ctx: Context, out_dir: Path, presets: dict[str, Any]) -> int:
     return len(index)
 
 
-PAR_DEPARTEMENT = ("communes", "loyers", "prix", "contours", "sections", "geo")
+PAR_DEPARTEMENT = ("communes", "loyers", "prix", "contours", "sections", "geo", "revenus",
+                   "foncier")
 
 
 def _write_json(path: Path, data: Any) -> None:

@@ -1,0 +1,501 @@
+{
+ "source": "Insee, Filosofi : niveau de vie médian (revenu disponible par unité de consommation, en euros par an), taux de pauvreté au seuil de 60 % du niveau de vie médian, rapport entre le 9e et le 1er décile",
+ "annee": "2023",
+ "mesures": [
+  "mediane",
+  "pauvrete",
+  "d9d1"
+ ],
+ "france": {
+  "d9d1": 3.5,
+  "pauvrete": 15.9,
+  "mediane": 25920.0
+ },
+ "departements": {
+  "01": {
+   "mediane": 27990.0,
+   "pauvrete": 12.2,
+   "d9d1": 3.7
+  },
+  "02": {
+   "mediane": 23360.0,
+   "pauvrete": 19.4,
+   "d9d1": 3.1
+  },
+  "03": {
+   "pauvrete": 16.4,
+   "d9d1": 3.0,
+   "mediane": 24430.0
+  },
+  "04": {
+   "d9d1": 3.2,
+   "pauvrete": 18.6,
+   "mediane": 24240.0
+  },
+  "05": {
+   "pauvrete": 14.3,
+   "mediane": 25060.0,
+   "d9d1": 3.0
+  },
+  "06": {
+   "d9d1": 4.0,
+   "mediane": 26380.0,
+   "pauvrete": 17.7
+  },
+  "07": {
+   "mediane": 24820.0,
+   "d9d1": 3.0,
+   "pauvrete": 15.6
+  },
+  "08": {
+   "pauvrete": 19.9,
+   "d9d1": 3.1,
+   "mediane": 23500.0
+  },
+  "09": {
+   "pauvrete": 20.0,
+   "mediane": 23360.0,
+   "d9d1": 3.1
+  },
+  "10": {
+   "pauvrete": 18.1,
+   "mediane": 24130.0,
+   "d9d1": 3.2
+  },
+  "11": {
+   "mediane": 23060.0,
+   "d9d1": 3.2,
+   "pauvrete": 21.2
+  },
+  "12": {
+   "mediane": 24780.0,
+   "pauvrete": 14.5,
+   "d9d1": 2.9
+  },
+  "13": {
+   "d9d1": 4.0,
+   "mediane": 25610.0,
+   "pauvrete": 20.3
+  },
+  "14": {
+   "d9d1": 3.0,
+   "pauvrete": 13.5,
+   "mediane": 25600.0
+  },
+  "15": {
+   "d9d1": 2.8,
+   "mediane": 24820.0,
+   "pauvrete": 13.7
+  },
+  "16": {
+   "mediane": 24850.0,
+   "d9d1": 3.0,
+   "pauvrete": 15.4
+  },
+  "17": {
+   "d9d1": 3.0,
+   "mediane": 25710.0,
+   "pauvrete": 13.1
+  },
+  "18": {
+   "d9d1": 3.0,
+   "mediane": 24730.0,
+   "pauvrete": 15.9
+  },
+  "19": {
+   "pauvrete": 14.4,
+   "d9d1": 2.9,
+   "mediane": 24910.0
+  },
+  "21": {
+   "mediane": 26560.0,
+   "d9d1": 3.1,
+   "pauvrete": 13.0
+  },
+  "22": {
+   "mediane": 25590.0,
+   "d9d1": 2.8,
+   "pauvrete": 12.2
+  },
+  "23": {
+   "pauvrete": 19.5,
+   "mediane": 23210.0,
+   "d9d1": 3.0
+  },
+  "24": {
+   "d9d1": 3.0,
+   "pauvrete": 17.1,
+   "mediane": 24150.0
+  },
+  "25": {
+   "mediane": 27190.0,
+   "d9d1": 3.5,
+   "pauvrete": 13.4
+  },
+  "26": {
+   "mediane": 25210.0,
+   "d9d1": 3.2,
+   "pauvrete": 16.0
+  },
+  "27": {
+   "d9d1": 2.9,
+   "mediane": 25520.0,
+   "pauvrete": 13.8
+  },
+  "28": {
+   "d9d1": 3.0,
+   "pauvrete": 13.3,
+   "mediane": 25980.0
+  },
+  "29": {
+   "pauvrete": 11.4,
+   "d9d1": 2.8,
+   "mediane": 26210.0
+  },
+  "2A": {
+   "pauvrete": 17.9,
+   "d9d1": 3.8,
+   "mediane": 26050.0
+  },
+  "2B": {
+   "d9d1": 3.7,
+   "pauvrete": 21.8,
+   "mediane": 24200.0
+  },
+  "30": {
+   "mediane": 23930.0,
+   "d9d1": 3.5,
+   "pauvrete": 21.0
+  },
+  "31": {
+   "pauvrete": 15.9,
+   "d9d1": 3.6,
+   "mediane": 27040.0
+  },
+  "32": {
+   "d9d1": 3.1,
+   "pauvrete": 15.6,
+   "mediane": 24770.0
+  },
+  "33": {
+   "d9d1": 3.4,
+   "pauvrete": 14.2,
+   "mediane": 26820.0
+  },
+  "34": {
+   "pauvrete": 21.0,
+   "d9d1": 3.7,
+   "mediane": 24280.0
+  },
+  "35": {
+   "mediane": 26670.0,
+   "d9d1": 3.0,
+   "pauvrete": 11.7
+  },
+  "36": {
+   "pauvrete": 15.8,
+   "d9d1": 2.8,
+   "mediane": 24020.0
+  },
+  "37": {
+   "d9d1": 3.2,
+   "pauvrete": 14.1,
+   "mediane": 25930.0
+  },
+  "38": {
+   "pauvrete": 13.0,
+   "d9d1": 3.2,
+   "mediane": 27290.0
+  },
+  "39": {
+   "pauvrete": 12.3,
+   "mediane": 26090.0,
+   "d9d1": 3.0
+  },
+  "40": {
+   "mediane": 25650.0,
+   "pauvrete": 12.1,
+   "d9d1": 2.8
+  },
+  "41": {
+   "mediane": 25240.0,
+   "pauvrete": 14.0,
+   "d9d1": 2.9
+  },
+  "42": {
+   "d9d1": 3.2,
+   "mediane": 24800.0,
+   "pauvrete": 16.8
+  },
+  "43": {
+   "d9d1": 2.7,
+   "mediane": 25140.0,
+   "pauvrete": 12.4
+  },
+  "44": {
+   "mediane": 27150.0,
+   "pauvrete": 11.5,
+   "d9d1": 3.0
+  },
+  "45": {
+   "mediane": 25800.0,
+   "d9d1": 3.2,
+   "pauvrete": 15.0
+  },
+  "46": {
+   "mediane": 24740.0,
+   "d9d1": 3.1,
+   "pauvrete": 15.8
+  },
+  "47": {
+   "d9d1": 3.1,
+   "pauvrete": 18.5,
+   "mediane": 23730.0
+  },
+  "48": {
+   "mediane": 24270.0,
+   "pauvrete": 15.3,
+   "d9d1": 2.8
+  },
+  "49": {
+   "d9d1": 2.8,
+   "pauvrete": 11.8,
+   "mediane": 25550.0
+  },
+  "50": {
+   "mediane": 25430.0,
+   "d9d1": 2.8,
+   "pauvrete": 12.0
+  },
+  "51": {
+   "pauvrete": 15.8,
+   "mediane": 25700.0,
+   "d9d1": 3.4
+  },
+  "52": {
+   "pauvrete": 16.0,
+   "d9d1": 2.8,
+   "mediane": 23980.0
+  },
+  "53": {
+   "d9d1": 2.7,
+   "pauvrete": 11.6,
+   "mediane": 25140.0
+  },
+  "54": {
+   "d9d1": 3.4,
+   "mediane": 25910.0,
+   "pauvrete": 16.1
+  },
+  "55": {
+   "d9d1": 2.9,
+   "pauvrete": 15.0,
+   "mediane": 24740.0
+  },
+  "56": {
+   "pauvrete": 11.3,
+   "mediane": 26250.0,
+   "d9d1": 2.9
+  },
+  "57": {
+   "d9d1": 3.6,
+   "pauvrete": 16.6,
+   "mediane": 26030.0
+  },
+  "58": {
+   "mediane": 24010.0,
+   "pauvrete": 17.3,
+   "d9d1": 3.0
+  },
+  "59": {
+   "d9d1": 3.5,
+   "mediane": 23810.0,
+   "pauvrete": 20.7
+  },
+  "60": {
+   "mediane": 25970.0,
+   "pauvrete": 14.5,
+   "d9d1": 3.2
+  },
+  "61": {
+   "d9d1": 2.9,
+   "pauvrete": 16.3,
+   "mediane": 24110.0
+  },
+  "62": {
+   "d9d1": 3.0,
+   "mediane": 23260.0,
+   "pauvrete": 19.1
+  },
+  "63": {
+   "mediane": 26040.0,
+   "pauvrete": 14.8,
+   "d9d1": 3.2
+  },
+  "64": {
+   "mediane": 26300.0,
+   "pauvrete": 13.3,
+   "d9d1": 3.2
+  },
+  "65": {
+   "pauvrete": 16.6,
+   "d9d1": 3.0,
+   "mediane": 24320.0
+  },
+  "66": {
+   "mediane": 23080.0,
+   "pauvrete": 22.4,
+   "d9d1": 3.4
+  },
+  "67": {
+   "mediane": 26890.0,
+   "d9d1": 3.5,
+   "pauvrete": 15.0
+  },
+  "68": {
+   "pauvrete": 14.1,
+   "d9d1": 3.8,
+   "mediane": 27620.0
+  },
+  "69": {
+   "pauvrete": 16.3,
+   "d9d1": 3.9,
+   "mediane": 27500.0
+  },
+  "70": {
+   "pauvrete": 13.8,
+   "mediane": 24750.0,
+   "d9d1": 2.8
+  },
+  "71": {
+   "d9d1": 2.9,
+   "pauvrete": 14.1,
+   "mediane": 24970.0
+  },
+  "72": {
+   "pauvrete": 14.1,
+   "mediane": 24990.0,
+   "d9d1": 2.9
+  },
+  "73": {
+   "pauvrete": 11.1,
+   "d9d1": 3.1,
+   "mediane": 27910.0
+  },
+  "74": {
+   "d9d1": 4.5,
+   "pauvrete": 10.2,
+   "mediane": 32180.0
+  },
+  "75": {
+   "mediane": 33650.0,
+   "pauvrete": 16.8,
+   "d9d1": 6.7
+  },
+  "76": {
+   "pauvrete": 16.6,
+   "d9d1": 3.2,
+   "mediane": 24940.0
+  },
+  "77": {
+   "mediane": 27480.0,
+   "pauvrete": 13.6,
+   "d9d1": 3.3
+  },
+  "78": {
+   "pauvrete": 11.6,
+   "d9d1": 4.1,
+   "mediane": 31520.0
+  },
+  "79": {
+   "pauvrete": 12.7,
+   "d9d1": 2.8,
+   "mediane": 25080.0
+  },
+  "80": {
+   "mediane": 24200.0,
+   "d9d1": 3.1,
+   "pauvrete": 17.3
+  },
+  "81": {
+   "mediane": 24420.0,
+   "d9d1": 3.0,
+   "pauvrete": 16.4
+  },
+  "82": {
+   "d9d1": 3.1,
+   "pauvrete": 17.0,
+   "mediane": 24350.0
+  },
+  "83": {
+   "mediane": 25940.0,
+   "pauvrete": 16.8,
+   "d9d1": 3.5
+  },
+  "84": {
+   "pauvrete": 21.4,
+   "mediane": 23840.0,
+   "d9d1": 3.5
+  },
+  "85": {
+   "pauvrete": 9.2,
+   "mediane": 25850.0,
+   "d9d1": 2.5
+  },
+  "86": {
+   "mediane": 24940.0,
+   "pauvrete": 15.5,
+   "d9d1": 3.1
+  },
+  "87": {
+   "mediane": 24740.0,
+   "d9d1": 3.2,
+   "pauvrete": 17.1
+  },
+  "88": {
+   "d9d1": 2.9,
+   "mediane": 24320.0,
+   "pauvrete": 15.8
+  },
+  "89": {
+   "d9d1": 3.0,
+   "mediane": 24590.0,
+   "pauvrete": 16.0
+  },
+  "90": {
+   "d9d1": 3.6,
+   "pauvrete": 17.1,
+   "mediane": 25910.0
+  },
+  "91": {
+   "pauvrete": 15.4,
+   "d9d1": 3.7,
+   "mediane": 27940.0
+  },
+  "92": {
+   "pauvrete": 13.5,
+   "mediane": 33790.0,
+   "d9d1": 5.2
+  },
+  "93": {
+   "pauvrete": 29.5,
+   "d9d1": 4.1,
+   "mediane": 21250.0
+  },
+  "94": {
+   "pauvrete": 18.4,
+   "mediane": 27250.0,
+   "d9d1": 4.4
+  },
+  "95": {
+   "d9d1": 3.9,
+   "pauvrete": 19.4,
+   "mediane": 25890.0
+  },
+  "974": {
+   "mediane": 19110.0,
+   "d9d1": 4.3,
+   "pauvrete": 36.4
+  }
+ }
+}

@@ -1,5 +1,5 @@
 // Page « Logement », section carte : loyers d'annonce (Carte des loyers), prix de vente (DVF) et
-// rendement locatif brut, par département puis par ville du département choisi.
+// rendement locatif brut ; revenus et pauvreté (Filosofi) et effort d'achat, par département puis par ville du département choisi.
 // Données : data/loyers.json et data/prix.json (France, départements), data/loyers/<dep>.json et
 // data/prix/<dep>.json (communes, à la demande), data/carte_departements.json (tracés).
 // Classes de couleur : js/menages-calc.js.
@@ -18,9 +18,11 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   // rendement locatif brut (%) : loyer mensuel au m² × 12 / prix de vente au m²
+  // effort d'achat : prix d'un logement de SURF m² en années de niveau de vie médian
+  const SURF = 70;
   const rdt = (loyer, prix) => (loyer && prix ? (1200 * loyer) / prix : null);
 
-  Promise.all([getJSON("data/loyers.json"), getJSON("data/prix.json"), getJSON("data/carte_departements.json")]).then(([L, P, carte]) => {
+  Promise.all([getJSON("data/loyers.json"), getJSON("data/prix.json"), getJSON("data/carte_departements.json"), getJSON("data/revenus.json").catch(() => null), getJSON("data/foncier.json").catch(() => null)]).then(([L, P, carte, R, T]) => {
     const nom = (c) => carte.chemins[c]?.nom ?? c;
     const communs = L.editions.filter((e) => P.annees.includes(e));
     const serieRdt = (l, p) => Object.fromEntries(communs.map((e) => [e, rdt(l?.[e], p?.[e])]).filter(([, v]) => v != null));
@@ -45,6 +47,40 @@
         },
       },
     };
+    // Filosofi : un seul millésime, sans distinction appartement / maison
+    if (R) {
+      const a = R.annee, k = (m) => R.mesures.indexOf(m) + 1;
+      const deux = (v) => ({ appartement: v, maison: v });
+      const un = (v) => (v == null ? {} : { [a]: v });
+      const revenus = (m) => ([r, g]) => r.communes.map((c) => ({ code: c[0], nom: g.chemins?.[c[0]]?.nom ?? c[0], s: deux(un(c[k(m)])), n: null }));
+      IND.revenu = {
+        lib: "Niveau de vie médian", eds: [a], unite: (v) => `${nf(v, 0)} €/an`, uniteAxe: (v) => `${nf(v, 0)} €`, sansType: true, haut: "Le plus aisé", bas: "Le moins aisé",
+        fr: () => un(R.france.mediane), dep: (c) => un(R.departements[c]?.mediane), fichiers: ["revenus", "contours"], communes: revenus("mediane"),
+      };
+      IND.pauvrete = {
+        lib: "Taux de pauvreté", eds: [a], unite: (v) => `${nf(v, 1)} %`, uniteAxe: (v) => `${nf(v, 0)} %`, sansType: true, haut: "Le plus touché", bas: "Le moins touché",
+        fr: () => un(R.france.pauvrete), dep: (c) => un(R.departements[c]?.pauvrete), fichiers: ["revenus", "contours"], communes: revenus("pauvrete"),
+      };
+      const eff = (prix, rev) => (prix && rev ? (prix * SURF) / rev : null);
+      if (P.annees.includes(a)) IND.effort = {
+        lib: `Prix d'un ${SURF} m² en années de revenu`, eds: [a], unite: (v) => `${nf(v, 1)} ans`, uniteAxe: (v) => `${nf(v, 0)} ans`, haut: "Le moins accessible", bas: "Le plus accessible", nLib: "Ventes",
+        fr: (t) => un(eff(P.france[t]?.[a], R.france.mediane)), dep: (c, t) => un(eff(P.departements[c]?.[t]?.[a], R.departements[c]?.mediane)), fichiers: ["prix", "revenus"],
+        communes: ([p, r]) => {
+          const rev = new Map(r.communes.map((c) => [c[0], c[k("mediane")]]));
+          return IND.prix.communes([p]).filter((c) => rev.get(c.code)).map((c) => ({ ...c, s: Object.fromEntries(["appartement", "maison"].map((t) => [t, un(eff(c.s[t][a], rev.get(c.code)))])) }));
+        },
+      };
+    } else for (const o of [...$("l-ind").options]) if (["revenu", "pauvrete", "effort"].includes(o.value)) o.remove();
+    // taxe foncière et TEOM (REI) : taux votés, 2021 et suivants, évolution en points
+    if (T) {
+      const taux = (i, lib, haut, bas) => ({
+        lib, eds: T.annees, unite: (v) => `${nf(v, 2)} %`, uniteAxe: (v) => `${nf(v, 0)} %`, sansType: true, points: true, haut, bas,
+        fr: () => T.france[i], dep: (c) => T.departements[c]?.[i], fichiers: ["foncier", "contours"],
+        communes: ([f, g]) => f.communes.map((c) => { const v = aligne(c[i === "tfb" ? 1 : 2], f.annees); return { code: c[0], nom: g.chemins?.[c[0]]?.nom ?? c[0], s: { appartement: v, maison: v }, n: null }; }),
+      });
+      IND.tfb = taux("tfb", "Taux de taxe foncière (bâti)", "Le plus taxé", "Le moins taxé");
+      IND.teom = taux("teom", "Taux de taxe d'ordures ménagères", "Le plus taxé", "Le moins taxé");
+    } else for (const o of [...$("l-ind").options]) if (["tfb", "teom"].includes(o.value)) o.remove();
     function aligne(valeurs, eds) { return Object.fromEntries(eds.map((e, i) => [e, valeurs[i]]).filter(([, v]) => v != null)); }
     const cache = {};
     const fichier = (f, d) => (cache[`${f}/${d}`] ??= getJSON(`data/${f}/${d}.json`).catch(() => ({ communes: [], editions: [], annees: [] })));
@@ -58,6 +94,10 @@
 
     function preparer() {
       const I = IND[$("l-ind").value];
+      const seule = I.eds.length < 2;
+      if (seule) $("l-mode").value = "niveau";
+      $("l-mode").disabled = seule;
+      $("l-type").disabled = !!I.sansType;
       $("l-edition").max = I.eds.length - 1;
       $("l-edition").value = Math.max(0, I.eds.indexOf(edVoulue ?? I.eds.at(-1)));
       if (!I.eds.includes(edVoulue)) $("l-edition").value = I.eds.length - 1;
@@ -71,6 +111,7 @@
     };
     // évolution : en % pour loyers et prix, en points pour le rendement
     const ecart = (I, s, de, a) => (s?.[de] == null || s?.[a] == null ? null : I.points ? s[a] - s[de] : (s[a] / s[de] - 1) * 100);
+    const depuis = (I, s, de, ed) => (I.eds.length < 2 ? "" : ` ; ${fmtEcart(I, ecart(I, s, de, ed))} depuis ${de}`);
     const fmtEcart = (I, v) => (v == null ? "–" : I.points ? `${signe(v)}${nf(Math.abs(v), 1)} pt` : pct(v));
 
     // classes de couleur adaptées aux valeurs : quintiles (niveau) ou écarts symétriques
@@ -146,15 +187,15 @@
       });
 
       const F = I.fr(t), tri = Object.entries(v).filter(([, x]) => x != null).sort((a, b) => b[1] - a[1]);
-      const typeLib = t === "maison" ? "maisons" : "appartements";
-      $("titre-loyers").textContent = `${I.lib} des ${typeLib}${evol ? ` : évolution de ${de} à ${ed}` : ` par département, ${ed}`}`;
-      const haut = evol ? "Plus forte hausse" : ind === "rendement" ? "Le plus rentable" : "Le plus cher";
-      const bas = evol ? "Plus faible hausse" : ind === "rendement" ? "Le moins rentable" : "Le moins cher";
+      const typeLib = I.sansType ? "ménages" : t === "maison" ? "maisons" : "appartements";
+      $("titre-loyers").textContent = `${I.lib}${I.sansType ? "" : ` des ${typeLib}`}${evol ? ` : évolution de ${de} à ${ed}` : ` par département, ${ed}`}`;
+      const haut = evol ? "Plus forte hausse" : I.haut ?? (ind === "rendement" ? "Le plus rentable" : "Le plus cher");
+      const bas = evol ? "Plus faible hausse" : I.bas ?? (ind === "rendement" ? "Le moins rentable" : "Le moins cher");
       $("l-kpis").innerHTML = (tri.length ? [
-        ["France", F?.[ed] == null ? "–" : I.unite(F[ed]), `${typeLib}, ${ed} ; ${fmtEcart(I, ecart(I, F, de, ed))} depuis ${de}`],
+        ["France", F?.[ed] == null ? "–" : I.unite(F[ed]), `${I.sansType ? "" : `${typeLib}, `}${ed}${depuis(I, F, de, ed)}`],
         [haut, nom(tri[0][0]), fmt(tri[0][1])],
         [bas, nom(tri.at(-1)[0]), fmt(tri.at(-1)[1])],
-      ] : []).concat(choisi && I.dep(choisi, t)?.[ed] != null ? [[nom(choisi), I.unite(I.dep(choisi, t)[ed]), `${fmtEcart(I, ecart(I, I.dep(choisi, t), de, ed))} depuis ${de} ; rang ${tri.findIndex(([c]) => c === choisi) + 1} sur ${tri.length}`]] : []).map(kpi).join("");
+      ] : []).concat(choisi && I.dep(choisi, t)?.[ed] != null ? [[nom(choisi), I.unite(I.dep(choisi, t)[ed]), `${depuis(I, I.dep(choisi, t), de, ed).slice(3)}${I.eds.length < 2 ? "" : " ; "}rang ${tri.findIndex(([c]) => c === choisi) + 1} sur ${tri.length}`]] : []).map(kpi).join("");
       for (const [k, x] of [["ind", ind], ["type", t], ["lmode", evol ? "evol" : "niveau"], ["edition", ed], ["depuis", de], ["fixe", $("l-fixe").checked ? "1" : "0"]]) params.set(k, x);
       if (choisi) params.set("dep", choisi); else params.delete("dep");
       if (ville) params.set("ville", ville); else params.delete("ville");
@@ -189,14 +230,14 @@
       if (dep !== choisi || I !== etat().I) return;
       const liste = I.communes(donnees);
       $("l-detail").hidden = false;
-      $("l-titre-dep").textContent = `${nom(dep)} (${dep}) : ${I.lib.toLowerCase()} des ${t === "maison" ? "maisons" : "appartements"} par ville`;
+      $("l-titre-dep").textContent = `${nom(dep)} (${dep}) : ${I.lib.toLowerCase()}${I.sansType ? "" : ` des ${t === "maison" ? "maisons" : "appartements"}`} par ville`;
       const q = norm($("l-cherche").value.trim());
-      const trouve = liste.filter((c) => !q || norm(c.nom).includes(q)).sort((a, b) => b.n - a.n);
+      const trouve = liste.filter((c) => !q || norm(c.nom).includes(q)).sort((a, b) => (I.nLib ? b.n - a.n : (b.s[t][ed] ?? -1) - (a.s[t][ed] ?? -1)));
       const vues = trouve.slice(0, 80);
-      $("l-compte").textContent = liste.length ? `${trouve.length} commune${trouve.length > 1 ? "s" : ""}${trouve.length > vues.length ? `, les ${vues.length} qui comptent le plus ${I.nLib === "Ventes" ? "de ventes" : "d'annonces"}` : ""}` : ["57", "67", "68"].includes(dep) && I.nLib === "Ventes" ? "Alsace-Moselle : les ventes relèvent du livre foncier et ne sont pas publiées dans DVF" : "aucune donnée pour ce département";
+      $("l-compte").textContent = liste.length ? `${trouve.length} commune${trouve.length > 1 ? "s" : ""}${trouve.length > vues.length ? `, les ${vues.length} ${!I.nLib ? "aux valeurs les plus hautes" : `qui comptent le plus ${I.nLib === "Ventes" ? "de ventes" : "d'annonces"}`}` : ""}` : ["57", "67", "68"].includes(dep) && I.nLib === "Ventes" ? "Alsace-Moselle : les ventes relèvent du livre foncier et ne sont pas publiées dans DVF" : "aucune donnée pour ce département";
       const peu = (c) => (I.nLib === "Ventes" ? c.n < 10 : c.n < 5);
-      $("l-table").innerHTML = `<thead><tr><th style="text-align:left">Commune</th><th>${ed}</th><th>Depuis ${de}</th><th title="${I.nLib === "Ventes" ? "Ventes de logements, dernière année" : "Annonces d'appartements, dernière édition"}">${I.nLib}</th></tr></thead><tbody>` +
-        vues.map((c) => `<tr data-code="${c.code}" tabindex="0" style="cursor:pointer"${c.code === ville ? ' class="actif"' : ""}><th scope="row">${esc(c.nom)}</th><td>${c.s[t][ed] == null ? "–" : I.unite(c.s[t][ed])}</td><td>${fmtEcart(I, ed > de ? ecart(I, c.s[t], de, ed) : null)}</td><td>${nf(c.n, 0)}${peu(c) ? ` <span class="hint" title="Peu ${I.nLib === "Ventes" ? "de ventes : prix médian fragile" : "d'annonces : loyer estimé surtout d'après les communes voisines"}">fragile</span>` : ""}</td></tr>`).join("") + "</tbody>";
+      $("l-table").innerHTML = `<thead><tr><th style="text-align:left">Commune</th><th>${ed}</th>${I.eds.length < 2 ? "" : `<th>Depuis ${de}</th>`}${I.nLib ? `<th title="${I.nLib === "Ventes" ? "Ventes de logements, dernière année" : "Annonces d'appartements, dernière édition"}">${I.nLib}</th>` : ""}</tr></thead><tbody>` +
+        vues.map((c) => `<tr data-code="${c.code}" tabindex="0" style="cursor:pointer"${c.code === ville ? ' class="actif"' : ""}><th scope="row">${esc(c.nom)}</th><td>${c.s[t][ed] == null ? "–" : I.unite(c.s[t][ed])}</td>${I.eds.length < 2 ? "" : `<td>${fmtEcart(I, ed > de ? ecart(I, c.s[t], de, ed) : null)}</td>`}${I.nLib ? `<td>${nf(c.n, 0)}${peu(c) ? ` <span class="hint" title="Peu ${I.nLib === "Ventes" ? "de ventes : prix médian fragile" : "d'annonces : loyer estimé surtout d'après les communes voisines"}">fragile</span>` : ""}</td>` : ""}</tr>`).join("") + "</tbody>";
       $("l-table").querySelectorAll("tr[data-code]").forEach((tr) => {
         const choisir = () => { ville = tr.dataset.code; rendre(); };
         tr.addEventListener("click", choisir);

@@ -33,6 +33,7 @@ from finsim.dvf import exporter_dvf, ingerer_dvf
 from finsim.epargne import exporter_epargne, ingerer_epargne
 from finsim.execution import exporter_execution, ingerer_execution
 from finsim.fiscalite_locale import ingerer_fiscalite_locale
+from finsim.foncier import exporter_foncier, ingerer_foncier
 from finsim.fonctionnaires import exporter_fonctionnaires, ingerer_fonctionnaires
 from finsim.impots import exporter_impots, ingerer_impots
 from finsim.inflation import exporter_inflation, ingerer_inflation
@@ -44,6 +45,7 @@ from finsim.menages import exporter_menages, ingerer_menages
 from finsim.operateurs import exporter_operateurs, ingerer_operateurs
 from finsim.pensions import exporter_pensions, ingerer_pensions
 from finsim.programmes import base_estimations, exporter_programmes, ingerer_programmes
+from finsim.revenus import exporter_revenus, ingerer_revenus
 from finsim.storage import lake
 from finsim.transferts import exporter_transferts, ingerer_transferts
 from finsim.ue import (
@@ -220,6 +222,13 @@ JEUX: tuple[Jeu, ...] = (
     Jeu("contours_communes", ingerer_contours, lambda _con, c: exporter_contours(c.cache_dir), (),
         "Etalab (contours administratifs des communes), API Géo (arrondissements municipaux)",
         "fichiers GeoJSON", "Licence Ouverte", "annuelle", 400, ("logement.html",)),
+    Jeu("revenus", ingerer_revenus, lambda con, _c: exporter_revenus(con), ("revenus",),
+        "Insee (Filosofi, revenus et pauvreté par commune)", "API Melodi (fichier CSV)",
+        "Licence Ouverte", "annuelle", 400, ("logement.html",)),
+    Jeu("foncier", ingerer_foncier, lambda con, _c: exporter_foncier(con), ("foncier",),
+        "DGFiP (recensement des éléments d'imposition : taxe foncière, TEOM)",
+        "API Opendatasoft (data.economie.gouv.fr)", "Licence Ouverte", "annuelle", 400,
+        ("logement.html",)),
 )
 
 
