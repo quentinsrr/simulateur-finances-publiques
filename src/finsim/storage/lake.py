@@ -24,7 +24,7 @@ TABLES = (
     "croisements", "pensions_distrib", "fp_bdm", "fp_salaires", "fp_metiers", "transferts",
     "operateurs", "programmes", "faits_publics", "budget_ue", "dette_detenteurs",
     "epargne_inflation", "inflation", "menages", "loyers", "dvf", "revenus", "foncier", "caf",
-    "electricite",
+    "electricite", "chomage", "emploi",
 )
 
 

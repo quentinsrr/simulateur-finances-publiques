@@ -25,6 +25,7 @@ from finsim.baremes import exporter_baremes, ingerer_baremes
 from finsim.caf import exporter_caf, ingerer_caf
 from finsim.carte import exporter_carte, ingerer_carte
 from finsim.chiffrage import chiffrer_programmes, exporter_regles
+from finsim.chomage import exporter_chomage, ingerer_chomage
 from finsim.collectivites import exporter_collectivites, ingerer_collectivites
 from finsim.complements import exporter_complements, ingerer_complements
 from finsim.config import load_estimations, load_hors_po
@@ -32,6 +33,7 @@ from finsim.contours_communes import exporter_contours, ingerer_contours
 from finsim.croisements import exporter_croisements, ingerer_croisements
 from finsim.dvf import exporter_dvf, ingerer_dvf
 from finsim.electricite import exporter_electricite, ingerer_electricite
+from finsim.emploi import exporter_emploi, ingerer_emploi
 from finsim.epargne import exporter_epargne, ingerer_epargne
 from finsim.execution import exporter_execution, ingerer_execution
 from finsim.fiscalite_locale import ingerer_fiscalite_locale
@@ -238,6 +240,13 @@ JEUX: tuple[Jeu, ...] = (
         lambda con, _c: exporter_electricite(con), ("electricite",),
         "Commission de régulation de l'énergie (tarifs réglementés d'électricité)",
         "fichier CSV (cre.fr)", "Licence Ouverte", "semestrielle", 250, ("inflation.html",)),
+    Jeu("chomage", ingerer_chomage, lambda con, _c: exporter_chomage(con), ("chomage",),
+        "Insee (taux de chômage localisé)", "API SDMX (BDM)", "Licence Ouverte",
+        "trimestrielle", 200, ("logement.html",)),
+    Jeu("emploi", ingerer_emploi, lambda con, _c: exporter_emploi(con), ("emploi",),
+        "Urssaf (effectifs salariés du secteur privé par commune)",
+        "API Opendatasoft (open.urssaf.fr)", "Licence Ouverte", "annuelle", 400,
+        ("logement.html",)),
 )
 
 

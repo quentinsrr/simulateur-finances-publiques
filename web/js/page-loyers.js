@@ -22,7 +22,7 @@
   const SURF = 70;
   const rdt = (loyer, prix) => (loyer && prix ? (1200 * loyer) / prix : null);
 
-  Promise.all([getJSON("data/loyers.json"), getJSON("data/prix.json"), getJSON("data/carte_departements.json"), getJSON("data/revenus.json").catch(() => null), getJSON("data/foncier.json").catch(() => null), getJSON("data/caf.json").catch(() => null)]).then(([L, P, carte, R, T, A]) => {
+  Promise.all([getJSON("data/loyers.json"), getJSON("data/prix.json"), getJSON("data/carte_departements.json"), getJSON("data/revenus.json").catch(() => null), getJSON("data/foncier.json").catch(() => null), getJSON("data/caf.json").catch(() => null), getJSON("data/chomage.json").catch(() => null), getJSON("data/emploi.json").catch(() => null)]).then(([L, P, carte, R, T, A, C, M]) => {
     const nom = (c) => carte.chemins[c]?.nom ?? c;
     const communs = L.editions.filter((e) => P.annees.includes(e));
     const serieRdt = (l, p) => Object.fromEntries(communs.map((e) => [e, rdt(l?.[e], p?.[e])]).filter(([, v]) => v != null));
@@ -88,6 +88,16 @@
       IND.rsa = taux(A, "caf", "rsa", "Foyers au RSA, pour 100 habitants", "Le plus touché", "Le moins touché", 1);
       IND.ppa = taux(A, "caf", "ppa", "Foyers à la prime d'activité, pour 100 habitants", "Le plus touché", "Le moins touché", 1);
     } else retirer(["al", "rsa", "ppa"]);
+    // chômage : département seulement (pas de taux par commune)
+    if (C) IND.chomage = { ...taux({ ...C, france: { c: C.france }, departements: Object.fromEntries(Object.entries(C.departements).map(([k, v]) => [k, { c: v }])) }, null, "c", "Taux de chômage", "Le plus touché", "Le moins touché", 1), fichiers: [], communes: () => [], sansCommunes: true };
+    else retirer(["chomage"]);
+    // emploi salarié privé (Urssaf) : effectifs au lieu de travail, évolution en %
+    if (M) IND.emploi = {
+      lib: "Emplois salariés privés", eds: M.annees, unite: (v) => nf(v, 0), uniteAxe: (v) => nf(v, 0), sansType: true, haut: "Le plus d'emplois", bas: "Le moins d'emplois",
+      fr: () => M.france, dep: (c) => M.departements[c], fichiers: ["emploi", "contours"],
+      communes: ([x, g]) => x.communes.map((c) => { const v = aligne(c[1], x.annees); return { code: c[0], nom: g.chemins?.[c[0]]?.nom ?? c[0], s: { appartement: v, maison: v }, n: null }; }),
+    };
+    else retirer(["emploi"]);
     function aligne(valeurs, eds) { return Object.fromEntries(eds.map((e, i) => [e, valeurs[i]]).filter(([, v]) => v != null)); }
     const cache = {};
     const fichier = (f, d) => (cache[`${f}/${d}`] ??= getJSON(`data/${f}/${d}.json`).catch(() => ({ communes: [], editions: [], annees: [] })));
@@ -241,7 +251,7 @@
       const q = norm($("l-cherche").value.trim());
       const trouve = liste.filter((c) => !q || norm(c.nom).includes(q)).sort((a, b) => (I.nLib ? b.n - a.n : (b.s[t][ed] ?? -1) - (a.s[t][ed] ?? -1)));
       const vues = trouve.slice(0, 80);
-      $("l-compte").textContent = liste.length ? `${trouve.length} commune${trouve.length > 1 ? "s" : ""}${trouve.length > vues.length ? `, les ${vues.length} ${!I.nLib ? "aux valeurs les plus hautes" : `qui comptent le plus ${I.nLib === "Ventes" ? "de ventes" : "d'annonces"}`}` : ""}` : ["57", "67", "68"].includes(dep) && I.nLib === "Ventes" ? "Alsace-Moselle : les ventes relèvent du livre foncier et ne sont pas publiées dans DVF" : "aucune donnée pour ce département";
+      $("l-compte").textContent = I.sansCommunes ? "pas de taux par commune : le chômage localisé n'est publié que par département et par zone d'emploi" : liste.length ? `${trouve.length} commune${trouve.length > 1 ? "s" : ""}${trouve.length > vues.length ? `, les ${vues.length} ${!I.nLib ? "aux valeurs les plus hautes" : `qui comptent le plus ${I.nLib === "Ventes" ? "de ventes" : "d'annonces"}`}` : ""}` : ["57", "67", "68"].includes(dep) && I.nLib === "Ventes" ? "Alsace-Moselle : les ventes relèvent du livre foncier et ne sont pas publiées dans DVF" : "aucune donnée pour ce département";
       const peu = (c) => (I.nLib === "Ventes" ? c.n < 10 : c.n < 5);
       $("l-table").innerHTML = `<thead><tr><th style="text-align:left">Commune</th><th>${ed}</th>${I.eds.length < 2 ? "" : `<th>Depuis ${de}</th>`}${I.nLib ? `<th title="${I.nLib === "Ventes" ? "Ventes de logements, dernière année" : "Annonces d'appartements, dernière édition"}">${I.nLib}</th>` : ""}</tr></thead><tbody>` +
         vues.map((c) => `<tr data-code="${c.code}" tabindex="0" style="cursor:pointer"${c.code === ville ? ' class="actif"' : ""}><th scope="row">${esc(c.nom)}</th><td>${c.s[t][ed] == null ? "–" : I.unite(c.s[t][ed])}</td>${I.eds.length < 2 ? "" : `<td>${fmtEcart(I, ed > de ? ecart(I, c.s[t], de, ed) : null)}</td>`}${I.nLib ? `<td>${nf(c.n, 0)}${peu(c) ? ` <span class="hint" title="Peu ${I.nLib === "Ventes" ? "de ventes : prix médian fragile" : "d'annonces : loyer estimé surtout d'après les communes voisines"}">fragile</span>` : ""}</td>` : ""}</tr>`).join("") + "</tbody>";
@@ -250,9 +260,15 @@
         tr.addEventListener("click", choisir);
         tr.addEventListener("keydown", (e) => { if (e.key === "Enter") choisir(); });
       });
-      carteVilles(dep, liste, I, t, ed, de);
+      for (const id of ["l-carte-villes", "l-legende-villes", "l-table"]) $(id).hidden = !!I.sansCommunes;
+      if (!I.sansCommunes) carteVilles(dep, liste, I, t, ed, de);
       const sel = liste.find((c) => c.code === ville) ?? vues[0];
-      if (sel) {
+      if (I.sansCommunes) {
+        lineChart($("l-graphe"), { annees: I.eds, fmt: I.uniteAxe, zero: false, height: 220, series: [
+          { nom: nom(dep), cls: "c1", valeurs: I.eds.map((e) => I.dep(dep, t)?.[e] ?? null) },
+          { nom: "France", cls: "c6", valeurs: I.eds.map((e) => I.fr(t)?.[e] ?? null) },
+        ] });
+      } else if (sel) {
         lineChart($("l-graphe"), { annees: I.eds, fmt: I.uniteAxe, zero: false, height: 220, series: [
           { nom: sel.nom, cls: "c2", valeurs: I.eds.map((e) => sel.s[t][e] ?? null) },
           { nom: nom(dep), cls: "c1", valeurs: I.eds.map((e) => I.dep(dep, t)?.[e] ?? null) },
