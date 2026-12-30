@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Présidentielle 2027 : tout ce que chaque programme changerait dans les comptes publics, dépense par dépense et impôt par impôt, et la trajectoire du déficit et de la dette jusqu'en 2032">
+  <meta property="og:title" content="Programmes 2027 : projection poste par poste">
+  <meta property="og:description" content="Dépenses, impôts, déficit et dette : la projection de chaque programme 2027">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quentinsrr.github.io/simulateur-finances-publiques/projection.html">
+  <meta property="og:image" content="https://quentinsrr.github.io/simulateur-finances-publiques/og/projection.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Programmes 2027 : projection poste par poste</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Programmes 2027 : projection poste par poste</h1>
+      <p class="sub">Tout ce que chaque programme changerait dans les comptes publics, et la trajectoire du déficit et de la dette jusqu'en 2032</p>
+    </div>
+    <div class="legend-nature"><span class="badge proj">Projection</span> chiffrage indépendant, non officiel</div>
+  </header>
+
+  <main class="page">
+    <div class="toolbar"><label>Programme <select id="cand"></select></label>
+      <label>Hypothèse <select id="lecture"><option value="1">centrale</option><option value="0">basse</option><option value="2">haute</option></select></label>
+      <a href="programmes.html" class="hint">Comparer tous les candidats</a></div>
+    <p class="hint" id="avert"></p>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="grid2">
+      <section class="card"><h2>Déficit public, en % du PIB</h2><div id="g-deficit"></div><p class="hint">Orange : politique actuelle. Bleu : avec le programme. Zone : de l'hypothèse basse à l'hypothèse haute.</p></section>
+      <section class="card"><h2>Dette publique, en % du PIB</h2><div id="g-dette"></div><p class="hint">Mêmes conventions. La dette suit le déficit, la croissance du PIB et les intérêts de la dette en plus ou en moins.</p></section>
+    </div>
+
+    <section class="card">
+      <h2>Ce que le programme change, poste par poste, en 2032</h2>
+      <p class="hint">Milliards d'euros par an en 2032. Dépenses : à droite, l'État dépense plus. Prélèvements : à droite, il prélève plus. Survolez une barre pour le détail.</p>
+      <div id="g-postes"></div>
+    </section>
+
+    <section class="card">
+      <h2>Le détail : chaque poste et chaque mesure</h2>
+      <p class="hint">Part de chaque poste dans le PIB en 2024 (comptes nationaux, Eurostat), puis en 2032 avec le programme, à structure constante pour le reste. Cliquez sur un poste pour voir les mesures. « Base officielle » : mesure recalculée sur une assiette officielle ; « annonce corrigée » : montant annoncé par le candidat, corrigé par la règle commune.</p>
+      <div class="table-wrap"><table id="table"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>Comment la projection est faite</h2>
+      <ul class="hyp" id="hyp"></ul>
+    </section>
+  </main>
+
+  <footer>Liste des mesures et montants annoncés : chiffrage2027.fr, Nicolas Langlois d'Estaintot, CC BY 4.0 ; chiffrage et projection : ce site ; comptes publics : Eurostat (gov_10a_exp, gov_10a_taxag, gov_10a_main) ; situation de départ : Insee, PLF 2027 et HCFP.</footer>
+  <script>/* Depuis le disque (file://), fetch est interdit : on charge toutes les données d'un bloc. En ligne, chaque page ne télécharge que ses fichiers. */ if (location.protocol === "file:") document.write('<script src="data/bundle.js"><\/script>');</script>
+  <script src="js/labels.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/page-projection.js"></script>
+</body>
+</html>

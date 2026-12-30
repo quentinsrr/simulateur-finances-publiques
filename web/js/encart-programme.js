@@ -47,7 +47,7 @@
   const box = document.createElement("section");
   box.className = "card encart-programme";
   box.innerHTML = `<div class="toolbar" style="margin:0"><label>Politique affichée <select id="choix-programme"><option value="">Politique actuelle</option></select></label>
-    <a href="programmes.html" class="hint">Comparer tous les programmes 2027</a></div><div id="detail-programme"></div>`;
+    <a href="programmes.html" class="hint">Comparer tous les programmes 2027</a> <a href="projection.html" class="hint">Projection poste par poste</a></div><div id="detail-programme"></div>`;
   main.prepend(box);
   const sel = box.querySelector("select"), det = box.querySelector("#detail-programme");
 

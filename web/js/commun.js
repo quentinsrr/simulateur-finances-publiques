@@ -38,6 +38,7 @@
       { href: "amendements.html", lib: "Amendements au budget", mots: "amendements assemblée nationale députés groupes plf plfss article 40 49.3 adoptés rejetés" },
       { href: "dette.html", lib: "Dette et déficits", mots: "maastricht intérêts taux" },
       { href: "dette-simulateur.html", lib: "Simuler la dette", mots: "projection scénario soutenabilité" },
+      { href: "projection.html", lib: "Programmes 2027 : projection poste par poste", mots: "projection candidats programme dépenses impôts déficit dette trajectoire 2032 poste" },
       { href: "programmes.html", lib: "Programmes 2027 : maintenant ou demain", mots: "présidentielle candidats élection programme chiffrage le pen mélenchon philippe retailleau attal glucksmann zemmour lisnard" },
     ]],
     ["Territoires et Europe", [

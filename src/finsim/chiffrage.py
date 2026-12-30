@@ -200,6 +200,59 @@ def chiffrer_ligne(ligne: dict[str, Any], regles: Regles,
     return out
 
 
+# Poste des comptes publics (Eurostat : fonctions GF de la dépense, codes D des prélèvements)
+# touché par une ligne : famille de la mesure d'abord, thème ensuite, mots du libellé en dernier.
+RECETTES_FAMILLES = {"impots_menages", "impots_entreprises", "impots_capital", "cotisations",
+                     "tva_accises"}
+RECETTE_THEME = {"fiscalité des ménages": "D51A", "fiscalité des entreprises": "D51B",
+                 "fiscalité du patrimoine": "D59", "fiscalité": "D51A",
+                 "fiscalité de l'énergie": "D214", "cotisations et CSG": "D61"}
+DEPENSE_THEME = {"retraites": "GF10", "prestations sociales et famille": "GF10",
+                 "assurance chômage et travail": "GF10", "immigration": "GF10", "santé": "GF07",
+                 "éducation, recherche et jeunesse": "GF09", "justice et sécurité": "GF03",
+                 "écologie et transports": "GF05", "logement et énergie": "GF06",
+                 "investissement et industrie": "GF04", "fiscalité des entreprises": "GF04",
+                 "fiscalité de l'énergie": "GF04"}
+
+
+MOTS_POSTES = [
+    (("défense", "armée", "militaire", "porte-avions", "frégate", "drone"), "GF02"),
+    (("enseignant", "professeur", "école", "université"), "GF09"),
+    (("soignant", "hôpital", "hospital", "médecin"), "GF07"),
+    (("police", "gendarm", "prison", "justice"), "GF03"),
+]
+
+
+def poste(famille: str | None, theme: str, libelle: str) -> str:
+    lib = libelle.lower()
+    recette = famille in RECETTES_FAMILLES or (famille == "non_affecte" and theme in RECETTE_THEME)
+    if recette:
+        if "tva" in lib:
+            return "D211"
+        if "csg" in lib or "crds" in lib:
+            return "D51A"
+        if famille == "cotisations" or "cotisation" in lib:
+            return "D61"
+        if famille == "tva_accises":
+            return "D214"
+        if famille == "impots_capital":
+            return "D91" if any(m in lib for m in ("succession", "donation", "hérit")) else "D59"
+        if famille == "impots_entreprises" or theme == "fiscalité des entreprises":
+            return "D29" if any(m in lib for m in ("production", "cvae", "c3s", "foncière")) \
+                else "D51B"
+        if famille == "impots_menages":
+            return "D51A"
+        return RECETTE_THEME.get(theme, "D51A")
+    for mots, code in MOTS_POSTES:
+        if any(m in lib for m in mots):
+            return code
+    if any(m in lib for m in ("culture", "sport", "audiovisuel")):
+        return "GF08"
+    if any(m in lib for m in ("transport", "ferroviaire", "autoroute")):
+        return "GF04"
+    return DEPENSE_THEME.get(theme, "GF01")
+
+
 def chiffrer_programmes(programmes: dict[str, Any], cfg: Config | None = None,
                         regles: Regles | None = None) -> dict[str, Any]:
     cfg, regles = cfg or load(), regles or load_regles()
@@ -226,6 +279,8 @@ def chiffrer_programmes(programmes: dict[str, Any], cfg: Config | None = None,
                 vues.add(ligne["id"])
             lignes.append({"id": ligne["id"], "libelle": ligne["libelle"],
                            "theme": ligne.get("theme") or "autre",
+                           "poste": poste(r["famille"], ligne.get("theme") or "autre",
+                                          ligne["libelle"]),
                            "annonce": ligne.get("annonce"), **r})
         if not lignes and not sans_montant:
             continue

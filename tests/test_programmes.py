@@ -31,3 +31,14 @@ def test_assembler_un_candidat():
                             "type": None, "theme": "autre",
                             "annonce": None}]
     assert x["mesures"][0]["sources"] == ["https://x.fr"] and x["trajectoire"][0]["dette"] is None
+
+
+def test_poste_des_comptes_publics():
+    from finsim.chiffrage import poste
+    assert poste("tva_accises", "fiscalité des ménages", "TVA à 5,5 % sur l'énergie") == "D211"
+    assert poste("cotisations", "cotisations et CSG", "Baisse des cotisations") == "D61"
+    assert poste("impots_entreprises", "fiscalité des entreprises", "Baisse des impôts de production") == "D29"
+    assert poste("impots_capital", "fiscalité du patrimoine", "Droits de succession") == "D91"
+    assert poste("masse_salariale", "emploi public et rémunérations publiques", "90 000 enseignants") == "GF09"
+    assert poste("transferts", "retraites", "Retraite à 62 ans") == "GF10"
+    assert poste("non_affecte", "autre", "Plan divers") == "GF01"
