@@ -22,7 +22,7 @@
   ]
  },
  "source": "ofgl:ofgl-base-communes",
- "extrait_le": "2026-12-28T13:54:26+00:00",
+ "extrait_le": "2026-12-30T11:24:27+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -779,7 +779,7 @@
      "nb": 2
     },
     {
-     "nom": "Fradet Ingénieries",
+     "nom": "Opus Ingénierie",
      "montant": 302000.0,
      "nb": 2
     }
@@ -948,7 +948,7 @@
    "mode": "download"
   },
   "2022": {
-   "montant_total": 32315755.73,
+   "montant_total": 32241845.18,
    "nb_marches": 84,
    "top_titulaires": [
     {
@@ -957,7 +957,7 @@
      "nb": 7
     },
     {
-     "nom": "Dauphine Savoie Maintenance Services (Dsms)",
+     "nom": "SARL E.D.S. (E.D.S.)",
      "montant": 13666545.4,
      "nb": 4
     },
@@ -967,7 +967,7 @@
      "nb": 4
     },
     {
-     "nom": "Venathec",
+     "nom": "Dauphine Savoie Maintenance Services (Dsms)",
      "montant": 13666545.4,
      "nb": 4
     },
@@ -977,12 +977,7 @@
      "nb": 4
     },
     {
-     "nom": "SARL E.D.S. (E.D.S.)",
-     "montant": 13666545.4,
-     "nb": 4
-    },
-    {
-     "nom": "Agence Vincent Rocques Architecte",
+     "nom": "Venathec",
      "montant": 13666545.4,
      "nb": 4
     },
@@ -992,12 +987,17 @@
      "nb": 4
     },
     {
+     "nom": "Agence Vincent Rocques Architecte",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
      "nom": "Entreprise Berlioz",
      "montant": 6002473.62,
      "nb": 14
     },
     {
-     "nom": "Cuisine Ingénierie",
+     "nom": "Ingénierie Conception Energetique (ICE)",
      "montant": 3550639.7,
      "nb": 2
     }
@@ -1005,7 +1005,7 @@
    "top_cpv": [
     {
      "nom": "45",
-     "montant": 123737107.06,
+     "montant": 123663196.51,
      "nb": 101
     },
     {
@@ -1086,6 +1086,16 @@
      "nb": 2
     },
     {
+     "nom": "SARL E.D.S. (E.D.S.)",
+     "montant": 6833272.7,
+     "nb": 2
+    },
+    {
+     "nom": "Dauphine Savoie Maintenance Services (Dsms)",
+     "montant": 6833272.7,
+     "nb": 2
+    },
+    {
      "nom": "Venathec",
      "montant": 6833272.7,
      "nb": 2
@@ -1096,17 +1106,7 @@
      "nb": 2
     },
     {
-     "nom": "SARL E.D.S. (E.D.S.)",
-     "montant": 6833272.7,
-     "nb": 2
-    },
-    {
      "nom": "Thermi Fluides",
-     "montant": 6833272.7,
-     "nb": 2
-    },
-    {
-     "nom": "Agence Vincent Rocques Architecte",
      "montant": 6833272.7,
      "nb": 2
     }
@@ -1185,7 +1185,12 @@
      "nb": 19
     },
     {
-     "nom": "Thermi Fluides",
+     "nom": "Agence Vincent Rocques Architecte",
+     "montant": 62052609.0,
+     "nb": 18
+    },
+    {
+     "nom": "Dauphine Savoie Maintenance Services (Dsms)",
      "montant": 62052609.0,
      "nb": 18
     },
@@ -1195,17 +1200,12 @@
      "nb": 18
     },
     {
+     "nom": "Thermi Fluides",
+     "montant": 62052609.0,
+     "nb": 18
+    },
+    {
      "nom": "SARL E.D.S. (E.D.S.)",
-     "montant": 62052609.0,
-     "nb": 18
-    },
-    {
-     "nom": "Agence Vincent Rocques Architecte",
-     "montant": 62052609.0,
-     "nb": 18
-    },
-    {
-     "nom": "Dauphine Savoie Maintenance Services (Dsms)",
      "montant": 62052609.0,
      "nb": 18
     },

@@ -1,19 +1,19 @@
 {
  "source": "Assemblée nationale, données ouvertes : amendements déposés sur les projets de loi de finances et de financement de la sécurité sociale (XVIIe législature)",
  "groupes": {
-  "DR": "Droite Républicaine",
-  "LFI-NFP": "La France insoumise - Nouveau Front Populaire",
-  "AD": "À Droite",
-  "EPR": "Ensemble pour la République",
   "UDR": "Union des droites pour la République",
   "SOC": "Socialistes et apparentés",
   "GDR": "Gauche Démocrate et Républicaine",
   "DEM": "Les Démocrates",
   "LIOT": "Libertés, Indépendants, Outre-mer et Territoires",
+  "DR": "Droite Républicaine",
+  "LFI-NFP": "La France insoumise - Nouveau Front Populaire",
+  "AD": "À Droite",
+  "EPR": "Ensemble pour la République",
+  "RN": "Rassemblement National",
   "ECOS": "Écologiste et Social",
   "NI": "Non inscrit",
-  "HOR": "Horizons & Indépendants",
-  "RN": "Rassemblement National"
+  "HOR": "Horizons & Indépendants"
  },
  "textes": [
   {

@@ -22,7 +22,7 @@
   ]
  },
  "source": "ofgl:ofgl-base-communes",
- "extrait_le": "2026-12-28T13:54:26+00:00",
+ "extrait_le": "2026-12-30T11:24:27+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -640,7 +640,7 @@
      "nb": 2
     },
     {
-     "nom": "Otce Aquitaine",
+     "nom": "Teisseire Dumesnil Architectes et Associés",
      "montant": 1001600.0,
      "nb": 2
     },
@@ -650,27 +650,27 @@
      "nb": 2
     },
     {
+     "nom": "Otce Aquitaine",
+     "montant": 1001600.0,
+     "nb": 2
+    },
+    {
      "nom": "Nobatek",
      "montant": 1001600.0,
      "nb": 2
     },
     {
-     "nom": "Teisseire Dumesnil Architectes et Associés",
-     "montant": 1001600.0,
-     "nb": 2
-    },
-    {
-     "nom": "B2IX",
-     "montant": 955000.0,
-     "nb": 1
-    },
-    {
-     "nom": "Batiserf Ingénierie",
+     "nom": "Jean-Hugues Manoury (Scene Evolution)",
      "montant": 955000.0,
      "nb": 1
     },
     {
      "nom": "Louis Choulet",
+     "montant": 955000.0,
+     "nb": 1
+    },
+    {
+     "nom": "Batiserf Ingénierie",
      "montant": 955000.0,
      "nb": 1
     }
@@ -927,7 +927,7 @@
      "nb": 1
     },
     {
-     "nom": "Isabelle Elnaimi",
+     "nom": "Sud Ouest Ingénierie Technique (S.O.I.T.)",
      "montant": 215000.0,
      "nb": 1
     },
@@ -942,7 +942,7 @@
      "nb": 1
     },
     {
-     "nom": "Sud Ouest Ingénierie Technique (S.O.I.T.)",
+     "nom": "Isabelle Elnaimi",
      "montant": 215000.0,
      "nb": 1
     },
@@ -952,12 +952,12 @@
      "nb": 1
     },
     {
-     "nom": "Freelance Études",
+     "nom": "Nicolas Morel",
      "montant": 72252.2,
      "nb": 1
     },
     {
-     "nom": "Pierre Donnet (L'Atelier Raisonne-Ader&CO)",
+     "nom": "Freelance Études",
      "montant": 72252.2,
      "nb": 1
     }
@@ -1001,12 +1001,17 @@
      "nb": 2
     },
     {
+     "nom": "Bouygues Bâtiment Centre Sud-Ouest (GCA)",
+     "montant": 16875840.0,
+     "nb": 2
+    },
+    {
      "nom": "Groupe Gamba (Gamba Acoustique)",
      "montant": 16875840.0,
      "nb": 2
     },
     {
-     "nom": "A-Corros",
+     "nom": "Olivier Salmon Architecte",
      "montant": 16875840.0,
      "nb": 2
     },
@@ -1016,22 +1021,17 @@
      "nb": 2
     },
     {
-     "nom": "Bouygues Bâtiment Centre Sud-Ouest (GCA)",
-     "montant": 16875840.0,
-     "nb": 2
-    },
-    {
-     "nom": "Cabin Études Structure Metalli Aquitaine",
-     "montant": 16875840.0,
-     "nb": 2
-    },
-    {
      "nom": "Moon Safari",
      "montant": 16875840.0,
      "nb": 2
     },
     {
-     "nom": "Olivier Salmon Architecte",
+     "nom": "A-Corros",
+     "montant": 16875840.0,
+     "nb": 2
+    },
+    {
+     "nom": "Cabin Études Structure Metalli Aquitaine",
      "montant": 16875840.0,
      "nb": 2
     },
@@ -1135,17 +1135,17 @@
      "nb": 1
     },
     {
-     "nom": "Christophe Blamm Architecte",
-     "montant": 6530672.0,
-     "nb": 1
-    },
-    {
      "nom": "Diagobat",
      "montant": 6530672.0,
      "nb": 1
     },
     {
-     "nom": "Projex",
+     "nom": "Sabine Haristoy",
+     "montant": 6530672.0,
+     "nb": 1
+    },
+    {
+     "nom": "C.D.2.I",
      "montant": 6530672.0,
      "nb": 1
     }

@@ -20,7 +20,7 @@
   "membres_insee": []
  },
  "source": "ofgl:ofgl-base-gfp",
- "extrait_le": "2026-12-28T13:54:26+00:00",
+ "extrait_le": "2026-12-30T11:24:27+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -623,12 +623,12 @@
    "nb_marches": 10,
    "top_titulaires": [
     {
-     "nom": "Premys (Premys Sud-Ouest)",
+     "nom": "DL Océan",
      "montant": 10247298.05,
      "nb": 1
     },
     {
-     "nom": "DL Océan",
+     "nom": "Premys (Premys Sud-Ouest)",
      "montant": 10247298.05,
      "nb": 1
     },
@@ -653,12 +653,12 @@
      "nb": 1
     },
     {
-     "nom": "Ingénierie Techniques de l'Acoustique",
+     "nom": "Centre d'Études Techniques Aquitaine Bâtiment",
      "montant": 1332318.89,
      "nb": 1
     },
     {
-     "nom": "Centre d'Études Techniques Aquitaine Bâtiment",
+     "nom": "Ingénierie Techniques de l'Acoustique",
      "montant": 1332318.89,
      "nb": 1
     },
@@ -856,7 +856,7 @@
      "nb": 4
     },
     {
-     "nom": "Eiffage Metal",
+     "nom": "Terelian",
      "montant": 10934732.38,
      "nb": 1
     },
@@ -921,7 +921,7 @@
    "mode": "download"
   },
   "2022": {
-   "montant_total": 172210186.87,
+   "montant_total": 171650186.87,
    "nb_marches": 163,
    "top_titulaires": [
     {
@@ -930,7 +930,7 @@
      "nb": 3
     },
     {
-     "nom": "Catherine Cloup",
+     "nom": "Being'S",
      "montant": 13352494.96,
      "nb": 2
     },
@@ -945,6 +945,16 @@
      "nb": 2
     },
     {
+     "nom": "Atelier d'Architecture BPM Boulain Pirrovani Mazieres",
+     "montant": 13352494.96,
+     "nb": 2
+    },
+    {
+     "nom": "Centre d'Études Techniques Aquitaine Bâtiment",
+     "montant": 13352494.96,
+     "nb": 2
+    },
+    {
      "nom": "PI Acoustique",
      "montant": 13352494.96,
      "nb": 2
@@ -955,17 +965,7 @@
      "nb": 2
     },
     {
-     "nom": "Atelier d'Architecture BPM Boulain Pirrovani Mazieres",
-     "montant": 13352494.96,
-     "nb": 2
-    },
-    {
-     "nom": "Being'S",
-     "montant": 13352494.96,
-     "nb": 2
-    },
-    {
-     "nom": "Centre d'Études Techniques Aquitaine Bâtiment",
+     "nom": "Catherine Cloup",
      "montant": 13352494.96,
      "nb": 2
     },
@@ -983,7 +983,7 @@
     },
     {
      "nom": "79",
-     "montant": 65377282.5,
+     "montant": 62577282.5,
      "nb": 19
     },
     {
@@ -1059,11 +1059,6 @@
      "nb": 3
     },
     {
-     "nom": "Parot VI",
-     "montant": 70000000.0,
-     "nb": 1
-    },
-    {
      "nom": "S.O. Véhicules Industriels Automobiles",
      "montant": 70000000.0,
      "nb": 1
@@ -1074,12 +1069,17 @@
      "nb": 1
     },
     {
+     "nom": "Parot VI",
+     "montant": 70000000.0,
+     "nb": 1
+    },
+    {
      "nom": "Fayat Entreprise TP",
      "montant": 68119539.79,
      "nb": 4
     },
     {
-     "nom": "Atlantique Travaux Publics",
+     "nom": "Sogea Sud Ouest Hydraulique",
      "montant": 60000000.0,
      "nb": 1
     }
@@ -1139,7 +1139,7 @@
    "mode": "download"
   },
   "2024": {
-   "montant_total": 4634558123.99,
+   "montant_total": 4634647639.47,
    "nb_marches": 1078,
    "top_titulaires": [
     {
@@ -1163,16 +1163,6 @@
      "nb": 3
     },
     {
-     "nom": "Totalenergies Électricité et Gaz France",
-     "montant": 900000000.0,
-     "nb": 2
-    },
-    {
-     "nom": "Électricité de France (Site de Basso Cambo)",
-     "montant": 900000000.0,
-     "nb": 2
-    },
-    {
      "nom": "Octopus Energy France",
      "montant": 900000000.0,
      "nb": 2
@@ -1183,12 +1173,22 @@
      "nb": 2
     },
     {
+     "nom": "Totalenergies Électricité et Gaz France",
+     "montant": 900000000.0,
+     "nb": 2
+    },
+    {
+     "nom": "Électricité de France (Site de Basso Cambo)",
+     "montant": 900000000.0,
+     "nb": 2
+    },
+    {
      "nom": "Baudin Chateauneuf",
      "montant": 143360619.12,
      "nb": 2
     },
     {
-     "nom": "Orange (Services Divers)",
+     "nom": "Orange Cyberdefense France",
      "montant": 50000000.0,
      "nb": 1
     }
@@ -1206,7 +1206,7 @@
     },
     {
      "nom": "45",
-     "montant": 839450127.91,
+     "montant": 839320692.47,
      "nb": 501
     },
     {

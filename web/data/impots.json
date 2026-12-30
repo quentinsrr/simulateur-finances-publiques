@@ -8983,10 +8983,10 @@
     }
    },
    {
-    "lib": "Exonération en faveur des personnes âgées ou de condition modeste",
-    "code": "50101",
-    "impot": "Impôts locaux",
-    "mission": "Solidarité, insertion et égalité des chances",
+    "lib": "Réduction d’impôt sur les sociétés à raison des investissements productifs neufs et des investissements dans le secteur du logement intermédiaire et social réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie",
+    "code": "320146",
+    "impot": "Impôt sur les sociétés",
+    "mission": "Outre-mer",
     "note": "",
     "m": {
      "2024": 31000000,
@@ -8995,10 +8995,10 @@
     }
    },
    {
-    "lib": "Réduction d’impôt sur les sociétés à raison des investissements productifs neufs et des investissements dans le secteur du logement intermédiaire et social réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie",
-    "code": "320146",
-    "impot": "Impôt sur les sociétés",
-    "mission": "Outre-mer",
+    "lib": "Exonération en faveur des personnes âgées ou de condition modeste",
+    "code": "50101",
+    "impot": "Impôts locaux",
+    "mission": "Solidarité, insertion et égalité des chances",
     "note": "",
     "m": {
      "2024": 31000000,
@@ -10924,6 +10924,22 @@
     "m": {}
    },
    {
+    "lib": "Exonération en faveur de certaines opérations réalisées dans les ZRR",
+    "code": "90101",
+    "impot": "Impôts locaux",
+    "mission": "Cohésion des territoires",
+    "note": "ε",
+    "m": {}
+   },
+   {
+    "lib": "Exonération de l'indemnité de départ volontaire versée dans le cadre d'une restructuration ou d'une réorganisation du ministère de la défense",
+    "code": "120141",
+    "impot": "Impôt sur le revenu",
+    "mission": "Défense",
+    "note": "ε",
+    "m": {}
+   },
+   {
     "lib": "Abattement en faveur des immeubles anti-sismiques des départements d'outre-mer",
     "code": "50107",
     "impot": "Impôts locaux",
@@ -10945,22 +10961,6 @@
     "impot": "Taxe d'archéologie préventive",
     "mission": "Culture",
     "note": "nc",
-    "m": {}
-   },
-   {
-    "lib": "Exonération en faveur de certaines opérations réalisées dans les ZRR",
-    "code": "90101",
-    "impot": "Impôts locaux",
-    "mission": "Cohésion des territoires",
-    "note": "ε",
-    "m": {}
-   },
-   {
-    "lib": "Exonération de l'indemnité de départ volontaire versée dans le cadre d'une restructuration ou d'une réorganisation du ministère de la défense",
-    "code": "120141",
-    "impot": "Impôt sur le revenu",
-    "mission": "Défense",
-    "note": "ε",
     "m": {}
    },
    {

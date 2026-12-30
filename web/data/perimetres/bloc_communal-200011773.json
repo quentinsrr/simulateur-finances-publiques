@@ -45,7 +45,7 @@
   ]
  },
  "source": "ofgl:ofgl-base-gfp+ofgl-base-communes",
- "extrait_le": "2026-12-28T13:54:26+00:00",
+ "extrait_le": "2026-12-30T11:24:27+00:00",
  "baselines": {
   "2019": {
    "lignes": [
@@ -971,7 +971,7 @@
    "mode": "download"
   },
   "2022": {
-   "montant_total": 69261157.91,
+   "montant_total": 69187247.36,
    "nb_marches": 194,
    "top_titulaires": [
     {
@@ -990,17 +990,12 @@
      "nb": 5
     },
     {
-     "nom": "Campenon Bernard Dauphine Savoie",
-     "montant": 13666545.4,
-     "nb": 4
-    },
-    {
-     "nom": "Agence Vincent Rocques Architecte",
-     "montant": 13666545.4,
-     "nb": 4
-    },
-    {
      "nom": "Dauphine Savoie Maintenance Services (Dsms)",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Annecy Structures",
      "montant": 13666545.4,
      "nb": 4
     },
@@ -1010,7 +1005,12 @@
      "nb": 4
     },
     {
-     "nom": "Annecy Structures",
+     "nom": "Agence Vincent Rocques Architecte",
+     "montant": 13666545.4,
+     "nb": 4
+    },
+    {
+     "nom": "Campenon Bernard Dauphine Savoie",
      "montant": 13666545.4,
      "nb": 4
     },
@@ -1028,7 +1028,7 @@
    "top_cpv": [
     {
      "nom": "45",
-     "montant": 149272981.02,
+     "montant": 149199070.47,
      "nb": 178
     },
     {
@@ -1104,12 +1104,12 @@
      "nb": 5
     },
     {
-     "nom": "Martoia Entreprise",
+     "nom": "Parcs et Sports",
      "montant": 13617368.55,
      "nb": 3
     },
     {
-     "nom": "Parcs et Sports",
+     "nom": "Martoia Entreprise",
      "montant": 13617368.55,
      "nb": 3
     },
@@ -1189,7 +1189,7 @@
    "mode": "download"
   },
   "2024": {
-   "montant_total": 823061884.1,
+   "montant_total": 823057982.44,
    "nb_marches": 332,
    "top_titulaires": [
     {
@@ -1213,12 +1213,12 @@
      "nb": 2
     },
     {
-     "nom": "Thermi Fluides",
+     "nom": "SARL E.D.S. (E.D.S.)",
      "montant": 62831154.89,
      "nb": 19
     },
     {
-     "nom": "SARL E.D.S. (E.D.S.)",
+     "nom": "Thermi Fluides",
      "montant": 62831154.89,
      "nb": 19
     },
