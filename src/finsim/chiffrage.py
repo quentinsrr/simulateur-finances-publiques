@@ -225,6 +225,7 @@ def chiffrer_programmes(programmes: dict[str, Any], cfg: Config | None = None,
                 couvert += poids
                 vues.add(ligne["id"])
             lignes.append({"id": ligne["id"], "libelle": ligne["libelle"],
+                           "theme": ligne.get("theme") or "autre",
                            "annonce": ligne.get("annonce"), **r})
         if not lignes and not sans_montant:
             continue

@@ -734,6 +734,7 @@
     {
      "id": "le-pen.lp-62",
      "libelle": "Retraites, projet du 17/11/2026 : départ de 60 à 62 ans selon l'âge du premier emploi, 40 à 42 annuités (coût brut)",
+     "theme": "retraites",
      "annonce": -18.6,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -757,6 +758,7 @@
     {
      "id": "le-pen.rn25-24",
      "libelle": "Rationalisation des dépenses : Mesures sectorielles du programme présidentiel",
+     "theme": "État, agences et collectivités",
      "annonce": -15.0,
      "famille": "non_affecte",
      "methode": "regle:cout_annonce",
@@ -780,6 +782,7 @@
     {
      "id": "le-pen.lp-capi",
      "libelle": "Retraites : fonds de capitalisation, 12 Md€ par an réaffectés (1 % logement, FNAL, formation)",
+     "theme": "retraites",
      "annonce": -12.0,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -803,6 +806,7 @@
     {
      "id": "le-pen.rn25-16",
      "libelle": "Programme présidentiel : Investissement public dans la recherche",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -9.0,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -826,6 +830,7 @@
     {
      "id": "le-pen.rn24-10",
      "libelle": "Compétitivité : Baisse de l'impôt de production : suppression de la CFE",
+     "theme": "fiscalité des entreprises",
      "annonce": -8.1,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -849,6 +854,7 @@
     {
      "id": "le-pen.lp-is",
      "libelle": "Impôt sur les sociétés progressif à cinq tranches : TPE de 14 à 10,8 Md€, PME de 19,2 à 16,2 Md€",
+     "theme": "fiscalité des entreprises",
      "annonce": -6.2,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -872,6 +878,7 @@
     {
      "id": "le-pen.rn24-13",
      "libelle": "Compétitivité : Création d'un prix national de l'électricité",
+     "theme": "fiscalité des entreprises",
      "annonce": 9.34,
      "famille": "tva_accises",
      "methode": "regle:economie_annoncee",
@@ -895,6 +902,7 @@
     {
      "id": "le-pen.rn26-03",
      "libelle": "Sécurité sociale : Réduire les coûts hospitaliers et fluidifier les parcours",
+     "theme": "santé",
      "annonce": 8.25,
      "famille": "impots_capital",
      "methode": "regle:economie_annoncee",
@@ -918,6 +926,7 @@
     {
      "id": "le-pen.rn24-12",
      "libelle": "Compétitivité : Baisse de l'impôt de production : suppression de la C3S",
+     "theme": "fiscalité des entreprises",
      "annonce": -5.3,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -941,6 +950,7 @@
     {
      "id": "le-pen.rn25-19",
      "libelle": "Programme présidentiel : Mesure de soutien aux familles de travailleurs",
+     "theme": "assurance chômage et travail",
      "annonce": -5.3,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -964,6 +974,7 @@
     {
      "id": "le-pen.rn25-06",
      "libelle": "Pouvoir d'achat : Prêt « jeunes ménages français » transformé en subvention à la naissance du 3e enfant",
+     "theme": "prestations sociales et famille",
      "annonce": -3.9,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -987,6 +998,7 @@
     {
      "id": "le-pen.lp-160",
      "libelle": "Retraites : plancher de 160 trimestres pour liquider",
+     "theme": "retraites",
      "annonce": 5.8,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -1010,6 +1022,7 @@
     {
      "id": "le-pen.rn24-11",
      "libelle": "Compétitivité : Baisse de l'impôt de production : suppression totale de la CVAE",
+     "theme": "fiscalité des entreprises",
      "annonce": -3.7,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -1033,6 +1046,7 @@
     {
      "id": "le-pen.rn24-48",
      "libelle": "Pouvoir d'achat : Suppression de la TVA sur 100 produits de première nécessité",
+     "theme": "fiscalité des ménages",
      "annonce": -3.5,
      "famille": "tva_accises",
      "methode": "regle:cout_annonce",
@@ -1056,6 +1070,7 @@
     {
      "id": "le-pen.rn25-44",
      "libelle": "Sécurité sociale : Part fiscale pleine dès le deuxième enfant",
+     "theme": "fiscalité des ménages",
      "annonce": -3.5,
      "famille": "impots_menages",
      "methode": "regle:cout_annonce",
@@ -1079,6 +1094,7 @@
     {
      "id": "le-pen.rn24-43",
      "libelle": "Justice fiscale et sociale : IFF en remplacement de l'IFI",
+     "theme": "fiscalité du patrimoine",
      "annonce": 5.0,
      "famille": "impots_capital",
      "methode": "regle:economie_annoncee",
@@ -1102,6 +1118,7 @@
     {
      "id": "le-pen.rn25-17",
      "libelle": "Programme présidentiel : Augmentation des crédits budgétaires outre-mer",
+     "theme": "autre",
      "annonce": -3.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -1125,6 +1142,7 @@
     {
      "id": "le-pen.rn24-15",
      "libelle": "Compétitivité : Exporter en Europe le surplus de production d'électricité (via dividendes EDF)",
+     "theme": "fiscalité du patrimoine",
      "annonce": 3.7,
      "famille": "tva_accises",
      "methode": "regle:economie_annoncee",
@@ -1148,6 +1166,7 @@
     {
      "id": "le-pen.rn24-08",
      "libelle": "Collectivités territoriales : Écrêtement puis rebudgétisation de la TVA transférée aux collectivités (régions et EPCI)",
+     "theme": "fiscalité des entreprises",
      "annonce": 3.4,
      "famille": "tva_accises",
      "methode": "regle:economie_annoncee",
@@ -1171,6 +1190,7 @@
     {
      "id": "le-pen.rn25-14",
      "libelle": "Programme présidentiel : Dispositif industriel et agricole de suramortissement (robotisation et numérique)",
+     "theme": "Union européenne et international",
      "annonce": -2.1,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -1194,6 +1214,7 @@
     {
      "id": "le-pen.rn24-07",
      "libelle": "Collectivités territoriales : Sécuriser la hausse d'un point par an de la cotisation employeur de la FPT jusqu'en 2028 et prolonger […]",
+     "theme": "cotisations et CSG",
      "annonce": 3.2,
      "famille": "cotisations",
      "methode": "regle:economie_annoncee",
@@ -1217,6 +1238,7 @@
     {
      "id": "le-pen.rn25-02",
      "libelle": "Pouvoir d'achat : Exonérer d'IR tous les jeunes actifs jusqu'à 30 ans jusqu'à 4 SMIC",
+     "theme": "fiscalité des ménages",
      "annonce": -2.0,
      "famille": "cotisations",
      "methode": "regle:cout_annonce",
@@ -1240,6 +1262,7 @@
     {
      "id": "le-pen.rn25-46",
      "libelle": "Sécurité sociale : Revalorisation des congés proche aidant",
+     "theme": "prestations sociales et famille",
      "annonce": -2.0,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -1263,6 +1286,7 @@
     {
      "id": "le-pen.rn24-06",
      "libelle": "Collectivités territoriales : Baisser les dépenses des collectivités à destination des associations de relevant pas de l'intérêt général",
+     "theme": "État, agences et collectivités",
      "annonce": 3.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -1286,6 +1310,7 @@
     {
      "id": "le-pen.rn26-01",
      "libelle": "Sécurité sociale : Transfert de remboursements sanitaires aux mutuelles financé par la suppression de leurs dépenses",
+     "theme": "prestations sociales et famille",
      "annonce": 3.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -1309,6 +1334,7 @@
     {
      "id": "le-pen.rn25-11",
      "libelle": "Programme présidentiel : Réforme de l'octroi de mer",
+     "theme": "autre",
      "annonce": -1.8,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -1332,6 +1358,7 @@
     {
      "id": "le-pen.lp-decote",
      "libelle": "Retraites : décote renforcée, plafonnée à 50 %",
+     "theme": "retraites",
      "annonce": 2.7,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -1355,6 +1382,7 @@
     {
      "id": "le-pen.rn24-09",
      "libelle": "Compétitivité : Modifier les conditions du pacte Dutreil (annulation de la taxation contre détention de 10 ans)",
+     "theme": "fiscalité du patrimoine",
      "annonce": -1.75,
      "famille": "non_affecte",
      "methode": "regle:cout_annonce",
@@ -1378,6 +1406,7 @@
     {
      "id": "le-pen.rn24-31",
      "libelle": "Justice fiscale et sociale : Revenir sur la hausse du taux PFU de 1,4 point pour le fixer à 30 %",
+     "theme": "cotisations et CSG",
      "annonce": -1.5,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -1401,6 +1430,7 @@
     {
      "id": "le-pen.rn26-23",
      "libelle": "Union européenne : Rendre à la France sa part des droits de douane collectés par l'UE",
+     "theme": "Union européenne et international",
      "annonce": 2.2,
      "famille": "tva_accises",
      "methode": "regle:economie_annoncee",
@@ -1424,6 +1454,7 @@
     {
      "id": "le-pen.rn25-47",
      "libelle": "Sécurité sociale : Remboursement à 100 % des soins dentaires",
+     "theme": "santé",
      "annonce": -1.4,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -1447,6 +1478,7 @@
     {
      "id": "le-pen.rn25-03",
      "libelle": "Pouvoir d'achat : Réformer la fiscalité des successions : exonération de l'immobilier transmis à hauteur de 300 k€",
+     "theme": "fiscalité du patrimoine",
      "annonce": -1.2,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -1470,6 +1502,7 @@
     {
      "id": "le-pen.rn25-15",
      "libelle": "Programme présidentiel : Versement d'une part de la TSCA aux SDIS et compensation à la Sécurité sociale par l'Etat",
+     "theme": "prestations sociales et famille",
      "annonce": -1.2,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -1493,6 +1526,7 @@
     {
      "id": "le-pen.rn26-07",
      "libelle": "Sécurité sociale : Fusion URSSAF-DGFiP, mutualiser les achats de la CNSA et autres mesures de modernisation dont IA",
+     "theme": "santé",
      "annonce": 1.72,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -1516,6 +1550,7 @@
     {
      "id": "le-pen.rn25-01",
      "libelle": "Pouvoir d'achat : Généralisation de la demi-part pour les veuves et veufs",
+     "theme": "autre",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -1539,6 +1574,7 @@
     {
      "id": "le-pen.rn25-20",
      "libelle": "Programme présidentiel : Construction de 30 000 places de prison",
+     "theme": "justice et sécurité",
      "annonce": -1.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -1562,6 +1598,7 @@
     {
      "id": "le-pen.rn25-45",
      "libelle": "Sécurité sociale : Garantir que l'AAH soit toujours au-dessus du seuil de pauvreté",
+     "theme": "prestations sociales et famille",
      "annonce": -0.95,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -1585,6 +1622,7 @@
     {
      "id": "le-pen.rn25-50",
      "libelle": "Sécurité sociale : Supprimer le passage obligé par le médecin avant d'aller chez le kiné et autres spécialistes",
+     "theme": "prestations sociales et famille",
      "annonce": 1.4,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -1608,6 +1646,7 @@
     {
      "id": "le-pen.rn25-08",
      "libelle": "Pouvoir d'achat : Plan 100% Clim'",
+     "theme": "autre",
      "annonce": -0.87,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -1631,6 +1670,7 @@
     {
      "id": "le-pen.rn24-01",
      "libelle": "Collectivités territoriales : Application des 35 h dans la fonction publique territoriale (fin du clientélisme des élus - impliquant une […]",
+     "theme": "Union européenne et international",
      "annonce": 1.3,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -1654,6 +1694,7 @@
     {
      "id": "le-pen.rn24-22",
      "libelle": "Immigration : Remplacement de l'AME par l'AMU",
+     "theme": "immigration",
      "annonce": 1.3,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -1677,6 +1718,7 @@
     {
      "id": "le-pen.rn25-18",
      "libelle": "Programme présidentiel : Un permis de conduire gratuit pour les jeunes avec casier judiciaire vierge",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -0.7,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -1700,6 +1742,7 @@
     {
      "id": "le-pen.rn25-05",
      "libelle": "Pouvoir d'achat : Prime d'activité étudiante pour ceux réussissant leurs examens",
+     "theme": "prestations sociales et famille",
      "annonce": -0.6,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -1723,6 +1766,7 @@
     {
      "id": "le-pen.rn25-21",
      "libelle": "Programme présidentiel : Limiter à une rupture conventionnelle tous les 10 ans",
+     "theme": "assurance chômage et travail",
      "annonce": 0.9,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -1746,6 +1790,7 @@
     {
      "id": "le-pen.rn26-10",
      "libelle": "Sécurité sociale : Mesures de freinage des dépenses de biologie médicale",
+     "theme": "santé",
      "annonce": 0.89,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -1769,6 +1814,7 @@
     {
      "id": "le-pen.rn26-17",
      "libelle": "Sécurité sociale : Généraliser la délivrance à l'unité des médicaments",
+     "theme": "santé",
      "annonce": 0.85,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -1792,6 +1838,7 @@
     {
      "id": "le-pen.rn25-49",
      "libelle": "Sécurité sociale : Diminuer le de 10 % les postes administratifs dans les hôpitaux publics",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": 0.8,
      "famille": "masse_salariale",
      "methode": "regle:economie_annoncee",
@@ -1815,6 +1862,7 @@
     {
      "id": "le-pen.rn25-04",
      "libelle": "Pouvoir d'achat : Réformer la fiscalité des donations (alignement grands-parents/parents ; 100 k€/enfant tous les 10 ans)",
+     "theme": "fiscalité du patrimoine",
      "annonce": -0.5,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -1838,6 +1886,7 @@
     {
      "id": "le-pen.rn25-12",
      "libelle": "Programme présidentiel : Baisse de la TVA sur les frais vétérinaires : 0 % pour les refuges et 10 % pour les particuliers",
+     "theme": "fiscalité des entreprises",
      "annonce": -0.42,
      "famille": "tva_accises",
      "methode": "regle:cout_annonce",
@@ -1861,6 +1910,7 @@
     {
      "id": "le-pen.rn26-11",
      "libelle": "Sécurité sociale : Systématiser un entretien pour l'ensemble des primo-demandeurs d'AAH 2",
+     "theme": "prestations sociales et famille",
      "annonce": 0.5,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -1884,6 +1934,7 @@
     {
      "id": "le-pen.rn26-19",
      "libelle": "Sécurité sociale : Réformer le barème de l'APA pour en renforcer la dégressivité, le cas échéant en tenant compte des […]",
+     "theme": "prestations sociales et famille",
      "annonce": 0.5,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -1907,6 +1958,7 @@
     {
      "id": "le-pen.rn26-02",
      "libelle": "Sécurité sociale : Rationaliser les structures et les aides aux professionnels (supprimer les CPTS, usage du DPC, etc)",
+     "theme": "prestations sociales et famille",
      "annonce": 0.42,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -1930,6 +1982,7 @@
     {
      "id": "le-pen.rn26-12",
      "libelle": "Sécurité sociale : Réduction des forfaits techniques d'IRM et scanners à hauteur des coûts estimés",
+     "theme": "prestations sociales et famille",
      "annonce": 0.39,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -1953,6 +2006,7 @@
     {
      "id": "le-pen.rn24-45",
      "libelle": "Justice fiscale et sociale : Taxe sur les rachats d'actions",
+     "theme": "fiscalité des entreprises",
      "annonce": 0.34,
      "famille": "impots_capital",
      "methode": "regle:economie_annoncee",
@@ -1976,6 +2030,7 @@
     {
      "id": "le-pen.rn25-09",
      "libelle": "Pouvoir d'achat : Retour de TVA lié à la baisse des « dépenses contraintes »",
+     "theme": "fiscalité des ménages",
      "annonce": 0.33,
      "famille": "tva_accises",
      "methode": "regle:economie_annoncee",
@@ -1999,6 +2054,7 @@
     {
      "id": "le-pen.rn25-43",
      "libelle": "Sécurité sociale : Favoriser le cumul-emploi retraite des personnels soignants pour lutter contre les déserts médicaux",
+     "theme": "retraites",
      "annonce": -0.2,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -2022,6 +2078,7 @@
     {
      "id": "le-pen.rn25-13",
      "libelle": "Programme présidentiel : Suppression de la CVEC compensée aux universités",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -0.19,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -2045,6 +2102,7 @@
     {
      "id": "le-pen.rn26-13",
      "libelle": "Sécurité sociale : Conversion en radiographie des IRM des membres inférieurs",
+     "theme": "prestations sociales et famille",
      "annonce": 0.25,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -2068,6 +2126,7 @@
     {
      "id": "le-pen.rn26-08",
      "libelle": "Sécurité sociale : Suspendre les prestations familiales des parents d'enfants délinquants ou criminels",
+     "theme": "prestations sociales et famille",
      "annonce": 0.22,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -2091,6 +2150,7 @@
     {
      "id": "le-pen.rn24-16",
      "libelle": "Environnement : Transformation et augmentation du fonds vert pour les lutte contre les risques climatiques",
+     "theme": "écologie et transports",
      "annonce": -0.1,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -2114,6 +2174,7 @@
     {
      "id": "le-pen.rn24-32",
      "libelle": "Justice fiscale et sociale : Devoir pointer à France Travail une fois par mois pour pouvoir toucher le chômage",
+     "theme": "assurance chômage et travail",
      "annonce": 0.15,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -2137,6 +2198,7 @@
     {
      "id": "le-pen.rn24-47",
      "libelle": "Pouvoir d'achat : Réforme du malus automobile avec un calcul portant sur l'ensemble de la chaîne de fabrication du […]",
+     "theme": "autre",
      "annonce": -0.1,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -2160,6 +2222,7 @@
     {
      "id": "le-pen.rn24-39",
      "libelle": "Justice fiscale et sociale : Timbre sur les visas touristiques",
+     "theme": "immigration",
      "annonce": 0.1,
      "famille": "tva_accises",
      "methode": "regle:economie_annoncee",
@@ -2183,6 +2246,7 @@
     {
      "id": "le-pen.rn26-06",
      "libelle": "Sécurité sociale : Suppression des salles de shoot et autres politiques contestables",
+     "theme": "prestations sociales et famille",
      "annonce": 0.01,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -2206,6 +2270,7 @@
     {
      "id": "le-pen.rn24-02",
      "libelle": "Collectivités territoriales : Optimisation du FCTVA",
+     "theme": "fiscalité des ménages",
      "annonce": 0.4,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2229,6 +2294,7 @@
     {
      "id": "le-pen.rn24-03",
      "libelle": "Collectivités territoriales : Ajustement des effectifs à la suite de la rationalisation des compétences des collectivités",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": 3.75,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2252,6 +2318,7 @@
     {
      "id": "le-pen.rn24-05",
      "libelle": "Collectivités territoriales : Application stricte des compétences pour les collectivités territoriales",
+     "theme": "État, agences et collectivités",
      "annonce": 2.1,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2275,6 +2342,7 @@
     {
      "id": "le-pen.rn24-14",
      "libelle": "Compétitivité : Retour d'IS lié à la baisse des impôts de production",
+     "theme": "fiscalité des entreprises",
      "annonce": 4.59,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2298,6 +2366,7 @@
     {
      "id": "le-pen.rn24-17",
      "libelle": "Fraude : Réforme du cartel des marchés publics",
+     "theme": "autre",
      "annonce": 5.8,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2321,6 +2390,7 @@
     {
      "id": "le-pen.rn24-18",
      "libelle": "Fraude : Mise en place du prélèvement de la TVA à la source",
+     "theme": "fiscalité des entreprises",
      "annonce": 18.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2344,6 +2414,7 @@
     {
      "id": "le-pen.rn24-19",
      "libelle": "Fraude : Renforcer l'Autorité de la concurrence pour lutter contre les ententes, cartels et la concurrence",
+     "theme": "autre",
      "annonce": 1.2,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2367,6 +2438,7 @@
     {
      "id": "le-pen.rn24-20",
      "libelle": "Fraude : Mécanisme de correction de l'impôt sur les sociétés assis sur le chiffre d'affaires et non sur le bénéfice",
+     "theme": "fiscalité des entreprises",
      "annonce": 7.5,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2390,6 +2462,7 @@
     {
      "id": "le-pen.rn24-21",
      "libelle": "Immigration : Réserver les prestations de solidarité aux étrangers ayant au moins 5 ans ETP travaillés en France",
+     "theme": "immigration",
      "annonce": 12.2,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -2413,6 +2486,7 @@
     {
      "id": "le-pen.rn24-23",
      "libelle": "Immigration : Réformer la politique de l'asile",
+     "theme": "immigration",
      "annonce": 1.7,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2436,6 +2510,7 @@
     {
      "id": "le-pen.rn24-24",
      "libelle": "Immigration : Suppression du visa pour soins",
+     "theme": "santé",
      "annonce": 1.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2459,6 +2534,7 @@
     {
      "id": "le-pen.rn24-25",
      "libelle": "Immigration : Réserver les prestations familiales aux foyer dont au moins un des parents est français",
+     "theme": "immigration",
      "annonce": 5.9,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -2482,6 +2558,7 @@
     {
      "id": "le-pen.rn24-26",
      "libelle": "Immigration : Départ des étrangers sans emploi depuis [3mois x année de résidence] ne pouvant subvenir à leurs […]",
+     "theme": "assurance chômage et travail",
      "annonce": 0.9,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2505,6 +2582,7 @@
     {
      "id": "le-pen.rn24-27",
      "libelle": "Immigration : Hausse des frais de scolarité des étudiants étrangers (sauf conventions interétatiques)",
+     "theme": "immigration",
      "annonce": 1.1,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2528,6 +2606,7 @@
     {
      "id": "le-pen.rn24-28",
      "libelle": "Immigration : Mesures indirectes : baisse des dépenses liées à l'insécurité (effet de la baisse de l'immigration)",
+     "theme": "justice et sécurité",
      "annonce": 2.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2551,6 +2630,7 @@
     {
      "id": "le-pen.rn24-29",
      "libelle": "Immigration : Taxe de 1000 €/an à l'embauche d'un extra-européen",
+     "theme": "fiscalité des ménages",
      "annonce": 1.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2574,6 +2654,7 @@
     {
      "id": "le-pen.rn24-30",
      "libelle": "Immigration : Taxation à 14 % des transferts d'argent vers les pays tiers",
+     "theme": "immigration",
      "annonce": 1.92,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2597,6 +2678,7 @@
     {
      "id": "le-pen.rn24-33",
      "libelle": "Justice fiscale et sociale : Economie sur le coût de la dette",
+     "theme": "prestations sociales et famille",
      "annonce": 3.04,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2620,6 +2702,7 @@
     {
      "id": "le-pen.rn24-34",
      "libelle": "Justice fiscale et sociale : Application du principe de casseur-payeur",
+     "theme": "prestations sociales et famille",
      "annonce": 0.1,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2643,6 +2726,7 @@
     {
      "id": "le-pen.rn24-35",
      "libelle": "Justice fiscale et sociale : Régularisation des rapatriés fiscaux",
+     "theme": "prestations sociales et famille",
      "annonce": 0.3,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2666,6 +2750,7 @@
     {
      "id": "le-pen.rn24-36",
      "libelle": "Justice fiscale et sociale : Récupération des aides pour les entreprises qui délocalisent",
+     "theme": "prestations sociales et famille",
      "annonce": 0.2,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2689,6 +2774,7 @@
     {
      "id": "le-pen.rn24-37",
      "libelle": "Justice fiscale et sociale : Redevance d'accès au marché historique électrique et gazier français",
+     "theme": "prestations sociales et famille",
      "annonce": 0.1,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2712,6 +2798,7 @@
     {
      "id": "le-pen.rn24-38",
      "libelle": "Justice fiscale et sociale : Supprimer l'exonération de taxe foncière sur l'éolien et augmenter la taxe éolienne en mer",
+     "theme": "prestations sociales et famille",
      "annonce": 0.2,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2735,6 +2822,7 @@
     {
      "id": "le-pen.rn24-40",
      "libelle": "Justice fiscale et sociale : Transfert aux banques du financement de l'accessibilité bancaire",
+     "theme": "prestations sociales et famille",
      "annonce": 0.3,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2758,6 +2846,7 @@
     {
      "id": "le-pen.rn24-41",
      "libelle": "Justice fiscale et sociale : Augmenter le ticket modérateur d'accès à la justice prévu par le Gouvernement",
+     "theme": "prestations sociales et famille",
      "annonce": 0.15,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2781,6 +2870,7 @@
     {
      "id": "le-pen.rn24-42",
      "libelle": "Justice fiscale et sociale : Financement d'une part des réseaux numériques par les géants du numérique",
+     "theme": "prestations sociales et famille",
      "annonce": 0.8,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2804,6 +2894,7 @@
     {
      "id": "le-pen.rn24-44",
      "libelle": "Justice fiscale et sociale : Passer du mécénat d'entreprise à un régime de déductibilité fiscale",
+     "theme": "prestations sociales et famille",
      "annonce": 0.52,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2827,6 +2918,7 @@
     {
      "id": "le-pen.rn24-46",
      "libelle": "Justice fiscale et sociale : Taxe sur les superdividendes",
+     "theme": "prestations sociales et famille",
      "annonce": 0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -2850,6 +2942,7 @@
     {
      "id": "le-pen.rn24-49",
      "libelle": "Pouvoir d'achat : Baisse de la TVA sur les énergies (gaz, électricité, carburants, bois, fioul)",
+     "theme": "fiscalité des ménages",
      "annonce": -12.2,
      "famille": "tva_accises",
      "methode": "fiche:tva_energie",
@@ -2873,6 +2966,7 @@
     {
      "id": "le-pen.rn24-50",
      "libelle": "Pouvoir d'achat : Retour de la TICPE au niveau de 2017",
+     "theme": "fiscalité des ménages",
      "annonce": -0.0,
      "famille": "tva_accises",
      "methode": "regle:cout_annonce",
@@ -2896,6 +2990,7 @@
     {
      "id": "le-pen.rn25-07",
      "libelle": "Pouvoir d'achat : Remplacement de MaPrimeRenov par le 100 % Renov'",
+     "theme": "prestations sociales et famille",
      "annonce": 2.9,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2919,6 +3014,7 @@
     {
      "id": "le-pen.rn25-10",
      "libelle": "Programme présidentiel : Suppression taxes à faible rendement",
+     "theme": "fiscalité des ménages",
      "annonce": -0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -2942,6 +3038,7 @@
     {
      "id": "le-pen.rn25-22",
      "libelle": "Programme présidentiel : Rendement des autoroutes nationalisées (50 % des recettes actuelles)",
+     "theme": "autre",
      "annonce": 4.4,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2965,6 +3062,7 @@
     {
      "id": "le-pen.rn25-23",
      "libelle": "Programme présidentiel : Grand plan d'accès à la propriété via la vente de HLM",
+     "theme": "autre",
      "annonce": 0.83,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -2988,6 +3086,7 @@
     {
      "id": "le-pen.rn25-25",
      "libelle": "Rationalisation des dépenses : Rationalisation de l'Aide publique au développement et de l'action extérieure de l'Etat",
+     "theme": "Union européenne et international",
      "annonce": 2.1,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3011,6 +3110,7 @@
     {
      "id": "le-pen.rn25-26",
      "libelle": "Rationalisation des dépenses : Baisser les subventions de l'Etat aux associations ne relevant pas de l'intérêt général",
+     "theme": "État, agences et collectivités",
      "annonce": 3.7,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3034,6 +3134,7 @@
     {
      "id": "le-pen.rn25-27",
      "libelle": "Rationalisation des dépenses : Baisse de la dotation à l'audiovisuel public, puis privatisation (sauf FranceInfo, Arte, OM, etc)",
+     "theme": "État, agences et collectivités",
      "annonce": 3.5,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3057,6 +3158,7 @@
     {
      "id": "le-pen.rn25-28",
      "libelle": "Rationalisation des dépenses : Diminution et rationalisation des aides à la presse (hors avantage postal)",
+     "theme": "État, agences et collectivités",
      "annonce": 0.18,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3080,6 +3182,7 @@
     {
      "id": "le-pen.rn25-29",
      "libelle": "Rationalisation des dépenses : Réforme de la politique de la ville + Quartiers 2030",
+     "theme": "État, agences et collectivités",
      "annonce": 0.65,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3103,6 +3206,7 @@
     {
      "id": "le-pen.rn25-30",
      "libelle": "Rationalisation des dépenses : Réserver les chèques apprentissage aux étudiants avant la licence",
+     "theme": "assurance chômage et travail",
      "annonce": 1.6,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3126,6 +3230,7 @@
     {
      "id": "le-pen.rn25-31",
      "libelle": "Rationalisation des dépenses : Plafonner les aides au logement à part de loyer à 90 % du loyer",
+     "theme": "logement et énergie",
      "annonce": 1.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3149,6 +3254,7 @@
     {
      "id": "le-pen.rn25-32",
      "libelle": "Rationalisation des dépenses : Suppression des coûts indirects du carbone pour les activités électro-intensives exposées à la […]",
+     "theme": "État, agences et collectivités",
      "annonce": 0.81,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3172,6 +3278,7 @@
     {
      "id": "le-pen.rn25-33",
      "libelle": "Rationalisation des dépenses : Réforme de la gestion des bons du Trésor (BTF) à taux fixe et intérêt précompté",
+     "theme": "État, agences et collectivités",
      "annonce": 4.2,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3195,6 +3302,7 @@
     {
      "id": "le-pen.rn25-34",
      "libelle": "Rationalisation des dépenses : Meilleure gestion du parc immobilier de l'Etat",
+     "theme": "État, agences et collectivités",
      "annonce": 5.1,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3218,6 +3326,7 @@
     {
      "id": "le-pen.rn25-35",
      "libelle": "Rationalisation des dépenses : Economies sur la politique de logement social - dont la fin d'exonération de TF sur les bailleurs sociaux",
+     "theme": "prestations sociales et famille",
      "annonce": 3.2,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3241,6 +3350,7 @@
     {
      "id": "le-pen.rn25-36",
      "libelle": "Rationalisation des dépenses : Fin de la subvention d'équilibre à France Compétences",
+     "theme": "État, agences et collectivités",
      "annonce": 0.27,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3264,6 +3374,7 @@
     {
      "id": "le-pen.rn25-37",
      "libelle": "Rationalisation des dépenses : Suppressions et réinternalisations d'agences et d'opérateurs",
+     "theme": "État, agences et collectivités",
      "annonce": 10.1,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3287,6 +3398,7 @@
     {
      "id": "le-pen.rn25-38",
      "libelle": "Rationalisation des dépenses : Baisse du train de vie de l'État (Élysée, AN, Sénat, CESE, CESER, etc.)",
+     "theme": "État, agences et collectivités",
      "annonce": 0.54,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3310,6 +3422,7 @@
     {
      "id": "le-pen.rn25-39",
      "libelle": "Rationalisation des dépenses : Rebudgétisation des certificats d'économie d'énergie",
+     "theme": "logement et énergie",
      "annonce": 8.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3333,6 +3446,7 @@
     {
      "id": "le-pen.rn25-40",
      "libelle": "Rationalisation des dépenses : Économies sur le TURPE",
+     "theme": "État, agences et collectivités",
      "annonce": 2.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3356,6 +3470,7 @@
     {
      "id": "le-pen.rn25-41",
      "libelle": "Rationalisation des dépenses : Rebudgétisation des CPB Certificats de production de biogaz",
+     "theme": "fiscalité du patrimoine",
      "annonce": 1.26,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3379,6 +3494,7 @@
     {
      "id": "le-pen.rn25-42",
      "libelle": "Rationalisation des dépenses : Suppression de la niche journalistes / conseillers régionaux",
+     "theme": "État, agences et collectivités",
      "annonce": 0.1,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3402,6 +3518,7 @@
     {
      "id": "le-pen.rn25-51",
      "libelle": "Sécurité sociale : Rationalisation des systèmes d'information et de la gouvernance de la Sécurité sociale (rapport Mélin)",
+     "theme": "santé",
      "annonce": 2.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3425,6 +3542,7 @@
     {
      "id": "le-pen.rn26-04",
      "libelle": "Sécurité sociale : Lutter contre les dépenses indues (juste prescription, contrôle automatisé des factures avant paiement, […]",
+     "theme": "prestations sociales et famille",
      "annonce": 9.51,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3448,6 +3566,7 @@
     {
      "id": "le-pen.rn26-05",
      "libelle": "Sécurité sociale : Réduire le coût des produits de santé (recentrage du 100 % Santé optique sur des lunettes fabriquées […]",
+     "theme": "santé",
      "annonce": 0.41,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3471,6 +3590,7 @@
     {
      "id": "le-pen.rn26-09",
      "libelle": "Sécurité sociale : Renforcer les contrôles et le retour à l'emploi (détecter le travail dissimulé par analyse de la DSN)",
+     "theme": "État, agences et collectivités",
      "annonce": 1.96,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3494,6 +3614,7 @@
     {
      "id": "le-pen.rn26-14",
      "libelle": "Sécurité sociale : Mise en place de la carte vitale biométrique",
+     "theme": "prestations sociales et famille",
      "annonce": 3.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3517,6 +3638,7 @@
     {
      "id": "le-pen.rn26-15",
      "libelle": "Sécurité sociale : Désactiver les cartes vitales après 2 ans d'inactivité",
+     "theme": "prestations sociales et famille",
      "annonce": 0.2,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3540,6 +3662,7 @@
     {
      "id": "le-pen.rn26-16",
      "libelle": "Sécurité sociale : Rationalisation des ALD",
+     "theme": "prestations sociales et famille",
      "annonce": 3.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3563,6 +3686,7 @@
     {
      "id": "le-pen.rn26-20",
      "libelle": "Union européenne : Instauration d'une pondération climatique dans la contribution à l'UE",
+     "theme": "Union européenne et international",
      "annonce": 1.18,
      "famille": "investissement",
      "methode": "regle:economie_annoncee",
@@ -3586,6 +3710,7 @@
     {
      "id": "le-pen.rn26-21",
      "libelle": "Union européenne : Baisse de la contribution de la France à l'Union européenne",
+     "theme": "Union européenne et international",
      "annonce": 13.12,
      "famille": "fonctionnement",
      "methode": "fiche:ue_contribution",
@@ -3609,6 +3734,7 @@
     {
      "id": "le-pen.rn26-22",
      "libelle": "Union européenne : Harmoniser au niveau européen la fiscalité sur les tabacs et l'alcool afin d'éteindre la fraude",
+     "theme": "autre",
      "annonce": 3.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3632,6 +3758,7 @@
     {
      "id": "le-pen.rn26-24",
      "libelle": "(sans thème) : Mesures du Gouvernement PLF 2027 acceptées par le RN",
+     "theme": "autre",
      "annonce": 3.6,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -3700,6 +3827,7 @@
     {
      "id": "melenchon.d-indice",
      "libelle": "Point d'indice +10 %",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": -17.0,
      "famille": "masse_salariale",
      "methode": "fiche:indice_melenchon",
@@ -3723,6 +3851,7 @@
     {
      "id": "melenchon.d-prest",
      "libelle": "Pensions, allocations familiales et APL indexées et +10 %",
+     "theme": "prestations sociales et famille",
      "annonce": -8.0,
      "famille": "transferts",
      "methode": "fiche:prestations_melenchon",
@@ -3746,6 +3875,7 @@
     {
      "id": "melenchon.r-succ",
      "libelle": "Droits de succession (première année)",
+     "theme": "fiscalité du patrimoine",
      "annonce": 20.0,
      "famille": "impots_capital",
      "methode": "regle:economie_annoncee",
@@ -3769,6 +3899,7 @@
     {
      "id": "melenchon.d-autonomie",
      "libelle": "Garantie d'autonomie des jeunes (1 337 € par mois)",
+     "theme": "prestations sociales et famille",
      "annonce": -9.5,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -3792,6 +3923,7 @@
     {
      "id": "melenchon.d-retraites",
      "libelle": "Abrogation de la réforme de 2023",
+     "theme": "retraites",
      "annonce": -9.0,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -3815,6 +3947,7 @@
     {
      "id": "melenchon.d-climat",
      "libelle": "Planification écologique : plans d'investissement de l'État (logement et bâtiment hors rénovation des 700 000 logements et chauffage, automobile hors location abordable, textile, restauration de la nature)",
+     "theme": "fiscalité du patrimoine",
      "annonce": -8.2,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -3838,6 +3971,7 @@
     {
      "id": "melenchon.m-r80-aah",
      "libelle": "AAH portée au SMIC du candidat (1 700 € net)",
+     "theme": "prestations sociales et famille",
      "annonce": null,
      "famille": "cotisations",
      "methode": "fiche:aah_smic_melenchon",
@@ -3861,6 +3995,7 @@
     {
      "id": "melenchon.d-indexation",
      "libelle": "Indexation du budget 2027 (annulation des coupes depuis 2026)",
+     "theme": "fiscalité des entreprises",
      "annonce": -7.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -3884,6 +4019,7 @@
     {
      "id": "melenchon.r-isf",
      "libelle": "ISF rétabli et renforcé",
+     "theme": "fiscalité du patrimoine",
      "annonce": 10.0,
      "famille": "impots_capital",
      "methode": "regle:economie_annoncee",
@@ -3907,6 +4043,7 @@
     {
      "id": "melenchon.r-flat",
      "libelle": "Suppression de la flat tax",
+     "theme": "fiscalité du patrimoine",
      "annonce": 9.0,
      "famille": "impots_capital",
      "methode": "regle:economie_annoncee",
@@ -3930,6 +4067,7 @@
     {
      "id": "melenchon.m-renov",
      "libelle": "700 000 rénovations par an (passoires F et G)",
+     "theme": "logement et énergie",
      "annonce": -5.7,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -3953,6 +4091,7 @@
     {
      "id": "melenchon.d-cantine",
      "libelle": "Cantine gratuite",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -3.6,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -3976,6 +4115,7 @@
     {
      "id": "melenchon.d-univ",
      "libelle": "Université : 250 000 places",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -3.5,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -3999,6 +4139,7 @@
     {
      "id": "melenchon.r-ttf",
      "libelle": "Taxe sur les transactions financières",
+     "theme": "fiscalité des entreprises",
      "annonce": 5.0,
      "famille": "impots_capital",
      "methode": "regle:economie_annoncee",
@@ -4022,6 +4163,7 @@
     {
      "id": "melenchon.r-multi",
      "libelle": "Taxe universelle sur les multinationales",
+     "theme": "fiscalité des entreprises",
      "annonce": 5.0,
      "famille": "impots_entreprises",
      "methode": "regle:economie_annoncee",
@@ -4045,6 +4187,7 @@
     {
      "id": "melenchon.d-chomage",
      "libelle": "Abrogation des réformes de l'assurance chômage",
+     "theme": "assurance chômage et travail",
      "annonce": -3.0,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -4068,6 +4211,7 @@
     {
      "id": "melenchon.d-urgence",
      "libelle": "Logement d'urgence et réquisitions",
+     "theme": "logement et énergie",
      "annonce": -3.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -4091,6 +4235,7 @@
     {
      "id": "melenchon.d-hopital",
      "libelle": "Hôpital (au moins 10 000 soignants)",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": -3.0,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -4114,6 +4259,7 @@
     {
      "id": "melenchon.d-vss",
      "libelle": "Violences sexistes et sexuelles",
+     "theme": "justice et sécurité",
      "annonce": -2.6,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -4137,6 +4283,7 @@
     {
      "id": "melenchon.r-gafam",
      "libelle": "Taxe numérique portée à 15 % (annonce orale, connue par la presse)",
+     "theme": "fiscalité des entreprises",
      "annonce": 3.9,
      "famille": "impots_entreprises",
      "methode": "regle:economie_annoncee",
@@ -4160,6 +4307,7 @@
     {
      "id": "melenchon.d-enfants",
      "libelle": "Violences faites aux enfants",
+     "theme": "prestations sociales et famille",
      "annonce": -2.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -4183,6 +4331,7 @@
     {
      "id": "melenchon.m-outremer",
      "libelle": "Plan pluriannuel d'investissement et de services publics outre-mer : « 2 milliards par an »",
+     "theme": "investissement et industrie",
      "annonce": -2.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -4206,6 +4355,7 @@
     {
      "id": "melenchon.r-is",
      "libelle": "Impôt sur les sociétés",
+     "theme": "fiscalité des entreprises",
      "annonce": 3.0,
      "famille": "impots_entreprises",
      "methode": "regle:economie_annoncee",
@@ -4229,6 +4379,7 @@
     {
      "id": "melenchon.r-rachats",
      "libelle": "Rachats d'actions",
+     "theme": "fiscalité des entreprises",
      "annonce": 2.5,
      "famille": "impots_capital",
      "methode": "regle:economie_annoncee",
@@ -4252,6 +4403,7 @@
     {
      "id": "melenchon.m-chauffage",
      "libelle": "Sortie des chaudières : 400 000 au fioul et 350 000 au gaz remplacées par an",
+     "theme": "logement et énergie",
      "annonce": -1.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -4275,6 +4427,7 @@
     {
      "id": "melenchon.m-racisme",
      "libelle": "Plan contre l'islamophobie, l'antisémitisme et toutes les formes de racisme : « le milliard de budget nécessaire »",
+     "theme": "État, agences et collectivités",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -4298,6 +4451,7 @@
     {
      "id": "melenchon.d-ens",
      "libelle": "10 000 postes d'enseignants",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": -0.5,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -4321,6 +4475,7 @@
     {
      "id": "melenchon.m-location",
      "libelle": "Service public de la location abordable : 1,4 million de voitures électriques louées d'ici 2032",
+     "theme": "écologie et transports",
      "annonce": -0.3,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -4344,6 +4499,7 @@
     {
      "id": "melenchon.m-mer",
      "libelle": "Au moins 150 M€ du marché carbone européen fléchés vers la décarbonation du transport maritime",
+     "theme": "écologie et transports",
      "annonce": -0.15,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -4367,6 +4523,7 @@
     {
      "id": "melenchon.r-zucman",
      "libelle": "Taxe Zucman (> 100 M€)",
+     "theme": "fiscalité du patrimoine",
      "annonce": 15.0,
      "famille": "impots_capital",
      "methode": "regle:economie_annoncee",
@@ -4390,6 +4547,7 @@
     {
      "id": "melenchon.r-niches",
      "libelle": "Niches fiscales et sociales",
+     "theme": "fiscalité des entreprises",
      "annonce": 22.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -4413,6 +4571,7 @@
     {
      "id": "melenchon.r-cvae",
      "libelle": "CVAE des grandes entreprises",
+     "theme": "fiscalité des entreprises",
      "annonce": 3.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -4436,6 +4595,7 @@
     {
      "id": "melenchon.r-superprofits",
      "libelle": "Superprofits",
+     "theme": "autre",
      "annonce": 5.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -4459,6 +4619,7 @@
     {
      "id": "melenchon.r-crypto",
      "libelle": "Crypto-actifs",
+     "theme": "autre",
      "annonce": 1.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -4482,6 +4643,7 @@
     {
      "id": "melenchon.r-fraude",
      "libelle": "Fraude fiscale (première année)",
+     "theme": "fiscalité des entreprises",
      "annonce": 2.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -4505,6 +4667,7 @@
     {
      "id": "melenchon.m-ajust",
      "libelle": "« Ajustement de 25 milliards d'euros l'année prochaine » (résultat annoncé pour 2027)",
+     "theme": "autre",
      "annonce": 0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -4685,6 +4848,7 @@
     {
      "id": "glucksmann.g-invest",
      "libelle": "200 Md€ d'investissements publics sur le quinquennat",
+     "theme": "investissement et industrie",
      "annonce": -40.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -4708,6 +4872,7 @@
     {
      "id": "glucksmann.g-ens",
      "libelle": "Enseignants : au moins +10 % pour tous, jusqu'à +25 % en milieu de carrière (6 Md€)",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": -6.0,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -4731,6 +4896,7 @@
     {
      "id": "glucksmann.g-cepic",
      "libelle": "Contribution exceptionnelle de 5 % au-delà de 100 M€, une seule année",
+     "theme": "fiscalité du patrimoine",
      "annonce": 0.0,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -4754,6 +4920,7 @@
     {
      "id": "glucksmann.g-succ",
      "libelle": "Financement de la baisse de CSG et du SMIC : successions de plus de 2 M€ (taux marginaux relevés), pacte Dutreil dégressif, imposition des plus-values latentes transmises par héritage",
+     "theme": "fiscalité du patrimoine",
      "annonce": 0.0,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -4777,6 +4944,7 @@
     {
      "id": "glucksmann.g-secu",
      "libelle": "Sécurité civile, 1 Md€ d'investissement dès juin 2027",
+     "theme": "justice et sécurité",
      "annonce": 0.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -4800,6 +4968,7 @@
     {
      "id": "glucksmann.g-zucman",
      "libelle": "Taxe Zucman de 2 % (sans montant du candidat)",
+     "theme": "fiscalité du patrimoine",
      "annonce": null,
      "famille": "impots_capital",
      "methode": "fiche:zucman_glucksmann",
@@ -4876,6 +5045,7 @@
     {
      "id": "philippe.a2",
      "libelle": "50 Md€ d'impôts de production en moins",
+     "theme": "fiscalité des entreprises",
      "annonce": -50.0,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -4899,6 +5069,7 @@
     {
      "id": "philippe.a1",
      "libelle": "Retraites : 65 ans et 45 annuités (« année pleine »)",
+     "theme": "retraites",
      "annonce": 30.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -4922,6 +5093,7 @@
     {
      "id": "philippe.p-postes",
      "libelle": "250 000 postes en moins sur le quinquennat",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": null,
      "famille": "masse_salariale",
      "methode": "fiche:postes_philippe",
@@ -4945,6 +5117,7 @@
     {
      "id": "philippe.p-chomage",
      "libelle": "Assurance chômage : douze mois d'indemnisation au plus avant 50 ans",
+     "theme": "assurance chômage et travail",
      "annonce": null,
      "famille": "transferts",
      "methode": "fiche:chomage_philippe",
@@ -4968,6 +5141,7 @@
     {
      "id": "philippe.p-naissance",
      "libelle": "Impôt sur le revenu nul pendant les trois premières années de l'enfant (réduction de 3 000 € au-delà)",
+     "theme": "prestations sociales et famille",
      "annonce": -3.0,
      "famille": "impots_menages",
      "methode": "regle:cout_annonce",
@@ -4991,6 +5165,7 @@
     {
      "id": "philippe.a4",
      "libelle": "Fonds d'adaptation de 2 Md€ (Barnier + Fonds vert)",
+     "theme": "écologie et transports",
      "annonce": -2.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -5014,6 +5189,7 @@
     {
      "id": "philippe.a3",
      "libelle": "50 Md€ d'aides aux entreprises en moins",
+     "theme": "fiscalité des entreprises",
      "annonce": 50.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -5037,6 +5213,7 @@
     {
      "id": "philippe.p-total",
      "libelle": "Économies annoncées au-delà des mesures détaillées (« près de 150 milliards d'économies »)",
+     "theme": "autre",
      "annonce": 120.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -5133,6 +5310,7 @@
     {
      "id": "attal.a-brut",
      "libelle": "Suppression de la CSG sur les salaires (« droit au brut »)",
+     "theme": "cotisations et CSG",
      "annonce": -40.0,
      "famille": "cotisations",
      "methode": "fiche:csg_attal",
@@ -5156,6 +5334,7 @@
     {
      "id": "attal.a-ia",
      "libelle": "Part publique du plan IA (100 Md€ d'ici 2040)",
+     "theme": "investissement et industrie",
      "annonce": -7.692,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -5179,6 +5358,7 @@
     {
      "id": "attal.a-etat",
      "libelle": "Année blanche pour l'État et ses opérateurs, hors école et régalien (budget 2028)",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": 10.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -5202,6 +5382,7 @@
     {
      "id": "attal.a-gel",
      "libelle": "Année blanche sur les prestations sociales (budget 2028), petites retraites protégées",
+     "theme": "prestations sociales et famille",
      "annonce": 8.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -5225,6 +5406,7 @@
     {
      "id": "attal.a-chomage",
      "libelle": "Réforme de l'assurance chômage",
+     "theme": "assurance chômage et travail",
      "annonce": 4.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -5248,6 +5430,7 @@
     {
      "id": "attal.a-eleves",
      "libelle": "Baisse du nombre d'élèves, dite financer la hausse des professeurs : 4 Md€ d'économies",
+     "theme": "autre",
      "annonce": 4.0,
      "famille": "masse_salariale",
      "methode": "regle:economie_annoncee",
@@ -5271,6 +5454,7 @@
     {
      "id": "attal.a-profs",
      "libelle": "Professeurs : +200 € nets par mois dès la rentrée 2027, jusqu'à +500 € nets en milieu de carrière",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": -2.5,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -5294,6 +5478,7 @@
     {
      "id": "attal.a-naissance",
      "libelle": "Plan d'épargne retraite de 1 000 € ouvert par l'État à chaque naissance",
+     "theme": "retraites",
      "annonce": -0.66,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -5317,6 +5502,7 @@
     {
      "id": "attal.a-postes",
      "libelle": "100 000 postes en moins",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": 0.75,
      "famille": "masse_salariale",
      "methode": "regle:economie_annoncee",
@@ -5340,6 +5526,7 @@
     {
      "id": "attal.a-total",
      "libelle": "Économies du tableau de 150 Md€ sans levier précis (douze lignes)",
+     "theme": "fiscalité des entreprises",
      "annonce": 53.75,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -5363,6 +5550,7 @@
     {
      "id": "attal.a-eau",
      "libelle": "Plan eau : 600 M€ de crédits existants redéployés (400 du Plan eau, 200 du Fonds vert)",
+     "theme": "autre",
      "annonce": 0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -5386,6 +5574,7 @@
     {
      "id": "attal.a-geo",
      "libelle": "Subventions à la géoénergie doublées, portées à 160 M€ par an dès 2027",
+     "theme": "logement et énergie",
      "annonce": 0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -5409,6 +5598,7 @@
     {
      "id": "attal.a-ase",
      "libelle": "Allocations des enfants placés : environ 500 M€ versés à l'aide sociale à l'enfance au lieu des parents",
+     "theme": "prestations sociales et famille",
      "annonce": 0.0,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -5513,6 +5703,7 @@
     {
      "id": "retailleau.r-rendus",
      "libelle": "Baisses rendues hors C3S et CVAE (cotisations salariales 15, familles 3, MaPrimeRénov' et CEE 3, cotisations patronales 15, autres impôts de production 5,4)",
+     "theme": "cotisations et CSG",
      "annonce": -41.4,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -5536,6 +5727,7 @@
     {
      "id": "retailleau.f3-1",
      "libelle": "400 000 départs à la retraite non remplacés",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": 25.0,
      "famille": "transferts",
      "methode": "fiche:postes_retailleau",
@@ -5559,6 +5751,7 @@
     {
      "id": "retailleau.f6-1",
      "libelle": "Retraites : mesures d'âge (63 ans, taux plein à 65 ans)",
+     "theme": "retraites",
      "annonce": 12.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -5582,6 +5775,7 @@
     {
      "id": "retailleau.f8-2",
      "libelle": "Compte social unique (plafond 70 % du SMIC)",
+     "theme": "assurance chômage et travail",
      "annonce": 10.0,
      "famille": "cotisations",
      "methode": "regle:economie_annoncee",
@@ -5605,6 +5799,7 @@
     {
      "id": "retailleau.f14-c3s",
      "libelle": "Suppression de la C3S",
+     "theme": "fiscalité des entreprises",
      "annonce": -5.3,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -5628,6 +5823,7 @@
     {
      "id": "retailleau.f8-1b",
      "libelle": "Chômage : ruptures conventionnelles",
+     "theme": "assurance chômage et travail",
      "annonce": 7.5,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -5651,6 +5847,7 @@
     {
      "id": "retailleau.r-hors",
      "libelle": "Coûts chiffrés hors totaux : IA 9,8 sur 5 ans (1,96/an), Fonds France Production 0,4, éloignements 2,4",
+     "theme": "fiscalité des entreprises",
      "annonce": -4.76,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -5674,6 +5871,7 @@
     {
      "id": "retailleau.f14-cvae",
      "libelle": "Suppression « définitive » de la CVAE",
+     "theme": "fiscalité des entreprises",
      "annonce": -4.3,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -5697,6 +5895,7 @@
     {
      "id": "retailleau.f6-4",
      "libelle": "Cotisation dédiée de 1 %",
+     "theme": "retraites",
      "annonce": 6.0,
      "famille": "cotisations",
      "methode": "regle:economie_annoncee",
@@ -5720,6 +5919,7 @@
     {
      "id": "retailleau.f3-2",
      "libelle": "Opérateurs hors départs",
+     "theme": "État, agences et collectivités",
      "annonce": 5.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -5743,6 +5943,7 @@
     {
      "id": "retailleau.f8-1",
      "libelle": "Assurance chômage : règles de juin 2024",
+     "theme": "assurance chômage et travail",
      "annonce": 4.5,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -5766,6 +5967,7 @@
     {
      "id": "retailleau.f6-5",
      "libelle": "RAFP doublée sur les primes",
+     "theme": "retraites",
      "annonce": 4.3,
      "famille": "masse_salariale",
      "methode": "regle:economie_annoncee",
@@ -5789,6 +5991,7 @@
     {
      "id": "retailleau.f3-3a",
      "libelle": "Agences et opérateurs : structures",
+     "theme": "État, agences et collectivités",
      "annonce": 4.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -5812,6 +6015,7 @@
     {
      "id": "retailleau.f7",
      "libelle": "Arrêts maladie",
+     "theme": "santé",
      "annonce": 4.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -5835,6 +6039,7 @@
     {
      "id": "retailleau.f11",
      "libelle": "Coûts de gestion de la Sécurité sociale",
+     "theme": "santé",
      "annonce": 4.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -5858,6 +6063,7 @@
     {
      "id": "retailleau.f9-sejour",
      "libelle": "Cinq ans de séjour pour les prestations (conditionnés au référendum)",
+     "theme": "immigration",
      "annonce": 3.6,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -5881,6 +6087,7 @@
     {
      "id": "retailleau.f3-3b",
      "libelle": "Agences : concours recentrés",
+     "theme": "État, agences et collectivités",
      "annonce": 3.5,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -5904,6 +6111,7 @@
     {
      "id": "retailleau.f3-6",
      "libelle": "Absentéisme (3 jours de carence, autorisations d'absence)",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": 3.0,
      "famille": "impots_entreprises",
      "methode": "regle:economie_annoncee",
@@ -5927,6 +6135,7 @@
     {
      "id": "retailleau.f5-4",
      "libelle": "Associations (3 x 1)",
+     "theme": "État, agences et collectivités",
      "annonce": 3.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -5950,6 +6159,7 @@
     {
      "id": "retailleau.f8-5",
      "libelle": "Revenu d'incitation à l'activité",
+     "theme": "autre",
      "annonce": 2.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -5973,6 +6183,7 @@
     {
      "id": "retailleau.f8-1c",
      "libelle": "Chômage : fin de l'alternance emploi-chômage",
+     "theme": "assurance chômage et travail",
      "annonce": 1.5,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -5996,6 +6207,7 @@
     {
      "id": "retailleau.f8-3",
      "libelle": "Assurance chômage : frontaliers",
+     "theme": "assurance chômage et travail",
      "annonce": 0.6,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -6019,6 +6231,7 @@
     {
      "id": "retailleau.f8-arr",
      "libelle": "Ajustement d'arrondi chômage (lignes 14,1, total du candidat 14)",
+     "theme": "assurance chômage et travail",
      "annonce": -0.1,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -6042,6 +6255,7 @@
     {
      "id": "retailleau.f10-2",
      "libelle": "Travail dissimulé : « encaisser la moitié des redressements »",
+     "theme": "État, agences et collectivités",
      "annonce": 1.6,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6065,6 +6279,7 @@
     {
      "id": "retailleau.f8-4",
      "libelle": "Hausse mécanique de l'impôt sur les sociétés",
+     "theme": "fiscalité des entreprises",
      "annonce": 4.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6088,6 +6303,7 @@
     {
      "id": "retailleau.f3-4",
      "libelle": "Budget base zéro sur les interventions",
+     "theme": "État, agences et collectivités",
      "annonce": 11.5,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6111,6 +6327,7 @@
     {
      "id": "retailleau.f3-5",
      "libelle": "Doublons État-collectivités",
+     "theme": "État, agences et collectivités",
      "annonce": 4.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6134,6 +6351,7 @@
     {
      "id": "retailleau.f4",
      "libelle": "Périmètre de l'État : 8 lignes d'enveloppes (hors « autres » et hors volet État de l'immigration)",
+     "theme": "immigration",
      "annonce": 24.1,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6157,6 +6375,7 @@
     {
      "id": "retailleau.f4-autres",
      "libelle": "Périmètre de l'État : « autres »",
+     "theme": "État, agences et collectivités",
      "annonce": 4.9,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6180,6 +6399,7 @@
     {
      "id": "retailleau.f5-1",
      "libelle": "Fraude fiscale : grands montages",
+     "theme": "fiscalité des entreprises",
      "annonce": 2.7,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6203,6 +6423,7 @@
     {
      "id": "retailleau.f5-2",
      "libelle": "Contrôles fiscaux par l'IA",
+     "theme": "fiscalité des entreprises",
      "annonce": 1.6,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6226,6 +6447,7 @@
     {
      "id": "retailleau.f5-3",
      "libelle": "Fraude aux aides publiques",
+     "theme": "prestations sociales et famille",
      "annonce": 0.7,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6249,6 +6471,7 @@
     {
      "id": "retailleau.f6-6",
      "libelle": "Régimes spéciaux",
+     "theme": "autre",
      "annonce": 3.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6272,6 +6495,7 @@
     {
      "id": "retailleau.f6-7",
      "libelle": "Retraites : fraude, indus, gestion",
+     "theme": "prestations sociales et famille",
      "annonce": 2.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6295,6 +6519,7 @@
     {
      "id": "retailleau.f9",
      "libelle": "Immigration hors référendum (6 lignes)",
+     "theme": "immigration",
      "annonce": 5.6,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6318,6 +6543,7 @@
     {
      "id": "retailleau.f10-1",
      "libelle": "Fraude aux prestations (2,7 moins l'ajustement de 0,3 du tableau de la fiche 10)",
+     "theme": "prestations sociales et famille",
      "annonce": 2.4,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6341,6 +6567,7 @@
     {
      "id": "retailleau.f12",
      "libelle": "Collectivités (fonctionnement hors personnel)",
+     "theme": "État, agences et collectivités",
      "annonce": 10.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6364,6 +6591,7 @@
     {
      "id": "retailleau.f6-2",
      "libelle": "Produits financiers des réserves",
+     "theme": "autre",
      "annonce": 7.5,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6387,6 +6615,7 @@
     {
      "id": "retailleau.f6-3",
      "libelle": "Alignement sur l'Agirc-Arrco",
+     "theme": "autre",
      "annonce": 7.2,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6410,6 +6639,7 @@
     {
      "id": "retailleau.f9-asile",
      "libelle": "Asile (conditionné au référendum)",
+     "theme": "immigration",
      "annonce": 0.9,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6433,6 +6663,7 @@
     {
      "id": "retailleau.r-seuil0",
      "libelle": "Seuil « zéro cotisation » (dit autofinancé)",
+     "theme": "cotisations et CSG",
      "annonce": 0.0,
      "famille": "cotisations",
      "methode": "regle:cout_annonce",
@@ -6456,6 +6687,7 @@
     {
      "id": "retailleau.r-cee",
      "libelle": "Fin des CEE (dite autofinancée)",
+     "theme": "logement et énergie",
      "annonce": 0.0,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -6479,6 +6711,7 @@
     {
      "id": "retailleau.r-rf",
      "libelle": "Revenu familial à budget constant (41 supprimés, 40,3 de coût, bonus du 3e enfant, gestion 0,6 à 0,8)",
+     "theme": "prestations sociales et famille",
      "annonce": -0.0,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -6502,6 +6735,7 @@
     {
      "id": "retailleau.r-jeunes",
      "libelle": "Jeunes sans activité : revenu d'engagement, sas de pré-apprentissage, prime à l'embauche (dits financés)",
+     "theme": "prestations sociales et famille",
      "annonce": 0.0,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -6566,6 +6800,7 @@
     {
      "id": "lisnard.a3",
      "libelle": "Baisse des cotisations des actifs",
+     "theme": "cotisations et CSG",
      "annonce": -120.0,
      "famille": "cotisations",
      "methode": "regle:cout_annonce",
@@ -6589,6 +6824,7 @@
     {
      "id": "lisnard.a4",
      "libelle": "Baisse des impôts de production (C3S et CVAE comprises)",
+     "theme": "fiscalité des entreprises",
      "annonce": -40.0,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -6612,6 +6848,7 @@
     {
      "id": "lisnard.l-capi",
      "libelle": "Retraites : part des cotisations versée sur des comptes individuels de capitalisation",
+     "theme": "retraites",
      "annonce": -30.2,
      "famille": "cotisations",
      "methode": "regle:cout_annonce",
@@ -6635,6 +6872,7 @@
     {
      "id": "lisnard.l-agences",
      "libelle": "Organismes d'État : suppression et fusion des agences et opérateurs",
+     "theme": "État, agences et collectivités",
      "annonce": 45.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -6658,6 +6896,7 @@
     {
      "id": "lisnard.l-fonct",
      "libelle": "450 000 agents publics en moins à la fin du quinquennat",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": 30.0,
      "famille": "masse_salariale",
      "methode": "regle:economie_annoncee",
@@ -6681,6 +6920,7 @@
     {
      "id": "lisnard.l-succ",
      "libelle": "Suppression des droits de succession en ligne directe",
+     "theme": "fiscalité du patrimoine",
      "annonce": null,
      "famille": "impots_capital",
      "methode": "fiche:succession_ligne_directe",
@@ -6704,6 +6944,7 @@
     {
      "id": "lisnard.a6",
      "libelle": "Cinq ans de résidence pour les prestations non contributives",
+     "theme": "immigration",
      "annonce": 8.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -6727,6 +6968,7 @@
     {
      "id": "lisnard.l-accise",
      "libelle": "Suppression de la part de l'État dans l'accise sur l'électricité",
+     "theme": "fiscalité de l'énergie",
      "annonce": -5.0,
      "famille": "tva_accises",
      "methode": "regle:cout_annonce",
@@ -6750,6 +6992,7 @@
     {
      "id": "lisnard.l-ville",
      "libelle": "Fin de la « gabegie » des politiques de la ville",
+     "theme": "État, agences et collectivités",
      "annonce": 5.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -6773,6 +7016,7 @@
     {
      "id": "lisnard.l-apd",
      "libelle": "Réduction de l'aide publique au développement",
+     "theme": "Union européenne et international",
      "annonce": 4.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -6796,6 +7040,7 @@
     {
      "id": "lisnard.l-ifi",
      "libelle": "Suppression de l'IFI",
+     "theme": "fiscalité du patrimoine",
      "annonce": null,
      "famille": "impots_capital",
      "methode": "fiche:ifi_suppression",
@@ -6819,6 +7064,7 @@
     {
      "id": "lisnard.l-audio",
      "libelle": "Privatisation de l'audiovisuel public",
+     "theme": "État, agences et collectivités",
      "annonce": 2.5,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -6842,6 +7088,7 @@
     {
      "id": "lisnard.l-ime",
      "libelle": "Plan pour 20 000 enfants supplémentaires en structures spécialisées : « environ un milliard d'euros »",
+     "theme": "prestations sociales et famille",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -6865,6 +7112,7 @@
     {
      "id": "lisnard.l-cese",
      "libelle": "Suppression du CESE et des CESER",
+     "theme": "institutions",
      "annonce": 1.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -6888,6 +7136,7 @@
     {
      "id": "lisnard.a1",
      "libelle": "200 Md€ d'économies « documentées » : part sans mesure nommée (hors lignes comptées à part)",
+     "theme": "autre",
      "annonce": 95.5,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6911,6 +7160,7 @@
     {
      "id": "lisnard.a7",
      "libelle": "AME remplacée, économie « réaffectée intégralement »",
+     "theme": "immigration",
      "annonce": 0.0,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -6934,6 +7184,7 @@
     {
      "id": "lisnard.a5",
      "libelle": "40 Md€ « au désendettement ou à la modernisation de l'État »",
+     "theme": "État, agences et collectivités",
      "annonce": 0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -6957,6 +7208,7 @@
     {
      "id": "lisnard.l-aidesent",
      "libelle": "Suppression des aides aux entreprises « à faible effet de levier »",
+     "theme": "fiscalité des entreprises",
      "annonce": 9.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -6980,6 +7232,7 @@
     {
      "id": "lisnard.l-enr",
      "libelle": "Fin des subventions aux énergies intermittentes",
+     "theme": "logement et énergie",
      "annonce": 0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -7084,6 +7337,7 @@
     {
      "id": "zemmour.z-csg",
      "libelle": "Suppression de la CSG des actifs",
+     "theme": "cotisations et CSG",
      "annonce": null,
      "famille": "impots_menages",
      "methode": "fiche:csg_actifs_zemmour",
@@ -7107,6 +7361,7 @@
     {
      "id": "zemmour.l1",
      "libelle": "Suppression de 800 000 postes d'agents publics",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": 43.0,
      "famille": "masse_salariale",
      "methode": "fiche:postes_zemmour",
@@ -7130,6 +7385,7 @@
     {
      "id": "zemmour.z-defense",
      "libelle": "Dépenses nouvelles : défense",
+     "theme": "justice et sécurité",
      "annonce": -16.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -7153,6 +7409,7 @@
     {
      "id": "zemmour.z-carb",
      "libelle": "Baisse de 40 centimes des taxes sur les carburants",
+     "theme": "fiscalité des ménages",
      "annonce": -12.0,
      "famille": "tva_accises",
      "methode": "regle:cout_annonce",
@@ -7176,6 +7433,7 @@
     {
      "id": "zemmour.z-retraites",
      "libelle": "Retraites : 64 ans, puis 65 ans à partir de 2032 ; passage progressif à la capitalisation pour les personnes nées après 1980",
+     "theme": "retraites",
      "annonce": 13.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -7199,6 +7457,7 @@
     {
      "id": "zemmour.z-sante",
      "libelle": "Dépenses nouvelles : santé",
+     "theme": "santé",
      "annonce": -7.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -7222,6 +7481,7 @@
     {
      "id": "zemmour.z-succ",
      "libelle": "Suppression des droits de succession en ligne directe",
+     "theme": "fiscalité du patrimoine",
      "annonce": null,
      "famille": "impots_capital",
      "methode": "fiche:succession_ligne_directe",
@@ -7245,6 +7505,7 @@
     {
      "id": "zemmour.z-cheque",
      "libelle": "Fin de la politique du chèque",
+     "theme": "prestations sociales et famille",
      "annonce": 10.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -7268,6 +7529,7 @@
     {
      "id": "zemmour.l14",
      "libelle": "Suppression de l'aide publique au développement",
+     "theme": "Union européenne et international",
      "annonce": 14.0,
      "famille": "fonctionnement",
      "methode": "fiche:apd_zemmour",
@@ -7291,6 +7553,7 @@
     {
      "id": "zemmour.z-chomage",
      "libelle": "Assurance chômage : douze mois d'indemnisation au plus (dix-huit aujourd'hui), allocation de 75 % du salaire puis 50 %, trois mois de travail pour un mois indemnisé, aucune indemnisation après une rupture conventionnelle",
+     "theme": "assurance chômage et travail",
      "annonce": 30.0,
      "famille": "transferts",
      "methode": "fiche:chomage_zemmour",
@@ -7314,6 +7577,7 @@
     {
      "id": "zemmour.l7",
      "libelle": "Fin de la politique de la ville",
+     "theme": "État, agences et collectivités",
      "annonce": 7.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -7337,6 +7601,7 @@
     {
      "id": "zemmour.z-assistanat",
      "libelle": "Fin de l'assistanat (hors assurance chômage, comptée à sa ligne)",
+     "theme": "assurance chômage et travail",
      "annonce": 7.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -7360,6 +7625,7 @@
     {
      "id": "zemmour.l4",
      "libelle": "Limitation à trois ans du RSA",
+     "theme": "prestations sociales et famille",
      "annonce": 6.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -7383,6 +7649,7 @@
     {
      "id": "zemmour.l2",
      "libelle": "Gains de productivité grâce à l'intelligence artificielle",
+     "theme": "fiscalité du patrimoine",
      "annonce": 5.0,
      "famille": "impots_capital",
      "methode": "regle:economie_annoncee",
@@ -7406,6 +7673,7 @@
     {
      "id": "zemmour.z-interieur",
      "libelle": "Dépenses nouvelles : intérieur et justice",
+     "theme": "justice et sécurité",
      "annonce": -3.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -7429,6 +7697,7 @@
     {
      "id": "zemmour.z-ecole",
      "libelle": "Dépenses nouvelles : école",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -3.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -7452,6 +7721,7 @@
     {
      "id": "zemmour.z-communes",
      "libelle": "Dépenses nouvelles : petites communes et outre-mer",
+     "theme": "État, agences et collectivités",
      "annonce": -3.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -7475,6 +7745,7 @@
     {
      "id": "zemmour.l21",
      "libelle": "Privatisation de l'audiovisuel public",
+     "theme": "État, agences et collectivités",
      "annonce": 4.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -7498,6 +7769,7 @@
     {
      "id": "zemmour.z-ifi",
      "libelle": "Fin de l'IFI",
+     "theme": "fiscalité du patrimoine",
      "annonce": null,
      "famille": "impots_capital",
      "methode": "fiche:ifi_suppression",
@@ -7521,6 +7793,7 @@
     {
      "id": "zemmour.l3",
      "libelle": "Prestations sociales non contributives réservées aux Français",
+     "theme": "immigration",
      "annonce": 19.0,
      "famille": "transferts",
      "methode": "regle:economie_annoncee",
@@ -7544,6 +7817,7 @@
     {
      "id": "zemmour.l6",
      "libelle": "Fin du soutien public aux énergies renouvelables",
+     "theme": "logement et énergie",
      "annonce": 8.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -7567,6 +7841,7 @@
     {
      "id": "zemmour.l15",
      "libelle": "Retour au budget de l'Union européenne d'avant le Covid",
+     "theme": "Union européenne et international",
      "annonce": 18.0,
      "famille": "fonctionnement",
      "methode": "fiche:ue_contribution",
@@ -7590,6 +7865,7 @@
     {
      "id": "zemmour.z-abus",
      "libelle": "Lutte contre les abus du modèle social",
+     "theme": "prestations sociales et famille",
      "annonce": 12.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -7613,6 +7889,7 @@
     {
      "id": "zemmour.z-delinquants",
      "libelle": "Retrait des aides sociales aux délinquants et criminels",
+     "theme": "prestations sociales et famille",
      "annonce": 3.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -7636,6 +7913,7 @@
     {
      "id": "zemmour.z-niches",
      "libelle": "Suppression de niches fiscales",
+     "theme": "autre",
      "annonce": 28.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -7659,6 +7937,7 @@
     {
      "id": "zemmour.z-enssup",
      "libelle": "Réforme de l'enseignement supérieur et de la formation professionnelle",
+     "theme": "assurance chômage et travail",
      "annonce": 20.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -7682,6 +7961,7 @@
     {
      "id": "zemmour.z-agences",
      "libelle": "Suppression d'agences et d'opérateurs de l'État",
+     "theme": "État, agences et collectivités",
      "annonce": 30.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -7705,6 +7985,7 @@
     {
      "id": "zemmour.z-immigration",
      "libelle": "Autres économies sur l'immigration et l'asile",
+     "theme": "immigration",
      "annonce": 9.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -7728,6 +8009,7 @@
     {
      "id": "zemmour.z-autres",
      "libelle": "Autres économies",
+     "theme": "autre",
      "annonce": 4.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -7751,6 +8033,7 @@
     {
      "id": "zemmour.z-collectivites",
      "libelle": "Recentrage des collectivités locales sur leurs compétences",
+     "theme": "État, agences et collectivités",
      "annonce": 22.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -7879,6 +8162,7 @@
     {
      "id": "tondelier.t-renov",
      "libelle": "500 000 rénovations performantes par an via MaPrimeRénov'",
+     "theme": "logement et énergie",
      "annonce": -11.39,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -7902,6 +8186,7 @@
     {
      "id": "tondelier.m1",
      "libelle": "Plan national d'adaptation : 7 Md€ par an d'ici 2032",
+     "theme": "écologie et transports",
      "annonce": -7.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -7925,6 +8210,7 @@
     {
      "id": "tondelier.m2",
      "libelle": "Loi intégrale contre les violences sexistes et sexuelles (3 Md€)",
+     "theme": "justice et sécurité",
      "annonce": -3.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -7948,6 +8234,7 @@
     {
      "id": "tondelier.t-congeclim",
      "libelle": "Congé climatique de cinq jours par an, indemnisé par l'Assurance maladie",
+     "theme": "écologie et transports",
      "annonce": -1.5,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -7971,6 +8258,7 @@
     {
      "id": "tondelier.t-continu",
      "libelle": "Droit à la continuité des revenus dans les secteurs exposés au réchauffement (salaire garanti deux ans)",
+     "theme": "assurance chômage et travail",
      "annonce": -0.75,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -7994,6 +8282,7 @@
     {
      "id": "tondelier.t-ordo",
      "libelle": "Ordonnances vertes généralisées (panier de fruits et légumes bio pour toutes les femmes enceintes)",
+     "theme": "santé",
      "annonce": -0.7,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8017,6 +8306,7 @@
     {
      "id": "tondelier.t-cotisclim",
      "libelle": "Cotisation des employeurs de 0,1 % des revenus d'activité, finançant le congé climatique",
+     "theme": "cotisations et CSG",
      "annonce": 1.0,
      "famille": "cotisations",
      "methode": "regle:economie_annoncee",
@@ -8040,6 +8330,7 @@
     {
      "id": "tondelier.t-reconv",
      "libelle": "Reconversion : projet de transition professionnelle doublé (congé de reconversion opposable)",
+     "theme": "assurance chômage et travail",
      "annonce": -0.5,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -8063,6 +8354,7 @@
     {
      "id": "tondelier.t-leasing",
      "libelle": "Parc social d'un million de voitures électriques à loyer modéré (sur le modèle des HLM)",
+     "theme": "écologie et transports",
      "annonce": -0.35,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8086,6 +8378,7 @@
     {
      "id": "tondelier.t-mfs",
      "libelle": "500 Maisons France Services",
+     "theme": "État, agences et collectivités",
      "annonce": -0.038,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8109,6 +8402,7 @@
     {
      "id": "tondelier.t-ssa",
      "libelle": "Fonds national de sécurité sociale alimentaire porté à 100 M€",
+     "theme": "prestations sociales et famille",
      "annonce": -0.007,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8132,6 +8426,7 @@
     {
      "id": "tondelier.m4",
      "libelle": "Plan climat du contre-budget 2027 des députés (environ 10 Md€)",
+     "theme": "écologie et transports",
      "annonce": 0.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -8372,6 +8667,7 @@
     {
      "id": "villepin.v-niches",
      "libelle": "Extinction de l'ensemble des niches fiscales et sociales en cinq ans : part au déficit",
+     "theme": "fiscalité des entreprises",
      "annonce": 58.33,
      "famille": "non_affecte",
      "methode": "fiche:niches_villepin",
@@ -8395,6 +8691,7 @@
     {
      "id": "villepin.v-decarb",
      "libelle": "Budget d'atténuation et d'adaptation : de l'ordre de 4,5 Md€ de plus chaque année",
+     "theme": "écologie et transports",
      "annonce": -22.5,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -8418,6 +8715,7 @@
     {
      "id": "villepin.v-capi",
      "libelle": "Retraites : étage de capitalisation publique, 15 Md€ par an versés au Fonds France",
+     "theme": "retraites",
      "annonce": -15.0,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -8441,6 +8739,7 @@
     {
      "id": "villepin.v-apd",
      "libelle": "Aide publique au développement « durablement » à 0,7 % du PIB",
+     "theme": "Union européenne et international",
      "annonce": null,
      "famille": "fonctionnement",
      "methode": "fiche:apd_villepin",
@@ -8464,6 +8763,7 @@
     {
      "id": "villepin.v-rech",
      "libelle": "Recherche et enseignement supérieur : 5 Md€ de crédits annuels en fin de quinquennat",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -5.0,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -8487,6 +8787,7 @@
     {
      "id": "villepin.v-violences",
      "libelle": "Violences faites aux femmes et aux enfants : 3 Md€ par an jusqu'en 2032",
+     "theme": "justice et sécurité",
      "annonce": -3.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8510,6 +8811,7 @@
     {
      "id": "villepin.v-fonc",
      "libelle": "Foncières publiques régionales : enveloppe de 10 Md€",
+     "theme": "État, agences et collectivités",
      "annonce": -2.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8533,6 +8835,7 @@
     {
      "id": "villepin.v-agri",
      "libelle": "Transformation de l'agriculture : 1,5 Md€ supplémentaires par an",
+     "theme": "assurance chômage et travail",
      "annonce": -1.5,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8556,6 +8859,7 @@
     {
      "id": "villepin.v-bascule",
      "libelle": "Transfert de plus de 200 Md€ de cotisations non contributives vers la CSG, sur dix ans",
+     "theme": "cotisations et CSG",
      "annonce": 0.0,
      "famille": "cotisations",
      "methode": "regle:cout_annonce",
@@ -8579,6 +8883,7 @@
     {
      "id": "villepin.v-fonds",
      "libelle": "Fonds France : regroupement des actifs de l'État, 100 Md€ supplémentaires pour l'investissement",
+     "theme": "investissement et industrie",
      "annonce": 0.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -8602,6 +8907,7 @@
     {
      "id": "villepin.v-ia",
      "libelle": "Consortium européen d'intelligence artificielle : dotation initiale d'1 Md€ par membre",
+     "theme": "investissement et industrie",
      "annonce": 0.0,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -8690,6 +8996,7 @@
     {
      "id": "polony.np-f2",
      "libelle": "Fiscalité des très hauts patrimoines et des héritages de plusieurs millions d'euros",
+     "theme": "fiscalité du patrimoine",
      "annonce": 5.0,
      "famille": "impots_capital",
      "methode": "regle:economie_annoncee",
@@ -8713,6 +9020,7 @@
     {
      "id": "polony.np-t1",
      "libelle": "Fret ferroviaire : au moins 2 Md€ supplémentaires dans les infrastructures et les terminaux",
+     "theme": "autre",
      "annonce": -2.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -8736,6 +9044,7 @@
     {
      "id": "polony.np-o1",
      "libelle": "Mesures nouvelles pour les Outre-mer (Pacte 2027-2037)",
+     "theme": "autre",
      "annonce": -0.495,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8759,6 +9068,7 @@
     {
      "id": "polony.np-m2",
      "libelle": "Fonds souverain d'au moins 400 Md€, alimenté notamment par l'épargne des Français",
+     "theme": "fiscalité des entreprises",
      "annonce": 0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8782,6 +9092,7 @@
     {
      "id": "polony.np-f1",
      "libelle": "Économies sur les niches fiscales",
+     "theme": "fiscalité des entreprises",
      "annonce": 30.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -8805,6 +9116,7 @@
     {
      "id": "polony.np-o2",
      "libelle": "Nouvelle-Calédonie : conversion de la dette en dotation, jusqu'à 370 M€, une fois",
+     "theme": "fiscalité des entreprises",
      "annonce": 0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8828,6 +9140,7 @@
     {
      "id": "polony.np-o3",
      "libelle": "Indemnisations des essais nucléaires : environ 350 M€, une fois",
+     "theme": "fiscalité des entreprises",
      "annonce": 0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8851,6 +9164,7 @@
     {
      "id": "polony.np-o4",
      "libelle": "Fonds souverain de développement productif des Outre-mer : 5 Md€ sur dix ans",
+     "theme": "autre",
      "annonce": 0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -8995,6 +9309,7 @@
     {
      "id": "roussel.fr-exo",
      "libelle": "Fin de toutes les exonérations de cotisations sociales, « retour à la situation de 1992 »",
+     "theme": "cotisations et CSG",
      "annonce": 64.0,
      "famille": "cotisations",
      "methode": "regle:economie_annoncee",
@@ -9018,6 +9333,7 @@
     {
      "id": "roussel.fr-emplois",
      "libelle": "500 000 emplois publics",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": -25.0,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -9041,6 +9357,7 @@
     {
      "id": "roussel.fr-fonds-climat",
      "libelle": "Fonds international pour le climat",
+     "theme": "écologie et transports",
      "annonce": -20.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -9064,6 +9381,7 @@
     {
      "id": "roussel.fr-logement",
      "libelle": "15 Md€ par an d'aides de l'État à la construction de logements",
+     "theme": "logement et énergie",
      "annonce": -15.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -9087,6 +9405,7 @@
     {
      "id": "roussel.fr-niches",
      "libelle": "Réduction d'un tiers des exonérations fiscales",
+     "theme": "fiscalité des entreprises",
      "annonce": 20.0,
      "famille": "cotisations",
      "methode": "regle:economie_annoncee",
@@ -9110,6 +9429,7 @@
     {
      "id": "roussel.fr-fonds-emploi",
      "libelle": "Fonds national pour l'emploi et la formation, versé en bonifications au pôle public bancaire",
+     "theme": "assurance chômage et travail",
      "annonce": -13.0,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -9133,6 +9453,7 @@
     {
      "id": "roussel.fr-transports",
      "libelle": "Gratuité des transports publics et baisse des billets",
+     "theme": "écologie et transports",
      "annonce": -10.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -9156,6 +9477,7 @@
     {
      "id": "roussel.fr-prime",
      "libelle": "Prime auto-social",
+     "theme": "prestations sociales et famille",
      "annonce": -5.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -9179,6 +9501,7 @@
     {
      "id": "roussel.fr-ens",
      "libelle": "90 000 enseignants en cinq ans",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": -3.5,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -9202,6 +9525,7 @@
     {
      "id": "roussel.fr-defense",
      "libelle": "3,5 Md€ pris au budget de la défense pour l'école",
+     "theme": "fiscalité des entreprises",
      "annonce": 3.5,
      "famille": "investissement",
      "methode": "regle:economie_annoncee",
@@ -9225,6 +9549,7 @@
     {
      "id": "roussel.fr-police",
      "libelle": "60 000 policiers, gendarmes et douaniers de proximité",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": -1.0,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -9248,6 +9573,7 @@
     {
      "id": "roussel.fr-fraude",
      "libelle": "Lutte contre la fraude, « à terme »",
+     "theme": "fiscalité des entreprises",
      "annonce": 0.0,
      "famille": "non_affecte",
      "methode": "regle:cout_annonce",
@@ -9271,6 +9597,7 @@
     {
      "id": "roussel.fr-lycees",
      "libelle": "5 Md€ pour les lycées, par une loi de finances rectificative en 2027",
+     "theme": "fiscalité du patrimoine",
      "annonce": 0.0,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -9294,6 +9621,7 @@
     {
      "id": "roussel.fr-national",
      "libelle": "Nationalisation de BNP Paribas, Société Générale, AXA, EDF, Engie, TotalEnergies et Eiffage, payée en obligations d'État",
+     "theme": "fiscalité des entreprises",
      "annonce": 0.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -9317,6 +9645,7 @@
     {
      "id": "roussel.fr-profits",
      "libelle": "Profits des entreprises nationalisées affectés au remboursement des obligations",
+     "theme": "fiscalité des entreprises",
      "annonce": 17.6,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -9481,6 +9810,7 @@
     {
      "id": "dupont-aignan.nda-d49",
      "libelle": "Professeurs : +20 % pour tous et +20 % de plus contre des heures de soutien scolaire",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": -8.0,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -9504,6 +9834,7 @@
     {
      "id": "dupont-aignan.nda-e5",
      "libelle": "Échelon régional, conseillers régionaux, intercommunalités « inutiles » et CESE supprimés (10 Md€ pour le tout)",
+     "theme": "État, agences et collectivités",
      "annonce": 10.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -9527,6 +9858,7 @@
     {
      "id": "dupont-aignan.nda-e7",
      "libelle": "Arrêt des subventions aux éoliennes et aux panneaux solaires (décret de la PPE3 annulé)",
+     "theme": "écologie et transports",
      "annonce": 10.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -9550,6 +9882,7 @@
     {
      "id": "dupont-aignan.nda-r3",
      "libelle": "Bénéfice consolidé des multinationales imposé au prorata du chiffre d'affaires réalisé en France",
+     "theme": "fiscalité des entreprises",
      "annonce": 10.0,
      "famille": "impots_entreprises",
      "methode": "regle:economie_annoncee",
@@ -9573,6 +9906,7 @@
     {
      "id": "dupont-aignan.nda-d11",
      "libelle": "Capital de 10 000 € pour chaque nouveau-né, bloqué jusqu'à la retraite (fonds public de capitalisation)",
+     "theme": "retraites",
      "annonce": -6.0,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -9596,6 +9930,7 @@
     {
      "id": "dupont-aignan.nda-d24",
      "libelle": "Justice : moyens renforcés, dépense par Français doublée",
+     "theme": "fiscalité des entreprises",
      "annonce": -6.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -9619,6 +9954,7 @@
     {
      "id": "dupont-aignan.nda-d1",
      "libelle": "Impôts de production réduits (impôts non désignés)",
+     "theme": "fiscalité des entreprises",
      "annonce": -5.0,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -9642,6 +9978,7 @@
     {
      "id": "dupont-aignan.nda-d22",
      "libelle": "Second porte-avions et équipements (drones, frégates)",
+     "theme": "autre",
      "annonce": -4.5,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -9665,6 +10002,7 @@
     {
      "id": "dupont-aignan.nda-d2",
      "libelle": "Crédit d'impôt production pour les entreprises qui réinvestissent leurs bénéfices en France",
+     "theme": "fiscalité des entreprises",
      "annonce": -4.0,
      "famille": "non_affecte",
      "methode": "regle:cout_annonce",
@@ -9688,6 +10026,7 @@
     {
      "id": "dupont-aignan.nda-d3",
      "libelle": "Fonds d'investissement et de relocalisation de 4 Md€ par an (Caisse des dépôts)",
+     "theme": "investissement et industrie",
      "annonce": -4.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -9711,6 +10050,7 @@
     {
      "id": "dupont-aignan.nda-d13",
      "libelle": "TVA supprimée sur l'accise des carburants (13 centimes par litre)",
+     "theme": "fiscalité des ménages",
      "annonce": -4.0,
      "famille": "tva_accises",
      "methode": "regle:cout_annonce",
@@ -9734,6 +10074,7 @@
     {
      "id": "dupont-aignan.nda-d15",
      "libelle": "Droits de succession supprimés sur la résidence principale ; donations : plafonds doublés, délais divisés par deux",
+     "theme": "fiscalité du patrimoine",
      "annonce": -4.0,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -9757,6 +10098,7 @@
     {
      "id": "dupont-aignan.nda-d12",
      "libelle": "TVA à 0 % sur 50 produits de première nécessité (liste non publiée)",
+     "theme": "fiscalité des ménages",
      "annonce": -3.5,
      "famille": "tva_accises",
      "methode": "regle:cout_annonce",
@@ -9780,6 +10122,7 @@
     {
      "id": "dupont-aignan.nda-d14",
      "libelle": "SMIC à 1 600 € net (+98 € par mois), par une baisse dégressive des cotisations salariales",
+     "theme": "cotisations et CSG",
      "annonce": -3.0,
      "famille": "cotisations",
      "methode": "regle:cout_annonce",
@@ -9803,6 +10146,7 @@
     {
      "id": "dupont-aignan.nda-d17",
      "libelle": "Droits de mutation supprimés pour les primo-accédants",
+     "theme": "autre",
      "annonce": -3.0,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -9826,6 +10170,7 @@
     {
      "id": "dupont-aignan.nda-p5",
      "libelle": "MaPrimeRénov' portée de 3 à 6 Md€ (isolation des logements)",
+     "theme": "prestations sociales et famille",
      "annonce": -3.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -9849,6 +10194,7 @@
     {
      "id": "dupont-aignan.nda-d25",
      "libelle": "30 000 membres des forces de l'ordre et 10 000 personnels administratifs recrutés",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": -2.2,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -9872,6 +10218,7 @@
     {
      "id": "dupont-aignan.nda-d9",
      "libelle": "Innovation et recherche (« paradis des chercheurs »)",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -2.0,
      "famille": "impots_entreprises",
      "methode": "regle:cout_annonce",
@@ -9895,6 +10242,7 @@
     {
      "id": "dupont-aignan.nda-d50",
      "libelle": "EHPAD : moyens de fonctionnement",
+     "theme": "santé",
      "annonce": -2.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -9918,6 +10266,7 @@
     {
      "id": "dupont-aignan.nda-s1",
      "libelle": "Industrie pharmaceutique : enveloppe « pouvant atteindre deux milliards d'euros par an »",
+     "theme": "Union européenne et international",
      "annonce": -2.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -9941,6 +10290,7 @@
     {
      "id": "dupont-aignan.nda-d27",
      "libelle": "40 000 places de prison créées pendant le quinquennat",
+     "theme": "justice et sécurité",
      "annonce": -1.8,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -9964,6 +10314,7 @@
     {
      "id": "dupont-aignan.nda-d30",
      "libelle": "Quotient familial, allocations familiales et PAJE ramenés au niveau de 2012",
+     "theme": "prestations sociales et famille",
      "annonce": -1.5,
      "famille": "impots_menages",
      "methode": "regle:cout_annonce",
@@ -9987,6 +10338,7 @@
     {
      "id": "dupont-aignan.nda-d31",
      "libelle": "Congé parental de 360 jours partagés, près de 50 % du salaire (plafond 3 000 € nets)",
+     "theme": "assurance chômage et travail",
      "annonce": -1.5,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -10010,6 +10362,7 @@
     {
      "id": "dupont-aignan.nda-d51",
      "libelle": "30 000 postes d'aides-soignants et d'assistants (dépendance)",
+     "theme": "emploi public et rémunérations publiques",
      "annonce": -1.5,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -10033,6 +10386,7 @@
     {
      "id": "dupont-aignan.nda-av",
      "libelle": "Audiovisuel public : budget divisé par deux (2 chaînes de télévision, 2 de radio)",
+     "theme": "État, agences et collectivités",
      "annonce": 2.0,
      "famille": "fonctionnement",
      "methode": "regle:economie_annoncee",
@@ -10056,6 +10410,7 @@
     {
      "id": "dupont-aignan.nda-d4",
      "libelle": "Transmission d'entreprise exonérée à 90 % (75 % aujourd'hui) et 100 premiers hectares agricoles exonérés",
+     "theme": "fiscalité du patrimoine",
      "annonce": -1.0,
      "famille": "non_affecte",
      "methode": "regle:cout_annonce",
@@ -10079,6 +10434,7 @@
     {
      "id": "dupont-aignan.nda-d5",
      "libelle": "IS réduit d'un point par tranche de 5 % d'actionnariat salarié ; participation exonérée de forfait social",
+     "theme": "prestations sociales et famille",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10102,6 +10458,7 @@
     {
      "id": "dupont-aignan.nda-d6",
      "libelle": "Exonérations de cotisations patronales : premier CDI d'un jeune (trois mois), chômeur de longue durée (deux ans)",
+     "theme": "cotisations et CSG",
      "annonce": -1.0,
      "famille": "cotisations",
      "methode": "regle:cout_annonce",
@@ -10125,6 +10482,7 @@
     {
      "id": "dupont-aignan.nda-d10",
      "libelle": "Politique de la mer",
+     "theme": "Union européenne et international",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10148,6 +10506,7 @@
     {
      "id": "dupont-aignan.nda-d18",
      "libelle": "Plus-values immobilières et prélèvements sociaux exonérés après 10 ans de détention",
+     "theme": "autre",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10171,6 +10530,7 @@
     {
      "id": "dupont-aignan.nda-d19",
      "libelle": "Condition militaire : formation, solde, hébergement",
+     "theme": "assurance chômage et travail",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10194,6 +10554,7 @@
     {
      "id": "dupont-aignan.nda-d21",
      "libelle": "Budget du renseignement doublé",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10217,6 +10578,7 @@
     {
      "id": "dupont-aignan.nda-d26",
      "libelle": "Moyens matériels des policiers et gendarmes",
+     "theme": "justice et sécurité",
      "annonce": -1.0,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -10240,6 +10602,7 @@
     {
      "id": "dupont-aignan.nda-d28",
      "libelle": "Francophonie et diplomatie",
+     "theme": "autre",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10263,6 +10626,7 @@
     {
      "id": "dupont-aignan.nda-d29",
      "libelle": "Patrimoine et ambition culturelle (« 1 % du budget à la culture »)",
+     "theme": "fiscalité du patrimoine",
      "annonce": -1.0,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -10286,6 +10650,7 @@
     {
      "id": "dupont-aignan.nda-d35",
      "libelle": "Fonds d'intervention pour les territoires oubliés",
+     "theme": "autre",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10309,6 +10674,7 @@
     {
      "id": "dupont-aignan.nda-d36",
      "libelle": "Fonds de sauvegarde du patrimoine : dons aux communes de moins de 1 000 habitants déductibles",
+     "theme": "fiscalité du patrimoine",
      "annonce": -1.0,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -10332,6 +10698,7 @@
     {
      "id": "dupont-aignan.nda-d44",
      "libelle": "AAH revalorisée de 100 €",
+     "theme": "prestations sociales et famille",
      "annonce": -1.0,
      "famille": "transferts",
      "methode": "regle:cout_annonce",
@@ -10355,6 +10722,7 @@
     {
      "id": "dupont-aignan.nda-p4",
      "libelle": "Prime à la conversion pour des véhicules produits en France (1 Md€ par an)",
+     "theme": "prestations sociales et famille",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10378,6 +10746,7 @@
     {
      "id": "dupont-aignan.nda-p6",
      "libelle": "1 Md€ par an pour les projets nucléaires et les déchets",
+     "theme": "autre",
      "annonce": -1.0,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10401,6 +10770,7 @@
     {
      "id": "dupont-aignan.nda-d42",
      "libelle": "Prévention en santé (cancer de l'enfant, santé au collège, drogues)",
+     "theme": "santé",
      "annonce": -0.8,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10424,6 +10794,7 @@
     {
      "id": "dupont-aignan.nda-d47",
      "libelle": "Exonération de cotisations patronales pendant deux ans pour l'embauche d'un travailleur handicapé (incapacité de plus de 50 %)",
+     "theme": "cotisations et CSG",
      "annonce": -0.8,
      "famille": "cotisations",
      "methode": "regle:cout_annonce",
@@ -10447,6 +10818,7 @@
     {
      "id": "dupont-aignan.nda-d38",
      "libelle": "Investissements structurants pour l'éducation et l'emploi en outre-mer",
+     "theme": "assurance chômage et travail",
      "annonce": -0.7,
      "famille": "investissement",
      "methode": "regle:cout_annonce",
@@ -10470,6 +10842,7 @@
     {
      "id": "dupont-aignan.nda-d39",
      "libelle": "CSG et CRDS allégées pour les Français de l'étranger",
+     "theme": "cotisations et CSG",
      "annonce": -0.7,
      "famille": "impots_menages",
      "methode": "regle:cout_annonce",
@@ -10493,6 +10866,7 @@
     {
      "id": "dupont-aignan.nda-d41",
      "libelle": "Bourse des étudiants en médecine contre une installation en zone sous-dotée",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -0.6,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10516,6 +10890,7 @@
     {
      "id": "dupont-aignan.nda-d43",
      "libelle": "Médecine scolaire : médecins, infirmières et assistantes sociales doublés, salaires +15 %",
+     "theme": "assurance chômage et travail",
      "annonce": -0.6,
      "famille": "masse_salariale",
      "methode": "regle:cout_annonce",
@@ -10539,6 +10914,7 @@
     {
      "id": "dupont-aignan.nda-d7",
      "libelle": "Agriculture : fonds de désendettement et installation des jeunes agriculteurs",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -0.5,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10562,6 +10938,7 @@
     {
      "id": "dupont-aignan.nda-d8",
      "libelle": "Cotisations sociales agricoles allégées",
+     "theme": "cotisations et CSG",
      "annonce": -0.5,
      "famille": "cotisations",
      "methode": "regle:cout_annonce",
@@ -10585,6 +10962,7 @@
     {
      "id": "dupont-aignan.nda-d16",
      "libelle": "Heures supplémentaires sans cotisations salariales, 300 heures par an au plus",
+     "theme": "cotisations et CSG",
      "annonce": -0.5,
      "famille": "cotisations",
      "methode": "regle:cout_annonce",
@@ -10608,6 +10986,7 @@
     {
      "id": "dupont-aignan.nda-d20",
      "libelle": "Service civique obligatoire de trois mois, avec un passage du permis de conduire",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -0.5,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10631,6 +11010,7 @@
     {
      "id": "dupont-aignan.nda-d34",
      "libelle": "Plus d'étudiants boursiers",
+     "theme": "éducation, recherche et jeunesse",
      "annonce": -0.5,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10654,6 +11034,7 @@
     {
      "id": "dupont-aignan.nda-d45",
      "libelle": "Accessibilité",
+     "theme": "autre",
      "annonce": -0.5,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10677,6 +11058,7 @@
     {
      "id": "dupont-aignan.nda-d48",
      "libelle": "Aidants",
+     "theme": "autre",
      "annonce": -0.5,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10700,6 +11082,7 @@
     {
      "id": "dupont-aignan.nda-d52",
      "libelle": "TVA réduite sur les travaux d'adaptation du logement des personnes âgées",
+     "theme": "fiscalité des ménages",
      "annonce": -0.5,
      "famille": "tva_accises",
      "methode": "regle:cout_annonce",
@@ -10723,6 +11106,7 @@
     {
      "id": "dupont-aignan.nda-d32",
      "libelle": "Crédit d'études ou de formation pour les jeunes sortis tôt de l'école",
+     "theme": "assurance chômage et travail",
      "annonce": -0.4,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10746,6 +11130,7 @@
     {
      "id": "dupont-aignan.nda-d37",
      "libelle": "Crédits d'entretien et de restauration du patrimoine doublés",
+     "theme": "fiscalité du patrimoine",
      "annonce": -0.4,
      "famille": "impots_capital",
      "methode": "regle:cout_annonce",
@@ -10769,6 +11154,7 @@
     {
      "id": "dupont-aignan.nda-d40",
      "libelle": "Plan piscine à 1 €",
+     "theme": "autre",
      "annonce": -0.2,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10792,6 +11178,7 @@
     {
      "id": "dupont-aignan.nda-d46",
      "libelle": "Part fiscale complète pour un enfant handicapé",
+     "theme": "prestations sociales et famille",
      "annonce": -0.2,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10815,6 +11202,7 @@
     {
      "id": "dupont-aignan.nda-d33",
      "libelle": "Pass'Sport pour tous les 6-18 ans",
+     "theme": "autre",
      "annonce": -0.1,
      "famille": "fonctionnement",
      "methode": "regle:cout_annonce",
@@ -10838,6 +11226,7 @@
     {
      "id": "dupont-aignan.nda-e1",
      "libelle": "Lutte contre les fraudes à la sécurité sociale (cartes Vitale, faux documents, RSA, retraites versées à l'étranger)",
+     "theme": "prestations sociales et famille",
      "annonce": 20.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -10861,6 +11250,7 @@
     {
      "id": "dupont-aignan.nda-e2",
      "libelle": "Aides sociales non contributives conditionnées à cinq ans de résidence pour les étrangers, fraudes aux mineurs isolés (avec l'AME : 5 Md€)",
+     "theme": "immigration",
      "annonce": 5.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -10884,6 +11274,7 @@
     {
      "id": "dupont-aignan.nda-e3",
      "libelle": "Sortie de l'Union européenne : fin de la contribution nette",
+     "theme": "Union européenne et international",
      "annonce": 15.0,
      "famille": "fonctionnement",
      "methode": "fiche:ue_contribution",
@@ -10907,6 +11298,7 @@
     {
      "id": "dupont-aignan.nda-e4",
      "libelle": "Agences de l'État supprimées progressivement, missions reprises par les ministères (ADEME, ARS, ANAH, AFITF, INERIS, VNF…)",
+     "theme": "État, agences et collectivités",
      "annonce": 20.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -10930,6 +11322,7 @@
     {
      "id": "dupont-aignan.nda-e6",
      "libelle": "Subventions aux associations « clientélistes et immigrationnistes » supprimées",
+     "theme": "État, agences et collectivités",
      "annonce": 10.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -10953,6 +11346,7 @@
     {
      "id": "dupont-aignan.nda-e8",
      "libelle": "Économies d'intérêts par des emprunts à 0 % auprès de la Banque de France",
+     "theme": "Union européenne et international",
      "annonce": 10.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -10976,6 +11370,7 @@
     {
      "id": "dupont-aignan.nda-e9",
      "libelle": "Fin des aides à l'Ukraine (aides de la France et quote-part des aides de l'UE)",
+     "theme": "Union européenne et international",
      "annonce": 7.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -10999,6 +11394,7 @@
     {
      "id": "dupont-aignan.nda-r1",
      "libelle": "Escroqueries à la TVA éradiquées (pôle de Bercy renforcé)",
+     "theme": "fiscalité des entreprises",
      "annonce": 10.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -11022,6 +11418,7 @@
     {
      "id": "dupont-aignan.nda-r2",
      "libelle": "Grande fraude fiscale (pôle de Bercy renforcé)",
+     "theme": "fiscalité des entreprises",
      "annonce": 10.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -11045,6 +11442,7 @@
     {
      "id": "dupont-aignan.nda-r4",
      "libelle": "Taxe anti-dumping sur les produits qui ne respectent pas les normes sociales et fiscales",
+     "theme": "prestations sociales et famille",
      "annonce": 5.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -11068,6 +11466,7 @@
     {
      "id": "dupont-aignan.nda-r5",
      "libelle": "Taxe sur l'exploitation des données personnelles",
+     "theme": "fiscalité des ménages",
      "annonce": 5.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -11091,6 +11490,7 @@
     {
      "id": "dupont-aignan.nda-c",
      "libelle": "Recettes attribuées à la reprise (cotisations de 2 millions d'emplois, relance)",
+     "theme": "cotisations et CSG",
      "annonce": 50.0,
      "famille": "non_affecte",
      "methode": "regle:sans_mesure_precise",
@@ -11114,6 +11514,7 @@
     {
      "id": "dupont-aignan.nda-s3",
      "libelle": "Administration de l'hôpital : « au moins un milliard d'euros d'économies annuelles », réinvesti dans les soins",
+     "theme": "santé",
      "annonce": 0.0,
      "famille": "investissement",
      "methode": "regle:cout_annonce",

@@ -25,9 +25,9 @@ def test_assembler_un_candidat():
     x = json.loads(c["contenu"])
     assert "solde_verifie" not in x and x["mesures"][0]["cout"] == -20.0
     assert x["lignes"] == [{"id": "c1.a", "libelle": "Postes",
-                            "type": "postes",
+                            "type": "postes", "theme": "emploi public et rémunérations publiques",
                             "annonce": 43.0},
                            {"id": "c1.c", "libelle": "Sans",
-                            "type": None,
+                            "type": None, "theme": "autre",
                             "annonce": None}]
     assert x["mesures"][0]["sources"] == ["https://x.fr"] and x["trajectoire"][0]["dette"] is None

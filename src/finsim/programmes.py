@@ -12,6 +12,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 from typing import TYPE_CHECKING, Any
 
 from finsim.storage import lake
@@ -23,7 +24,7 @@ if TYPE_CHECKING:
 
 FICHIERS = ("tables/candidats.csv", "tables/mesures_cles.csv", "tables/trajectoires.csv",
             "tables/sources.csv", "tables/situation_depart.csv", "grille.json",
-            "tables/mesures.csv", "tables/montants_annonces.csv")
+            "tables/mesures.csv", "tables/montants_annonces.csv", "tables/mesures_types.csv")
 
 # Liens morts de la source, remplacés par une reprise de la même dépêche (vérifié le 2026-12-17).
 LIENS_REMPLACES = {
@@ -37,6 +38,41 @@ def _num(x: str | None) -> float | None:
         return float(x) if x not in (None, "") else None
     except ValueError:
         return None
+
+
+# Lignes sans type dans le relevé : thème déduit du libellé (premier motif trouvé, ordre voulu).
+MOTS_THEMES = [
+    (r"retraite|pension|âge légal|annuités", "retraites"),
+    (r"cotisation|CSG|CRDS|charges sociales|C3S", "cotisations et CSG"),
+    (r"chômage|emploi|formation|SMIC|salaire|travail", "assurance chômage et travail"),
+    (r"santé|hôpita|hospitali|médic|soins|Ehpad|dépendance|autonomie", "santé"),
+    (r"famil|enfant|allocation|RSA|minima|prime|chèque|assistanat|social",
+     "prestations sociales et famille"),
+    (r"succession|héritage|patrimoine|fortune|ISF|IFI|capital|dividende",
+     "fiscalité du patrimoine"),
+    (r"entreprise|CVAE|production|IS\b|société|compétitivité|crédit d'impôt",
+     "fiscalité des entreprises"),
+    (r"TVA|impôt sur le revenu|carburant|ménages|quotient|taxe", "fiscalité des ménages"),
+    (r"école|éducation|enseign|université|recherche|jeune|étudiant",
+     "éducation, recherche et jeunesse"),
+    (r"logement|loyer|construction|rénovation|électricité|énergie", "logement et énergie"),
+    (r"climat|écolog|transport|éolien|solaire|atténuation|adaptation", "écologie et transports"),
+    (r"justice|police|sécurité|prison|gendarm|défense|armée", "justice et sécurité"),
+    (r"immigr|étranger|AME|asile", "immigration"),
+    (r"Europe|UE\b|international", "Union européenne et international"),
+    (r"investissement|industri|pôle public bancaire|souveraineté", "investissement et industrie"),
+    (r"fonctionnaire|agents? publics?|postes|point d'indice",
+     "emploi public et rémunérations publiques"),
+    (r"État|opérateur|agence|collectivit|régional|intercommunal|dépenses|budget",
+     "État, agences et collectivités"),
+]
+
+
+def theme_libelle(libelle: str) -> str:
+    for motif, theme in MOTS_THEMES:
+        if re.search(motif, libelle, re.IGNORECASE if not motif.isupper() else 0):
+            return theme
+    return "autre"
 
 
 def assembler(f: dict[str, str]) -> list[dict[str, Any]]:
@@ -71,6 +107,8 @@ def assembler(f: dict[str, str]) -> list[dict[str, Any]]:
     # appréciation calculée par le relevé (règle, fragilité, montant retenu) n'est reprise
     annonces = {a["mesure_id"]: a for a in lire("tables/montants_annonces.csv")
                 if not a.get("remplace_par") and a.get("exclue") != "oui"}
+    themes = {t["mesure_type_id"]: t["theme"] for t in lire("tables/mesures_types.csv")} \
+        if "tables/mesures_types.csv" in f else {}
     lignes: dict[str, list] = {}
     for m in lire("tables/mesures.csv"):
         a = annonces.get(m["mesure_id"])
@@ -79,6 +117,7 @@ def assembler(f: dict[str, str]) -> list[dict[str, Any]]:
         lignes.setdefault(m["candidat_id"], []).append({
             "id": m["mesure_id"], "libelle": m["libelle"],
             "type": m.get("mesure_type_id") or None,
+            "theme": themes.get(m.get("mesure_type_id") or "") or theme_libelle(m["libelle"]),
             "annonce": _num(a.get("niveau_2032_md")) if a else None})
     for c in sorted(lire("tables/candidats.csv"), key=lambda c: int(c["ordre"])):
         g = grille.get("candidats", {}).get(c["candidat_id"], {})
