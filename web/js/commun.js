@@ -194,15 +194,41 @@
     return r.json();
   }
 
-  /** Accès aux données Eurostat exportées (montants en millions d'euros). */
-  function apuHelpers(apu) {
-    const dep = (secteur, code, a) => apu.depenses[secteur]?.MIO_EUR?.[code]?.[a] ?? 0;
-    const compte = (item, a) => apu.comptes.MIO_EUR?.[item]?.[a] ?? 0;
+  /** Accès aux données Eurostat exportées (montants en millions d'euros). Avec `programme`
+   * (fonction qui renvoie le programme appliqué ou null, voir basculeProgramme), chaque fonction
+   * de la dépense et chaque prélèvement varient de la variation de leur poste, en points de PIB
+   * de l'année ; une sous-fonction suit sa fonction, au prorata. */
+  function apuHelpers(apu, programme = () => null) {
+    const brut = (secteur, code, a) => apu.depenses[secteur]?.MIO_EUR?.[code]?.[a] ?? 0;
+    const compteBrut = (item, a) => apu.comptes.MIO_EUR?.[item]?.[a] ?? 0;
     const pib = (a) => {
       const te = apu.comptes.MIO_EUR?.TE?.[a], pc = apu.comptes.PC_GDP?.TE?.[a];
       return te && pc ? (te / pc) * 100 : null;
     };
     const pop = (a) => apu.population[a] ?? null;
+    const delta = (poste, a) => (programme()?.postes[poste] ?? 0) * (pib(a) ?? 0) / 100;
+    const facteur = (div, a) => {
+      const b = brut("S13", div, a), d = delta(div, a);
+      return d && b > 0 ? Math.max(0, 1 + d / b) : 1;
+    };
+    const FONCTIONS = Array.from({ length: 10 }, (_, i) => `GF${String(i + 1).padStart(2, "0")}`);
+    const dep = (secteur, code, a) => {
+      if (!programme()) return brut(secteur, code, a);
+      if (code === "TOTAL") return brut(secteur, code, a) + FONCTIONS.reduce((t, f) => t + brut(secteur, f, a) * (facteur(f, a) - 1), 0);
+      return /^GF\d\d/.test(code) ? brut(secteur, code, a) * facteur(code.slice(0, 4), a) : brut(secteur, code, a);
+    };
+    // comptes : recettes par code (REC), dépenses totales, solde
+    const RECETTES = { D211REC: ["D211"], D51A_C1REC: ["D51A"], D51B_C2REC: ["D51B"], D61REC: ["D61"],
+      D2REC: ["D211", "D214", "D29"], D5REC: ["D51A", "D51B", "D59"], TR: ["D211", "D214", "D29", "D51A", "D51B", "D59", "D91", "D61"] };
+    const compte = (item, a) => {
+      if (!programme()) return compteBrut(item, a);
+      const dRec = (codes) => codes.reduce((t, c) => t + delta(c, a), 0);
+      const dDep = () => FONCTIONS.reduce((t, f) => t + delta(f, a), 0);
+      if (RECETTES[item]) return compteBrut(item, a) + dRec(RECETTES[item]);
+      if (item === "TE") return compteBrut(item, a) + dDep();
+      if (item === "B9") return compteBrut(item, a) + dRec(RECETTES.TR) - dDep();
+      return compteBrut(item, a);
+    };
     return { dep, compte, pib, pop };
   }
 
@@ -259,6 +285,31 @@
   }
 
   /** Sélecteurs année / unité ; appelle rendre() à chaque changement et garde l'état dans l'URL. */
+  // Rend une page deux fois quand un programme est appliqué : sans (valeurs de référence
+  // mémorisées par les graphiques), puis avec.
+  function avantApres(dessiner) {
+    const P = globalThis.FinsimProgramme;
+    const bascule = document.querySelector(".bascule-programme:not([hidden]) input[value='1']");
+    if (P) P.applique = false;
+    let avant = null;
+    if (P?.courant && bascule?.checked) {
+      P.reference = true;
+      try { dessiner(); avant = [...document.querySelectorAll(".kpi .kpi-v")].map((e) => e.textContent); } finally { P.reference = false; }
+      P.applique = true;
+    }
+    dessiner();
+    // indicateurs : rappel de la valeur d'aujourd'hui sous la valeur avec le programme
+    if (avant) document.querySelectorAll(".kpi").forEach((k, i) => {
+      const v = k.querySelector(".kpi-v");
+      if (v && avant[i] != null && avant[i] !== v.textContent) {
+        const n = document.createElement("div");
+        n.className = "kpi-n";
+        n.innerHTML = `<b>Aujourd'hui : ${avant[i]}</b>`;
+        v.after(n);
+      }
+    });
+  }
+
   function controles(apu, rendre, listeAnnees = apu.annees) {
     const params = new URLSearchParams(location.search);
     const selA = document.getElementById("annee"), selU = document.getElementById("unite");
@@ -269,7 +320,7 @@
     const maj = () => {
       params.set("annee", selA.value); params.set("unite", selU.value);
       history.replaceState(null, "", `?${params}`);
-      rendre(selA.value, selU.value);
+      avantApres(() => rendre(selA.value, selU.value));
     };
     selA.addEventListener("change", maj);
     selU.addEventListener("change", maj);
@@ -437,7 +488,40 @@
 
   try { const t = localStorage.getItem("finsim.theme"); if (t === "clair" || t === "sombre") document.documentElement.dataset.theme = t; } catch { /* navigation privée */ }
 
-  globalThis.FinsimCommun = { suivre, navigation, surLargeur, getJSON, apuHelpers, formateur, erreur, controles, nf, repartition, eurosConstants };
+  // Bascule « Aujourd'hui / Avec le programme » au-dessus d'un graphique : visible quand un
+  // programme est choisi dans l'encart « Politique affichée » (encart-programme.js). Renvoie une
+  // fonction qui donne le programme à appliquer ({ nom, postes : points de PIB par code GF ou D })
+  // ou null.
+  let nBascules = 0;
+  function basculeProgramme(cible, redessiner) {
+    const nom = `bascule-programme-${++nBascules}`;
+    const div = document.createElement("div");
+    div.className = "toolbar bascule-programme";
+    div.hidden = true;
+    div.innerHTML = `<label><input type="radio" name="${nom}" value="0"> Aujourd'hui</label>
+      <label><input type="radio" name="${nom}" value="1" checked> Avec le programme de <b></b> (effet plein en 2032, rapporté à la taille de l'économie de l'année affichée)</label>`;
+    cible.before(div);
+    const etat = () => {
+      const P = globalThis.FinsimProgramme, c = P?.courant;
+      return c && !P.reference && div.querySelector('input[value="1"]').checked ? c : null;
+    };
+    document.addEventListener("finsim:programme", () => {
+      const c = globalThis.FinsimProgramme?.courant;
+      div.hidden = !c;
+      if (c) { div.querySelector("b").textContent = c.nom; div.querySelector('input[value="1"]').checked = true; }
+      redessiner();
+    });
+    div.addEventListener("change", redessiner);
+    return etat;
+  }
+
+  // Branche la bascule en tête des contrôles Année / Unité d'une page des comptes publics
+  function programmeDesControles() {
+    const selA = document.getElementById("annee");
+    return basculeProgramme(selA.closest(".toolbar") ?? selA.parentElement, () => selA.dispatchEvent(new Event("change")));
+  }
+
+  globalThis.FinsimCommun = { avantApres, basculeProgramme, programmeDesControles, suivre, navigation, surLargeur, getJSON, apuHelpers, formateur, erreur, controles, nf, repartition, eurosConstants };
   // Toute erreur JavaScript est notée sur <html data-erreur-js> : les tests de pages la détectent
   const noter = (msg) => { document.documentElement.dataset.erreurJs = String(msg).slice(0, 300); };
   window.addEventListener("error", (e) => noter(e.message));

@@ -37,6 +37,13 @@
     }
     const N = [...byId.values()].filter((n) => n.in > 0 || n.out > 0);
     N.forEach((n) => { n.value = Math.max(n.in, n.out); });
+    // Avant / après un programme (encart « Politique affichée ») : la page est d'abord rendue sans
+    // le programme pour mémoriser les valeurs de référence, puis avec, et chaque nœud montre l'écart.
+    const P = globalThis.FinsimProgramme;
+    if (P?.reference) { container.__reference = new Map(N.map((n) => [n.id, n.value])); return; }
+    const ref = P?.applique && !opts.sansEcart ? container.__reference : null;
+    const ecart = (n) => { const d = ref?.has(n.id) ? n.value - ref.get(n.id) : 0; return Math.abs(d) > n.value * 0.002 && Math.abs(d) > 0 ? d : 0; };
+    const fEcart = (d) => ` (${d > 0 ? "+" : "−"}${format(Math.abs(d))})`;
     const nCols = Math.max(...N.map((n) => n.col)) + 1;
     const cols = Array.from({ length: nCols }, (_, c) => N.filter((n) => n.col === c));
     const k = Math.min(...cols.map((c) => (H - m.t - m.b - pad * (c.length - 1)) / c.reduce((s, n) => s + n.value, 0)));
@@ -96,17 +103,17 @@
       if (h >= 9 || last) {
         const t = el("text", { x: tx, y: (n.y0 + n.y1) / 2 + 4, "text-anchor": anchor, class: `node-label ${h < 9 ? "small" : ""} ${last || first ? "" : "inner"}` }, gNodes);
         // Colonne de gauche : nom raccourci à la marge disponible (valeur comprise), nom complet au survol
-        const place = first ? Math.floor((m.l - 70) / 6.3) : Infinity;
+        const place = first ? Math.floor((m.l - 70 - (ecart(n) ? fEcart(ecart(n)).length * 6.3 : 0)) / 6.3) : Infinity;
         const nom = n.label.length > place ? `${n.label.slice(0, Math.max(8, place - 1))}…` : n.label;
         const name = el("tspan", {}, t); name.textContent = nom;
-        if (h >= 9) { const v = el("tspan", { class: "node-value", dx: 6 }, t); v.textContent = format(n.value); }
+        if (h >= 9) { const v = el("tspan", { class: "node-value", dx: 6 }, t); v.textContent = format(n.value) + (ecart(n) ? fEcart(ecart(n)) : ""); if (ecart(n)) v.setAttribute("font-weight", "600"); }
         if (h < 9) t.classList.add("tiny");
         etiquettes.push({ t, v: n.value });
       }
       const survol = (ev) => {
         svg.classList.add("focus");
         [...n.srcLinks, ...n.tgtLinks].forEach((l) => l.el.classList.add("on"));
-        montrer(ev, `<strong>${n.title ?? n.label}</strong><div><b>${format(n.value)}</b></div>` +
+        montrer(ev, `<strong>${n.title ?? n.label}</strong><div><b>${format(n.value)}</b>${ecart(n) ? `${fEcart(ecart(n))} par rapport à aujourd'hui` : ""}</div>` +
           (n.clickable ? '<div class="muted">Cliquer pour détailler</div>' : ""));
       };
       r.addEventListener("mousemove", survol);

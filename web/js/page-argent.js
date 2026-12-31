@@ -1,7 +1,7 @@
 // Page « D'où vient l'argent, où va-t-il » : recettes -> APU -> fonctions -> sous-fonctions.
 (() => {
   const { COFOG, RECETTES, NATURES, DIVISIONS, sousFonctions } = globalThis.FinsimLabels;
-  const { getJSON, apuHelpers, formateur, erreur, controles, nf, repartition } = globalThis.FinsimCommun;
+  const { getJSON, apuHelpers, formateur, erreur, controles, nf, repartition, programmeDesControles } = globalThis.FinsimCommun;
   const { sankey } = globalThis.FinsimSankey;
   const { treemap } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
@@ -122,7 +122,7 @@
   }
 
   getJSON("data/apu.json").then((d) => {
-    apu = d; h = apuHelpers(apu);
+    apu = d; h = apuHelpers(apu, programmeDesControles());
     document.querySelectorAll('input[name="mode"]').forEach((r) => r.addEventListener("change", () => rendre(etat.a, etat.unite)));
     controles(apu, rendre);
   }).catch(erreur);

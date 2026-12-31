@@ -1,7 +1,7 @@
 // Page « Qui dépense » : administrations (État, collectivités, Sécurité sociale) -> fonctions.
 (() => {
   const { COFOG, SECTEURS, DIVISIONS } = globalThis.FinsimLabels;
-  const { getJSON, apuHelpers, formateur, erreur, controles, nf } = globalThis.FinsimCommun;
+  const { getJSON, apuHelpers, formateur, erreur, controles, nf, programmeDesControles } = globalThis.FinsimCommun;
   const { sankey } = globalThis.FinsimSankey;
   const $ = (id) => document.getElementById(id);
   const SECT = [["S1311", "c1"], ["S1313", "c2"], ["S1314", "c3"]];
@@ -37,5 +37,5 @@
         `<td><b>${fmt(tot)}</b></td></tr>`).join("") + "</tbody>";
   }
 
-  getJSON("data/apu.json").then((apu) => { h = apuHelpers(apu); controles(apu, rendre); }).catch(erreur);
+  getJSON("data/apu.json").then((apu) => { h = apuHelpers(apu, programmeDesControles()); controles(apu, rendre); }).catch(erreur);
 })();

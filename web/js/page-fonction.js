@@ -1,7 +1,7 @@
 // Page d'une politique publique (fonction COFOG) : ?f=GF10 (protection sociale et retraites), etc.
 (() => {
   const { COFOG, SECTEURS, DIVISIONS, sousFonctions } = globalThis.FinsimLabels;
-  const { getJSON, apuHelpers, formateur, erreur, controles, nf } = globalThis.FinsimCommun;
+  const { getJSON, apuHelpers, formateur, erreur, controles, nf, programmeDesControles } = globalThis.FinsimCommun;
   const { sankey } = globalThis.FinsimSankey;
   const { lineChart } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
@@ -104,5 +104,5 @@
     ].map((t) => `<li>${t}</li>`).join("");
   }
 
-  getJSON("data/apu.json").then((d) => { apu = d; h = apuHelpers(apu); controles(apu, rendre); }).catch(erreur);
+  getJSON("data/apu.json").then((d) => { apu = d; h = apuHelpers(apu, programmeDesControles()); controles(apu, rendre); }).catch(erreur);
 })();

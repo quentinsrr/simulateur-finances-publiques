@@ -49,9 +49,13 @@
   box.innerHTML = `<div class="toolbar" style="margin:0"><label>Politique affichée <select id="choix-programme"><option value="">Politique actuelle</option></select></label>
     <a href="programmes.html" class="hint">Comparer tous les programmes 2027</a> <a href="projection.html" class="hint">Projection poste par poste</a></div><div id="detail-programme"></div>`;
   main.prepend(box);
+  globalThis.FinsimProgramme = { courant: null };
   const sel = box.querySelector("select"), det = box.querySelector("#detail-programme");
 
-  Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_estimations.json").catch(() => null), getJSON("data/programmes_chiffrage.json").catch(() => null)]).then(([d, est, ch]) => {
+  Promise.all([getJSON("data/programmes.json"), getJSON("data/programmes_estimations.json").catch(() => null), getJSON("data/programmes_chiffrage.json").catch(() => null), getJSON("data/macro.json").catch(() => null)]).then(([d, est, ch, macro]) => {
+    // PIB de 2032 (Md€) : dernier PIB connu, croissance nominale de 3 % par an (comme la projection)
+    const anP = macro ? Math.max(...Object.keys(macro.pib).map(Number)) : 2025;
+    const pib32 = macro ? macro.pib[anP] / 1e9 * 1.03 ** (2032 - anP) : 3500;
     if (ch) for (const c of ch.candidats) [c.bas, c.centre, c.haut] = c.comportements;
     const cands = d.candidats.filter((c) => c.statut === "grille" || c.statut === "liste à part");
     sel.innerHTML += cands.map((c) => `<option value="${c.id}">${esc(c.nom)} (${esc(c.formation)})</option>`).join("");
@@ -99,8 +103,18 @@
         <svg viewBox="0 0 ${W} ${H}" class="chart" style="max-width:720px" role="img" aria-label="${titre} : effet sur le solde public en 2032 par candidat">${grid}${barres}</svg>
         <p class="hint">Barre : estimation centrale ; trait : fourchette basse à haute. À droite de zéro, le déficit baisse ; à gauche, il augmente. Seules les mesures chiffrées et rattachées à ce thème sont sommées.</p>`;
     }
+    // Publie, pour les graphiques de la page, la variation de chaque poste des comptes publics
+    // (code GF ou D) en points de PIB de 2032 : dépense en plus, ou prélèvement en plus.
+    function publier(c) {
+      const n = c && ch?.candidats.find((x) => x.id === c.id);
+      const postes = {};
+      if (n) for (const l of n.lignes) postes[l.poste] = (postes[l.poste] ?? 0) + (l.poste.startsWith("D") ? l.net[1] : -l.net[1]) / pib32 * 100;
+      globalThis.FinsimProgramme.courant = n ? { id: c.id, nom: c.nom, postes } : null;
+      document.dispatchEvent(new CustomEvent("finsim:programme"));
+    }
     function rendre() {
       ecrire(sel.value);
+      publier(cands.find((x) => x.id === sel.value));
       const c = cands.find((x) => x.id === sel.value);
       if (!c) { det.innerHTML = graphe(""); return; }
       const ms = c.mesures.filter((m) => themes.includes(m.theme));
