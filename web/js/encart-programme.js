@@ -107,9 +107,14 @@
     // (code GF ou D) en points de PIB de 2032 : dépense en plus, ou prélèvement en plus.
     function publier(c) {
       const n = c && ch?.candidats.find((x) => x.id === c.id);
-      const postes = {};
-      if (n) for (const l of n.lignes) postes[l.poste] = (postes[l.poste] ?? 0) + (l.poste.startsWith("D") ? l.net[1] : -l.net[1]) / pib32 * 100;
-      globalThis.FinsimProgramme.courant = n ? { id: c.id, nom: c.nom, postes } : null;
+      const postes = {}, themes = {};
+      if (n) for (const l of n.lignes) {
+        const recette = l.poste.startsWith("D"), x = (recette ? l.net[1] : -l.net[1]) / pib32 * 100;
+        postes[l.poste] = (postes[l.poste] ?? 0) + x;
+        // dépenses seulement, par thème de mesure (pour les pages qui ventilent plus finement)
+        if (!recette) themes[l.theme] = (themes[l.theme] ?? 0) + x;
+      }
+      globalThis.FinsimProgramme.courant = n ? { id: c.id, nom: c.nom, postes, themes } : null;
       document.dispatchEvent(new CustomEvent("finsim:programme"));
     }
     function rendre() {

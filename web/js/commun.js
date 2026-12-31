@@ -294,12 +294,12 @@
     let avant = null;
     if (P?.courant && bascule?.checked) {
       P.reference = true;
-      try { dessiner(); avant = [...document.querySelectorAll(".kpi .kpi-v")].map((e) => e.textContent); } finally { P.reference = false; }
+      try { dessiner(); avant = [...document.querySelectorAll("#kpis .kpi .kpi-v")].map((e) => e.textContent); } finally { P.reference = false; }
       P.applique = true;
     }
     dessiner();
     // indicateurs : rappel de la valeur d'aujourd'hui sous la valeur avec le programme
-    if (avant) document.querySelectorAll(".kpi").forEach((k, i) => {
+    if (avant) document.querySelectorAll("#kpis .kpi").forEach((k, i) => {
       const v = k.querySelector(".kpi-v");
       if (v && avant[i] != null && avant[i] !== v.textContent) {
         const n = document.createElement("div");

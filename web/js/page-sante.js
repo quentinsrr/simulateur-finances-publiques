@@ -1,6 +1,6 @@
 // Page « Santé : qui paie quoi ? » (DREES, comptes de la santé au format SHA).
 (() => {
-  const { getJSON, apuHelpers, formateur, erreur, nf } = globalThis.FinsimCommun;
+  const { getJSON, apuHelpers, formateur, erreur, nf, avantApres, programmeDesControles } = globalThis.FinsimCommun;
   const { sankey } = globalThis.FinsimSankey;
   const { lineChart } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
@@ -32,13 +32,22 @@
   const NIV1 = ["HC_1", "HC_2", "HC_3", "HC_4", "HC_5", "HC_6", "HC_7"];
   const sous = (c) => Object.keys(HC).filter((k) => k.startsWith(c) && k.length === c.length + 1);
 
-  let sa, h;
+  let sa, h, programme;
+  // Avec un programme : la variation du poste santé (GF07) porte sur les financeurs publics
+  // (assurance maladie obligatoire, État et collectivités), au prorata, dans chaque type de soins.
+  const PUBLICS = ["HF_121", "HF_11"];
   const params = new URLSearchParams(location.search);
 
   function rendre(a, unite) {
     const fmt = formateur(unite, a, h);
     const v = sa.valeurs[a];
-    const val = (hf, hc) => [].concat(hf).reduce((t, k) => t + (v?.[k]?.[hc] ?? 0), 0);
+    const brut = (k, hc) => v?.[k]?.[hc] ?? 0;
+    const pts = programme?.()?.postes.GF07 ?? 0;
+    const pub = PUBLICS.reduce((t, k) => t + brut(k, "HC_0"), 0);
+    const f = pts && pub > 0 && h.pib(a) ? Math.max(0, 1 + pts * h.pib(a) / 100 / pub) : 1;
+    const cell = (k, hc) => k === "HF_0" ? brut(k, hc) + (f - 1) * PUBLICS.reduce((t, p) => t + brut(p, hc), 0)
+      : PUBLICS.includes(k) ? brut(k, hc) * f : brut(k, hc);
+    const val = (hf, hc) => [].concat(hf).reduce((t, k) => t + cell(k, hc), 0);
     const total = val("HF_0", "HC_0");
     const part = (hf) => (val(hf, "HC_0") / total) * 100;
     $("kpis").innerHTML = [
@@ -106,7 +115,8 @@
     selA.replaceChildren(...annees.slice().reverse().map((x) => new Option(x, x)));
     if (annees.includes(params.get("annee"))) selA.value = params.get("annee");
     if (params.get("unite")) selU.value = params.get("unite");
-    const go = () => rendre(selA.value, selU.value);
+    programme = programmeDesControles();
+    const go = () => avantApres(() => rendre(selA.value, selU.value));
     selA.addEventListener("change", go); selU.addEventListener("change", go);
     globalThis.FinsimCommun.surLargeur(() => { go(); historique(); });
     go(); historique();

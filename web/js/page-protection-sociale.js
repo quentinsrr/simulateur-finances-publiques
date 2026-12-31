@@ -1,6 +1,6 @@
 // Page « Retraites et prestations sociales » (DREES, comptes de la protection sociale).
 (() => {
-  const { getJSON, apuHelpers, formateur, erreur, nf } = globalThis.FinsimCommun;
+  const { getJSON, apuHelpers, formateur, erreur, nf, avantApres, programmeDesControles } = globalThis.FinsimCommun;
   const { sankey } = globalThis.FinsimSankey;
   const { lineChart } = globalThis.FinsimCharts;
   const $ = (id) => document.getElementById(id);
@@ -42,15 +42,35 @@
     return codes.filter((c) => re.test(c));
   };
 
-  let ps, h, vue = "E11-2";
+  let ps, h, vue = "E11-2", programme;
+  // Avec un programme : dépenses des mesures par thème (points de PIB) -> risques de la DREES ;
+  // un thème réparti sur deux risques l'est au prorata de leur taille. Chaque prestation et
+  // chaque régime d'un risque varie au prorata.
+  const THEMES_RISQUES = { "retraites": ["E11-2"], "assurance chômage et travail": ["E11-4"],
+    "prestations sociales et famille": ["E11-3", "E11-6"], "immigration": ["E11-6"] };
   const params = new URLSearchParams(location.search);
   if (params.get("risque") in RISQUES || params.get("risque") === "tout") vue = params.get("risque");
 
   function rendre(a, unite) {
     const fmt = formateur(unite, a, h);
-    const det = ps.detail[a] ?? {};
+    const brutTot = (c) => ps.totaux[c]?.[a] ?? 0;
+    const delta = {};
+    const prog = programme?.();
+    if (prog && h.pib(a)) for (const [th, rs] of Object.entries(THEMES_RISQUES)) {
+      const x = (prog.themes[th] ?? 0) * h.pib(a) / 100, base = rs.reduce((t, r) => t + brutTot(r), 0);
+      if (x && base > 0) for (const r of rs) delta[r] = (delta[r] ?? 0) + x * brutTot(r) / base;
+    }
+    const risque = (c) => c.slice(0, 5) === "E11-0" ? null : c.slice(0, 5);
+    const facteur = (c) => { const r = risque(c); return r && delta[r] && brutTot(r) > 0 ? Math.max(0, 1 + delta[r] / brutTot(r)) : 1; };
+    const ajout = Object.values(delta).reduce((t, x) => t + x, 0);
+    const tot = (c) => c === "E11-0" ? brutTot(c) + ajout : brutTot(c) * facteur(c);
+    const detBrut = ps.detail[a] ?? {};
+    // détail par régime : chaque code d'un risque suit le facteur du risque ; le total E11-0 est
+    // recalculé régime par régime comme la somme des risques
+    const det = !ajout ? detBrut : Object.fromEntries(Object.entries(detBrut).map(([c, rs]) => [c, c === "E11-0"
+      ? Object.fromEntries(Object.keys(rs).map((r) => [r, Object.keys(RISQUES).reduce((t, k) => t + (detBrut[k]?.[r] ?? 0) * facteur(k), 0) + (rs[r] - Object.keys(RISQUES).reduce((t, k) => t + (detBrut[k]?.[r] ?? 0), 0))]))
+      : Object.fromEntries(Object.entries(rs).map(([r, v]) => [r, v * facteur(c)]))]));
     const codes = Object.keys(ps.libelles);
-    const tot = (c) => ps.totaux[c]?.[a] ?? 0;
     const prive = Object.entries(det["E11-0"] ?? {}).filter(([r]) => !ps.regimes[r].startsWith("S13")).reduce((s, [, v]) => s + v, 0);
 
     $("kpis").innerHTML = [
@@ -179,7 +199,8 @@
     selA.replaceChildren(...annees.slice().reverse().map((x) => new Option(x, x)));
     if (annees.includes(params.get("annee"))) selA.value = params.get("annee");
     if (params.get("unite")) selU.value = params.get("unite");
-    const go = () => rendre(selA.value, selU.value);
+    programme = programmeDesControles();
+    const go = () => avantApres(() => rendre(selA.value, selU.value));
     selA.addEventListener("change", go); selU.addEventListener("change", go);
     $("vues").addEventListener("change", (e) => { vue = e.target.value; go(); });
     globalThis.FinsimCommun.surLargeur(() => { go(); historique(); });
